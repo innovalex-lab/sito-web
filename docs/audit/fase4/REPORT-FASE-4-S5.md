@@ -160,7 +160,7 @@ Etichette nuove, presenti anche su telefono:
 
 ## 5. Video dello scorrimento
 
-- [1440](https://raw.githubusercontent.com/innovalex-lab/sito-web/COMMIT/docs/audit/fase4/s5/scorrimento-1440.webm)
+- [1440](https://raw.githubusercontent.com/innovalex-lab/sito-web/b086504f62edb8ad5a2c733c734fa9c508b6634f/docs/audit/fase4/s5/scorrimento-1440.webm)
 
 ## 6. Verifiche
 
