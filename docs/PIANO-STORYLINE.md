@@ -22,9 +22,9 @@ Nome dell'offerta: dal 25/11/2026 la "Diagnosi Operativa" si chiama "analisi gra
 Vale da 1024 px in su. Sotto, l'impaginazione è quella di prima: cambiano solo le cinque etichette nuove.
 
 - Una griglia sola: il contenitore della pagina (a 1440 px il contenuto va da 48 a 1392 px), 12 colonne, 32 px tra le colonne. Ogni blocco parte da una linea di colonna. Le classi sono in `src/styles/griglia.css`.
-- Intestazione di sezione: etichetta oro, titolo e testo introduttivo. Da 1280 px etichetta e titolo sulle colonne 1-6 e testo sulle colonne 7-12, allineato in alto al titolo. Tra 1024 e 1279 px in colonna sulle colonne 1-8.
+- Intestazione di sezione (dal 28/11, sessione 6): etichetta oro, titolo e, sotto, il testo introduttivo, in colonna a ogni larghezza. Da 1024 px il titolo usa le colonne 1-10 e il testo le colonne 1-8, mai più largo della riga dei paragrafi. Titoli H2 e H3 con a capo "pretty": le righe usano la loro larghezza e l'ultima non resta con una parola sola.
 - Scala, valori a 1440 px: titolo di sezione 44, sottotitolo 30, voce 20 in serif, testo introduttivo 19, testo corrente 17, note 14. Il titolo della prima schermata resta 60.
-- La riga di 60-65 caratteri vale per i paragrafi lunghi. Titoli, voci e citazioni usano la larghezza della loro colonna.
+- Riga dei paragrafi lunghi da 1024 px: 42rem, circa 70 caratteri (dal 28/11; prima 33rem). Il calcolatore e la scena di Come funziona tengono 33rem. Titoli, voci e citazioni usano la larghezza della loro colonna.
 - Etichetta oro sopra ogni titolo di sezione. Cinque sono nuove (anche su telefono):
   - [+] Etichetta sopra il titolo (dal 28/11), sezione 5: "Tre sistemi"
   - [+] Etichetta sopra il titolo (dal 28/11), sezione 6: "La piattaforma"
@@ -35,7 +35,7 @@ Vale da 1024 px in su. Sotto, l'impaginazione è quella di prima: cambiano solo 
 
 Sezione per sezione, da 1024 px:
 
-- Problema: titolo sulle colonne 1-7; blocco dei 750 € sulle colonne 9-12, allineato in alto con l'etichetta, senza linea. Il 37% sulle colonne 1-4 e la sua frase sulle colonne 5-12, sulla stessa linea di base. Barra della giornata a tutta larghezza. Giornata tipo sulle colonne 1-5, timeline sulle colonne 7-12.
+- Problema (dal 28/11): intestazione in colonna; i due numeri sulle colonne 1-6 e 7-12; barra della giornata a tutta larghezza. Giornata tipo sulle colonne 1-5, timeline sulle colonne 7-12.
 - Calcolatore: intestazione standard; comandi sulle colonne 1-6, risultato sulle colonne 7-12, che resta in vista mentre si scorrono i comandi.
 - Come funziona: un solo titolo di sezione. A destra del titolo i due paragrafi e il testo del pannello, che comincia con "Il tuo centro di comando, dentro la tua email." in serif grassetto sulla riga del testo. Poi la frase "Gli altri software aspettano che tu inserisca i dati." a tutta larghezza, al corpo di un titolo, con il resto sotto. "Segui una mail, dall'arrivo al valore." è il sottotitolo della scena. Nella scena il testo sta sulle colonne 1-5 e le lastre sulle colonne 7-12.
 - Tre sistemi: intestazione standard. Ordine Operativo e Governance Operativa: titolo e testo sulle colonne 1-6, lastra sulle colonne 7-12, le quattro voci sotto a tutta larghezza (una riga da 1280 px, due colonne tra 1024 e 1279).
@@ -69,9 +69,9 @@ Sezione per sezione, da 1024 px:
 - [=] "Il problema"
 - [=] "Il tempo c'è. Sta finendo nel posto sbagliato."
 - [=] "Ogni giorno, il tuo studio produce valore che non riesce a misurare. E quello che non si misura non si fattura."
-- Due numeri:
+- Due numeri alla pari (dal 28/11, sessione 6): stesso corpo, in oro, ognuno con la sua frase sotto e una riga più piccola. Da 1024 px affiancati sulle colonne 1-6 e 7-12, sotto uno sopra l'altro. Prima il 37%, poi i 750 €.
+  - [≈] [28/11] "37% della giornata diventa lavoro fatturabile." (era [≈] "Solo il 37% della giornata diventa lavoro fatturabile.": era il titolo accanto al 37%, ora è la frase sotto il numero; su main era 36%, senza fonte) Sotto: "Il resto si disperde in coordinamento, ricerca materiale e gestione manuale." Fonte visibile: Clio, Legal Trends Report 2024.
   - [≈] "750 € al giorno di valore bruciato per avvocato. A 150 € l'ora, con 5 ore su 8 che non diventano fattura." (ora è coerente con il dato Clio)
-  - [≈] "Solo il 37% della giornata diventa lavoro fatturabile. Il resto si disperde in coordinamento, ricerca materiale e gestione manuale." Fonte visibile: Clio, Legal Trends Report 2024. (prima era 36%, senza fonte)
 - [=] Giornata tipo: "Alle 13 hai lavorato quattro ore. Ne fatturerai forse una e mezza."
 - [=] "Il problema non è l'organizzazione personale. È l'assenza di un'Infrastruttura Operativa costruita sul modo in cui lo studio lavora davvero."
 - [=] Timeline dello spreco: "La mattina scorre. Il lavoro vero aspetta."
@@ -81,7 +81,7 @@ Sezione per sezione, da 1024 px:
   - 11:00 "Cinque messaggi WhatsApp per sapere a che punto siete."
   - 13:00 "Quattro ore lavorate. Una e mezza fatturabili."
 - [+] Dal 26/11 un sesto orario dopo le 13:00, stesso stile e stessa accensione degli altri: "Venerdì, 18:30" e "Il timesheet della settimana, ricostruito a memoria."
-- Grafica: la sezione scura di adesso, con la barra della giornata al 37%. La timeline si accende un orario alla volta mentre scorri: è l'animazione di questa sezione. La colonna degli orari è larga quanto "Venerdì, 18:30"; sotto i 640 px l'orario sta sopra il testo.
+- Grafica (dal 28/11): una sezione sola, tutta su fondo blu notte, senza più l'apertura su crema. Dall'alto: etichetta, titolo e testo in colonna, i due numeri, la barra della giornata al 37% con legenda e fonte, giornata tipo e timeline. La timeline si accende un orario alla volta mentre scorri: è l'animazione di questa sezione. La colonna degli orari è larga quanto "Venerdì, 18:30"; sotto i 640 px l'orario sta sopra il testo.
 
 ## 3. Calcolatore
 
@@ -162,6 +162,7 @@ Sezione per sezione, da 1024 px:
 ## 6. Tutto lo studio in un posto
 
 - Titolo e, sotto, il sottotesto (dal 27/11, prima il sottotesto stava a fianco). Dal 28/11, da 1280 px, il sottotesto segue l'intestazione standard di tutte le sezioni: accanto al titolo, sulle colonne 7-12 (vedi "Impaginazione su desktop").
+- Dal 28/11 (sessione 6) le immagini di Team e Contatti seguono la struttura vera del prodotto: Team è la pagina Pratiche (collaboratori con ruolo e numero di pratiche, tabella con cliente, pratica, stato, urgenza, ore e cartelle di lavoro, pulsante "Nuova pratica"); Contatti è il CRM (quattro indicatori e le cinque colonne della pipeline, da Nuovo contatto a Vinto). Dati fittizi, con i nomi già presenti nella pagina. Sul telefono: i collaboratori; gli indicatori e la fine della pipeline.
 - Dal 27/11 (decisione di Federico: la griglia di sei riquadri era troppo confusa) le stesse sei funzioni, con gli stessi testi, sono un giro guidato: una funzione alla volta, un solo palco per il suo frammento d'interfaccia.
   - Da 1024 px: a sinistra l'elenco delle sei funzioni, aperta solo quella attiva, con una linea oro che si riempie nel suo tempo; a destra il palco.
   - Sotto i 1024 px: il palco, la funzione attiva, poi indietro, sei tacche, avanti e pausa. Sul palco si scorre anche col dito.

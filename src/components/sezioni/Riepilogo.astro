@@ -52,9 +52,9 @@ const icone: Record<string, string[]> = {
 
 <section id="compliance" class="compliance" aria-labelledby="t-compliance">
   <div class="contenitore compliance-interno">
-    <div class="compliance-testa testa-sezione testa-solo-titolo">
+    <div class="compliance-testa testa-sezione">
       <p class="etichetta etichetta-scura" data-aggiunto="28/11">{compliance.etichetta}</p>
-      <h2 id="t-compliance" class="compliance-titolo due-frasi" data-uguale><span>{compliance.titolo[0]}</span><br /><span>{compliance.titolo[1]}</span></h2>
+      <h2 id="t-compliance" class="compliance-titolo" data-uguale>{compliance.titolo[0]}<br />{compliance.titolo[1]}</h2>
     </div>
     <ul class="compliance-voci fila-3">
       {compliance.voci.map((v) => (

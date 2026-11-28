@@ -14,8 +14,10 @@
 // Dal 28/11/2026 (sessione 5, griglia e gerarchia su desktop) le larghezze sono quattro: 1440, 1280, 1024 e 390.
 // Prove nuove: contenitori con gli stessi bordi, ogni blocco principale su una linea di colonna (scripts/griglia.mjs),
 // scala dei titoli e dei testi, etichetta oro sopra ogni titolo di sezione, pulsanti con uno stile per tipo,
-// Come funziona con un solo titolo, risultato del calcolatore che resta in vista, e a 390 px impaginazione identica
-// a quella del commit 1d683d5 (scripts/riferimenti/), con le sole etichette nuove in più.
+// Come funziona con un solo titolo, risultato del calcolatore che resta in vista.
+// Dal 28/11, sessione 6: intestazioni in colonna con la riga dei paragrafi a 42rem, la sezione Problema in una sola
+// fascia blu notte con i due numeri alla pari, Team e Contatti ridisegnati sulla struttura del prodotto; a 390 px
+// il resto della pagina è identico al commit 4add0b1 (scripts/riferimenti/).
 // Nessun contatto vero: /api/roi-lead e /api/lead sono sempre intercettate e non escono dal browser.
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
@@ -543,9 +545,11 @@ for (const ridotto of [false, true]) {
     ok(`${tag} riepilogo: tre blocchi ${w >= 1024 ? 'in fila' : 'in colonna'}`, riep.blocchi.join(',') === 'Tempo,Fatturato,Organizzazione' && (w >= 1024 ? new Set(riep.cime).size === 1 : riep.cime[0] < riep.cime[1] && riep.cime[1] < riep.cime[2]), JSON.stringify(riep.cime));
     {
       const o = riep.ordine;
-      if (w >= 1280) ok(`${tag} riepilogo: testo accanto al titolo, allineato in alto; sotto i blocchi, poi il pulsante`, o[1].sinistra > o[0].sinistra && Math.abs(o[1].cima - o[0].cima) <= 12 && o[2].cima >= Math.max(o[0].fondo, o[1].fondo) && o[3].cima >= o[2].fondo, JSON.stringify(o));
+      if (false) ok(`${tag} riepilogo: testo accanto al titolo, allineato in alto; sotto i blocchi, poi il pulsante`, o[1].sinistra > o[0].sinistra && Math.abs(o[1].cima - o[0].cima) <= 12 && o[2].cima >= Math.max(o[0].fondo, o[1].fondo) && o[3].cima >= o[2].fondo, JSON.stringify(o));
       else ok(`${tag} riepilogo: titolo, testo, blocchi e pulsante uno sotto l'altro, testo sotto il titolo`, o.every((e, i) => i === 0 || e.cima >= o[i - 1].fondo) && o[1].sinistra === o[0].sinistra, JSON.stringify(o));
-      ok(`${tag} riepilogo: riga del testo di 65 caratteri al massimo`, Math.max(...riep.righe) <= 66, riep.righe.join(', '));
+      // Dal 28/11 (sessione 6) da 1024 px la riga dei paragrafi è 42rem: circa 70 caratteri al corpo del testo introduttivo
+      const massimo = w >= 1024 ? 75 : 65;
+      ok(`${tag} riepilogo: riga del testo di ${massimo} caratteri al massimo`, Math.max(...riep.righe) <= massimo + 1, riep.righe.join(', '));
       const ti = riep.titoli;
       ok(
         `${tag} riepilogo: parola chiave su una riga sua, in oro chiaro e più grande; resto sotto in bianco; due punti non a schermo`,
@@ -657,9 +661,9 @@ for (const ridotto of [false, true]) {
       return { testo: p.textContent.trim(), sotto: Math.round(r.top - h.bottom), cima: Math.round(r.top - h.top), sinistra: [Math.round(h.left), Math.round(r.left)] };
     });
     ok(
-      `${tag} tutto lo studio: sottotesto ${w >= 1280 ? 'accanto al titolo, allineato in alto' : 'sotto il titolo, allineato al titolo'}`,
+      `${tag} tutto lo studio: sottotesto sotto il titolo, allineato al titolo`,
       st.testo === 'Quello che qualifichi dalla posta alimenta il resto: pratiche, clienti, scadenze e team.' &&
-        (w >= 1280 ? st.sinistra[1] > st.sinistra[0] && Math.abs(st.cima) <= 12 : st.sotto >= 16 && st.sotto <= 48 && st.sinistra[0] === st.sinistra[1]),
+        st.sotto >= 16 && st.sotto <= 48 && st.sinistra[0] === st.sinistra[1],
       JSON.stringify(st),
     );
 
@@ -1278,6 +1282,113 @@ for (const ridotto of [false, true]) {
       }
     }
 
+    // ---------- Sessione 6: intestazioni in colonna, Problema in una sezione sola, Team e Contatti nuovi ----------
+    {
+      // Intestazioni: etichetta, titolo e testo uno sotto l'altro, allineati a sinistra; da 1024 px titolo sulle
+      // colonne 1-10, testo sulle colonne 1-8 e mai oltre 42rem
+      const te = await pagina.evaluate(() =>
+        [...document.querySelectorAll('.testa-sezione')].filter((t) => t.getClientRects().length).map((t) => {
+          const [et, ti, ...resto] = [...t.children].map((e) => e.getBoundingClientRect());
+          const intro = t.querySelector('.testa-intro');
+          const c = t.closest('.contenitore');
+          const sc = getComputedStyle(c);
+          const largo = c.getBoundingClientRect().width - parseFloat(sc.paddingLeft) - parseFloat(sc.paddingRight);
+          const colonna = (largo - 11 * 32) / 12;
+          return {
+            id: t.closest('section')?.id,
+            colonna: et.bottom <= ti.top + 1 && resto.every((r) => r.top >= ti.bottom - 1) && [et, ti, ...resto].every((r) => Math.abs(r.left - et.left) <= 1),
+            titolo: Math.round(ti.width - (10 * colonna + 9 * 32)),
+            intro: intro ? Math.round(intro.getBoundingClientRect().width) : null,
+            introMax: intro ? Math.round(Math.min(8 * colonna + 7 * 32, 42 * 16)) : null,
+            capo: getComputedStyle(t.querySelector('h2')).textWrap,
+          };
+        }),
+      );
+      ok(
+        `${tag} intestazioni di sezione in colonna: etichetta, titolo, testo sotto (${te.length})`,
+        te.length >= 8 && te.every((t) => t.colonna) &&
+          (w < 1024 || te.every((t) => Math.abs(t.titolo) <= 1 && (t.intro === null || t.intro <= t.introMax + 1) && t.capo.includes('pretty'))),
+        JSON.stringify(te.filter((t) => !t.colonna || (w >= 1024 && (Math.abs(t.titolo) > 1 || t.intro > t.introMax + 1 || !t.capo.includes('pretty'))))),
+      );
+
+      // Problema: una sezione sola su fondo blu notte; i due numeri alla pari, stesso corpo, in oro
+      const pr = await pagina.evaluate(() => {
+        const sez = document.querySelector('#problema');
+        const dati = [...sez.querySelectorAll('.dato')];
+        const r = dati.map((d) => d.querySelector('.dato-cifra').getBoundingClientRect());
+        const fondi = new Set([sez, ...sez.querySelectorAll('div:not([class^="giornata"]), figure')].map((e) => getComputedStyle(e).backgroundColor).filter((c) => c !== 'rgba(0, 0, 0, 0)'));
+        return {
+          fondo: getComputedStyle(sez).backgroundColor,
+          altriFondi: [...fondi].filter((c) => c !== getComputedStyle(sez).backgroundColor && !c.startsWith('rgba(255, 255, 255')),
+          titolo: getComputedStyle(sez.querySelector('h2')).color,
+          numeri: dati.map((d) => d.querySelector('.dato-cifra').textContent),
+          frasi: dati.map((d) => d.querySelector('.dato-frase').textContent),
+          resti: dati.map((d) => d.querySelector('.dato-resto').textContent),
+          corpi: dati.map((d) => parseFloat(getComputedStyle(d.querySelector('.dato-cifra')).fontSize)),
+          colori: dati.map((d) => getComputedStyle(d.querySelector('.dato-cifra')).color),
+          affiancati: Math.abs(r[0].top - r[1].top) <= 1 && r[1].left > r[0].right,
+          impilati: r[1].top > r[0].bottom,
+          vecchio: /Solo il 37%/.test(sez.textContent),
+          ordine: ['.problema-testa', '.dato', '.giornata', '.fonte', '.giornata-tipo'].map((q) => Math.round(sez.querySelector(q).getBoundingClientRect().top)),
+        };
+      });
+      const corpo = { 1440: 96, 390: 64 }[w];
+      ok(
+        `${tag} problema: una sezione sola su fondo blu notte, due numeri alla pari in oro${corpo ? ` (${corpo} px)` : ''}, ${w >= 1024 ? 'affiancati' : 'uno sopra l’altro'}`,
+        pr.fondo === 'rgb(20, 26, 61)' && !pr.altriFondi.length && pr.titolo === 'rgb(255, 255, 255)' && !pr.vecchio &&
+          pr.numeri.join() === '37%,750 €' &&
+          pr.frasi.join(' | ') === 'della giornata diventa lavoro fatturabile. | al giorno di valore bruciato per avvocato.' &&
+          pr.resti.join(' | ') === 'Il resto si disperde in coordinamento, ricerca materiale e gestione manuale. | A 150 € l’ora, con 5 ore su 8 che non diventano fattura.' &&
+          pr.corpi[0] === pr.corpi[1] && (!corpo || Math.abs(pr.corpi[0] - corpo) <= 0.5) && pr.colori.every((c) => c === 'rgb(210, 176, 114)') &&
+          (w >= 1024 ? pr.affiancati : pr.impilati) && pr.ordine.every((y, i) => i === 0 || y > pr.ordine[i - 1]),
+        JSON.stringify(pr),
+      );
+
+      // Team e Contatti: la pagina Pratiche e il CRM del prodotto, pieni, con il testo dell'interfaccia mai sotto 11 px
+      const scene = await pagina.evaluate(async () => {
+        const fuori = [];
+        const esito = {};
+        for (const id of ['team', 'crm']) {
+          const i = [...document.querySelectorAll('.giro-scena')].findIndex((s) => s.id === `studio-${id}`);
+          document.querySelectorAll('[data-giro-tacca]')[i].click();
+          await new Promise((f) => setTimeout(f, 80));
+          const sc = document.querySelector(`#studio-${id}`);
+          const palco = document.querySelector('.giro-palco').getBoundingClientRect();
+          const testi = [];
+          const giro = document.createTreeWalker(sc, NodeFilter.SHOW_TEXT);
+          let minimo = 99;
+          while (giro.nextNode()) {
+            const el = giro.currentNode.parentElement;
+            if (!giro.currentNode.nodeValue.trim() || !el.getClientRects().length || getComputedStyle(el).display === 'none') continue;
+            testi.push(giro.currentNode.nodeValue.trim());
+            minimo = Math.min(minimo, parseFloat(getComputedStyle(el).fontSize));
+            const r = el.getBoundingClientRect();
+            if (r.right > palco.right + 1 || r.left < palco.left - 1) fuori.push(`${id}: ${giro.currentNode.nodeValue.trim().slice(0, 20)}`);
+          }
+          esito[id] = { testo: testi.join(' | '), minimo };
+        }
+        document.querySelectorAll('[data-giro-tacca]')[0].click();
+        return { ...esito, fuori };
+      });
+      const vietati = /Nessun lead|login test|Federico|Garau|\b0,00 €|n\.d\./;
+      const tt = scene.team.testo;
+      const cc = scene.crm.testo;
+      ok(
+        `${tag} tutto lo studio, Team: pagina Pratiche con i collaboratori${w >= 640 ? ' e la tabella delle pratiche' : ''}, testo almeno 11 px`,
+        /Pratiche/.test(tt) && /48 pratiche/.test(tt) && /Nuova pratica/.test(tt) && /6 collaboratori/.test(tt) && /Sara Lombrici \| Collaboratrice \| 4/.test(tt) &&
+          (w < 640 || (/Stato/.test(tt) && /In corso/.test(tt) && /Aperta/.test(tt) && /Chiusa/.test(tt) && /Diffida a Edilvetta/.test(tt) && /Cartella di Sara Lombrici/.test(tt))) &&
+          !vietati.test(tt) && scene.team.minimo >= 11 && !scene.fuori.length,
+        JSON.stringify({ minimo: scene.team.minimo, fuori: scene.fuori, testo: tt.slice(0, 200) }),
+      );
+      ok(
+        `${tag} tutto lo studio, Contatti: i quattro indicatori e la pipeline con le schede dei lead, testo almeno 11 px`,
+        ['Lead aperti', 'Valore stimato in pipeline', 'Incarichi, 12 mesi', 'Conversione, 12 mesi', '43.500 €', 'In trattativa', 'Vinto', 'Pratica aperta'].every((x) => cc.includes(x)) &&
+          (w < 1280 || ['Primo colloquio', 'Preventivo inviato'].every((x) => cc.includes(x))) &&
+          !vietati.test(cc) && scene.crm.minimo >= 11,
+        JSON.stringify({ minimo: scene.crm.minimo, testo: cc.slice(0, 200) }),
+      );
+    }
+
     ok(`${tag} console pulita`, console_.length === 0, console_.join(' | '));
 
     if (w === 1440 && !ridotto) {
@@ -1288,11 +1399,12 @@ for (const ridotto of [false, true]) {
       ok(`testi [=] uguali a main (${uguali.frasi} frasi del piano, ${uguali.elementi} elementi)`, uguali.differenze.length === 0, uguali.differenze.join(' | '));
       // Non errori: testi che erano [=] e che Federico ha deciso di cambiare. Il confronto li elenca a parte.
       ok(
-        `testi modificati per decisione di Federico del 25/11 e del 26/11, non errori (${uguali.modifiche.length} testi del piano, ${uguali.elementiModificati} elementi)`,
+        `testi modificati per decisione di Federico del 25/11, del 26/11 e del 28/11, non errori (${uguali.modifiche.length} testi del piano, ${uguali.elementiModificati} elementi)`,
         uguali.modifiche.filter((m) => m.data === '25/11').length === 4 &&
           uguali.modifiche.filter((m) => m.data === '26/11').length === 2 &&
-          uguali.modifiche.length === 6 &&
-          uguali.elementiModificati === (CHI_SIAMO ? 6 : 5) &&
+          uguali.modifiche.filter((m) => m.data === '28/11').length === 1 &&
+          uguali.modifiche.length === 7 &&
+          uguali.elementiModificati === (CHI_SIAMO ? 7 : 6) &&
           uguali.modifiche.every((m) => m.era) &&
           uguali.differenze.length === 0,
         uguali.modifiche.map((m) => `"${m.era}" > "${m.ora}"`).join(' | '),
@@ -1340,19 +1452,21 @@ for (const ridotto of [false, true]) {
   ok('form senza calcolatore: chiavi del calcolatore vuote, telefono vuoto, origine direct', chiamate.length === 1 && vuoti && p.phone === '' && p.sourceCta === 'direct' && p.urgentProblem === 'Email, PEC', JSON.stringify(p));
   await pagina.close();
 }
-// Sotto i 1024 px l'impaginazione non cambia (sessione 5). A 390 px ogni testo e ogni elemento grafico ha la stessa
-// posizione orizzontale, la stessa misura e le stesse righe del commit 1d683d5; la pagina scende solo dove è entrata
-// una delle cinque etichette nuove. Il riferimento si rigenera con: node scripts/griglia.mjs impaginazione <url> 390
+// A 390 px, fuori dalle parti cambiate apposta, l'impaginazione è quella del commit 4add0b1 (fine della sessione 5):
+// ogni testo e ogni elemento grafico ha la stessa posizione orizzontale, la stessa misura e le stesse righe.
+// Cambiate apposta nella sessione 6: la sezione Problema (anche sul telefono) e le lastre Team e Contatti.
+// La pagina può solo scendere o salire tutta insieme dopo il Problema, che ha cambiato altezza.
+// Il riferimento si rigenera con: node scripts/griglia.mjs impaginazione <url> 390 '#problema, #studio-team, #studio-crm'
 {
   const pagina = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   await pagina.goto(url, { waitUntil: 'networkidle' });
-  const prima = JSON.parse(readFileSync(new URL('riferimenti/impaginazione-390-1d683d5.json', import.meta.url), 'utf8'));
-  const c = confrontaImpaginazione(prima, await misuraImpaginazione(pagina));
+  const prima = JSON.parse(readFileSync(new URL('riferimenti/impaginazione-390-4add0b1.json', import.meta.url), 'utf8'));
+  const c = confrontaImpaginazione(prima, await misuraImpaginazione(pagina, prima.escludi));
+  const calcolatore = prima.voci.find((v) => v.t === 'Calcolatore ROI').y;
   ok(
-    `390 impaginazione identica a prima (${prima.voci.length} elementi): cambiano solo le cinque etichette nuove`,
-    !c.diversi.length && c.scalini.length === 5 && c.scalini.every((s) => s.a - s.da >= 30 && s.a - s.da <= 44) &&
-      c.aggiunti.map((a) => a.t).join(' | ') === 'Tre sistemi | La piattaforma | In sintesi | Sicurezza e compliance | FAQ',
-    JSON.stringify({ diversi: c.diversi.slice(0, 5), scalini: c.scalini.map((s) => `${s.prima}: +${s.a - s.da}`), etichette: c.aggiunti.map((a) => a.t), alto: c.alto }),
+    `390 impaginazione identica alla sessione 5 (${prima.voci.length} elementi) fuori da Problema, Team e Contatti`,
+    !c.diversi.length && c.scalini.length <= 1 && c.scalini.every((s) => prima.voci.find((v) => v.t === s.prima).y >= calcolatore - 200),
+    JSON.stringify({ diversi: c.diversi.slice(0, 5), scalini: c.scalini, alto: c.alto }),
   );
   await pagina.close();
 }

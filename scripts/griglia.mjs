@@ -5,7 +5,7 @@
 //   2. impaginazione: posizione e misura di ogni testo e di ogni elemento grafico a schermo, per confrontare
 //      una larghezza con la stessa pagina di prima (scripts/riferimenti/).
 // uso: node scripts/griglia.mjs griglia <url> <larghezza>
-//      node scripts/griglia.mjs impaginazione <url> <larghezza>   (JSON su stdout, con movimento ridotto)
+//      node scripts/griglia.mjs impaginazione <url> <larghezza> [selettore da escludere]   (JSON su stdout, con movimento ridotto)
 
 export const COLONNE = 12;
 export const SPAZIO = 32;
@@ -14,9 +14,7 @@ export const SPAZIO = 32;
 export const BLOCCHI = [
   ['Prima schermata', 'titolo', '.eroe-titolo'],
   ['Problema', 'titolo', '.problema-testa'],
-  ['Problema', '750 €', '.problema-numero'],
-  ['Problema', '37%', '.notte-numero'],
-  ['Problema', 'frase del 37%', '.notte-frase'],
+  ['Problema', 'numero', '.dato*'],
   ['Problema', 'barra della giornata', '.giornata'],
   ['Problema', 'giornata tipo', '.giornata-tipo'],
   ['Problema', 'timeline', '.spreco'],
@@ -119,9 +117,10 @@ export const misuraGriglia = (pagina) =>
   );
 
 // Impaginazione: ogni testo a schermo (riquadro e numero di righe) e ogni elemento grafico, in ordine di documento.
-// I testi dentro un elemento [data-aggiunto] (le etichette nuove) si elencano a parte.
-export const misuraImpaginazione = (pagina) =>
-  pagina.evaluate(async () => {
+// I testi dentro un elemento [data-aggiunto] (le etichette nuove) si elencano a parte. Quello che sta dentro
+// `escludi` (le parti cambiate apposta) non si misura.
+export const misuraImpaginazione = (pagina, escludi = '') =>
+  pagina.evaluate(async (escludi) => {
     await document.fonts.ready;
     const radice = document.querySelector('.pagina-filo');
     const y0 = scrollY;
@@ -131,6 +130,7 @@ export const misuraImpaginazione = (pagina) =>
     const giro = document.createTreeWalker(radice, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
     while (giro.nextNode()) {
       const n = giro.currentNode;
+      if (escludi && (n.nodeType === 3 ? n.parentElement : n).closest(escludi)) continue;
       if (n.nodeType === 3) {
         if (!n.nodeValue.trim() || n.parentElement.closest('script, style')) continue;
         const g = document.createRange();
@@ -147,8 +147,8 @@ export const misuraImpaginazione = (pagina) =>
         voci.push({ t: `<${n.tagName.toLowerCase()}${n.className && typeof n.className === 'string' ? '.' + n.className.split(' ')[0] : ''}>`, x: arr(r.left), y: arr(r.top + y0), w: arr(r.width), h: arr(r.height), righe: 0 });
       }
     }
-    return { larghezza: innerWidth, alto: document.documentElement.scrollHeight, voci, aggiunti };
-  });
+    return { larghezza: innerWidth, alto: document.documentElement.scrollHeight, escludi, voci, aggiunti };
+  }, escludi);
 
 // Confronto con l'impaginazione di prima. Uguale vuol dire: stessi testi nello stesso ordine, stessa x, stessa
 // larghezza, stessa altezza e stesse righe; la y può solo scendere, a scalini, e solo dove è entrata un'etichetta nuova.
@@ -176,11 +176,11 @@ export function confrontaImpaginazione(prima, dopo, tolleranza = 1) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const { chromium } = await import('playwright');
-  const [cosa, url = 'http://localhost:4329/', larghezza = '1440'] = process.argv.slice(2);
+  const [cosa, url = 'http://localhost:4329/', larghezza = '1440', escludi = ''] = process.argv.slice(2);
   const w = Number(larghezza);
   const browser = await chromium.launch();
   const pagina = await browser.newPage({ viewport: { width: w, height: w < 768 ? 844 : 900 }, reducedMotion: 'reduce' });
   await pagina.goto(url, { waitUntil: 'networkidle' });
-  console.log(JSON.stringify(cosa === 'impaginazione' ? await misuraImpaginazione(pagina) : await misuraGriglia(pagina), null, cosa === 'impaginazione' ? 0 : 1));
+  console.log(JSON.stringify(cosa === 'impaginazione' ? await misuraImpaginazione(pagina, escludi) : await misuraGriglia(pagina), null, cosa === 'impaginazione' ? 0 : 1));
   await browser.close();
 }

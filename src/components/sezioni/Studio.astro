@@ -9,6 +9,7 @@
 // si va lì e il giro si ferma; il pulsante di pausa lo fa ripartire. Con movimento ridotto non parte mai da solo.
 // Senza JavaScript: le sei funzioni aperte una sotto l'altra, il palco con la prima.
 // I frammenti sono lastre con lo stesso materiale della scena e dei benefici, stilizzati e parziali. Dati fittizi.
+// Team e Contatti (dal 28/11) seguono la struttura vera del prodotto: la pagina Pratiche e il CRM.
 // Pratiche mostra la scena del beneficio 3 (la pipeline), che si anima entrando. Lo stato di ogni funzione viene
 // da src/content/funzioni.ts.
 import ScenaPipeline from '../filo/ScenaPipeline.astro';
@@ -31,6 +32,36 @@ const persone = [
 ];
 const euro = (n: number) => `${n.toLocaleString('it-IT', { useGrouping: 'always' })} €`;
 const totale = persone.reduce((t, p) => t + p.valore, 0);
+
+// Team (dal 28/11, sessione 6): la pagina Pratiche del prodotto. A sinistra i collaboratori con ruolo e numero di
+// pratiche, in ordine alfabetico come nel prodotto; a destra la tabella delle pratiche con le cartelle di lavoro.
+// Le persone sono le stesse del valore generato, e le pratiche di ognuno sono le sue "gestite"; una pratica può
+// avere più persone, quindi il totale dello studio è più basso della somma.
+const collaboratori = [...persone].sort((a, b) => a.nome.localeCompare(b.nome)).map((p) => ({ nome: p.nome, ruolo: p.ruolo, pratiche: p.gestite }));
+const tuttePratiche = 48;
+const pratiche = [
+  { cliente: 'Rossi Srl', nome: 'Diffida a Edilvetta', stato: 'In corso', urgenza: 'Alta', ore: '31,5', cartelle: ['Cartella di Sara Lombrici', 'Cartella di Paolo Neri'] },
+  { cliente: 'Eredi Galli', nome: 'Successione Galli', stato: 'Aperta', urgenza: 'Media', ore: '12', cartelle: ['Cartella di lavoro'] },
+  { cliente: 'Bianchi Srl', nome: 'Appalto Bianchi', stato: 'In corso', urgenza: 'Media', ore: '18,5', cartelle: [] },
+  { cliente: 'A. Ferraro', nome: 'Locazione Ferraro', stato: 'Chiusa', urgenza: 'Bassa', ore: '6', cartelle: [] },
+];
+
+// Contatti (dal 28/11, sessione 6): il CRM del prodotto. Quattro indicatori e le colonne della pipeline.
+// I numeri tornano: sei lead aperti nelle prime quattro colonne, e il valore in pipeline è la loro somma.
+const pipeline = [
+  { fase: 'Nuovo contatto', vinto: false, lead: [{ nome: 'Verdi Srl', materia: 'Crediti', valore: 4500 }, { nome: 'Eredi Colombo', materia: 'Successione', valore: 3500 }] },
+  { fase: 'Primo colloquio', vinto: false, lead: [{ nome: 'Martini Srl', materia: 'Contratti', valore: 6000 }, { nome: 'Fontana Srl', materia: 'Lavoro', valore: 8000 }] },
+  { fase: 'Preventivo inviato', vinto: false, lead: [{ nome: 'Greco Srl', materia: 'Societario', valore: 12000 }] },
+  { fase: 'In trattativa', vinto: false, lead: [{ nome: 'De Luca Srl', materia: 'Appalto', valore: 9500 }] },
+  { fase: 'Vinto', vinto: true, lead: [{ nome: 'Bianchi Srl', materia: 'Appalto', valore: 5000 }] },
+];
+const aperti = pipeline.filter((f) => !f.vinto).flatMap((f) => f.lead);
+const indicatori = [
+  { nome: 'Lead aperti', valore: String(aperti.length), sotto: '' },
+  { nome: 'Valore stimato in pipeline', valore: euro(aperti.reduce((t, l) => t + l.valore, 0)), sotto: '' },
+  { nome: 'Incarichi, 12 mesi', valore: '23', sotto: '' },
+  { nome: 'Conversione, 12 mesi', valore: '64%', sotto: '23 vinti, 13 persi' },
+];
 ---
 <section id="studio" class="studio" aria-labelledby="t-studio">
   <div class="contenitore">
@@ -82,25 +113,81 @@ const totale = persone.reduce((t, p) => t + p.valore, 0);
                 )}
                 {b.id === 'team' && (
                   <div class="mini-team">
-                    {[
-                      ['SL', 'Sara Lombrici', 0.82],
-                      ['PN', 'Paolo Neri', 0.55],
-                      ['GM', 'Giulia Moro', 0.34],
-                    ].map(([sigla, nome, carico]) => (
-                      <span class="tm-riga">
-                        <span class="tm-sigla">{sigla}</span>
-                        <span class="tm-nome">{nome}</span>
-                        <span class="tm-barra"><span style={`width:${Number(carico) * 100}%`}></span></span>
+                    <div class="tm-testa">
+                      <p class="tm-titolo"><b>Pratiche</b><span>{tuttePratiche} pratiche</span></p>
+                      <span class="tm-nuova">
+                        <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+                        Nuova pratica
                       </span>
-                    ))}
+                    </div>
+                    <div class="tm-corpo">
+                      <div class="tm-elenco">
+                        <span class="tm-tutte"><b>Tutte le pratiche</b><span>{tuttePratiche}</span></span>
+                        <span class="tm-quanti">{collaboratori.length} collaboratori</span>
+                        {collaboratori.map((c) => (
+                          <span class="tm-persona">
+                            <span class="tm-chi"><b>{c.nome}</b><small>{c.ruolo}</small></span>
+                            <span class="tm-conto">{c.pratiche}</span>
+                          </span>
+                        ))}
+                      </div>
+                      <div class="tm-tabella">
+                        <span class="tm-capo">
+                          <span class="tm-cliente">Cliente</span>
+                          <span>Pratica</span>
+                          <span>Stato</span>
+                          <span class="tm-urgenza">Urgenza</span>
+                          <span class="tm-ore">Ore</span>
+                        </span>
+                        {pratiche.map((p) => (
+                          <span class="tm-pratica">
+                            <span class="tm-cliente">{p.cliente}</span>
+                            <b class="tm-nome">{p.nome}</b>
+                            <span><span class:list={['tm-stato', `tm-${p.stato.toLowerCase().replace(' ', '-')}`]}>{p.stato}</span></span>
+                            <span class="tm-urgenza"><span class="tm-urg">{p.urgenza}</span></span>
+                            <span class="tm-ore">{p.ore} h</span>
+                            {p.cartelle.length > 0 && (
+                              <span class="tm-cartelle">
+                                {p.cartelle.map((c) => (
+                                  <span class="tm-cartella">
+                                    <svg viewBox="0 0 14 12" width="14" height="12" aria-hidden="true"><path d="M1 2.2c0-.6.5-1.1 1.1-1.1h2.7l1.3 1.5h5.8c.6 0 1.1.5 1.1 1.1v6c0 .6-.5 1.1-1.1 1.1H2.1c-.6 0-1.1-.5-1.1-1.1Z" fill="none" stroke="currentColor" stroke-width="1.1" /></svg>
+                                    {c}
+                                  </span>
+                                ))}
+                              </span>
+                            )}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 )}
                 {b.id === 'crm' && (
                   <div class="mini-crm">
-                    <span class="mc-passo">Primo contatto</span>
-                    <span class="mc-passo">Incontro</span>
-                    <span class="mc-passo mc-ora">Incarico</span>
-                    <span class="mc-passo mc-pratica">Pratica aperta</span>
+                    <div class="cm-indicatori">
+                      {indicatori.map((n) => (
+                        <span class="cm-ind">
+                          <small>{n.nome}</small>
+                          <b>{n.valore}</b>
+                          {n.sotto && <i>{n.sotto}</i>}
+                        </span>
+                      ))}
+                    </div>
+                    <div class="cm-pipeline">
+                      {pipeline.map((f) => (
+                        <span class:list={['cm-colonna', f.vinto && 'cm-vinto']}>
+                          <span class="cm-fase"><b>{f.fase}</b><span>{f.lead.length}</span></span>
+                          {f.lead.map((l) => (
+                            <span class="cm-lead">
+                              <b>{l.nome}</b>
+                              <small>{l.materia}</small>
+                              <span class="cm-valore">{euro(l.valore)}</span>
+                              {f.vinto && <span class="cm-aperta">Pratica aperta</span>}
+                            </span>
+                          ))}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>

@@ -1244,25 +1244,6 @@
   padding-bottom: var(--spacing-sezione);
 }
 
-.notte-numero {
-  font-family: var(--font-serif);
-  font-size: var(--text-cifra);
-  font-weight: var(--peso-titoli);
-  line-height: 1;
-  letter-spacing: var(--spaziatura-titoli);
-  color: var(--oro-chiaro);
-}
-
-.notte-frase {
-  max-width: 22ch;
-  margin-top: clamp(1.25rem, 3vw, 2rem);
-  font-family: var(--font-serif);
-  font-size: var(--text-titolo);
-  font-weight: var(--peso-titoli);
-  line-height: var(--interlinea-titoli);
-  letter-spacing: var(--spaziatura-titoli);
-}
-
 .giornata {
   margin-top: clamp(2.75rem, 6vw, 4.5rem);
   max-width: 62rem;

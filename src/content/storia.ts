@@ -60,18 +60,23 @@ export const problema = {
   etichetta: 'Il problema',
   titolo: ['Il tempo c’è.', 'Sta finendo nel posto sbagliato.'],
   lead: 'Ogni giorno, il tuo studio produce valore che non riesce a misurare. E quello che non si misura non si fattura.',
-  bruciato: {
-    cifra: '750 €',
-    unita: 'al giorno',
-    testo: 'di valore bruciato per avvocato.',
-    calcolo: 'A 150 € l’ora, con 5 ore su 8 che non diventano fattura.',
-  },
-  fatturabile: {
-    cifra: '37%',
-    testo: 'Solo il 37% della giornata diventa lavoro fatturabile.',
-    resto: 'Il resto si disperde in coordinamento, ricerca materiale e gestione manuale.',
-    fonte: { testo: 'Clio, Legal Trends Report 2024', href: 'https://www.clio.com/resources/legal-trends/' },
-  },
+  // Dal 28/11/2026 (sessione 6) i due numeri stanno alla pari, ognuno con la sua frase sotto. Il titolo
+  // "Solo il 37% della giornata diventa lavoro fatturabile." non c'è più: è la frase sotto il 37%.
+  numeri: [
+    {
+      cifra: '37%',
+      frase: 'della giornata diventa lavoro fatturabile.',
+      resto: 'Il resto si disperde in coordinamento, ricerca materiale e gestione manuale.',
+      modificato: '28/11',
+    },
+    {
+      cifra: '750 €',
+      frase: 'al giorno di valore bruciato per avvocato.',
+      resto: 'A 150 € l’ora, con 5 ore su 8 che non diventano fattura.',
+      modificato: '',
+    },
+  ],
+  fonte: { testo: 'Clio, Legal Trends Report 2024', href: 'https://www.clio.com/resources/legal-trends/' },
   giornata: {
     etichetta: 'Giornata tipo',
     titolo: ['Alle 13 hai lavorato quattro ore.', 'Ne fatturerai forse una e mezza.'],

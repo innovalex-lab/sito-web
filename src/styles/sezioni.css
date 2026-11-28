@@ -555,106 +555,419 @@
   color: #fff;
 }
 
-/* Team: carico per persona */
-.mini-team {
-  display: grid;
-  gap: 0.7em;
-  padding-top: 0.2em;
+/* Team e Contatti (dal 28/11, sessione 6): due pagine vere del prodotto, la pagina Pratiche e il CRM.
+   Occupano tutto il palco e hanno il corpo di un'interfaccia, 13 px, fisso: così ci stanno una tabella e una
+   pipeline, e il testo più piccolo resta sopra gli 11 px. Il ritaglio segue la larghezza del palco (.giro-scena
+   è il contenitore): intero da 38rem, poi una colonna in meno per volta, e sul telefono solo l'essenziale. */
+.giro-scena:is(.scena-team, .scena-crm) .blocco-lastra {
+  width: 100%;
 }
 
-.tm-riga {
+.mini-team,
+.mini-crm {
   display: grid;
-  grid-template-columns: auto 6.5em 1fr;
-  gap: 0.7em;
-  align-items: center;
+  gap: 1em;
+  font-size: 0.8125rem;
+  line-height: 1.35;
 }
 
-.tm-sigla {
-  display: inline-grid;
-  width: 2.3em;
-  height: 2.3em;
-  place-items: center;
-  border-radius: 50%;
-  background: #e8eaf2;
+.mini-team :is(b, small, i),
+.mini-crm :is(b, small, i) {
+  display: block;
+  font-style: normal;
+  font-weight: inherit;
+}
+
+/* Team: titolo, conteggio e pulsante; a sinistra i collaboratori, a destra la tabella delle pratiche */
+.tm-testa {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.tm-titolo b {
+  font-family: var(--font-serif);
+  font-size: 1.55em;
+  line-height: 1.15;
+}
+
+.tm-titolo span {
+  color: var(--ui-2);
   font-size: 0.9em;
+}
+
+.tm-nuova {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.5em 0.85em;
+  border-radius: var(--raggio);
+  background: var(--inchiostro);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tm-corpo {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.9em;
+  align-items: start;
+}
+
+.tm-elenco,
+.tm-tabella {
+  border: 1px solid var(--ui-linea);
+  border-radius: 0.5em;
+  background: #fff;
+}
+
+.tm-elenco {
+  display: grid;
+  padding: 0.5em;
+}
+
+.tm-tutte,
+.tm-persona {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  padding: 0.4em 0.5em;
+}
+
+.tm-tutte {
+  white-space: nowrap;
+  border-radius: 0.35em;
+  background: #e8eaf2;
   font-weight: 650;
 }
 
-.tm-riga:first-child .tm-sigla {
-  background: #f1e6cf;
-  color: #6f5422;
+.tm-quanti {
+  padding: 0.75em 0.5em 0.15em;
+  color: var(--ui-2);
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.tm-chi {
+  min-width: 0;
+}
+
+.tm-chi b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tm-chi small {
+  color: var(--ui-2);
+  font-size: 0.88em;
+}
+
+.tm-conto,
+.tm-tutte span {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.tm-tabella {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) repeat(3, max-content);
+  column-gap: 0.75em;
+  padding: 0 0.8em;
+}
+
+.tm-capo,
+.tm-pratica {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: start;
+}
+
+.tm-capo {
+  padding: 0.65em 0;
+  color: var(--ui-2);
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.tm-pratica {
+  row-gap: 0.3em;
+  padding: 0.7em 0;
+  border-top: 1px solid var(--ui-linea);
 }
 
 .tm-nome {
-  font-weight: 550;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #b9bdd0;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.tm-capo .tm-ore,
+.tm-pratica .tm-ore {
+  text-align: right;
+}
+
+.tm-pratica .tm-ore {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
   white-space: nowrap;
 }
 
-.tm-barra {
-  height: 0.5em;
-  border-radius: 1em;
-  background: #eceef2;
-}
-
-.tm-barra span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--inchiostro);
-}
-
-.tm-riga:first-child .tm-barra span {
-  background: var(--oro);
-}
-
-/* Contatti: dal primo contatto alla pratica */
-.mini-crm {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  gap: 0.55em 0;
-  height: 100%;
-}
-
-.mc-passo {
+/* Stato e urgenza: una pastiglia con il suo punto */
+.tm-stato,
+.tm-urg {
   display: inline-flex;
   align-items: center;
-  padding: 0.5em 0.75em;
-  border: 1px solid var(--ui-linea);
+  gap: 0.45em;
+  padding: 0.1em 0.55em;
   border-radius: 0.35em;
-  background: var(--carta);
-  font-weight: 550;
+  font-size: 0.88em;
+  font-weight: 600;
   white-space: nowrap;
 }
 
-.mc-passo:not(:last-child)::after {
+.tm-stato::before,
+.tm-urg::before {
   content: '';
-  width: 0.4em;
-  height: 0.4em;
-  margin: 0 -1.3em 0 1.15em;
-  border-top: 1.5px solid #a3a8bf;
-  border-right: 1.5px solid #a3a8bf;
-  transform: rotate(45deg);
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: currentColor;
 }
 
-.mc-passo:not(:last-child) {
-  margin-right: 1.6em;
+.tm-stato {
+  background: #eceef5;
 }
 
-.mc-ora {
-  border-color: var(--inchiostro);
-  background: var(--inchiostro);
-  color: #fff;
+.tm-in-corso {
+  color: #33408c;
 }
 
-.mc-ora::after {
-  border-color: #a3a8bf;
+.tm-chiusa {
+  background: #f1f2f4;
+  color: var(--ui-2);
 }
 
-.mc-pratica {
+.tm-urg {
+  border: 1px solid var(--ui-linea);
+}
+
+.tm-cartelle {
+  display: grid;
+  grid-column: 2 / -1;
+  gap: 0.25em;
+}
+
+.tm-cartella {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  color: var(--ui-2);
+  font-size: 0.9em;
+}
+
+.tm-cartella svg {
+  flex: none;
+  width: 1.15em;
+  height: auto;
+}
+
+/* Contatti: i quattro indicatori e, sotto, le colonne della pipeline con le schede dei lead */
+.cm-indicatori {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--ui-linea);
+  border-radius: 0.5em;
+  background: #fff;
+}
+
+/* Etichetta, valore e riga sotto sulle stesse righe in tutte le celle: i valori restano allineati
+   anche quando un'etichetta va su due righe */
+.cm-ind {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: 0.8em 0.9em;
+}
+
+.cm-ind + .cm-ind {
+  border-left: 1px solid var(--ui-linea);
+}
+
+.cm-ind small {
+  text-wrap: balance;
+  color: var(--ui-2);
+  font-size: 0.88em;
+  font-weight: 600;
+}
+
+.cm-ind b {
+  margin-top: 0.15em;
+  font-family: var(--font-serif);
+  font-size: 1.7em;
+  font-weight: 600;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cm-ind i {
+  color: var(--ui-2);
+  font-size: 0.88em;
+}
+
+.cm-pipeline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5em;
+  align-items: start;
+}
+
+.cm-colonna {
+  display: grid;
+  gap: 0.45em;
+  padding: 0.5em;
+  border: 1px solid var(--ui-linea);
+  border-radius: 0.5em;
+  background: var(--carta);
+}
+
+.cm-fase {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.4em;
+  min-height: 2.85em;
+  padding: 0.1em 0.15em 0;
+  font-size: 0.92em;
+}
+
+.cm-fase b {
+  font-weight: 650;
+}
+
+.cm-fase span {
+  color: var(--ui-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.cm-lead {
+  display: grid;
+  gap: 0.1em;
+  padding: 0.5em 0.55em;
+  border: 1px solid var(--ui-linea);
+  border-radius: 0.35em;
+  background: #fff;
+}
+
+.cm-lead b {
+  font-weight: 600;
+}
+
+.cm-lead small {
+  color: var(--ui-2);
+  font-size: 0.88em;
+}
+
+.cm-valore {
+  margin-top: 0.25em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+/* Vinto: il lead è diventato una pratica */
+.cm-vinto .cm-lead {
   border-color: rgb(158 122 53 / 0.55);
   background: #fbf6ec;
+}
+
+.cm-aperta {
+  margin-top: 0.3em;
   color: #6f5422;
+  font-size: 0.88em;
+  font-weight: 600;
+}
+
+/* Sotto i 38rem (portatili da 1280): la tabella perde il cliente, che è già nel nome della pratica;
+   la pipeline la prima colonna */
+@container (max-width: 38rem) {
+  .tm-tabella {
+    grid-template-columns: minmax(0, 1fr) repeat(3, max-content);
+  }
+
+  .tm-cliente {
+    display: none;
+  }
+
+  .tm-cartelle {
+    grid-column: 1 / -1;
+  }
+
+  .cm-pipeline {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cm-colonna:first-child {
+    display: none;
+  }
+}
+
+/* Palco medio: la tabella tiene pratica e stato; la pipeline le ultime tre colonne; gli indicatori due per due */
+@container (max-width: 34rem) {
+  .cm-indicatori {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cm-ind:nth-child(3) {
+    border-left: 0;
+  }
+
+  .cm-ind:nth-child(n + 3) {
+    border-top: 1px solid var(--ui-linea);
+  }
+
+  .tm-tabella {
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+
+  .tm-urgenza,
+  .tm-ore {
+    display: none;
+  }
+
+  .cm-pipeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cm-colonna:nth-child(2) {
+    display: none;
+  }
+}
+
+/* Palco stretto (telefono): per il team i collaboratori con ruolo e pratiche; per i contatti gli indicatori
+   due per due e la fine della pipeline, dove il lead diventa pratica */
+@container (max-width: 27rem) {
+  .tm-corpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tm-tabella {
+    display: none;
+  }
+
+  .cm-pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cm-colonna:nth-child(3) {
+    display: none;
+  }
 }
 
 .mp-carta small {

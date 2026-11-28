@@ -18,8 +18,8 @@
   --text-sottotitolo: clamp(1.375rem, 1.2rem + 0.55vw, 1.75rem);
   /* Titoli delle voci (blocchi dello studio, persone, compliance): 20 px */
   --text-voce: 1.25rem;
-  /* Il 37%: 120 px a 1440, 80 px a 390 */
-  --text-cifra: clamp(5rem, 3.6rem + 5.5vw, 7.5rem);
+  /* I due numeri del problema (37% e 750 €): 96 px a 1440, 64 px a 390 */
+  --text-cifra: clamp(4rem, 3.257rem + 3.05vw, 6rem);
   /* Numeri in evidenza (750 €, valore annuale del calcolatore): 56 px a 1440, 40 px a 390 */
   --text-numero: clamp(2.5rem, 2.1rem + 1.6vw, 3.5rem);
   /* Numeri piccoli (prima schermata, risultati reali) */
@@ -50,7 +50,6 @@
 .riepilogo-titolo,
 .compliance-titolo,
 .sistema-titolo,
-.notte-frase-grande,
 .gt-titolo,
 .spreco-titolo,
 .cp-titolo,
@@ -73,8 +72,7 @@
 }
 
 /* Cifre allineate nei numeri */
-.notte-numero,
-.pn-cifra,
+.dato-cifra,
 .eroe-cifra,
 .caso-numeri dd,
 .calcolatore :is(output, input, .cc-scala, .cs-quota, .cr-cifra, .cr-formula),
@@ -357,70 +355,53 @@
 
 /* ---------- 2. Il problema ---------- */
 
-.problema {
-  background: var(--crema);
+/* Una sezione sola su fondo blu notte (dal 28/11, sessione 6): il fondo e il colore vengono da .notte (filo.css) */
+.problema .sezione-titolo {
+  color: #fff;
 }
 
-.problema-apertura {
-  display: grid;
-  gap: 2.5rem;
-  padding-top: var(--spacing-sezione);
-  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+.problema .lead {
+  color: rgb(255 255 255 / 0.84);
 }
 
-.problema-numero {
-  display: grid;
-  align-content: start;
-  padding: var(--spazio-titolo) 0 0;
-  color: var(--inchiostro);
-  border-top: 1px solid var(--linea-oro);
+/* I due numeri alla pari: stesso corpo, in oro, ognuno con la sua frase sotto e una riga più piccola */
+.dato {
+  margin-top: clamp(3rem, 7vw, 5rem);
 }
 
-.pn-cifra {
+.dato-cifra,
+.dato-frase {
+  display: block;
   font-family: var(--font-serif);
-  font-size: var(--text-numero);
   font-weight: var(--peso-titoli);
-  line-height: 1;
   letter-spacing: var(--spaziatura-titoli);
 }
 
-.pn-unita {
-  margin-top: 0.35rem;
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  line-height: 1.2;
+.dato-cifra {
+  font-size: var(--text-cifra);
+  line-height: 1;
+  color: var(--oro-chiaro);
 }
 
-.pn-testo {
-  margin-top: 1rem;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.4;
+.dato-frase {
+  margin-top: clamp(1rem, 2.4vw, 1.5rem);
+  font-size: var(--text-sottotitolo);
+  line-height: var(--interlinea-titoli);
+  text-wrap: pretty;
 }
 
-.pn-calcolo {
-  margin-top: 0.4rem;
+.dato-resto {
+  max-width: var(--misura);
+  margin-top: 0.75rem;
+  font-size: var(--text-corrente, var(--text-corpo));
   line-height: 1.6;
-  color: var(--testo-2);
-}
-
-/* La sezione scura: la frase accanto al 37% è testo, non un titolo */
-.notte-frase {
-  max-width: 30rem;
-}
-
-.notte-frase-grande {
-  font-family: var(--font-serif);
-  font-size: var(--text-titolo);
-}
-
-.notte-frase-resto {
-  margin-top: 1.25rem;
-  font-family: var(--font-sans);
-  font-size: var(--text-lead);
-  line-height: 1.6;
-  letter-spacing: 0;
   color: rgb(255 255 255 / 0.84);
+}
+
+@media (max-width: 1023px) {
+  .dato + .dato {
+    margin-top: 2.75rem;
+  }
 }
 
 .giornata-tipo,

@@ -76,7 +76,9 @@ export function modifichePiano() {
     const data = riga.split('"')[0].match(/\[(\d{1,2}\/\d{1,2})\]/)?.[1];
     const ora = riga.match(/"([^"]+)"/)?.[1];
     if (!data || !ora) continue;
-    modifiche.push({ riga: n + 1, sezione, data, ora, era: riga.match(/\(era "([^"]+)"/)?.[1] ?? '' });
+    // (era [≈] "...") vuol dire che il testo di prima era già una correzione del piano, non il testo di main
+    const prima = riga.match(/\(era (\[≈\] )?"([^"]+)"/);
+    modifiche.push({ riga: n + 1, sezione, data, ora, era: prima?.[2] ?? '', eraCorretto: Boolean(prima?.[1]) });
   }
   return modifiche;
 }
@@ -106,7 +108,7 @@ export function confrontaUguali({ uguali, modificati = [], aggiunti = [], testoP
     for (const f of inFrasi(m.ora)) if (!pagina.includes(normalizza(f))) differenze.push(`${dove}: manca nella pagina: "${f}"`);
     for (const f of inFrasi(m.era)) {
       const n = normalizza(f);
-      if (!main.includes(n)) differenze.push(`${dove}: il testo di prima non è quello di main: "${f}"`);
+      if (!m.eraCorretto && !main.includes(n)) differenze.push(`${dove}: il testo di prima non è quello di main: "${f}"`);
       if (!nuove.includes(n) && pagina.includes(n)) differenze.push(`${dove}: il testo di prima è ancora nella pagina: "${f}"`);
     }
   }
