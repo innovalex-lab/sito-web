@@ -61,7 +61,23 @@ Sul telefono restano destinatario, oggetto, l'inizio della mail, la spunta e i p
 |---|---|---|
 | Avviso al cliente | ![Avviso al cliente, prima e dopo, 1440](s6/avviso-1440.jpg) | ![Avviso al cliente, prima e dopo, 390](s6/avviso-390.jpg) |
 
-Il test di identità a 390 esclude ora anche questa scena. Prove: 836 su 836.
+### Aggiunta dopo la revisione: Scadenze
+
+Anche Scadenze segue ora la scheda vera del pannello, "Scadenza rilevata" (riferimento `14b_proposta-scadenza-pannello_dettaglio`, non incluso nel repo). La scheda ha:
+
+- l'icona del calendario e il titolo;
+- la data grande in serif con l'orario "09:00 (orario non indicato)";
+- la scadenza "Deposito del ricorso per decreto ingiuntivo" e la pratica sotto;
+- Conferma e Rifiuta;
+- il bordo oro a sinistra, come nel prodotto.
+
+La pratica è Rossi Srl c. Edilvetta, come nel resto della pagina. La data è 12 dic 2026, dopo la diffida, invece del 21 nov del riferimento: il 21 nov è già passato e veniva prima della diffida.
+
+| | 1440 px | 390 px |
+|---|---|---|
+| Scadenze | ![Scadenze, prima e dopo, 1440](s6/scadenze-1440.jpg) | ![Scadenze, prima e dopo, 390](s6/scadenze-390.jpg) |
+
+Il test di identità a 390 esclude ora anche queste due scene. Prove: 836 su 836.
 
 ## 3. Confronto pixel, prima e dopo
 

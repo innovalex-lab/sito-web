@@ -614,58 +614,87 @@
   }
 }
 
-/* Scadenza proposta, con il bordo oro della scheda del prodotto */
+/* Scadenze (dal 28/11): la scheda "Scadenza rilevata" del pannello, come nel prodotto, con il suo bordo oro.
+   La scheda è la carta stessa: niente cornice in più dentro la lastra. */
+.blocco-lastra > .carta.mini:has(> .mini-scadenza) {
+  overflow: hidden;
+  padding: 0;
+  border-radius: inherit;
+}
+
 .mini-scadenza {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.7em 0.9em;
-  align-items: center;
-  padding: 0.75em 0.8em;
-  border: 1px solid var(--ui-linea);
+  gap: 0.15em;
+  padding: 1.05em 1.2em 1.15em 1.35em;
   border-left: 3px solid var(--oro);
-  border-radius: 0.4em;
-  background: #fffdf8;
+  background: #fff;
+  font-size: 1.05em;
 }
 
-.ms-data {
-  display: grid;
-  justify-items: center;
+.mini-scadenza p {
+  margin: 0;
+}
+
+.ms-testa {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-weight: 600;
+}
+
+.ms-testa svg {
+  flex: none;
+  width: 1.15em;
+  height: auto;
   color: var(--ui-2);
 }
 
-.ms-data b {
+.ms-quando {
+  margin-top: 0.45em !important;
+  color: var(--ui-2);
   font-family: var(--font-serif);
-  font-size: 2.1em;
-  font-weight: 500;
-  line-height: 1;
+  font-size: 1.05em;
+}
+
+.ms-quando b {
+  margin-right: 0.2em;
   color: var(--inchiostro);
+  font-size: 1.75em;
+  font-weight: 500;
+  letter-spacing: -0.005em;
 }
 
-.ms-testo b {
-  display: block;
-  font-weight: 650;
+.ms-ora {
+  display: inline-block;
+  white-space: nowrap;
 }
 
-.ms-testo small {
+.ms-cosa {
+  margin-top: 0.35em !important;
+  font-weight: 550;
+}
+
+.ms-pratica {
   color: var(--ui-2);
-  font-size: 0.95em;
+  font-size: 0.92em;
 }
 
 .ms-azioni {
-  grid-column: 1 / -1;
   display: flex;
-  gap: 0.45em;
+  gap: 0.6em;
+  margin-top: 0.8em;
 }
 
 .ms-si,
 .ms-no {
-  padding: 0.4em 0.85em;
-  border: 1px solid var(--inchiostro);
+  padding: 0.5em 1.1em;
+  border: 1px solid var(--ui-linea);
   border-radius: 0.35em;
   font-weight: 600;
 }
 
 .ms-si {
+  border-color: var(--inchiostro);
   background: var(--inchiostro);
   color: #fff;
 }

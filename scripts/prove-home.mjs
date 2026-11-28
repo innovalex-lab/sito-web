@@ -1454,9 +1454,9 @@ for (const ridotto of [false, true]) {
 }
 // A 390 px, fuori dalle parti cambiate apposta, l'impaginazione è quella del commit 4add0b1 (fine della sessione 5):
 // ogni testo e ogni elemento grafico ha la stessa posizione orizzontale, la stessa misura e le stesse righe.
-// Cambiate apposta nella sessione 6: la sezione Problema (anche sul telefono) e le lastre Avviso al cliente, Team e Contatti.
+// Cambiate apposta nella sessione 6: la sezione Problema (anche sul telefono) e le lastre Avviso al cliente, Scadenze, Team e Contatti.
 // La pagina può solo scendere o salire tutta insieme dopo il Problema, che ha cambiato altezza.
-// Il riferimento si rigenera con: node scripts/griglia.mjs impaginazione <url> 390 '#problema, #studio-cliente, #studio-team, #studio-crm'
+// Il riferimento si rigenera con: node scripts/griglia.mjs impaginazione <url> 390 '#problema, #studio-cliente, #studio-scadenze, #studio-team, #studio-crm'
 {
   const pagina = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   await pagina.goto(url, { waitUntil: 'networkidle' });
@@ -1464,7 +1464,7 @@ for (const ridotto of [false, true]) {
   const c = confrontaImpaginazione(prima, await misuraImpaginazione(pagina, prima.escludi));
   const calcolatore = prima.voci.find((v) => v.t === 'Calcolatore ROI').y;
   ok(
-    `390 impaginazione identica alla sessione 5 (${prima.voci.length} elementi) fuori da Problema, Avviso al cliente, Team e Contatti`,
+    `390 impaginazione identica alla sessione 5 (${prima.voci.length} elementi) fuori da Problema e da quattro immagini del giro`,
     !c.diversi.length && c.scalini.length <= 1 && c.scalini.every((s) => prima.voci.find((v) => v.t === s.prima).y >= calcolatore - 200),
     JSON.stringify({ diversi: c.diversi.slice(0, 5), scalini: c.scalini, alto: c.alto }),
   );

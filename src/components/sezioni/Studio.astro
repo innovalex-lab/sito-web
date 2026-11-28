@@ -11,6 +11,7 @@
 // I frammenti sono lastre con lo stesso materiale della scena e dei benefici, stilizzati e parziali. Dati fittizi.
 // Team e Contatti (dal 28/11) seguono la struttura vera del prodotto: la pagina Pratiche e il CRM. Avviso al cliente
 // (dal 28/11) è la finestra del prodotto che avvisa il cliente del cambio di fase e gli chiede i documenti.
+// Scadenze (dal 28/11) è la scheda "Scadenza rilevata" del pannello, con la data trovata nella mail.
 // Pratiche mostra la scena del beneficio 3 (la pipeline), che si anima entrando. Lo stato di ogni funzione viene
 // da src/content/funzioni.ts.
 import ScenaPipeline from '../filo/ScenaPipeline.astro';
@@ -112,8 +113,13 @@ const indicatori = [
                 )}
                 {b.id === 'scadenze' && (
                   <div class="mini-scadenza">
-                    <span class="ms-data"><b>27</b>nov</span>
-                    <span class="ms-testo"><b>Termine della diffida</b><small>Trovata nella mail di Marta Rossi</small></span>
+                    <p class="ms-testa">
+                      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M5 9h1M7.5 9h1M10 9h1M5 11.5h1M7.5 11.5h1" stroke="currentColor" stroke-width="1.3" /></svg>
+                      Scadenza rilevata
+                    </p>
+                    <p class="ms-quando"><b>12 dic 2026</b> <span class="ms-ora">09:00 (orario non indicato)</span></p>
+                    <p class="ms-cosa">Deposito del ricorso per decreto ingiuntivo</p>
+                    <p class="ms-pratica">Rossi Srl c. Edilvetta: recupero credito forniture</p>
                     <span class="ms-azioni"><span class="ms-si">Conferma</span><span class="ms-no">Rifiuta</span></span>
                   </div>
                 )}
