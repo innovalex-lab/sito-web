@@ -458,45 +458,160 @@
   background: #fbf6ec;
 }
 
-/* Avviso al cliente */
-.ma-fase {
+/* Avviso al cliente (dal 28/11): la finestra del prodotto che avvisa il cliente del cambio di fase, con la mail
+   già scritta e i documenti da chiedere. Corpo d'interfaccia fisso, come Team e Contatti. */
+.giro-scena.scena-cliente .blocco-lastra {
+  width: min(100%, 30rem);
+}
+
+.blocco-lastra > .carta.mini:has(> .mini-avviso) {
+  padding: 0;
+}
+
+.mini-avviso {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.mini-avviso :is(b, small) {
+  display: block;
+  font-weight: inherit;
+}
+
+.av-testa {
   display: flex;
-  align-items: center;
-  gap: 0.5em;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 1em 1.15em 0.85em;
+  border-bottom: 1px solid var(--ui-linea);
+}
+
+.av-titolo b {
+  font-family: var(--font-serif);
+  font-size: 1.45em;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.av-titolo span {
+  display: block;
+  margin-top: 0.2em;
+  color: var(--ui-2);
+}
+
+.av-chiudi {
+  display: inline-grid;
+  flex: none;
+  width: 2em;
+  height: 2em;
+  place-items: center;
+  border: 1px solid var(--ui-linea);
+  border-radius: 0.35em;
+  color: var(--ui-2);
+}
+
+.av-corpo {
+  display: grid;
+  gap: 0.7em;
+  padding: 0.85em 1.15em;
+}
+
+.av-campo small {
+  margin-bottom: 0.3em;
+  color: var(--ui-2);
+  font-size: 0.92em;
   font-weight: 600;
 }
 
-.ma-da {
+.av-a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.5em;
   color: var(--ui-2);
-  font-weight: 500;
 }
 
-.ma-freccia {
-  width: 0.45em;
-  height: 0.45em;
-  border-top: 1.5px solid var(--ui-2);
-  border-right: 1.5px solid var(--ui-2);
+.av-a b {
+  color: var(--inchiostro);
+  font-weight: 600;
+}
+
+.av-riquadro {
+  display: block;
+  padding: 0.5em 0.65em;
+  border: 1px solid var(--ui-linea);
+  border-radius: 0.35em;
+  background: #fff;
+}
+
+.av-messaggio {
+  display: grid;
+  gap: 0.55em;
+}
+
+.av-spunta {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  font-weight: 550;
+}
+
+.av-casella {
+  position: relative;
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  border-radius: 0.25em;
+  background: var(--inchiostro);
+}
+
+.av-casella::after {
+  content: '';
+  position: absolute;
+  top: 0.18em;
+  left: 0.38em;
+  width: 0.3em;
+  height: 0.55em;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
   transform: rotate(45deg);
 }
 
-.ma-a {
-  padding: 0.2em 0.55em;
-  border-radius: 0.3em;
-  background: #e9ebf3;
+.av-piede {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.55em;
+  padding: 0.75em 1.15em;
+  border-top: 1px solid var(--ui-linea);
 }
 
-.ma-messaggio {
-  margin: 0.7em 0 0.75em;
-  color: #2c3150;
-}
-
-.ma-link {
-  display: inline-flex;
+.av-annulla,
+.av-invia {
   padding: 0.45em 0.85em;
-  border-radius: 0.35em;
+  border-radius: var(--raggio);
+  font-weight: 600;
+}
+
+.av-annulla {
+  border: 1px solid var(--ui-linea);
+}
+
+.av-invia {
   background: var(--inchiostro);
   color: #fff;
-  font-weight: 600;
+}
+
+/* Palco stretto (telefono): destinatario, oggetto, l'inizio della mail e il pulsante */
+@container (max-width: 27rem) {
+  .av-saluti,
+  .av-documenti {
+    display: none;
+  }
+
+  .av-corpo {
+    gap: 0.55em;
+  }
 }
 
 /* Scadenza proposta, con il bordo oro della scheda del prodotto */

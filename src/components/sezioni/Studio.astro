@@ -9,7 +9,8 @@
 // si va lì e il giro si ferma; il pulsante di pausa lo fa ripartire. Con movimento ridotto non parte mai da solo.
 // Senza JavaScript: le sei funzioni aperte una sotto l'altra, il palco con la prima.
 // I frammenti sono lastre con lo stesso materiale della scena e dei benefici, stilizzati e parziali. Dati fittizi.
-// Team e Contatti (dal 28/11) seguono la struttura vera del prodotto: la pagina Pratiche e il CRM.
+// Team e Contatti (dal 28/11) seguono la struttura vera del prodotto: la pagina Pratiche e il CRM. Avviso al cliente
+// (dal 28/11) è la finestra del prodotto che avvisa il cliente del cambio di fase e gli chiede i documenti.
 // Pratiche mostra la scena del beneficio 3 (la pipeline), che si anima entrando. Lo stato di ogni funzione viene
 // da src/content/funzioni.ts.
 import ScenaPipeline from '../filo/ScenaPipeline.astro';
@@ -83,9 +84,30 @@ const indicatori = [
               <div class="carta mini">
                 {b.id === 'cliente' && (
                   <div class="mini-avviso">
-                    <p class="ma-fase"><span class="ma-da">Istruttoria</span><span class="ma-freccia"></span><span class="ma-a">Diffida inviata</span></p>
-                    <p class="ma-messaggio">Buongiorno, la diffida a Edilvetta è partita oggi. Può caricare qui la quarta fattura.</p>
-                    <span class="ma-link">Carica i documenti</span>
+                    <div class="av-testa">
+                      <p class="av-titolo"><b>Avvisa il cliente</b><span>Rossi Srl c. Edilvetta, fase Diffida inviata</span></p>
+                      <span class="av-chiudi">
+                        <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+                      </span>
+                    </div>
+                    <div class="av-corpo">
+                      <span class="av-campo"><small>A</small><span class="av-a"><b>Marta Rossi</b> marta.rossi@rossisrl.it</span></span>
+                      <span class="av-campo"><small>Oggetto</small><span class="av-riquadro">Aggiornamento sulla pratica Rossi Srl c. Edilvetta</span></span>
+                      <span class="av-campo"><small>Messaggio</small>
+                        <span class="av-riquadro av-messaggio">
+                          <span>Gentile Marta Rossi,</span>
+                          <span>la informiamo che la pratica “Rossi Srl c. Edilvetta” è passata alla fase “Diffida inviata”.</span>
+                          <span class="av-saluti">Restiamo a disposizione per ogni chiarimento.</span>
+                          <span class="av-saluti">Cordiali saluti,<br />Avv. Sara Lombrici</span>
+                        </span>
+                      </span>
+                      <span class="av-spunta"><span class="av-casella"></span>Chiedi anche dei documenti al cliente</span>
+                      <span class="av-campo av-documenti"><small>Documenti da chiedere</small><span class="av-riquadro">Quarta fattura a Edilvetta<br />Contratto di appalto firmato</span></span>
+                    </div>
+                    <div class="av-piede">
+                      <span class="av-annulla">Annulla</span>
+                      <span class="av-invia">Invia al cliente</span>
+                    </div>
                   </div>
                 )}
                 {b.id === 'scadenze' && (

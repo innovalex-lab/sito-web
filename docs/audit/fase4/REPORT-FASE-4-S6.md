@@ -46,6 +46,23 @@ A 390 le intestazioni non cambiano: la differenza è solo da 1024 px.
 | Team | ![Team, prima e dopo, 1440](s6/team-1440.jpg) | ![Team, prima e dopo, 390](s6/team-390.jpg) |
 | Contatti | ![Contatti, prima e dopo, 1440](s6/crm-1440.jpg) | ![Contatti, prima e dopo, 390](s6/crm-390.jpg) |
 
+### Aggiunta dopo la revisione: Avviso al cliente
+
+Richiesta di Federico dopo la prima consegna. Il disegno parte dalla finestra "Richiedi documenti" del prodotto (riferimento non incluso nel repo), con queste modifiche:
+
+- il titolo è "Avvisa il cliente";
+- nel campo A c'è il destinatario con la sua email (Marta Rossi, marta.rossi@rossisrl.it, dati fittizi) al posto dell'avviso "il cliente non ha un'email";
+- il contenuto è quello della pratica che la pagina già racconta: Rossi Srl c. Edilvetta, fase Diffida inviata, firma di Avv. Sara Lombrici, documenti da chiedere "Quarta fattura a Edilvetta" e "Contratto di appalto firmato";
+- in fondo, Annulla e Invia al cliente.
+
+Sul telefono restano destinatario, oggetto, l'inizio della mail, la spunta e i pulsanti. Testo mai sotto 11 px. A 1440 la finestra è la scena più alta del giro, e il palco cresce di 25 px per tutte le funzioni. Sul telefono il palco resta alto come prima.
+
+| | 1440 px | 390 px |
+|---|---|---|
+| Avviso al cliente | ![Avviso al cliente, prima e dopo, 1440](s6/avviso-1440.jpg) | ![Avviso al cliente, prima e dopo, 390](s6/avviso-390.jpg) |
+
+Il test di identità a 390 esclude ora anche questa scena. Prove: 836 su 836.
+
 ## 3. Confronto pixel, prima e dopo
 
 Pagina intera, prima (4add0b1) e dopo, con movimento ridotto. Le righe di pixel delle due pagine sono allineate con un diff, così gli spostamenti verticali non contano. Ogni elemento che ha cambiato altezza riceve in tutte e due le pagine la stessa altezza intera: senza questo accorgimento uno spostamento di mezzo pixel cambia la resa di tutto quello che segue e sembra una differenza.
