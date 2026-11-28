@@ -14,6 +14,7 @@
 import ScenaPipeline from '../filo/ScenaPipeline.astro';
 import { studio, stato } from '../../content/funzioni';
 import { produzione } from '../../content/verifica';
+import { studioEtichetta } from '../../content/storia';
 
 const blocchi = studio.map((b) => ({ ...b, stato: stato(b.funzioni) }));
 
@@ -33,13 +34,14 @@ const totale = persone.reduce((t, p) => t + p.valore, 0);
 ---
 <section id="studio" class="studio" aria-labelledby="t-studio">
   <div class="contenitore">
-    <div class="studio-testa">
+    <div class="studio-testa testa-sezione">
+      <p class="etichetta" data-aggiunto="28/11">{studioEtichetta}</p>
       <h2 id="t-studio" class="sezione-titolo">Tutto lo studio in un posto.</h2>
-      <p class="studio-intro">Quello che qualifichi dalla posta alimenta il resto: pratiche, clienti, scadenze e team.</p>
+      <p class="studio-intro testa-intro">Quello che qualifichi dalla posta alimenta il resto: pratiche, clienti, scadenze e team.</p>
     </div>
 
-    <div class="giro" data-giro role="region" aria-roledescription="carosello" aria-label="Le sei funzioni dello studio">
-      <div class="giro-palco">
+    <div class="giro griglia-12" data-giro role="region" aria-roledescription="carosello" aria-label="Le sei funzioni dello studio">
+      <div class="giro-palco col-6-12">
         {blocchi.map((b, i) => (
           <div id={`studio-${b.id}`} class:list={['giro-scena', 'blocco-palco', `scena-${b.id}`]} data-attivo={i === 0 ? '' : undefined}>
             {b.id === 'pratiche' ? (
@@ -108,7 +110,7 @@ const totale = persone.reduce((t, p) => t + p.valore, 0);
         ))}
       </div>
 
-      <ol class="giro-voci">
+      <ol class="giro-voci col-1-5">
         {blocchi.map((b, i) => (
           <li class="giro-voce" data-attivo={i === 0 ? '' : undefined}>
             <h3 class="giro-titolo blocco-titolo">
@@ -127,7 +129,7 @@ const totale = persone.reduce((t, p) => t + p.valore, 0);
         ))}
       </ol>
 
-      <div class="giro-comandi">
+      <div class="giro-comandi col-1-5">
         <button type="button" class="giro-tasto" data-giro-indietro aria-label="Funzione precedente">
           <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
         </button>

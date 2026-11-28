@@ -1,0 +1,390 @@
+/* Griglia e gerarchia su desktop (fase 4, sessione 5).
+   Tutto quello che c'è qui vale da 1024 px in su: sotto, l'impaginazione resta quella di prima.
+   Una griglia sola: il contenitore della pagina (.contenitore), 12 colonne, spazio tra le colonne fisso.
+   Ogni blocco parte da una linea di colonna: le sezioni non hanno colonne proprie, usano queste classi.
+   Una scala sola: i titoli e i testi prendono il corpo dal loro livello, non dalla sezione.
+   Questo foglio si carica per ultimo (src/pages/index.astro). */
+
+.pagina-filo {
+  --spazio-colonne: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .pagina-filo {
+    /* Scala dei titoli e dei testi. Valori a 1440 px:
+       titolo di sezione 44, sottotitolo 30, voce 20 in serif, testo introduttivo 19, testo corrente 17, note 14. */
+    --text-titolo: clamp(2.25rem, 0.86rem + 2.1vw, 2.75rem);
+    --text-sottotitolo: clamp(1.625rem, 0.975rem + 1vw, 1.875rem);
+    --text-lead: 1.1875rem;
+    --text-corrente: 1.0625rem;
+    --text-nota: 0.875rem;
+    /* Riga dei paragrafi lunghi: 60-65 caratteri al corpo del testo corrente. In rem, così due paragrafi
+       di corpo diverso nella stessa colonna finiscono sullo stesso bordo. Titoli, voci e citazioni non la usano. */
+    --misura: 33rem;
+    /* Il testo accanto al titolo parte dalla testa delle maiuscole del titolo, non dal bordo della riga */
+    --ottico-intro: 0.2em;
+  }
+
+  /* La prima schermata resta com'è */
+  .eroe {
+    --misura: 28em;
+  }
+
+  /* ---------- La griglia ---------- */
+
+  .griglia-12,
+  .testa-sezione,
+  .fila-3,
+  .fila-4 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--spazio-colonne);
+    align-items: start;
+  }
+
+  /* Senza una classe di colonna un blocco prende tutta la larghezza */
+  .griglia-12 > *,
+  .fila-3,
+  .fila-4 {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .col-1-4 {
+    grid-column: 1 / span 4;
+  }
+
+  .col-1-5 {
+    grid-column: 1 / span 5;
+  }
+
+  .col-1-6 {
+    grid-column: 1 / span 6;
+  }
+
+  .col-1-7 {
+    grid-column: 1 / span 7;
+  }
+
+  .col-5-9 {
+    grid-column: 5 / span 5;
+  }
+
+  .col-5-12 {
+    grid-column: 5 / -1;
+  }
+
+  .col-6-12 {
+    grid-column: 6 / -1;
+  }
+
+  .col-7-12 {
+    grid-column: 7 / -1;
+  }
+
+  .col-9-12 {
+    grid-column: 9 / -1;
+  }
+
+  .col-10-12 {
+    grid-column: 10 / -1;
+  }
+
+  /* File di voci a tutta larghezza: quattro voci su due colonne (su quattro da 1280 px), tre blocchi da quattro colonne */
+  .fila-4 > * {
+    grid-column: span 6;
+  }
+
+  .fila-3 > * {
+    grid-column: span 4;
+  }
+
+  /* Intestazione di sezione: etichetta, titolo e, se c'è, il testo introduttivo.
+     Tra 1024 e 1279 px in colonna sulle colonne 1-8; da 1280 px il testo passa accanto al titolo. */
+  .testa-sezione {
+    max-width: none;
+  }
+
+  .testa-sezione > * {
+    grid-column: 1 / span 8;
+  }
+
+  /* Un titolo senza testo accanto può allargarsi */
+  .testa-sezione.testa-solo-titolo > * {
+    grid-column: 1 / span 10;
+  }
+
+  /* Titoli di due frasi: ogni frase va a capo per conto suo, con le righe bilanciate.
+     Sotto i 1024 px resta l'a capo semplice tra le due frasi. */
+  .due-frasi > span {
+    display: block;
+  }
+
+  .due-frasi > br {
+    display: none;
+  }
+
+  /* ---------- La scala ---------- */
+
+  /* Testo corrente */
+  .pn-calcolo,
+  .giornata-legenda,
+  .cp-testo,
+  .sv-testo,
+  .sp-leva-testo,
+  .blocco-testo,
+  .rb-testo,
+  .cv-testo,
+  .compliance-dpa,
+  .caso-testo,
+  .voce-firma,
+  .faq-voce p {
+    font-size: var(--text-corrente);
+  }
+
+  /* Note */
+  .calc-nota,
+  .cr-formula,
+  .cr-sotto {
+    font-size: var(--text-nota);
+  }
+
+  /* Voci (Ordine e Governance): serif, come le leve e le funzioni dello studio */
+  .sv-nome,
+  .rb-resto {
+    font-family: var(--font-serif);
+    font-size: var(--text-voce);
+    font-weight: var(--peso-titoli);
+    line-height: var(--interlinea-titoli);
+    letter-spacing: var(--spaziatura-titoli);
+  }
+
+  /* I paragrafi brevi delle voci usano la loro colonna */
+  .sv-testo,
+  .sp-leva-testo,
+  .rb-testo {
+    max-width: none;
+  }
+
+  /* ---------- 2. Problema ---------- */
+
+  /* Il blocco dei 750 € parte dall'etichetta: niente linea a un'altra altezza */
+  .problema-numero {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  /* Il 37% e la sua frase sulla stessa linea di base */
+  .notte-numero,
+  .notte-frase {
+    align-self: first baseline;
+  }
+
+  .notte-frase {
+    max-width: none;
+    margin: 0;
+  }
+
+  .notte-frase-grande {
+    text-wrap: balance;
+  }
+
+  .notte-frase-resto {
+    max-width: var(--misura);
+  }
+
+  .giornata {
+    max-width: none;
+  }
+
+  /* ---------- 4. Come funziona ---------- */
+
+  /* A destra del titolo: i due paragrafi e, sotto, il testo del pannello. Nessuna linea, nessun secondo titolo */
+  .come-pannello {
+    margin-top: 1.5rem;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .cp-testo {
+    max-width: var(--misura);
+    margin-top: 0;
+  }
+
+  .cp-titolo {
+    display: inline;
+    margin: 0;
+    font-size: 1.06em;
+    font-weight: 650;
+    line-height: inherit;
+    letter-spacing: 0;
+    text-wrap: inherit;
+  }
+
+  .cp-resto {
+    display: inline;
+    max-width: none;
+    margin: 0;
+  }
+
+  /* La frase in evidenza: una citazione a tutta larghezza, il resto sotto più piccolo */
+  .cf-prima {
+    font-size: var(--text-titolo);
+  }
+
+  .cf-resto {
+    max-width: var(--misura);
+    font-size: var(--text-lead);
+    line-height: 1.6;
+  }
+
+  /* La scena in sequenza (schermo basso, movimento ridotto): testo sulle colonne 1-5, lastra sulle colonne 7-12 */
+  .scena-titolo {
+    max-width: none;
+  }
+
+  .passo {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--spazio-colonne);
+    align-items: center;
+  }
+
+  .passo-testa {
+    grid-column: 1 / span 5;
+  }
+
+  .passo > .lastra {
+    grid-column: 7 / -1;
+    margin: 0.6em 0 0;
+  }
+
+  /* ---------- 5. Tre sistemi ---------- */
+
+  .sistema {
+    row-gap: clamp(3rem, 5vw, 4.5rem);
+  }
+
+  /* Ordine e Governance: titolo e testo accanto alla lastra, le quattro voci sotto a tutta larghezza */
+  .sistema-destra > .sistema-testo {
+    display: contents;
+  }
+
+  .sistema-scena {
+    grid-row: 1;
+  }
+
+  .sistema-voci {
+    row-gap: 2.5rem;
+    margin-top: 0;
+  }
+
+  .sv-testo {
+    margin-top: 0.6rem;
+  }
+
+  /* Visibilità Economica: la sezione principale. Il titolo ha il corpo di un titolo di sezione */
+  .sp-titolo {
+    font-size: var(--text-titolo);
+  }
+
+  .sp-intro {
+    margin-top: var(--spazio-titolo);
+  }
+
+  /* La scheda delle ore confermate sta dentro l'area della scena: sotto la lastra, non sopra le leve */
+  .sistema-principale .bn-conferma {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    margin: -1.1em 0 0 auto;
+  }
+
+  .sp-leve {
+    row-gap: 3.5rem;
+    margin-top: clamp(1rem, 2vw, 2rem);
+  }
+
+  .sp-azione {
+    margin-top: 0;
+  }
+
+  .sp-leva {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    row-gap: 0;
+  }
+
+  /* ---------- 6. Tutto lo studio ---------- */
+
+  .giro {
+    grid-template-rows: auto 1fr;
+  }
+
+  /* ---------- 7. Riepilogo e compliance ---------- */
+
+  .riepilogo-blocchi {
+    row-gap: 0;
+  }
+
+  .rb-resto {
+    margin-top: 0.6rem;
+  }
+
+  /* ---------- 8. Risultati reali ---------- */
+
+  /* Il caso e la citazione hanno la stessa altezza */
+  .risultati-griglia {
+    align-items: stretch;
+  }
+
+  /* ---------- 9. Diagnosi e 10. FAQ ---------- */
+
+  .faq-sottotitolo {
+    max-width: var(--misura);
+  }
+
+  /* Nelle colonne 7-12 un'etichetta lunga va su due righe: i due campi della riga restano allineati in basso */
+  .mo-griglia {
+    align-items: end;
+  }
+}
+
+@media (min-width: 1280px) {
+  .fila-4 > * {
+    grid-column: span 3;
+  }
+
+  /* Intestazione standard: etichetta e titolo sulle colonne 1-6, testo sulle colonne 7-12, allineato in alto al titolo */
+  .testa-sezione > * {
+    grid-column: 1 / span 6;
+  }
+
+  .testa-sezione > .testa-intro {
+    grid-column: 7 / -1;
+    grid-row: 2;
+    align-self: start;
+    margin-top: calc(var(--spazio-etichetta) + var(--ottico-intro));
+  }
+}
+
+/* Scena fissa (con movimento, da 1024 px e schermo alto almeno 600 px): le stesse colonne della sequenza.
+   Le lastre non cambiano: partono dalla linea della colonna 7 e stanno nelle colonne 7-12. */
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  /* Cinque colonne: il titolo si misura sul contenitore, il testo del passo sul palco delle lastre */
+  .scena-titolo {
+    max-width: calc((100% - 11 * var(--spazio-colonne)) / 12 * 5 + 4 * var(--spazio-colonne));
+  }
+
+  .passo-testa {
+    width: calc((100cqw - 11 * var(--spazio-colonne)) / 12 * 5 + 4 * var(--spazio-colonne));
+  }
+
+  .passo > .lastra {
+    left: calc((100cqw + var(--spazio-colonne)) / 2);
+    margin: 0;
+    font-size: min((100cqw - var(--spazio-colonne)) / 52, 0.0275 * var(--alto));
+  }
+}

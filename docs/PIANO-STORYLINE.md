@@ -2,7 +2,7 @@
 
 Stato: confermato da Federico il 24/11/2026, con la prima schermata del sito attuale. Sessione 1 di Claude Code in preparazione.
 
-Legenda dei testi: **[=]** testo del sito attuale, invariato. **[≈]** testo del sito attuale, corretto solo dove dice una cosa non vera oggi (motivo tra parentesi). **[+]** testo nuovo. **[25/11]**, **[26/11]** testo del sito attuale cambiato per decisione di Federico in quella data (tra parentesi il testo di prima): lo script di confronto con main lo elenca tra i modificati, non tra gli errori.
+Legenda dei testi: **[=]** testo del sito attuale, invariato. **[≈]** testo del sito attuale, corretto solo dove dice una cosa non vera oggi (motivo tra parentesi). **[+]** testo nuovo (le etichette aggiunte il 28/11 sono righe [+] con la data: lo script di confronto le elenca a parte). **[25/11]**, **[26/11]** testo del sito attuale cambiato per decisione di Federico in quella data (tra parentesi il testo di prima): lo script di confronto con main lo elenca tra i modificati, non tra gli errori.
 
 Leve commerciali del 26/11/2026: dalla call con un'esperta di marketing legale, testi approvati da Federico (fase 4, sessione 4). Toccano le sezioni 2, 4, 5, 7 e 11. La Visibilità Economica diventa la sezione principale della pagina.
 
@@ -16,6 +16,33 @@ Nome dell'offerta: dal 25/11/2026 la "Diagnosi Operativa" si chiama "analisi gra
 - Una sola animazione per sezione, al massimo.
 - Tutte le funzioni citate sono segnate attive (fonte: Federico, 24/11). Spariscono i riquadri rossi.
 - I numeri restano, ma come calcolo dichiarato, così un avvocato può rifarlo da solo.
+
+## Impaginazione su desktop (dal 28/11, fase 4 sessione 5)
+
+Vale da 1024 px in su. Sotto, l'impaginazione è quella di prima: cambiano solo le cinque etichette nuove.
+
+- Una griglia sola: il contenitore della pagina (a 1440 px il contenuto va da 48 a 1392 px), 12 colonne, 32 px tra le colonne. Ogni blocco parte da una linea di colonna. Le classi sono in `src/styles/griglia.css`.
+- Intestazione di sezione: etichetta oro, titolo e testo introduttivo. Da 1280 px etichetta e titolo sulle colonne 1-6 e testo sulle colonne 7-12, allineato in alto al titolo. Tra 1024 e 1279 px in colonna sulle colonne 1-8.
+- Scala, valori a 1440 px: titolo di sezione 44, sottotitolo 30, voce 20 in serif, testo introduttivo 19, testo corrente 17, note 14. Il titolo della prima schermata resta 60.
+- La riga di 60-65 caratteri vale per i paragrafi lunghi. Titoli, voci e citazioni usano la larghezza della loro colonna.
+- Etichetta oro sopra ogni titolo di sezione. Cinque sono nuove (anche su telefono):
+  - [+] Etichetta sopra il titolo (dal 28/11), sezione 5: "Tre sistemi"
+  - [+] Etichetta sopra il titolo (dal 28/11), sezione 6: "La piattaforma"
+  - [+] Etichetta sopra il titolo (dal 28/11), sezione 7, riepilogo: "In sintesi"
+  - [+] Etichetta sopra il titolo (dal 28/11), sezione 7, compliance: "Sicurezza e compliance"
+  - [+] Etichetta sopra il titolo (dal 28/11), sezione 10: "FAQ"
+- Pulsanti, uno stile per tipo, stessa altezza (44 px) e stesso raggio (3 px): pieno blu inchiostro sui fondi chiari; pieno oro chiaro con testo blu notte sui fondi scuri (prima schermata, risultato del calcolatore, Visibilità Economica, riepilogo). Il secondario, solo bordo sottile, oggi non è usato nella pagina.
+
+Sezione per sezione, da 1024 px:
+
+- Problema: titolo sulle colonne 1-7; blocco dei 750 € sulle colonne 9-12, allineato in alto con l'etichetta, senza linea. Il 37% sulle colonne 1-4 e la sua frase sulle colonne 5-12, sulla stessa linea di base. Barra della giornata a tutta larghezza. Giornata tipo sulle colonne 1-5, timeline sulle colonne 7-12.
+- Calcolatore: intestazione standard; comandi sulle colonne 1-6, risultato sulle colonne 7-12, che resta in vista mentre si scorrono i comandi.
+- Come funziona: un solo titolo di sezione. A destra del titolo i due paragrafi e il testo del pannello, che comincia con "Il tuo centro di comando, dentro la tua email." in serif grassetto sulla riga del testo. Poi la frase "Gli altri software aspettano che tu inserisca i dati." a tutta larghezza, al corpo di un titolo, con il resto sotto. "Segui una mail, dall'arrivo al valore." è il sottotitolo della scena. Nella scena il testo sta sulle colonne 1-5 e le lastre sulle colonne 7-12.
+- Tre sistemi: intestazione standard. Ordine Operativo e Governance Operativa: titolo e testo sulle colonne 1-6, lastra sulle colonne 7-12, le quattro voci sotto a tutta larghezza (una riga da 1280 px, due colonne tra 1024 e 1279).
+- Visibilità Economica: titolo al corpo di un titolo di sezione, con il testo, sulle colonne 1-6; scena del valore sulle colonne 7-12, con la scheda "6,5 h" dentro l'area della scena; le quattro leve a tutta larghezza (una riga da 1280 px, due per due sotto); poi il pulsante "Prenota l'analisi gratuita". Il pulsante c'è solo da 1024 px: sotto, la pagina resta com'era.
+- Tutto lo studio: intestazione standard; elenco sulle colonne 1-5, palco sulle colonne 6-12. Il giro guidato non cambia.
+- Riepilogo: intestazione standard, tre blocchi da quattro colonne. Compliance: titolo sulle colonne 1-10, tre voci da quattro colonne.
+- Risultati reali: caso sulle colonne 1-6, citazione sulle colonne 7-12. Form: testo sulle colonne 1-5, modulo sulle colonne 7-12. FAQ: titolo sulle colonne 1-5, domande sulle colonne 7-12.
 
 ## Menu
 
@@ -134,7 +161,7 @@ Nome dell'offerta: dal 25/11/2026 la "Diagnosi Operativa" si chiama "analisi gra
 
 ## 6. Tutto lo studio in un posto
 
-- Titolo e, sotto, il sottotesto (dal 27/11, prima il sottotesto stava a fianco).
+- Titolo e, sotto, il sottotesto (dal 27/11, prima il sottotesto stava a fianco). Dal 28/11, da 1280 px, il sottotesto segue l'intestazione standard di tutte le sezioni: accanto al titolo, sulle colonne 7-12 (vedi "Impaginazione su desktop").
 - Dal 27/11 (decisione di Federico: la griglia di sei riquadri era troppo confusa) le stesse sei funzioni, con gli stessi testi, sono un giro guidato: una funzione alla volta, un solo palco per il suo frammento d'interfaccia.
   - Da 1024 px: a sinistra l'elenco delle sei funzioni, aperta solo quella attiva, con una linea oro che si riempie nel suo tempo; a destra il palco.
   - Sotto i 1024 px: il palco, la funzione attiva, poi indietro, sei tacche, avanti e pausa. Sul palco si scorre anche col dito.

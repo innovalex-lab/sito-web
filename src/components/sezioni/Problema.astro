@@ -7,13 +7,13 @@
 import { problema as c } from '../../content/storia';
 ---
 <section id="problema" class="problema" aria-labelledby="t-problema">
-  <div class="contenitore problema-apertura">
-    <div class="problema-testa">
+  <div class="contenitore problema-apertura griglia-12">
+    <div class="problema-testa col-1-7">
       <p class="etichetta" data-uguale>{c.etichetta}</p>
       <h2 id="t-problema" class="sezione-titolo" data-uguale>{c.titolo[0]}<br />{c.titolo[1]}</h2>
       <p class="lead" data-uguale>{c.lead}</p>
     </div>
-    <p class="problema-numero">
+    <p class="problema-numero col-9-12">
       <span class="pn-cifra">{c.bruciato.cifra}</span>
       <span class="pn-unita">{c.bruciato.unita}</span>
       <span class="pn-testo">{c.bruciato.testo}</span>
@@ -22,9 +22,9 @@ import { problema as c } from '../../content/storia';
   </div>
 
   <div class="notte">
-    <div class="contenitore notte-interno">
-      <p class="notte-numero" aria-hidden="true">{c.fatturabile.cifra}</p>
-      <div class="notte-frase">
+    <div class="contenitore notte-interno griglia-12">
+      <p class="notte-numero col-1-4" aria-hidden="true">{c.fatturabile.cifra}</p>
+      <div class="notte-frase col-5-12">
         <p class="notte-frase-grande">{c.fatturabile.testo}</p>
         <p class="notte-frase-resto">{c.fatturabile.resto}</p>
       </div>
@@ -47,13 +47,13 @@ import { problema as c } from '../../content/storia';
         Fonte: <a href={c.fatturabile.fonte.href} rel="noopener">{c.fatturabile.fonte.testo}</a>
       </p>
 
-      <div class="giornata-tipo">
+      <div class="giornata-tipo col-1-5">
         <p class="etichetta etichetta-scura" data-uguale>{c.giornata.etichetta}</p>
         <h3 class="gt-titolo" data-uguale>{c.giornata.titolo[0]}<br />{c.giornata.titolo[1]}</h3>
         <p class="gt-testo" data-uguale>{c.giornata.testo}</p>
       </div>
 
-      <div class="spreco">
+      <div class="spreco col-7-12">
         <p class="etichetta etichetta-scura" data-uguale>{c.timeline.etichetta}</p>
         <h3 class="spreco-titolo" data-uguale>{c.timeline.titolo}</h3>
         <ol class="spreco-ore">

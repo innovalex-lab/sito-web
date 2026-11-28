@@ -18,9 +18,10 @@ const [ordine, visibilita, governance] = c.elenco;
 ---
 <section id="sistemi" class="sistemi" aria-labelledby="t-sistemi">
   <div class="contenitore">
-    <div class="sistemi-testa">
-      <h2 id="t-sistemi" class="sezione-titolo" data-uguale>{c.titolo[0]}<br />{c.titolo[1]}</h2>
-      <p class="lead">{c.testo}</p>
+    <div class="sistemi-testa testa-sezione">
+      <p class="etichetta" data-aggiunto="28/11">{c.etichetta}</p>
+      <h2 id="t-sistemi" class="sezione-titolo due-frasi" data-uguale><span>{c.titolo[0]}</span><br /><span>{c.titolo[1]}</span></h2>
+      <p class="lead testa-intro">{c.testo}</p>
     </div>
 
     <SistemaAffiancato s={ordine} lato="destra">
@@ -32,18 +33,18 @@ const [ordine, visibilita, governance] = c.elenco;
 
   <div class="sistema-fascia">
     <div class="contenitore">
-      <article id={visibilita.id} class="sistema sistema-principale" aria-labelledby={`t-${visibilita.id}`}>
-        <div class="sistema-testo">
+      <article id={visibilita.id} class="sistema sistema-principale griglia-12" aria-labelledby={`t-${visibilita.id}`}>
+        <div class="sistema-testo col-1-6">
           <p class="etichetta etichetta-scura">{visibilita.etichetta}</p>
           <h3 id={`t-${visibilita.id}`} class="sistema-titolo sp-titolo" data-modificato="26/11">
             <span>{visibilita.titoloParti[0]}</span> <span>{visibilita.titoloParti[1]}</span>
           </h3>
           <p class="sistema-intro sp-intro">{visibilita.testo}</p>
         </div>
-        <div class="sistema-scena">
+        <div class="sistema-scena col-7-12">
           <ScenaValore />
         </div>
-        <ul class="sp-leve">
+        <ul class="sp-leve fila-4">
           {visibilita.voci.map((v) => (
             <li class="sp-leva">
               <h4 class="sp-leva-titolo">{v.nome}</h4>
@@ -51,6 +52,8 @@ const [ordine, visibilita, governance] = c.elenco;
             </li>
           ))}
         </ul>
+        {/* Da 1024 px in su (sessione 5): sotto, l'impaginazione resta quella di prima e il pulsante arriva dopo Governance */}
+        <p class="sp-azione"><a class="btn btn-oro" href="#contatti" data-cta="visibilita-diagnosi">{prenota}</a></p>
       </article>
     </div>
   </div>

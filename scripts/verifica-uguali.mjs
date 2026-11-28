@@ -81,7 +81,20 @@ export function modifichePiano() {
   return modifiche;
 }
 
-export function confrontaUguali({ uguali, modificati = [], testoPagina }) {
+// Etichette aggiunte (dal 28/11, sessione 5): nel piano sono righe [+] "Etichetta sopra il titolo (dal 28/11) ...: "Testo"",
+// nella pagina hanno data-aggiunto="28/11". Sono testi nuovi: non si confrontano con main, si elencano a parte.
+// Ogni etichetta della pagina deve avere la sua riga nel piano, e viceversa.
+export function aggiuntePiano() {
+  const righe = readFileSync(new URL('docs/PIANO-STORYLINE.md', radice), 'utf8').split('\n');
+  const aggiunte = [];
+  for (const [n, riga] of righe.entries()) {
+    const m = riga.match(/\[\+\] Etichetta sopra il titolo \(dal (\d{1,2}\/\d{1,2})\)[^"]*"([^"]+)"/);
+    if (m) aggiunte.push({ riga: n + 1, data: m[1], testo: m[2] });
+  }
+  return aggiunte;
+}
+
+export function confrontaUguali({ uguali, modificati = [], aggiunti = [], testoPagina }) {
   const main = normalizza(testoMain());
   const pagina = normalizza(testoPagina);
   const differenze = [];
@@ -104,6 +117,13 @@ export function confrontaUguali({ uguali, modificati = [], testoPagina }) {
       }
     }
   }
+  const aggiunte = aggiuntePiano();
+  for (const e of aggiunti) {
+    if (!aggiunte.some((a) => a.data === e.data && normalizza(a.testo) === normalizza(e.testo))) differenze.push(`pagina, data-aggiunto="${e.data}": non c'è una riga [+] "dal ${e.data}" nel piano per "${e.testo}"`);
+  }
+  for (const a of aggiunte) {
+    if (!aggiunti.some((e) => e.data === a.data && normalizza(a.testo) === normalizza(e.testo))) differenze.push(`piano riga ${a.riga}: l'etichetta "${a.testo}" (dal ${a.data}) non è nella pagina`);
+  }
   for (const f of frasiPiano()) {
     const n = normalizza(f.frase);
     if (!main.includes(n)) differenze.push(`piano riga ${f.riga} (${f.sezione}): diverso da main: "${f.frase}"`);
@@ -114,7 +134,7 @@ export function confrontaUguali({ uguali, modificati = [], testoPagina }) {
       if (normalizza(f) && !main.includes(normalizza(f))) differenze.push(`pagina, data-uguale: diverso da main: "${f.trim()}"`);
     }
   }
-  return { frasi: frasiPiano().length, elementi: uguali.length, modifiche, elementiModificati: modificati.length, differenze };
+  return { frasi: frasiPiano().length, elementi: uguali.length, modifiche, elementiModificati: modificati.length, aggiunte, differenze };
 }
 
 // Testo della pagina con uno spazio tra i nodi, compresi gli esiti nascosti (riuscito, errore)
@@ -130,6 +150,7 @@ export const leggiPagina = async (pagina) =>
       uguali: [...document.querySelectorAll('[data-uguale]')].map((e) => e.textContent.replace(/\s+/g, ' ').trim()),
       // un <br> nel titolo vale uno spazio
       modificati: [...document.querySelectorAll('[data-modificato]')].map((e) => ({ data: e.dataset.modificato, testo: e.innerText.replace(/\s+/g, ' ').trim() })),
+      aggiunti: [...document.querySelectorAll('[data-aggiunto]')].map((e) => ({ data: e.dataset.aggiunto, testo: e.textContent.replace(/\s+/g, ' ').trim() })),
     };
   });
 
@@ -148,6 +169,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       console.log(`${data}:`);
       for (const m of esito.modifiche.filter((x) => x.data === data)) console.log(`- ${m.sezione}: prima "${m.era}", ora "${m.ora}"`);
     }
+  }
+  if (esito.aggiunte.length) {
+    console.log(`Etichette nuove, non sono errori (${esito.aggiunte.length}, testi [+] che main non ha):`);
+    for (const a of esito.aggiunte) console.log(`- dal ${a.data}: "${a.testo}"`);
   }
   console.log(esito.differenze.length ? `Differenze (${esito.differenze.length}):\n- ${esito.differenze.join('\n- ')}` : 'Nessuna differenza.');
   process.exit(esito.differenze.length ? 1 : 0);

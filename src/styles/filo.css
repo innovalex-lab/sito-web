@@ -1089,19 +1089,6 @@
 }
 
 /* Sequenza su schermo largo (movimento ridotto o schermo basso): testo a sinistra, lastra a destra */
-@media (min-width: 1024px) {
-  .passo {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 3rem;
-    align-items: center;
-  }
-
-  .passo > .lastra {
-    margin-top: 0.6em;
-  }
-}
-
 /* Versione fissata, a schermo largo e con movimento consentito.
    L'intestazione è fissa: la scena si ferma sotto di lei e misura tutto sull'altezza
    che resta (--alto) invece che su quella dello schermo. La composizione è la stessa. */
@@ -1137,7 +1124,6 @@
   .scena-titolo {
     position: relative;
     z-index: 13;
-    max-width: 30rem;
     font-size: var(--text-sottotitolo);
   }
 
@@ -1145,7 +1131,6 @@
     position: absolute;
     left: 0;
     top: calc(clamp(2.5rem, 0.07 * var(--alto), 4.5rem) + 10rem);
-    width: min(23rem, 30cqw);
     transform: translateY(calc(var(--i) * 3.6rem));
     transition: transform 0.6s var(--ease);
   }
@@ -1212,13 +1197,10 @@
   /* Il palco delle lastre: 1em = 1/64 della larghezza della scena */
   .passo > .lastra {
     position: absolute;
-    left: 39cqw;
     top: calc(clamp(2.5rem, 0.07 * var(--alto), 4.5rem) + 1rem);
     width: 26em;
     height: 17em;
     margin: 0;
-    left: 36cqw;
-    font-size: min(100cqw / 52, 0.0275 * var(--alto));
     pointer-events: none;
     transition: transform 0.6s var(--ease),
       opacity 0.5s var(--ease);
@@ -1372,31 +1354,6 @@
 
 .notte :focus-visible {
   outline-color: var(--oro-chiaro);
-}
-
-@media (min-width: 1024px) {
-  .notte-interno {
-    display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-    column-gap: 4rem;
-    align-items: end;
-  }
-
-  .notte-numero {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .notte-frase {
-    grid-column: 2;
-    grid-row: 1;
-    margin: 0 0 1.5rem;
-  }
-
-  .giornata,
-  .fonte {
-    grid-column: 1 / -1;
-  }
 }
 
 /* ---------- 4. Benefici ---------- */

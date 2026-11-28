@@ -17,14 +17,14 @@ const percento = (q: number) => `${Math.round(q * 100)}%`;
 <section id="calcolatore" class="calcolatore" aria-labelledby="t-calcolatore">
   <span id="roi" class="ancora-vecchia" aria-hidden="true"></span>
   <div class="contenitore">
-    <div class="calc-testa">
+    <div class="calc-testa testa-sezione">
       <p class="etichetta" data-uguale>{c.etichetta}</p>
       <h2 id="t-calcolatore" class="sezione-titolo" data-uguale>{c.titolo}</h2>
-      <p class="lead" data-uguale>{c.lead}</p>
+      <p class="lead testa-intro" data-uguale>{c.lead}</p>
     </div>
 
-    <div class="calc-griglia" data-calcolatore>
-      <div class="calc-campi">
+    <div class="calc-griglia griglia-12" data-calcolatore>
+      <div class="calc-campi col-1-6">
         <p class="calc-nota">{c.nota}</p>
         {c.campi.map((f) => (
           <div class="calc-campo">
@@ -66,7 +66,7 @@ const percento = (q: number) => `${Math.round(q * 100)}%`;
         </fieldset>
       </div>
 
-      <div class="calc-colonna">
+      <div class="calc-colonna col-7-12">
         <div class="calc-risultato">
           <p class="cr-etichetta" data-uguale>{c.risultato.etichetta}</p>
           <p class="cr-voce" id="cr-annuale-etichetta" data-uguale>{c.risultato.annuale}</p>

@@ -15,16 +15,18 @@ const passi = c.scena.passi.map((p, i) => ({ ...p, Lastra: lastre[i] }));
 <section id="come-funziona" class="scena" data-scena aria-labelledby="t-come">
   <span id="metodo" class="ancora-vecchia" aria-hidden="true"></span>
   <div class="contenitore come-intro">
-    <div class="come-testa">
+    <div class="come-testa testa-sezione">
       <p class="etichetta" data-uguale>{c.etichetta}</p>
-      <h2 id="t-come" class="sezione-titolo">{c.titolo[0]}<br />{c.titolo[1]}</h2>
-      <div class="come-testo">
-        {c.testo.map((t, i) => <p class="lead" data-uguale={i === 0 ? '' : undefined}>{t}</p>)}
+      <h2 id="t-come" class="sezione-titolo due-frasi"><span>{c.titolo[0]}</span><br /><span>{c.titolo[1]}</span></h2>
+      <div class="come-destra testa-intro">
+        <div class="come-testo">
+          {c.testo.map((t, i) => <p class="lead" data-uguale={i === 0 ? '' : undefined}>{t}</p>)}
+        </div>
+        {/* Il pannello non ha un titolo suo: la sua prima frase apre il paragrafo, in serif (dalla sessione 5) */}
+        <div class="come-pannello">
+          <p class="cp-testo"><strong class="cp-titolo" data-uguale>{c.pannello.titolo}</strong> <span class="cp-resto">{c.pannello.testo}</span></p>
+        </div>
       </div>
-    </div>
-    <div class="come-pannello">
-      <h3 class="cp-titolo" data-uguale>{c.pannello.titolo}</h3>
-      <p class="cp-testo">{c.pannello.testo}</p>
     </div>
     <p class="come-frase"><span class="cf-prima">{c.frase.prima}</span> <span class="cf-resto">{c.frase.resto}</span></p>
   </div>

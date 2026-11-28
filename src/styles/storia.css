@@ -129,8 +129,7 @@
   color: var(--oro-chiaro);
 }
 
-.etichetta + .sezione-titolo,
-.etichetta + h3 {
+.etichetta + :is(h2, h3) {
   margin-top: var(--spazio-etichetta);
 }
 
@@ -145,22 +144,23 @@
   margin-top: var(--spazio-titolo);
 }
 
-/* Pulsante sui fondi scuri: filo e testo oro chiaro (8:1 sul blu notte), pieno al passaggio */
+/* Pulsante sui fondi scuri (dalla sessione 5): pieno oro chiaro con il testo blu notte, 8,4:1.
+   Stessa altezza e stesso raggio del pulsante blu dei fondi chiari. */
 .btn-oro {
-  background: transparent;
-  border-color: var(--oro-chiaro);
-  color: var(--oro-chiaro);
-}
-
-.btn-oro:hover {
   background: var(--oro-chiaro);
   border-color: var(--oro-chiaro);
   color: var(--profondo);
 }
 
+.btn-oro:hover {
+  background: #e0c794;
+  border-color: #e0c794;
+  color: var(--profondo);
+}
+
 .btn-oro:active {
-  background: var(--oro-chiaro);
-  border-color: var(--oro-chiaro);
+  background: #c5a362;
+  border-color: #c5a362;
   color: var(--profondo);
 }
 
@@ -347,8 +347,9 @@
   }
 }
 
-/* Tra 768 e 1279 px il testo arriva sopra la bilancia illuminata: velatura più fitta fino a destra */
-@media (min-width: 768px) and (max-width: 1279px) {
+/* Tra 768 e 1439 px il testo arriva sopra la bilancia illuminata: velatura più fitta fino a destra.
+   (Fino alla sessione 5 il limite era 1279 px: a 1280 la terza cifra stava sulla parte chiara, contrasto 3,6:1.) */
+@media (min-width: 768px) and (max-width: 1439px) {
   .eroe-velo {
     background: linear-gradient(105deg, rgb(var(--velo) / 0.92) 0%, rgb(var(--velo) / 0.84) 55%, rgb(var(--velo) / 0.74) 85%, rgb(var(--velo) / 0.5) 100%);
   }
@@ -544,25 +545,6 @@
   }
   100% {
     --luce: 1;
-  }
-}
-
-@media (min-width: 1024px) {
-  /* 8 colonne al titolo: le due frasi [=] stanno su due righe */
-  .problema-apertura {
-    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-    column-gap: clamp(3rem, 6vw, 6rem);
-    align-items: end;
-  }
-
-  .giornata-tipo {
-    grid-column: 1;
-    align-self: start;
-  }
-
-  .spreco {
-    grid-column: 2;
-    align-self: start;
   }
 }
 
@@ -906,12 +888,6 @@
 }
 
 @media (min-width: 1024px) {
-  .calc-griglia {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 2rem;
-    align-items: start;
-  }
-
   .calc-colonna {
     position: sticky;
     top: calc(var(--spacing-barra) + 1.5rem);
@@ -930,26 +906,35 @@
   margin-top: 0.75rem;
 }
 
-.come-testa .sezione-titolo + .come-testo {
+.sezione-titolo + .come-destra {
   margin-top: var(--spazio-titolo);
 }
 
+/* Il pannello: la sua prima frase apre il paragrafo. Sotto i 1024 px sta su una riga sua, come un titolo;
+   da 1024 px (griglia.css) è l'inizio del testo, in serif, sulla stessa riga. */
 .come-pannello {
+  margin-top: 2rem;
   padding: var(--spazio-titolo) 0 0;
   border-top: 1px solid var(--linea-oro);
 }
 
 .cp-titolo {
+  display: block;
   font-family: var(--font-serif);
   font-size: var(--text-sottotitolo);
   color: var(--inchiostro);
+  text-wrap: balance;
 }
 
 .cp-testo {
-  margin-top: 0.85rem;
   line-height: 1.6;
   color: var(--testo-2);
+}
+
+.cp-resto {
+  display: block;
   max-width: var(--misura);
+  margin-top: 0.85rem;
 }
 
 /* Frase in evidenza (dal 26/11): un paragrafo solo, isolato tra l'apertura e la scena, con molto spazio intorno.
@@ -985,37 +970,6 @@
   }
 }
 
-@media (min-width: 1024px) {
-  .come-intro {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    column-gap: clamp(3rem, 6vw, 6rem);
-    row-gap: 0;
-    align-items: end;
-  }
-
-  .come-testa {
-    display: contents;
-  }
-
-  .come-testa > .etichetta,
-  .come-testa > .sezione-titolo {
-    grid-column: 1 / -1;
-  }
-
-  .come-testo {
-    grid-column: 1;
-  }
-
-  .come-pannello {
-    grid-column: 2;
-    margin-top: 1.25rem;
-  }
-
-  .come-frase {
-    grid-column: 1 / -1;
-  }
-}
-
 /* ---------- 5. Tre sistemi ---------- */
 
 .sistemi {
@@ -1023,9 +977,20 @@
   background: var(--crema);
 }
 
-.sistemi-testa {
-  display: grid;
-  gap: var(--spazio-titolo);
+/* Sotto i 1024 px il testo resta alla distanza di prima dal titolo */
+@media (max-width: 1023px) {
+  .sistemi-testa .lead {
+    margin-top: calc(2 * var(--spazio-titolo));
+  }
+
+  /* Il pulsante della Visibilità Economica c'è solo da 1024 px: sotto, la pagina resta com'era */
+  .sp-azione {
+    display: none;
+  }
+}
+
+.sp-azione {
+  margin-top: clamp(3.5rem, 6vw, 5rem);
 }
 
 .sistema {
@@ -1173,37 +1138,6 @@
 }
 
 @media (min-width: 1024px) {
-  .sistema {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 2rem;
-    align-items: start;
-  }
-
-  /* Testo su 6 colonne, scena su 5, una colonna d'aria: la grafica resta sotto metà larghezza */
-  .sistema-destra .sistema-testo {
-    grid-column: 1 / span 6;
-  }
-
-  .sistema-destra .sistema-scena {
-    grid-column: 8 / -1;
-  }
-
-  .sistema-sinistra .sistema-testo {
-    grid-column: 7 / -1;
-  }
-
-  .sistema-sinistra .sistema-scena {
-    grid-column: 1 / span 5;
-    grid-row: 1;
-  }
-
-  /* La scena resta accanto alle voci mentre si leggono */
-  .sistema-scena {
-    position: sticky;
-    top: calc(var(--spacing-barra) + 3rem);
-    padding-top: 1rem;
-  }
-
   .bn-valore,
   .bn-contatto {
     transform: perspective(110em) rotateY(-9deg) rotateX(5deg);
@@ -1296,44 +1230,6 @@
   .sp-leve {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(3rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 5rem);
-  }
-}
-
-@media (min-width: 1024px) {
-  /* Etichetta e titolo su tutta la riga; subito sotto il titolo il testo su 5 colonne, con la scena accanto su 6;
-     poi le leve. Il testo parte dal titolo come in ogni altra sezione, la scena parte alla stessa altezza del testo */
-  /* Nessuno spazio di griglia tra etichetta, titolo e testo: le distanze sono quelle di Ordine e Governance */
-  .sistema-principale {
-    row-gap: 0;
-  }
-
-  .sistema-principale .sistema-testo {
-    display: contents;
-  }
-
-  .sistema-principale > .sistema-testo > :is(.etichetta, .sp-titolo) {
-    grid-column: 1 / -1;
-  }
-
-  .sistema-principale .sp-intro {
-    grid-column: 1 / span 5;
-    grid-row: 3;
-    align-self: start;
-  }
-
-  .sistema-principale .sistema-scena {
-    position: static;
-    grid-column: 7 / -1;
-    grid-row: 3;
-    align-self: start;
-    margin-top: 1.25rem;
-    padding-top: 0;
-  }
-
-  .sistema-principale .sp-leve {
-    grid-column: 1 / -1;
-    grid-row: 4;
-    margin-top: clamp(5rem, 8vw, 7.5rem);
   }
 }
 
@@ -1494,11 +1390,6 @@
 
 /* Tre blocchi in fila: icona, titolo e testo stanno sulle stesse righe in tutte e tre le colonne */
 @media (min-width: 1024px) {
-  .riepilogo-blocchi {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 clamp(2.5rem, 4vw, 4rem);
-  }
-
   .riepilogo-blocco {
     display: grid;
     grid-template-rows: subgrid;
@@ -1656,13 +1547,6 @@
 
 .risultati-azione {
   margin-top: 2.5rem;
-}
-
-@media (min-width: 1024px) {
-  .risultati-griglia {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: stretch;
-  }
 }
 
 /* ---------- 9. Diagnosi e 10. FAQ: fondo bianco tra due sezioni crema ---------- */

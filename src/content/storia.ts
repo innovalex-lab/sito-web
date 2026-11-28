@@ -226,9 +226,15 @@ export const comeFunziona = {
   },
 };
 
+// [+] 28/11: etichette sopra i titoli che non l'avevano (Tutto lo studio, Domande frequenti)
+export const studioEtichetta = 'La piattaforma';
+export const faqEtichetta = 'FAQ';
+
 // ---------- 5. Tre sistemi, una sola infrastruttura ----------
 
 export const sistemi = {
+  // [+] 28/11: etichetta sopra il titolo, come in ogni sezione
+  etichetta: 'Tre sistemi',
   titolo: ['Una sola infrastruttura.', 'Tre risultati che cambiano come lavori.'],
   testo: 'I sistemi non sono tre prodotti da comprare separatamente. Sono i tre punti in cui oggi si brucia valore.',
   elenco: [
@@ -335,6 +341,8 @@ export const sistemi = {
 // ---------- 7. Riepilogo (al posto della sezione AI, decisione di Federico del 25/11/2026) ----------
 
 export const riepilogo = {
+  // [+] 28/11
+  etichetta: 'In sintesi',
   titolo: ['Meno lavoro manuale.', 'Più lavoro fatturato.'],
   testo: {
     testo:
@@ -371,6 +379,8 @@ export const riepilogo = {
 // ---------- 7. Compliance (dopo il riepilogo) ----------
 
 export const compliance = {
+  // [+] 28/11
+  etichetta: 'Sicurezza e compliance',
   titolo: ['La Compliance non è un dettaglio.', 'È la condizione per lavorare con uno studio legale.'],
   voci: [
     {

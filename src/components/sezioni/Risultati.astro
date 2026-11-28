@@ -10,13 +10,13 @@ const q = casoScln.citazione;
 ---
 <section id="risultati" class="risultati" aria-labelledby="t-risultati">
   <div class="contenitore">
-    <div class="risultati-testa">
+    <div class="risultati-testa testa-sezione testa-solo-titolo">
       <p class="etichetta" data-uguale>{c.etichetta}</p>
       <h2 id="t-risultati" class="sezione-titolo" data-uguale>{c.titolo}</h2>
     </div>
 
-    <div class="risultati-griglia">
-      <article class="caso" aria-labelledby="t-caso">
+    <div class="risultati-griglia griglia-12">
+      <article class="caso col-1-6" aria-labelledby="t-caso">
         <p class="caso-cliente" data-uguale>{c.cliente}</p>
         <h3 id="t-caso" class="caso-titolo" data-uguale>{c.casoTitolo}</h3>
         <p class="caso-testo">{c.casoTesto.testo}</p>
@@ -31,7 +31,7 @@ const q = casoScln.citazione;
         </dl>
       </article>
 
-      <figure class="voce">
+      <figure class="voce col-7-12">
         <img class="voce-logo" src="/clienti/scln-legal-network.webp" width="182" height="110" alt="Logo SCLN Legal Network" loading="lazy" decoding="async" />
         <blockquote class="voce-citazione"><p data-uguale>“{q.testo}”</p></blockquote>
         <figcaption class="voce-firma"><b data-uguale>{q.autore}</b><span data-uguale>{q.ente}</span></figcaption>

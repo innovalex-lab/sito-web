@@ -72,13 +72,9 @@
 }
 
 /* Titolo e, sotto, il sottotesto: lo stesso ordine delle altre sezioni a ogni larghezza */
-.studio-testa {
-  display: grid;
-  gap: var(--spazio-titolo, 1.75rem);
-}
-
 .studio-intro {
   max-width: var(--misura);
+  margin-top: var(--spazio-titolo, 1.75rem);
   font-size: var(--text-lead);
   line-height: 1.6;
   color: var(--testo-2);
@@ -336,26 +332,20 @@
 
 /* Da 1024 px: l'elenco a sinistra, il palco a destra */
 @media (min-width: 1024px) {
-  .giro {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: auto 1fr;
-    column-gap: clamp(3rem, 6vw, 6rem);
-    align-items: start;
-  }
-
+  /* Le colonne sono quelle della griglia comune (griglia.css): elenco sulle colonne 1-5, palco sulle colonne 6-12 */
   .giro-voci {
-    grid-column: 1;
     grid-row: 1;
   }
 
   .giro-palco {
-    grid-column: 2;
     grid-row: 1 / span 2;
   }
 
-  .js .giro-comandi {
-    grid-column: 1;
+  .giro-comandi {
     grid-row: 2;
+  }
+
+  .js .giro-comandi {
     margin-top: 1.5rem;
   }
 
@@ -1300,21 +1290,10 @@
 }
 
 @media (min-width: 1024px) {
-  .diagnosi-interno {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: clamp(3rem, 6vw, 6rem);
-    align-items: start;
-  }
-
   /* Il testo resta accanto al form mentre si compila */
   .diagnosi-testo {
     position: sticky;
     top: calc(var(--spacing-barra) + 2.5rem);
-  }
-
-  .faq {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: clamp(3rem, 6vw, 6rem);
   }
 }
 

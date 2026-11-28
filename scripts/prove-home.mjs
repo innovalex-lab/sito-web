@@ -11,10 +11,16 @@
 // Visibilità Economica come fascia principale con quattro leve, testo e citazione di Cocola in Chi siamo.
 // Dal 27/11/2026 Chi siamo è tolta dalla pagina per il momento: le prove controllano che non ci sia (sezione, voce
 // del menu, pulsante, avviso della citazione). Per rimetterla: true qui e chiSiamoInPagina in src/content/storia.ts.
+// Dal 28/11/2026 (sessione 5, griglia e gerarchia su desktop) le larghezze sono quattro: 1440, 1280, 1024 e 390.
+// Prove nuove: contenitori con gli stessi bordi, ogni blocco principale su una linea di colonna (scripts/griglia.mjs),
+// scala dei titoli e dei testi, etichetta oro sopra ogni titolo di sezione, pulsanti con uno stile per tipo,
+// Come funziona con un solo titolo, risultato del calcolatore che resta in vista, e a 390 px impaginazione identica
+// a quella del commit 1d683d5 (scripts/riferimenti/), con le sole etichette nuove in più.
 // Nessun contatto vero: /api/roi-lead e /api/lead sono sempre intercettate e non escono dal browser.
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { misuraGriglia, misuraImpaginazione, confrontaImpaginazione } from './griglia.mjs';
 import { verificaTesti, testoVisibile } from './verifica-testi.mjs';
 import { confrontaUguali, leggiPagina } from './verifica-uguali.mjs';
 
@@ -189,6 +195,7 @@ const browser = await chromium.launch();
 for (const ridotto of [false, true]) {
   for (const [w, h] of [
     [1440, 900],
+    [1280, 800],
     [1024, 768],
     [390, 844],
   ]) {
@@ -379,18 +386,18 @@ for (const ridotto of [false, true]) {
       const t = (el) => (el?.innerText ?? '').replace(/\s+/g, ' ').trim();
       return {
         menu: t(document.querySelector('header a[data-cta="menu-diagnosi"]')),
-        prenota: ['.sistemi', '.riepilogo', '.risultati', ...(chi ? ['.chi'] : [])].map((s) => [...document.querySelectorAll(`${s} a[href="#contatti"]`)].map((a) => a.textContent.trim()).join('+')),
+        prenota: ['.sistemi', '.riepilogo', '.risultati', ...(chi ? ['.chi'] : [])].map((s) => [...document.querySelectorAll(`${s} a[href="#contatti"]`)].filter((a) => a.getClientRects().length).map((a) => a.textContent.trim()).join('+')),
         titolo: t(document.querySelector('#contatti h2')),
         consenso: t(document.querySelector('.mo-consenso label')),
         pulsante: t(document.querySelector('[data-diagnosi-form] button[type="submit"]')),
         dopoInvio: document.querySelector('[data-diagnosi-form] button[type="submit"]').dataset.testo,
         sotto: t(document.querySelector('.mo-sotto')),
         // i valori interni restano quelli di prima
-        cta: [...document.querySelectorAll('a[data-cta][href$="#contatti"]')].map((a) => a.dataset.cta).join(','),
+        cta: [...document.querySelectorAll('a[data-cta][href$="#contatti"]')].filter((a) => a.getClientRects().length).map((a) => a.dataset.cta).join(','),
       };
     }, CHI_SIAMO);
     ok(`${tag} menu: pulsante "Analisi gratuita"`, nome.menu === 'Analisi gratuita', nome.menu);
-    ok(`${tag} pulsante "Prenota l’analisi gratuita" dopo i sistemi, in fondo al riepilogo, in Risultati${CHI_SIAMO ? ' e in Chi siamo' : ''}`, nome.prenota.every((x) => x === 'Prenota l’analisi gratuita'), nome.prenota.join(' | '));
+    ok(`${tag} pulsante "Prenota l’analisi gratuita" dopo i sistemi, in fondo al riepilogo, in Risultati${CHI_SIAMO ? ' e in Chi siamo' : ''}`, nome.prenota.every((x, i) => x === (i === 0 && w >= 1024 ? 'Prenota l’analisi gratuita+Prenota l’analisi gratuita' : 'Prenota l’analisi gratuita')), nome.prenota.join(' | '));
     ok(
       `${tag} form: titolo "Analisi gratuita del tuo studio, in 30 minuti", consenso e pulsante con il nome nuovo`,
       nome.titolo === 'Analisi gratuita del tuo studio, in 30 minuti' &&
@@ -400,7 +407,7 @@ for (const ridotto of [false, true]) {
         nome.sotto === 'Partiamo dai tuoi numeri reali.',
       JSON.stringify(nome),
     );
-    ok(`${tag} origine del clic dei pulsanti verso il form identica a prima`, nome.cta === `menu-diagnosi,sistemi-diagnosi,riepilogo-diagnosi,risultati-diagnosi${CHI_SIAMO ? ',founder-demo' : ''}`, nome.cta);
+    ok(`${tag} origine del clic dei pulsanti verso il form identica a prima`, nome.cta === `menu-diagnosi,${w >= 1024 ? 'visibilita-diagnosi,' : ''}sistemi-diagnosi,riepilogo-diagnosi,risultati-diagnosi${CHI_SIAMO ? ',founder-demo' : ''}`, nome.cta);
 
     // Proporzioni: nei blocchi affiancati la grafica sta entro metà larghezza
     const proporzioni = await pagina.evaluate(() =>
@@ -511,7 +518,7 @@ for (const ridotto of [false, true]) {
         }),
         immagini: sez.querySelectorAll('img, use, picture, [class*="emoji"]').length,
         // Sessione 2.2: la sezione finisce con il pulsante oro.
-        // Sessione 3: sul fondo scuro il pulsante è a filo oro chiaro, testo oro chiaro, senza fondo, angoli da 3 px.
+        // Sessione 5: sul fondo scuro il pulsante è pieno oro chiaro con il testo blu notte, angoli da 3 px.
         tutto: t(sez),
         tolti: sez.querySelectorAll('.riepilogo-chiusura, .riepilogo-azioni, .btn-chiaro, [data-cta="riepilogo-calcola"]').length,
         bottone: {
@@ -536,7 +543,8 @@ for (const ridotto of [false, true]) {
     ok(`${tag} riepilogo: tre blocchi ${w >= 1024 ? 'in fila' : 'in colonna'}`, riep.blocchi.join(',') === 'Tempo,Fatturato,Organizzazione' && (w >= 1024 ? new Set(riep.cime).size === 1 : riep.cime[0] < riep.cime[1] && riep.cime[1] < riep.cime[2]), JSON.stringify(riep.cime));
     {
       const o = riep.ordine;
-      ok(`${tag} riepilogo: titolo, testo, blocchi e pulsante uno sotto l'altro, testo sotto il titolo`, o.every((e, i) => i === 0 || e.cima >= o[i - 1].fondo) && o[1].sinistra === o[0].sinistra, JSON.stringify(o));
+      if (w >= 1280) ok(`${tag} riepilogo: testo accanto al titolo, allineato in alto; sotto i blocchi, poi il pulsante`, o[1].sinistra > o[0].sinistra && Math.abs(o[1].cima - o[0].cima) <= 12 && o[2].cima >= Math.max(o[0].fondo, o[1].fondo) && o[3].cima >= o[2].fondo, JSON.stringify(o));
+      else ok(`${tag} riepilogo: titolo, testo, blocchi e pulsante uno sotto l'altro, testo sotto il titolo`, o.every((e, i) => i === 0 || e.cima >= o[i - 1].fondo) && o[1].sinistra === o[0].sinistra, JSON.stringify(o));
       ok(`${tag} riepilogo: riga del testo di 65 caratteri al massimo`, Math.max(...riep.righe) <= 66, riep.righe.join(', '));
       const ti = riep.titoli;
       ok(
@@ -544,7 +552,7 @@ for (const ridotto of [false, true]) {
         ti.map((x) => x.chiave).join(',') === 'Tempo,Fatturato,Organizzazione' &&
           ti.map((x) => x.resto).join(' | ') === 'il lavoro manuale lo fa INNOVALEX. | il valore nascosto entra nel report. | lo studio lavora in ordine.' &&
           ti.map((x) => x.intero).join(' | ') === 'Tempo: il lavoro manuale lo fa INNOVALEX. | Fatturato: il valore nascosto entra nel report. | Organizzazione: lo studio lavora in ordine.' &&
-          ti.every((x) => x.coloreChiave === 'rgb(210, 176, 114)' && x.coloreResto === 'rgb(255, 255, 255)' && x.corpoChiave >= 24 && x.corpoChiave >= x.corpoResto * 1.5 && x.aCapo && x.unaRiga && x.duePuntiNascosti),
+          ti.every((x) => x.coloreChiave === 'rgb(210, 176, 114)' && x.coloreResto === 'rgb(255, 255, 255)' && x.corpoChiave >= 24 && x.corpoChiave >= x.corpoResto * (w >= 1024 ? 1.25 : 1.5) && x.aCapo && x.unaRiga && x.duePuntiNascosti),
         JSON.stringify(ti.map((x) => ({ c: x.chiave, colore: x.coloreChiave, corpo: `${x.corpoChiave}/${x.corpoResto}`, aCapo: x.aCapo, unaRiga: x.unaRiga, punti: x.duePuntiNascosti }))),
       );
       if (w >= 1024) ok(`${tag} riepilogo: resto del titolo e testo sulla stessa riga nei tre blocchi`, new Set(ti.map((x) => x.cimaResto)).size === 1 && new Set(ti.map((x) => x.cimaTesto)).size === 1, JSON.stringify(ti.map((x) => [x.cimaResto, x.cimaTesto])));
@@ -567,7 +575,7 @@ for (const ridotto of [false, true]) {
       const b = riep.bottone;
       ok(
         `${tag} riepilogo: la sezione finisce con il pulsante oro, con lo spazio giusto sopra e sotto`,
-        b.oro === 'rgb(210, 176, 114) / rgb(210, 176, 114) / rgba(0, 0, 0, 0) / 1px / 3px / none' && b.cta === 'riepilogo-diagnosi' && b.ultimo && b.sinistra === 0 && b.sopra >= 48 && b.sopra <= 80 && b.sotto >= 64 && b.sotto > b.sopra && b.alto >= 44 && (w < 480 ? b.largo === b.interno : b.largo < b.interno),
+        b.oro === 'rgb(210, 176, 114) / rgb(20, 26, 61) / rgb(210, 176, 114) / 1px / 3px / none' && b.cta === 'riepilogo-diagnosi' && b.ultimo && b.sinistra === 0 && b.sopra >= 48 && b.sopra <= 80 && b.sotto >= 64 && b.sotto > b.sopra && b.alto >= 44 && (w < 480 ? b.largo === b.interno : b.largo < b.interno),
         JSON.stringify(b),
       );
     }
@@ -619,6 +627,7 @@ for (const ridotto of [false, true]) {
     // Gerarchia visiva dei titoli (27/11; l'ordine dei livelli è nella prova "titoli in ordine"): H1 più grande di ogni H2, ogni H2 di ogni H3;
     // in ogni sezione ogni titolo più piccolo di quelli di livello superiore. La misura di un titolo è il corpo
     // più grande del suo testo (in Riepilogo la parola chiave è più grande del resto).
+    // Dalla sessione 5, da 1024 px il titolo della Visibilità Economica (un H3) ha il corpo di un titolo di sezione: qui conta come tale.
     const ger = await pagina.evaluate(() => {
       const corpo = (h) => {
         let m = 0;
@@ -628,7 +637,7 @@ for (const ridotto of [false, true]) {
       };
       const titoli = [...document.querySelectorAll('main h1, main h2, main h3, main h4')]
         .filter((h) => h.getClientRects().length)
-        .map((h) => ({ l: Number(h.tagName[1]), c: corpo(h), s: h.closest('section')?.id ?? '', t: h.textContent.trim().slice(0, 30) }));
+        .map((h) => ({ l: h.matches('.sp-titolo') && innerWidth >= 1024 ? 2 : Number(h.tagName[1]), c: corpo(h), s: h.closest('section')?.id ?? '', t: h.textContent.trim().slice(0, 30) }));
       return titoli;
     });
     const perLivello = (l) => ger.filter((h) => h.l === l).map((h) => h.c);
@@ -645,11 +654,12 @@ for (const ridotto of [false, true]) {
       const h = document.querySelector('#t-studio').getBoundingClientRect();
       const p = document.querySelector('#studio .studio-intro');
       const r = p.getBoundingClientRect();
-      return { testo: p.textContent.trim(), sotto: Math.round(r.top - h.bottom), sinistra: [Math.round(h.left), Math.round(r.left)] };
+      return { testo: p.textContent.trim(), sotto: Math.round(r.top - h.bottom), cima: Math.round(r.top - h.top), sinistra: [Math.round(h.left), Math.round(r.left)] };
     });
     ok(
-      `${tag} tutto lo studio: sottotesto sotto il titolo, allineato al titolo`,
-      st.testo === 'Quello che qualifichi dalla posta alimenta il resto: pratiche, clienti, scadenze e team.' && st.sotto >= 16 && st.sotto <= 48 && st.sinistra[0] === st.sinistra[1],
+      `${tag} tutto lo studio: sottotesto ${w >= 1280 ? 'accanto al titolo, allineato in alto' : 'sotto il titolo, allineato al titolo'}`,
+      st.testo === 'Quello che qualifichi dalla posta alimenta il resto: pratiche, clienti, scadenze e team.' &&
+        (w >= 1280 ? st.sinistra[1] > st.sinistra[0] && Math.abs(st.cima) <= 12 : st.sotto >= 16 && st.sotto <= 48 && st.sinistra[0] === st.sinistra[1]),
       JSON.stringify(st),
     );
 
@@ -680,8 +690,8 @@ for (const ridotto of [false, true]) {
       JSON.stringify(cf && { testo: cf.testo.slice(0, 50), tag: cf.tag }),
     );
     ok(
-      `${tag} come funziona: frase in serif su due livelli, sotto l'H2 e sopra l'H3 della scena, con molto spazio intorno`,
-      cf && cf.font.every(serif) && cf.corpi[0] < cf.titolo && cf.corpi[0] > cf.h3 && cf.corpi[0] >= cf.corpi[1] * 1.3 && cf.corpi[1] >= 18 && cf.sopra >= 64 && cf.sotto >= 64,
+      `${tag} come funziona: frase in serif su due livelli, ${w >= 1024 ? 'la prima al corpo del titolo' : "sotto l'H2"} e sopra l'H3 della scena, con molto spazio intorno`,
+      cf && cf.font.every(serif) && (w >= 1024 ? cf.corpi[0] === cf.titolo : cf.corpi[0] < cf.titolo) && cf.corpi[0] > cf.h3 && cf.corpi[0] >= cf.corpi[1] * 1.3 && cf.corpi[1] >= 18 && cf.sopra >= 64 && cf.sotto >= 64,
       JSON.stringify(cf && { corpi: cf.corpi, titolo: cf.titolo, h3: cf.h3, sopra: cf.sopra, sotto: cf.sotto }),
     );
 
@@ -733,9 +743,9 @@ for (const ridotto of [false, true]) {
     );
     const posizioni = ve ? { x: new Set(ve.leve.map((l) => l.x)).size, y: new Set(ve.leve.map((l) => l.y)).size } : {};
     ok(
-      `${tag} visibilità economica: quattro leve esatte, titolo in serif, ${w >= 768 ? 'griglia 2 x 2' : 'in colonna'}`,
+      `${tag} visibilità economica: quattro leve esatte, titolo in serif, ${w >= 1280 ? 'quattro in fila' : w >= 768 ? 'griglia 2 x 2' : 'in colonna'}`,
       ve && ve.leve.length === 4 && ve.leve.every((l, i) => l.titolo === leveAttese[i][0] && l.testo === leveAttese[i][1] && serif(l.font) && l.corpo >= 20) && ve.voceVecchia === 0 &&
-        (w >= 768 ? posizioni.x === 2 && posizioni.y === 2 : posizioni.x === 1 && posizioni.y === 4),
+        (w >= 1280 ? posizioni.x === 4 && posizioni.y === 1 : w >= 768 ? posizioni.x === 2 && posizioni.y === 2 : posizioni.x === 1 && posizioni.y === 4),
       JSON.stringify({ ...posizioni, leve: ve?.leve.map((l) => [l.titolo, l.corpo, l.x, l.y]) }),
     );
     ok(
@@ -887,7 +897,7 @@ for (const ridotto of [false, true]) {
       `${tag} studio: valore generato in euro per ogni socio e collaboratore, il totale torna`,
       soci.righe.length === 6 && soci.righe.filter((r) => /^Soci[oa]$/.test(r.ruolo)).length === 3 && soci.righe.filter((r) => /^Collaborat/.test(r.ruolo)).length === 3 &&
         soci.righe.every((r) => r.valore > 0) && soci.totale === soci.righe.reduce((t, r) => t + r.valore, 0) &&
-        soci.colonne === (w >= 1440 ? 'Persona Originate Gestite Ore Valore' : 'Persona Gestite Valore'),
+        soci.colonne === (w >= 1024 ? 'Persona Originate Gestite Ore Valore' : 'Persona Gestite Valore'),
       JSON.stringify({ totale: soci.totale, colonne: soci.colonne, valori: soci.righe.map((r) => r.valore) }),
     );
     await pagina.locator('[data-giro-avanti]').click();
@@ -1103,6 +1113,171 @@ for (const ridotto of [false, true]) {
     const contrasti = await pagina.evaluate(misuraContrasti);
     ok(`${tag} contrasti sopra soglia (${contrasti.misurati} testi misurati)`, contrasti.sotto.length === 0, `minimo ${contrasti.minimo.rapporto} su ${contrasti.minimo.soglia} (${contrasti.minimo.testo}), su immagine (non misurati qui) ${contrasti.saltati}${contrasti.sotto.length ? ' sotto: ' + JSON.stringify(contrasti.sotto.slice(0, 6)) : ''}`);
 
+    // ---------- Sessione 5: una griglia sola e una scala fissa da 1024 px in su ----------
+    {
+      const gr = await misuraGriglia(pagina);
+      const bordi = [...new Set(gr.contenitori.map((c) => c.bordi.join('-')))];
+      ok(`${tag} griglia: tutti i contenitori hanno gli stessi bordi (${gr.contenitori.length} contenitori)`, gr.contenitori.length >= 14 && bordi.length === 1, bordi.join(' | '));
+      if (w >= 1024) {
+        const fuori = [
+          ...gr.blocchi.filter((b) => Math.abs(b.scarto) > 2).map((b) => `${b.sezione}, ${b.nome}: x ${b.x}, scarto ${b.scarto}`),
+          ...gr.figli.filter((f) => Math.abs(f.scarto) > 2).map((f) => `${f.chi}: scarto ${f.scarto}`),
+        ];
+        ok(`${tag} griglia: ogni blocco principale parte da una linea di colonna (${gr.blocchi.length} blocchi, ${gr.figli.length} figli di griglia, tolleranza 2 px)`, gr.blocchi.length >= 60 && gr.figli.length >= 40 && !fuori.length, fuori.slice(0, 6).join(' | '));
+      }
+
+      // La scala: un solo corpo per livello
+      const sc = await pagina.evaluate(() => {
+        const visti = (s) => [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length);
+        const corpi = (s) => [...new Set(visti(s).map((e) => Math.round(parseFloat(getComputedStyle(e).fontSize) * 10) / 10))];
+        return {
+          titoli: corpi('main h2, .sp-titolo, .cf-prima, .notte-frase-grande'),
+          sottotitoli: corpi('.sistema-titolo:not(.sp-titolo), .gt-titolo, .spreco-titolo, .scena-titolo, .caso-titolo, .rb-chiave'),
+          voci: corpi('.sv-nome, .sp-leva-titolo, .giro-scegli, .cv-nome, .rb-resto'),
+          vociFont: [...new Set(visti('.sv-nome, .sp-leva-titolo, .giro-scegli, .cv-nome, .rb-resto').map((e) => getComputedStyle(e).fontFamily))],
+          intro: corpi('main .lead, .sistema-intro, .studio-intro, .riepilogo-testo, .chiusura-testo, .faq-sottotitolo, .gt-testo, .notte-frase-resto, .cf-resto'),
+          corrente: corpi('.sv-testo, .sp-leva-testo, .blocco-testo, .rb-testo, .cv-testo, .compliance-dpa, .caso-testo, .faq-voce p, .cp-resto, .so-testo, .pn-calcolo'),
+          note: corpi('main .fonte, .calc-nota, .cr-formula, .cr-stima, .cr-sotto, .mo-aiuto'),
+        };
+      });
+      if (w >= 1024) {
+        const uno = ['titoli', 'sottotitoli', 'voci', 'intro', 'corrente', 'note'].every((k) => sc[k].length === 1);
+        const attesi = { titoli: 44, sottotitoli: 30, voci: 20, intro: 19, corrente: 17, note: 14 };
+        ok(
+          `${tag} scala: un solo corpo per livello${w === 1440 ? ' (44, 30, 20 in serif, 19, 17, 14)' : ''}, in ordine`,
+          uno && sc.vociFont.every(serif) && sc.titoli[0] > sc.sottotitoli[0] && sc.sottotitoli[0] > sc.voci[0] && sc.voci[0] > sc.intro[0] && sc.intro[0] > sc.corrente[0] && sc.corrente[0] > sc.note[0] &&
+            (w !== 1440 || Object.entries(attesi).every(([k, v]) => Math.abs(sc[k][0] - v) <= 0.6)),
+          JSON.stringify(sc),
+        );
+      }
+
+      // Etichetta oro sopra ogni titolo di sezione; le cinque nuove del 28/11
+      const et = await pagina.evaluate(() => ({
+        senza: [...document.querySelectorAll('main h2')].filter((h) => h.getClientRects().length && !(h.previousElementSibling?.matches('.etichetta') && h.previousElementSibling.getClientRects().length)).map((h) => h.textContent.trim().slice(0, 30)),
+        titoli: document.querySelectorAll('main h2').length,
+        nuove: [...document.querySelectorAll('[data-aggiunto="28/11"]')].filter((e) => e.getClientRects().length).map((e) => e.textContent.trim()),
+        colori: [...new Set([...document.querySelectorAll('main h2')].map((h) => getComputedStyle(h.previousElementSibling ?? h).color))],
+      }));
+      ok(
+        `${tag} etichetta oro sopra ogni titolo di sezione (${et.titoli}), con le cinque nuove`,
+        et.titoli === 10 && !et.senza.length && et.nuove.join(' | ') === 'Tre sistemi | La piattaforma | In sintesi | Sicurezza e compliance | FAQ' && et.colori.every((c) => c === 'rgb(125, 94, 38)' || c === 'rgb(210, 176, 114)'),
+        JSON.stringify(et),
+      );
+
+      // Pulsanti: stessa altezza e stesso raggio; pieno blu sui fondi chiari, pieno oro chiaro con testo blu sui fondi scuri
+      const pu = await pagina.evaluate(() => {
+        const lum = (c) => {
+          const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        return [...document.querySelectorAll('.pagina-filo .btn')]
+          .filter((b) => b.getClientRects().length && !b.disabled)
+          .map((b) => {
+            const s = getComputedStyle(b);
+            const [a, z] = [lum(s.color), lum(s.backgroundColor)].sort((x, y) => y - x);
+            return {
+              t: b.textContent.trim(),
+              scuro: Boolean(b.closest('.eroe, .notte, .sistema-fascia, .riepilogo, .compliance, .calc-risultato')),
+              alto: Math.round(b.getBoundingClientRect().height),
+              raggio: s.borderTopLeftRadius,
+              fondo: s.backgroundColor,
+              testo: s.color,
+              contrasto: Math.round(((a + 0.05) / (z + 0.05)) * 10) / 10,
+            };
+          });
+      });
+      ok(
+        `${tag} pulsanti: uno stile per tipo, stessa altezza e stesso raggio (${pu.length} a schermo)`,
+        pu.length >= 5 && pu.every((b) => b.alto === 44 && b.raggio === '3px' && b.contrasto >= 4.5 && (b.scuro ? b.fondo === 'rgb(210, 176, 114)' && b.testo === 'rgb(20, 26, 61)' : b.fondo === 'rgb(30, 38, 86)' && b.testo === 'rgb(255, 255, 255)')) && pu.some((b) => b.scuro),
+        JSON.stringify(pu.map((b) => [b.t, b.scuro ? 'scuro' : 'chiaro', b.alto, b.raggio, b.contrasto])),
+      );
+
+      // Come funziona: un solo titolo di sezione; la prima frase del pannello apre il suo paragrafo, non è un titolo
+      const cm = await pagina.evaluate(() => {
+        const sez = document.querySelector('#come-funziona');
+        const [a, b] = [sez.querySelector('.cp-titolo'), sez.querySelector('.cp-resto')];
+        const sa = getComputedStyle(a);
+        return {
+          h2: sez.querySelectorAll('h2').length,
+          h3: [...sez.querySelectorAll('h3')].map((h) => h.className),
+          tag: a.tagName,
+          testo: a.textContent,
+          font: sa.fontFamily,
+          peso: Number(sa.fontWeight),
+          stessaRiga: Math.abs(a.getClientRects()[0].top - b.getClientRects()[0].top) <= 6,
+          sopra: a.getBoundingClientRect().bottom <= b.getBoundingClientRect().top + 1,
+          linea: getComputedStyle(sez.querySelector('.come-pannello')).borderTopWidth,
+          dopoParagrafi: sez.querySelector('.come-testo').getBoundingClientRect().bottom <= sez.querySelector('.come-pannello').getBoundingClientRect().top,
+        };
+      });
+      ok(
+        `${tag} come funziona: un solo titolo di sezione, ${w >= 1024 ? 'la prima frase del pannello in serif grassetto sulla riga del testo, senza linea oro' : 'il pannello come prima'}`,
+        cm.h2 === 1 && cm.h3.join() === 'scena-titolo' && cm.tag === 'STRONG' && cm.testo === 'Il tuo centro di comando, dentro la tua email.' && serif(cm.font) && cm.dopoParagrafi &&
+          (w >= 1024 ? cm.peso >= 600 && cm.stessaRiga && cm.linea === '0px' : cm.peso === 400 && cm.sopra && cm.linea === '1px'),
+        JSON.stringify(cm),
+      );
+
+      if (w >= 1024) {
+        // Ordine e Governance: titolo e testo accanto alla lastra, le quattro voci sotto a tutta larghezza
+        const vo = await pagina.evaluate(() =>
+          ['#ordine-operativo', '#governance-operativa'].map((id) => {
+            const a = document.querySelector(id);
+            const r = (s) => a.querySelector(s).getBoundingClientRect();
+            const voci = [...a.querySelectorAll('.sistema-voci > li')].map((li) => li.getBoundingClientRect());
+            const c = a.closest('.contenitore');
+            const sc = getComputedStyle(c);
+            const cr = c.getBoundingClientRect();
+            return {
+              x: new Set(voci.map((v) => Math.round(v.left))).size,
+              y: new Set(voci.map((v) => Math.round(v.top))).size,
+              tutta: Math.abs(voci[0].left - (cr.left + parseFloat(sc.paddingLeft))) <= 2 && Math.abs(voci.at(-1).right - (cr.right - parseFloat(sc.paddingRight))) <= 2,
+              sotto: Math.min(...voci.map((v) => v.top)) >= Math.max(r('.sistema-capo').bottom, r('.sistema-scena').bottom) - 1,
+              affiancati: r('.sistema-scena').left > r('.sistema-capo').right && Math.abs(r('.sistema-scena').top - r('.sistema-capo').top) <= 2,
+            };
+          }),
+        );
+        ok(
+          `${tag} Ordine e Governance: testo e lastra affiancati, quattro voci ${w >= 1280 ? 'in una riga' : 'su due colonne'} a tutta larghezza`,
+          vo.every((v) => v.tutta && v.sotto && v.affiancati && (w >= 1280 ? v.x === 4 && v.y === 1 : v.x === 2 && v.y === 2)),
+          JSON.stringify(vo),
+        );
+
+        // Visibilità Economica: titolo al corpo di un H2, scheda "6,5 h" dentro l'area della scena, pulsante dopo le leve
+        const vp = await pagina.evaluate(() => {
+          const a = document.querySelector('#visibilita-economica');
+          const r = (s) => a.querySelector(s).getBoundingClientRect();
+          const scheda = a.querySelector('.bn-conferma');
+          const b = a.querySelector('.sp-azione a');
+          return {
+            titolo: parseFloat(getComputedStyle(a.querySelector('.sp-titolo')).fontSize),
+            h2: parseFloat(getComputedStyle(document.querySelector('#t-sistemi')).fontSize),
+            schedaDentro: scheda.offsetTop + scheda.offsetHeight <= scheda.offsetParent.offsetHeight + 1,
+            scenaSopraLeve: r('.sistema-scena').bottom <= r('.sp-leve').top,
+            testoASinistra: r('.sp-intro').right <= r('.sistema-scena').left,
+            pulsante: b.textContent.trim(),
+            dopoLeve: b.getBoundingClientRect().top >= r('.sp-leve').bottom,
+            cta: b.dataset.cta,
+          };
+        });
+        ok(
+          `${tag} visibilità economica: titolo al corpo di un titolo di sezione, scheda "6,5 h" dentro la scena, pulsante dopo le leve`,
+          vp.titolo === vp.h2 && vp.schedaDentro && vp.scenaSopraLeve && vp.testoASinistra && vp.pulsante === 'Prenota l’analisi gratuita' && vp.dopoLeve && vp.cta === 'visibilita-diagnosi',
+          JSON.stringify(vp),
+        );
+
+        // Calcolatore: il risultato resta in vista mentre si scorrono i comandi, dentro la sua colonna
+        const fisso = await pagina.evaluate(async () => {
+          const campi = document.querySelector('.calc-campi');
+          const col = document.querySelector('.calc-colonna');
+          scrollTo(0, campi.getBoundingClientRect().top + scrollY + 260);
+          await new Promise((f) => setTimeout(f, 250));
+          const [c, k] = [col.getBoundingClientRect(), campi.getBoundingClientRect()];
+          return { cima: Math.round(c.top), attesa: Math.round(parseFloat(getComputedStyle(col).top)), posizione: getComputedStyle(col).position, dentro: c.bottom <= k.bottom + 1, aDestra: c.left > k.right };
+        });
+        ok(`${tag} calcolatore: il risultato resta in vista accanto ai comandi`, fisso.posizione === 'sticky' && Math.abs(fisso.cima - fisso.attesa) <= 2 && fisso.dentro && fisso.aDestra, JSON.stringify(fisso));
+      }
+    }
+
     ok(`${tag} console pulita`, console_.length === 0, console_.join(' | '));
 
     if (w === 1440 && !ridotto) {
@@ -1121,6 +1296,11 @@ for (const ridotto of [false, true]) {
           uguali.modifiche.every((m) => m.era) &&
           uguali.differenze.length === 0,
         uguali.modifiche.map((m) => `"${m.era}" > "${m.ora}"`).join(' | '),
+      );
+      ok(
+        `etichette nuove del 28/11 elencate a parte, non errori (${uguali.aggiunte.length})`,
+        uguali.aggiunte.map((x) => x.testo).join(' | ') === 'Tre sistemi | La piattaforma | In sintesi | Sicurezza e compliance | FAQ' && uguali.aggiunte.every((x) => x.data === '28/11'),
+        uguali.aggiunte.map((x) => x.testo).join(' | '),
       );
       const avvisi = await pagina.locator('.avvisi-anteprima li').allTextContents();
       ok(
@@ -1158,6 +1338,22 @@ for (const ridotto of [false, true]) {
   const p = chiamate[0] ?? {};
   const vuoti = ['hoursPerDay', 'lawyers', 'hourlyRate', 'selectedFeatures', 'estimatedAnnualValue', 'estimatedMonthlyHours'].every((k) => p[k] === '');
   ok('form senza calcolatore: chiavi del calcolatore vuote, telefono vuoto, origine direct', chiamate.length === 1 && vuoti && p.phone === '' && p.sourceCta === 'direct' && p.urgentProblem === 'Email, PEC', JSON.stringify(p));
+  await pagina.close();
+}
+// Sotto i 1024 px l'impaginazione non cambia (sessione 5). A 390 px ogni testo e ogni elemento grafico ha la stessa
+// posizione orizzontale, la stessa misura e le stesse righe del commit 1d683d5; la pagina scende solo dove è entrata
+// una delle cinque etichette nuove. Il riferimento si rigenera con: node scripts/griglia.mjs impaginazione <url> 390
+{
+  const pagina = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  await pagina.goto(url, { waitUntil: 'networkidle' });
+  const prima = JSON.parse(readFileSync(new URL('riferimenti/impaginazione-390-1d683d5.json', import.meta.url), 'utf8'));
+  const c = confrontaImpaginazione(prima, await misuraImpaginazione(pagina));
+  ok(
+    `390 impaginazione identica a prima (${prima.voci.length} elementi): cambiano solo le cinque etichette nuove`,
+    !c.diversi.length && c.scalini.length === 5 && c.scalini.every((s) => s.a - s.da >= 30 && s.a - s.da <= 44) &&
+      c.aggiunti.map((a) => a.t).join(' | ') === 'Tre sistemi | La piattaforma | In sintesi | Sicurezza e compliance | FAQ',
+    JSON.stringify({ diversi: c.diversi.slice(0, 5), scalini: c.scalini.map((s) => `${s.prima}: +${s.a - s.da}`), etichette: c.aggiunti.map((a) => a.t), alto: c.alto }),
+  );
   await pagina.close();
 }
 await browser.close();
