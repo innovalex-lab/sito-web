@@ -18,13 +18,15 @@
 // Dal 28/11, sessione 6: intestazioni in colonna con la riga dei paragrafi a 42rem, la sezione Problema in una sola
 // fascia blu notte con i due numeri alla pari, Team e Contatti ridisegnati sulla struttura del prodotto; a 390 px
 // il resto della pagina è identico al commit 4add0b1 (scripts/riferimenti/).
+// Dal 28/11, sessione 7: nessuna etichetta sopra i titoli di sezione e nessuna linea oro davanti alle etichette.
+// Restano cinque etichette, senza linea: i tre sistemi, il caso SCLN e il risultato del calcolatore.
 // Nessun contatto vero: /api/roi-lead e /api/lead sono sempre intercettate e non escono dal browser.
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { misuraGriglia, misuraImpaginazione, confrontaImpaginazione } from './griglia.mjs';
 import { verificaTesti, testoVisibile } from './verifica-testi.mjs';
-import { confrontaUguali, leggiPagina } from './verifica-uguali.mjs';
+import { confrontaUguali, leggiPagina, toltePiano } from './verifica-uguali.mjs';
 
 const url = process.argv[2] ?? 'http://localhost:4329/';
 const esiti = [];
@@ -272,7 +274,7 @@ for (const ridotto of [false, true]) {
       const blocchi = [...document.querySelectorAll('.eroe-numeri > div')].map((d) => Math.round(d.getBoundingClientRect().top));
       const foto = document.querySelector('.eroe-foto').getBoundingClientRect();
       const eroe = document.querySelector('.eroe').getBoundingClientRect();
-      const marchio = document.querySelector('.eroe-marchio').getBoundingClientRect();
+      const marchio = document.querySelector('.eroe-titolo').getBoundingClientRect();
       return {
         righe: [...document.querySelectorAll('.eroe-cifra')].map(righe),
         blocchi,
@@ -1155,18 +1157,47 @@ for (const ridotto of [false, true]) {
         );
       }
 
-      // Etichetta oro sopra ogni titolo di sezione; le cinque nuove del 28/11
-      const et = await pagina.evaluate(() => ({
-        senza: [...document.querySelectorAll('main h2')].filter((h) => h.getClientRects().length && !(h.previousElementSibling?.matches('.etichetta') && h.previousElementSibling.getClientRects().length)).map((h) => h.textContent.trim().slice(0, 30)),
-        titoli: document.querySelectorAll('main h2').length,
-        nuove: [...document.querySelectorAll('[data-aggiunto="28/11"]')].filter((e) => e.getClientRects().length).map((e) => e.textContent.trim()),
-        colori: [...new Set([...document.querySelectorAll('main h2')].map((h) => getComputedStyle(h.previousElementSibling ?? h).color))],
-      }));
+      // Sessione 7: nessuna etichetta sopra i titoli di sezione (il titolo è il primo elemento della sua intestazione).
+      // Le etichette che restano sono cinque, in oro, e nessuna ha la linea.
+      const et = await pagina.evaluate(() => {
+        const visibile = (e) => e.getClientRects().length > 0;
+        const maiuscolo = (e) => getComputedStyle(e).textTransform === 'uppercase';
+        const titoli = [...document.querySelectorAll('main h2, .eroe h1')].filter(visibile);
+        return {
+          titoli: titoli.length,
+          conEtichetta: titoli.filter((h) => { const p = h.previousElementSibling; return p && visibile(p) && maiuscolo(p); }).map((h) => h.textContent.trim().slice(0, 30)),
+          etichette: [...document.querySelectorAll('main *, .eroe *')].filter((e) => visibile(e) && e.children.length === 0 && maiuscolo(e) && e.closest('.contenitore') && !e.closest('.lastra, .giro-palco, .modulo, .calc-campi, nav')).map((e) => e.textContent.trim()),
+          colori: [...new Set([...document.querySelectorAll('.etichetta, .cr-etichetta, .caso-cliente')].filter(visibile).map((e) => getComputedStyle(e).color))],
+        };
+      });
       ok(
-        `${tag} etichetta oro sopra ogni titolo di sezione (${et.titoli}), con le cinque nuove`,
-        et.titoli === 10 && !et.senza.length && et.nuove.join(' | ') === 'Tre sistemi | La piattaforma | In sintesi | Sicurezza e compliance | FAQ' && et.colori.every((c) => c === 'rgb(125, 94, 38)' || c === 'rgb(210, 176, 114)'),
+        `${tag} etichette: nessuna sopra i titoli di sezione (${et.titoli}); restano le cinque dei sistemi, del caso e del risultato, in oro`,
+        et.titoli === 11 && !et.conEtichetta.length &&
+          et.etichette.join(' | ') === 'Risultato | Ordine Operativo | Visibilità Economica | Governance Operativa | SCLN Legal Network' &&
+          et.colori.every((c) => c === 'rgb(125, 94, 38)' || c === 'rgb(210, 176, 114)'),
         JSON.stringify(et),
       );
+
+      // Nessuna linea decorativa: nessun ::before o ::after sottile (al massimo 2 px) e largo come un trattino, in oro,
+      // in tutta la pagina; nessuna etichetta con un ::before o un ::after visibile
+      const linee = await pagina.evaluate(() => {
+        const ori = ['rgb(125, 94, 38)', 'rgb(210, 176, 114)', 'rgb(158, 122, 53)', 'rgb(176, 141, 74)'];
+        const trovate = [];
+        for (const e of document.querySelectorAll('body *')) {
+          if (!e.getClientRects().length) continue;
+          for (const p of ['::before', '::after']) {
+            const s = getComputedStyle(e, p);
+            if (s.content === 'none' || s.content === 'normal' || s.display === 'none') continue;
+            const h = parseFloat(s.height);
+            const w = parseFloat(s.width);
+            const linea = h > 0 && h <= 2 && w >= 12 && w <= 80 && (ori.includes(s.backgroundColor) || ori.includes(s.borderTopColor) && parseFloat(s.borderTopWidth) > 0);
+            const suEtichetta = getComputedStyle(e).textTransform === 'uppercase' && w > 0 && h > 0;
+            if (linea || suEtichetta) trovate.push(`${e.className || e.tagName}${p} ${w}x${h}`);
+          }
+        }
+        return trovate;
+      });
+      ok(`${tag} nessuna linea decorativa davanti o sopra le etichette (controllo su tutto il DOM)`, linee.length === 0, linee.join(' | '));
 
       // Pulsanti: stessa altezza e stesso raggio; pieno blu sui fondi chiari, pieno oro chiaro con testo blu sui fondi scuri
       const pu = await pagina.evaluate(() => {
@@ -1284,11 +1315,12 @@ for (const ridotto of [false, true]) {
 
     // ---------- Sessione 6: intestazioni in colonna, Problema in una sezione sola, Team e Contatti nuovi ----------
     {
-      // Intestazioni: etichetta, titolo e testo uno sotto l'altro, allineati a sinistra; da 1024 px titolo sulle
+      // Intestazioni: titolo e testo uno sotto l'altro, allineati a sinistra (dalla sessione 7 senza etichetta); da 1024 px titolo sulle
       // colonne 1-10, testo sulle colonne 1-8 e mai oltre 42rem
       const te = await pagina.evaluate(() =>
         [...document.querySelectorAll('.testa-sezione')].filter((t) => t.getClientRects().length).map((t) => {
-          const [et, ti, ...resto] = [...t.children].map((e) => e.getBoundingClientRect());
+          const [ti, ...resto] = [...t.children].map((e) => e.getBoundingClientRect());
+          const et = ti;
           const intro = t.querySelector('.testa-intro');
           const c = t.closest('.contenitore');
           const sc = getComputedStyle(c);
@@ -1296,7 +1328,8 @@ for (const ridotto of [false, true]) {
           const colonna = (largo - 11 * 32) / 12;
           return {
             id: t.closest('section')?.id,
-            colonna: et.bottom <= ti.top + 1 && resto.every((r) => r.top >= ti.bottom - 1) && [et, ti, ...resto].every((r) => Math.abs(r.left - et.left) <= 1),
+            primoTitolo: t.firstElementChild.matches('h2'),
+            colonna: t.firstElementChild.matches('h2') && resto.every((r) => r.top >= ti.bottom - 1) && [et, ti, ...resto].every((r) => Math.abs(r.left - et.left) <= 1),
             titolo: Math.round(ti.width - (10 * colonna + 9 * 32)),
             intro: intro ? Math.round(intro.getBoundingClientRect().width) : null,
             introMax: intro ? Math.round(Math.min(8 * colonna + 7 * 32, 42 * 16)) : null,
@@ -1305,7 +1338,7 @@ for (const ridotto of [false, true]) {
         }),
       );
       ok(
-        `${tag} intestazioni di sezione in colonna: etichetta, titolo, testo sotto (${te.length})`,
+        `${tag} intestazioni di sezione in colonna: titolo, testo sotto, nessuna etichetta (${te.length})`,
         te.length >= 8 && te.every((t) => t.colonna) &&
           (w < 1024 || te.every((t) => Math.abs(t.titolo) <= 1 && (t.intro === null || t.intro <= t.introMax + 1) && t.capo.includes('pretty'))),
         JSON.stringify(te.filter((t) => !t.colonna || (w >= 1024 && (Math.abs(t.titolo) > 1 || t.intro > t.introMax + 1 || !t.capo.includes('pretty'))))),
@@ -1410,9 +1443,9 @@ for (const ridotto of [false, true]) {
         uguali.modifiche.map((m) => `"${m.era}" > "${m.ora}"`).join(' | '),
       );
       ok(
-        `etichette nuove del 28/11 elencate a parte, non errori (${uguali.aggiunte.length})`,
-        uguali.aggiunte.map((x) => x.testo).join(' | ') === 'Tre sistemi | La piattaforma | In sintesi | Sicurezza e compliance | FAQ' && uguali.aggiunte.every((x) => x.data === '28/11'),
-        uguali.aggiunte.map((x) => x.testo).join(' | '),
+        `etichette tolte il 28/11 (sessione 7) elencate a parte, non errori (${uguali.tolte.length}); nessuna etichetta aggiunta rimasta`,
+        uguali.tolte.length === 13 && uguali.tolte.every((t) => t.data === '28/11') && uguali.tolte.filter((t) => t.daMain).length === 8 && uguali.aggiunte.length === 0,
+        uguali.tolte.map((t) => t.testo).join(' | '),
       );
       const avvisi = await pagina.locator('.avvisi-anteprima li').allTextContents();
       ok(
@@ -1460,13 +1493,28 @@ for (const ridotto of [false, true]) {
 {
   const pagina = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   await pagina.goto(url, { waitUntil: 'networkidle' });
-  const prima = JSON.parse(readFileSync(new URL('riferimenti/impaginazione-390-4add0b1.json', import.meta.url), 'utf8'));
+  const riferimento = JSON.parse(readFileSync(new URL('riferimenti/impaginazione-390-4add0b1.json', import.meta.url), 'utf8'));
+  // Sessione 7: le etichette tolte (alte 15 px, sopra un titolo) escono dal confronto. Dopo ognuna la pagina sale:
+  // gli scalini ammessi sono sul primo elemento che segue un'etichetta tolta. Il Problema, che ha cambiato altezza
+  // nella sessione 6, è subito prima dell'etichetta del calcolatore: il suo scalino cade sullo stesso elemento.
+  const tolte = new Set(toltePiano().map((t) => t.testo));
+  // Le cinque etichette che restano hanno perso la linea (2rem) e lo spazio dopo (0,75rem): partono 44 px più a sinistra.
+  const restano = new Set(['Risultato', 'Ordine Operativo', 'Visibilità Economica', 'Governance Operativa', 'SCLN Legal Network']);
+  const etichettaTolta = (v) => tolte.has(v.t) && v.h === 15;
+  const ammessi = new Set([
+    ...riferimento.voci.map((v, i) => (etichettaTolta(v) ? riferimento.voci[i + 1].t : null)).filter(Boolean),
+    ...riferimento.aggiunti.filter((a) => tolte.has(a.t)).map((a) => riferimento.voci.find((v) => v.y > a.y).t),
+  ]);
+  const via = riferimento.voci.filter(etichettaTolta).length + riferimento.aggiunti.filter((a) => tolte.has(a.t)).length;
+  const prima = {
+    ...riferimento,
+    voci: riferimento.voci.filter((v) => !etichettaTolta(v)).map((v) => (restano.has(v.t) && v.h === 15 ? { ...v, x: v.x - 44 } : v)),
+  };
   const c = confrontaImpaginazione(prima, await misuraImpaginazione(pagina, prima.escludi));
-  const calcolatore = prima.voci.find((v) => v.t === 'Calcolatore ROI').y;
   ok(
-    `390 impaginazione identica alla sessione 5 (${prima.voci.length} elementi) fuori da Problema e da quattro immagini del giro`,
-    !c.diversi.length && c.scalini.length <= 1 && c.scalini.every((s) => prima.voci.find((v) => v.t === s.prima).y >= calcolatore - 200),
-    JSON.stringify({ diversi: c.diversi.slice(0, 5), scalini: c.scalini, alto: c.alto }),
+    `390 impaginazione identica alla sessione 5 (${prima.voci.length} elementi) fuori da Problema e da quattro immagini del giro; sale solo dove c'era un'etichetta (${via})`,
+    via === 10 && !c.diversi.length && c.scalini.every((s) => ammessi.has(s.prima)),
+    JSON.stringify({ diversi: c.diversi.slice(0, 5), scalini: c.scalini.filter((s) => !ammessi.has(s.prima)), alto: c.alto }),
   );
   await pagina.close();
 }

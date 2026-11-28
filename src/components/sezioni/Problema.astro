@@ -10,7 +10,6 @@ import { problema as c } from '../../content/storia';
 <section id="problema" class="problema notte" aria-labelledby="t-problema">
   <div class="contenitore notte-interno griglia-12">
     <div class="problema-testa testa-sezione">
-      <p class="etichetta etichetta-scura" data-uguale>{c.etichetta}</p>
       <h2 id="t-problema" class="sezione-titolo" data-uguale>{c.titolo[0]}<br />{c.titolo[1]}</h2>
       <p class="lead testa-intro" data-uguale>{c.lead}</p>
     </div>
@@ -45,13 +44,11 @@ import { problema as c } from '../../content/storia';
     </p>
 
     <div class="giornata-tipo col-1-5">
-      <p class="etichetta etichetta-scura" data-uguale>{c.giornata.etichetta}</p>
       <h3 class="gt-titolo" data-uguale>{c.giornata.titolo[0]}<br />{c.giornata.titolo[1]}</h3>
       <p class="gt-testo" data-uguale>{c.giornata.testo}</p>
     </div>
 
     <div class="spreco col-7-12">
-      <p class="etichetta etichetta-scura" data-uguale>{c.timeline.etichetta}</p>
       <h3 class="spreco-titolo" data-uguale>{c.timeline.titolo}</h3>
       <ol class="spreco-ore">
         {c.timeline.ore.map((o) => (

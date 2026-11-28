@@ -34,7 +34,6 @@ export const prenota = 'Prenota l’analisi gratuita';
 // ---------- 1. Prima schermata ----------
 
 export const eroe = {
-  marchio: 'INNOVALEX',
   titolo: ['Il tuo Studio Legale', 'sotto controllo.'],
   sottotitolo: {
     testo:
@@ -57,7 +56,6 @@ export const eroe = {
 // ---------- 2. Il problema ----------
 
 export const problema = {
-  etichetta: 'Il problema',
   titolo: ['Il tempo c’è.', 'Sta finendo nel posto sbagliato.'],
   lead: 'Ogni giorno, il tuo studio produce valore che non riesce a misurare. E quello che non si misura non si fattura.',
   // Dal 28/11/2026 (sessione 6) i due numeri stanno alla pari, ognuno con la sua frase sotto. Il titolo
@@ -78,13 +76,11 @@ export const problema = {
   ],
   fonte: { testo: 'Clio, Legal Trends Report 2024', href: 'https://www.clio.com/resources/legal-trends/' },
   giornata: {
-    etichetta: 'Giornata tipo',
     titolo: ['Alle 13 hai lavorato quattro ore.', 'Ne fatturerai forse una e mezza.'],
     testo:
       'Il problema non è l’organizzazione personale. È l’assenza di un’Infrastruttura Operativa costruita sul modo in cui lo studio lavora davvero.',
   },
   timeline: {
-    etichetta: 'Timeline dello spreco',
     titolo: 'La mattina scorre. Il lavoro vero aspetta.',
     ore: [
       { ora: '8:42', testo: 'L’email è già piena.', uguale: true },
@@ -103,7 +99,6 @@ export const problema = {
 // ora collegate ai sistemi giusti (in main la casella Governance usava i dati dell'archiviazione).
 
 export const calcolatore = {
-  etichetta: 'Calcolatore ROI',
   titolo: 'Quanto vi sta costando il “facciamo come sempre”?',
   lead: 'La domanda vera non è quanto costa INNOVALEX. È quanto ti sta già costando non averlo. Inserisci i dati del tuo studio, il calcolo confronta il costo reale del tuo metodo attuale, non quello di altri software.',
   nota: 'Il calcolo usa i tuoi numeri. L’unica ipotesi è quanto tempo recupera ogni sistema, ed è scritta accanto a ognuno.',
@@ -183,7 +178,6 @@ const fraseCome = [
 ] as const;
 
 export const comeFunziona = {
-  etichetta: 'Come Funziona INNOVALEX',
   titolo: ['Non cambi il modo in cui lavori.', 'INNOVALEX si integra nel tuo Studio.'],
   testo: [
     'La tua email contiene già tutto quello che ti serve per gestire lo Studio.',
@@ -231,15 +225,9 @@ export const comeFunziona = {
   },
 };
 
-// [+] 28/11: etichette sopra i titoli che non l'avevano (Tutto lo studio, Domande frequenti)
-export const studioEtichetta = 'La piattaforma';
-export const faqEtichetta = 'FAQ';
-
 // ---------- 5. Tre sistemi, una sola infrastruttura ----------
 
 export const sistemi = {
-  // [+] 28/11: etichetta sopra il titolo, come in ogni sezione
-  etichetta: 'Tre sistemi',
   titolo: ['Una sola infrastruttura.', 'Tre risultati che cambiano come lavori.'],
   testo: 'I sistemi non sono tre prodotti da comprare separatamente. Sono i tre punti in cui oggi si brucia valore.',
   elenco: [
@@ -346,8 +334,6 @@ export const sistemi = {
 // ---------- 7. Riepilogo (al posto della sezione AI, decisione di Federico del 25/11/2026) ----------
 
 export const riepilogo = {
-  // [+] 28/11
-  etichetta: 'In sintesi',
   titolo: ['Meno lavoro manuale.', 'Più lavoro fatturato.'],
   testo: {
     testo:
@@ -384,8 +370,6 @@ export const riepilogo = {
 // ---------- 7. Compliance (dopo il riepilogo) ----------
 
 export const compliance = {
-  // [+] 28/11
-  etichetta: 'Sicurezza e compliance',
   titolo: ['La Compliance non è un dettaglio.', 'È la condizione per lavorare con uno studio legale.'],
   voci: [
     {
@@ -411,7 +395,6 @@ export const compliance = {
 // ---------- 8. Risultati reali ----------
 
 export const risultati = {
-  etichetta: 'Risultati reali',
   titolo: 'Non una demo. Un cliente reale, con numeri reali, su flussi reali.',
   cliente: 'SCLN Legal Network',
   casoTitolo: 'Da ore disperse ogni settimana a un’Infrastruttura Operativa misurabile.',
@@ -428,7 +411,6 @@ export const risultati = {
 // gli errori accanto ai campi e la conferma dopo l'invio senza mail, caso studio e whitepaper (piano, sezione 9).
 
 export const diagnosi = {
-  etichetta: 'Prima Call',
   titolo: ['Analisi gratuita del tuo studio,', 'in 30 minuti'],
   testo: [
     'In 30 minuti analizziamo insieme i flussi reali del tuo studio: come gestisci le email oggi, quanto tempo va in operatività non fatturabile, come monitori il lavoro dei collaboratori, se sai esattamente quanto vale ogni pratica aperta.',

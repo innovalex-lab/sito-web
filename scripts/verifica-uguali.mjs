@@ -96,7 +96,19 @@ export function aggiuntePiano() {
   return aggiunte;
 }
 
-export function confrontaUguali({ uguali, modificati = [], aggiunti = [], testoPagina }) {
+// Etichette tolte (dal 28/11, sessione 7): nel piano sono righe [-28/11] Etichetta tolta ...: "Testo", con (era [=])
+// se il testo era quello di main. Nella pagina non c'è più nessuna etichetta con quel testo.
+export function toltePiano() {
+  const righe = readFileSync(new URL('docs/PIANO-STORYLINE.md', radice), 'utf8').split('\n');
+  const tolte = [];
+  for (const [n, riga] of righe.entries()) {
+    const m = riga.match(/\[-(\d{1,2}\/\d{1,2})\] Etichetta tolta[^"]*"([^"]+)"(.*)$/);
+    if (m) tolte.push({ riga: n + 1, data: m[1], testo: m[2], daMain: /\(era \[=\]\)/.test(m[3]) });
+  }
+  return tolte;
+}
+
+export function confrontaUguali({ uguali, modificati = [], aggiunti = [], etichette = [], testoPagina }) {
   const main = normalizza(testoMain());
   const pagina = normalizza(testoPagina);
   const differenze = [];
@@ -126,6 +138,12 @@ export function confrontaUguali({ uguali, modificati = [], aggiunti = [], testoP
   for (const a of aggiunte) {
     if (!aggiunti.some((e) => e.data === a.data && normalizza(a.testo) === normalizza(e.testo))) differenze.push(`piano riga ${a.riga}: l'etichetta "${a.testo}" (dal ${a.data}) non è nella pagina`);
   }
+  const tolte = toltePiano();
+  for (const t of tolte) {
+    const dove = `piano riga ${t.riga}, etichetta tolta il ${t.data}`;
+    if (etichette.some((e) => normalizza(e) === normalizza(t.testo))) differenze.push(`${dove}: "${t.testo}" è ancora un'etichetta nella pagina`);
+    if (t.daMain && !main.includes(normalizza(t.testo))) differenze.push(`${dove}: "${t.testo}" non era il testo di main`);
+  }
   for (const f of frasiPiano()) {
     const n = normalizza(f.frase);
     if (!main.includes(n)) differenze.push(`piano riga ${f.riga} (${f.sezione}): diverso da main: "${f.frase}"`);
@@ -136,7 +154,7 @@ export function confrontaUguali({ uguali, modificati = [], aggiunti = [], testoP
       if (normalizza(f) && !main.includes(normalizza(f))) differenze.push(`pagina, data-uguale: diverso da main: "${f.trim()}"`);
     }
   }
-  return { frasi: frasiPiano().length, elementi: uguali.length, modifiche, elementiModificati: modificati.length, aggiunte, differenze };
+  return { frasi: frasiPiano().length, elementi: uguali.length, modifiche, elementiModificati: modificati.length, aggiunte, tolte, differenze };
 }
 
 // Testo della pagina con uno spazio tra i nodi, compresi gli esiti nascosti (riuscito, errore)
@@ -153,6 +171,10 @@ export const leggiPagina = async (pagina) =>
       // un <br> nel titolo vale uno spazio
       modificati: [...document.querySelectorAll('[data-modificato]')].map((e) => ({ data: e.dataset.modificato, testo: e.innerText.replace(/\s+/g, ' ').trim() })),
       aggiunti: [...document.querySelectorAll('[data-aggiunto]')].map((e) => ({ data: e.dataset.aggiunto, testo: e.textContent.replace(/\s+/g, ' ').trim() })),
+      // Etichette: ogni testo visibile in maiuscolo, oltre agli elementi con una classe da etichetta
+      etichette: [...document.querySelectorAll('main *, .eroe *')]
+        .filter((e) => e.getClientRects().length && e.children.length === 0 && (getComputedStyle(e).textTransform === 'uppercase' || e.matches('.etichetta, .eroe-marchio')))
+        .map((e) => e.textContent.replace(/\s+/g, ' ').trim()),
     };
   });
 
@@ -175,6 +197,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (esito.aggiunte.length) {
     console.log(`Etichette nuove, non sono errori (${esito.aggiunte.length}, testi [+] che main non ha):`);
     for (const a of esito.aggiunte) console.log(`- dal ${a.data}: "${a.testo}"`);
+  }
+  if (esito.tolte.length) {
+    console.log(`Etichette tolte, non sono errori (${esito.tolte.length}). Per data:`);
+    for (const data of [...new Set(esito.tolte.map((t) => t.data))]) console.log(`${data}: ${esito.tolte.filter((t) => t.data === data).map((t) => `"${t.testo}"`).join(', ')}`);
   }
   console.log(esito.differenze.length ? `Differenze (${esito.differenze.length}):\n- ${esito.differenze.join('\n- ')}` : 'Nessuna differenza.');
   process.exit(esito.differenze.length ? 1 : 0);

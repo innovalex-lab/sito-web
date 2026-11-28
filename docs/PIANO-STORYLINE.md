@@ -2,7 +2,7 @@
 
 Stato: confermato da Federico il 24/11/2026, con la prima schermata del sito attuale. Sessione 1 di Claude Code in preparazione.
 
-Legenda dei testi: **[=]** testo del sito attuale, invariato. **[≈]** testo del sito attuale, corretto solo dove dice una cosa non vera oggi (motivo tra parentesi). **[+]** testo nuovo (le etichette aggiunte il 28/11 sono righe [+] con la data: lo script di confronto le elenca a parte). **[25/11]**, **[26/11]** testo del sito attuale cambiato per decisione di Federico in quella data (tra parentesi il testo di prima): lo script di confronto con main lo elenca tra i modificati, non tra gli errori.
+Legenda dei testi: **[=]** testo del sito attuale, invariato. **[≈]** testo del sito attuale, corretto solo dove dice una cosa non vera oggi (motivo tra parentesi). **[+]** testo nuovo (le etichette aggiunte il 28/11 sono righe [+] con la data: lo script di confronto le elenca a parte). **[25/11]**, **[26/11]** testo del sito attuale cambiato per decisione di Federico in quella data (tra parentesi il testo di prima): lo script di confronto con main lo elenca tra i modificati, non tra gli errori. **[-28/11]** etichetta tolta il 28/11 (sessione 7): lo script controlla che non sia più nella pagina e, se era [=], che fosse il testo di main.
 
 Leve commerciali del 26/11/2026: dalla call con un'esperta di marketing legale, testi approvati da Federico (fase 4, sessione 4). Toccano le sezioni 2, 4, 5, 7 e 11. La Visibilità Economica diventa la sezione principale della pagina.
 
@@ -22,15 +22,15 @@ Nome dell'offerta: dal 25/11/2026 la "Diagnosi Operativa" si chiama "analisi gra
 Vale da 1024 px in su. Sotto, l'impaginazione è quella di prima: cambiano solo le cinque etichette nuove.
 
 - Una griglia sola: il contenitore della pagina (a 1440 px il contenuto va da 48 a 1392 px), 12 colonne, 32 px tra le colonne. Ogni blocco parte da una linea di colonna. Le classi sono in `src/styles/griglia.css`.
-- Intestazione di sezione (dal 28/11, sessione 6): etichetta oro, titolo e, sotto, il testo introduttivo, in colonna a ogni larghezza. Da 1024 px il titolo usa le colonne 1-10 e il testo le colonne 1-8, mai più largo della riga dei paragrafi. Titoli H2 e H3 con a capo "pretty": le righe usano la loro larghezza e l'ultima non resta con una parola sola.
+- Intestazione di sezione (dal 28/11, sessione 6; senza etichetta dalla sessione 7): titolo e, sotto, il testo introduttivo, in colonna a ogni larghezza. Da 1024 px il titolo usa le colonne 1-10 e il testo le colonne 1-8, mai più largo della riga dei paragrafi. Titoli H2 e H3 con a capo "pretty": le righe usano la loro larghezza e l'ultima non resta con una parola sola.
 - Scala, valori a 1440 px: titolo di sezione 44, sottotitolo 30, voce 20 in serif, testo introduttivo 19, testo corrente 17, note 14. Il titolo della prima schermata resta 60.
 - Riga dei paragrafi lunghi da 1024 px: 42rem, circa 70 caratteri (dal 28/11; prima 33rem). Il calcolatore e la scena di Come funziona tengono 33rem. Titoli, voci e citazioni usano la larghezza della loro colonna.
-- Etichetta oro sopra ogni titolo di sezione. Cinque sono nuove (anche su telefono):
-  - [+] Etichetta sopra il titolo (dal 28/11), sezione 5: "Tre sistemi"
-  - [+] Etichetta sopra il titolo (dal 28/11), sezione 6: "La piattaforma"
-  - [+] Etichetta sopra il titolo (dal 28/11), sezione 7, riepilogo: "In sintesi"
-  - [+] Etichetta sopra il titolo (dal 28/11), sezione 7, compliance: "Sicurezza e compliance"
-  - [+] Etichetta sopra il titolo (dal 28/11), sezione 10: "FAQ"
+- Etichette (dal 28/11, sessione 7): nessuna etichetta sopra i titoli di sezione e nessuna linea oro, a ogni larghezza. Restano, senza linea, solo "Ordine Operativo", "Visibilità Economica" e "Governance Operativa" sopra i tre sistemi, "SCLN Legal Network" sul caso e "Risultato" nel calcolatore. Tolte anche le cinque aggiunte nella sessione 5:
+  - [-28/11] Etichetta tolta (aggiunta il 28/11, sessione 5), sezione 5: "Tre sistemi"
+  - [-28/11] Etichetta tolta (aggiunta il 28/11, sessione 5), sezione 6: "La piattaforma"
+  - [-28/11] Etichetta tolta (aggiunta il 28/11, sessione 5), sezione 7, riepilogo: "In sintesi"
+  - [-28/11] Etichetta tolta (aggiunta il 28/11, sessione 5), sezione 7, compliance: "Sicurezza e compliance"
+  - [-28/11] Etichetta tolta (aggiunta il 28/11, sessione 5), sezione 10: "FAQ"
 - Pulsanti, uno stile per tipo, stessa altezza (44 px) e stesso raggio (3 px): pieno blu inchiostro sui fondi chiari; pieno oro chiaro con testo blu notte sui fondi scuri (prima schermata, risultato del calcolatore, Visibilità Economica, riepilogo). Il secondario, solo bordo sottile, oggi non è usato nella pagina.
 
 Sezione per sezione, da 1024 px:
@@ -53,7 +53,7 @@ Sezione per sezione, da 1024 px:
 ## 1. Prima schermata (aggiornata il 24/11: come il sito attuale)
 
 - Impostazione [=]: quella del sito attuale. Foto dello studio legale a tutto schermo come sfondo, velatura blu, testo bianco a sinistra. La pila di lastre esce dalla prima schermata.
-- [=] "INNOVALEX"
+- [-28/11] Etichetta tolta: "INNOVALEX" (era [=])
 - Titolo [=]: "Il tuo Studio Legale sotto controllo."
 - Sottotitolo [=]: "INNOVALEX riunisce il funzionamento dello studio in un unico centro di controllo: email, clienti, pratiche, documenti, team e risultati economici. Meno ricerche, meno passaggi manuali, più chiarezza su ciò che conta."
 - Pulsante [=]: "Scopri il problema".
@@ -66,14 +66,16 @@ Sezione per sezione, da 1024 px:
 
 ## 2. Il problema
 
-- [=] "Il problema"
+- [-28/11] Etichetta tolta: "Il problema" (era [=])
 - [=] "Il tempo c'è. Sta finendo nel posto sbagliato."
 - [=] "Ogni giorno, il tuo studio produce valore che non riesce a misurare. E quello che non si misura non si fattura."
 - Due numeri alla pari (dal 28/11, sessione 6): stesso corpo, in oro, ognuno con la sua frase sotto e una riga più piccola. Da 1024 px affiancati sulle colonne 1-6 e 7-12, sotto uno sopra l'altro. Prima il 37%, poi i 750 €.
   - [≈] [28/11] "37% della giornata diventa lavoro fatturabile." (era [≈] "Solo il 37% della giornata diventa lavoro fatturabile.": era il titolo accanto al 37%, ora è la frase sotto il numero; su main era 36%, senza fonte) Sotto: "Il resto si disperde in coordinamento, ricerca materiale e gestione manuale." Fonte visibile: Clio, Legal Trends Report 2024.
   - [≈] "750 € al giorno di valore bruciato per avvocato. A 150 € l'ora, con 5 ore su 8 che non diventano fattura." (ora è coerente con il dato Clio)
+- [-28/11] Etichetta tolta: "Giornata tipo" (era [=])
 - [=] Giornata tipo: "Alle 13 hai lavorato quattro ore. Ne fatturerai forse una e mezza."
 - [=] "Il problema non è l'organizzazione personale. È l'assenza di un'Infrastruttura Operativa costruita sul modo in cui lo studio lavora davvero."
+- [-28/11] Etichetta tolta: "Timeline dello spreco" (era [=])
 - [=] Timeline dello spreco: "La mattina scorre. Il lavoro vero aspetta."
   - 8:42 "L'email è già piena."
   - 9:30 "Un cliente cerca un allegato di tre mesi fa."
@@ -81,11 +83,11 @@ Sezione per sezione, da 1024 px:
   - 11:00 "Cinque messaggi WhatsApp per sapere a che punto siete."
   - 13:00 "Quattro ore lavorate. Una e mezza fatturabili."
 - [+] Dal 26/11 un sesto orario dopo le 13:00, stesso stile e stessa accensione degli altri: "Venerdì, 18:30" e "Il timesheet della settimana, ricostruito a memoria."
-- Grafica (dal 28/11): una sezione sola, tutta su fondo blu notte, senza più l'apertura su crema. Dall'alto: etichetta, titolo e testo in colonna, i due numeri, la barra della giornata al 37% con legenda e fonte, giornata tipo e timeline. La timeline si accende un orario alla volta mentre scorri: è l'animazione di questa sezione. La colonna degli orari è larga quanto "Venerdì, 18:30"; sotto i 640 px l'orario sta sopra il testo.
+- Grafica (dal 28/11): una sezione sola, tutta su fondo blu notte, senza più l'apertura su crema. Dall'alto: titolo e testo in colonna, i due numeri, la barra della giornata al 37% con legenda e fonte, giornata tipo e timeline. La timeline si accende un orario alla volta mentre scorri: è l'animazione di questa sezione. La colonna degli orari è larga quanto "Venerdì, 18:30"; sotto i 640 px l'orario sta sopra il testo.
 
 ## 3. Calcolatore
 
-- [=] "Calcolatore ROI"
+- [-28/11] Etichetta tolta: "Calcolatore ROI" (era [=])
 - [=] "Quanto vi sta costando il 'facciamo come sempre'?"
 - [=] "La domanda vera non è quanto costa INNOVALEX. È quanto ti sta già costando non averlo. Inserisci i dati del tuo studio, il calcolo confronta il costo reale del tuo metodo attuale, non quello di altri software."
 - Campi [=]: ore al giorno perse sulla posta (da 0,5 a 6), tariffa oraria media (da 100 a 300 €), numero di avvocati (da 3 a 20).
@@ -106,7 +108,7 @@ Sezione per sezione, da 1024 px:
 
 ## 4. Come funziona
 
-- [=] "Come Funziona INNOVALEX"
+- [-28/11] Etichetta tolta: "Come Funziona INNOVALEX" (era [=])
 - [≈] "Non cambi il modo in cui lavori. INNOVALEX si integra nel tuo Studio." (prima: "Non installi nulla", ma l'add-in si installa)
 - [=] "La tua email contiene già tutto quello che ti serve per gestire lo Studio."
 - [≈] "INNOVALEX parte da lì: integra un'Infrastruttura Operativa in quello che usi già ogni giorno, la tua casella email." (prima: "non aggiunge un nuovo sistema", ma c'è la dashboard)
@@ -191,7 +193,7 @@ Sezione per sezione, da 1024 px:
 
 ## 8. Risultati reali
 
-- [=] "Risultati reali"
+- [-28/11] Etichetta tolta: "Risultati reali" (era [=])
 - [=] "Non una demo. Un cliente reale, con numeri reali, su flussi reali."
 - [=] "SCLN Legal Network. Da ore disperse ogni settimana a un'Infrastruttura Operativa misurabile."
 - [≈] "Il progetto ha lavorato su archiviazione automatica di tutte le comunicazioni, report economici per pratica e cliente, dashboard collaboratori in tempo reale. Il valore è stato misurato su tempo recuperato, governance operativa e visibilità economica." (tolto "settimanali")
@@ -201,7 +203,7 @@ Sezione per sezione, da 1024 px:
 
 ## 9. Analisi gratuita e form
 
-- [=] "Prima Call"
+- [-28/11] Etichetta tolta: "Prima Call" (era [=])
 - [25/11] Titolo: "Analisi gratuita del tuo studio, in 30 minuti" (era "Diagnosi Operativa in 30 minuti").
 - [=] "In 30 minuti analizziamo insieme i flussi reali del tuo studio: come gestisci le email oggi, quanto tempo va in operatività non fatturabile, come monitori il lavoro dei collaboratori, se sai esattamente quanto vale ogni pratica aperta."
 - [=] "Alla fine dei 30 minuti sai esattamente quanto ti sta costando il tuo metodo attuale."

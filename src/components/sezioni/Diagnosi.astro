@@ -5,7 +5,7 @@
 // Etichette sempre visibili, errori accanto al campo, consenso privacy non preselezionato.
 // Dopo l'invio: la conferma del piano al posto del form. Con un errore il form resta compilato.
 import { faq, faqSottotitolo } from '../../content/funzioni';
-import { diagnosi as d, faqEtichetta } from '../../content/storia';
+import { diagnosi as d } from '../../content/storia';
 
 const f = d.form;
 const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
@@ -13,7 +13,6 @@ const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
 <section id="contatti" class="chiusura diagnosi" aria-labelledby="t-chiusura">
   <div class="contenitore chiusura-interno diagnosi-interno griglia-12">
     <div class="diagnosi-testo col-1-5">
-      <p class="etichetta" data-uguale>{d.etichetta}</p>
       <h2 id="t-chiusura" class="sezione-titolo" data-modificato="25/11">{d.titolo[0]}<br />{d.titolo[1]}</h2>
       {d.testo.map((t) => <p class="chiusura-testo" data-uguale>{t}</p>)}
     </div>
@@ -109,7 +108,6 @@ const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
 
   <div id="faq" class="contenitore faq griglia-12">
     <div class="faq-testa col-1-5">
-      <p class="etichetta" data-aggiunto="28/11">{faqEtichetta}</p>
       <h2 class="faq-titolo">Domande frequenti</h2>
       <p class="faq-sottotitolo">{faqSottotitolo}</p>
     </div>

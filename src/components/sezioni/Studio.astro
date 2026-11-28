@@ -17,7 +17,6 @@
 import ScenaPipeline from '../filo/ScenaPipeline.astro';
 import { studio, stato } from '../../content/funzioni';
 import { produzione } from '../../content/verifica';
-import { studioEtichetta } from '../../content/storia';
 
 const blocchi = studio.map((b) => ({ ...b, stato: stato(b.funzioni) }));
 
@@ -68,7 +67,6 @@ const indicatori = [
 <section id="studio" class="studio" aria-labelledby="t-studio">
   <div class="contenitore">
     <div class="studio-testa testa-sezione">
-      <p class="etichetta" data-aggiunto="28/11">{studioEtichetta}</p>
       <h2 id="t-studio" class="sezione-titolo">Tutto lo studio in un posto.</h2>
       <p class="studio-intro testa-intro">Quello che qualifichi dalla posta alimenta il resto: pratiche, clienti, scadenze e team.</p>
     </div>

@@ -93,15 +93,11 @@
 
 /* ---------- Elementi comuni ---------- */
 
-/* Etichette sopra i titoli: piccole, maiuscolo spaziato, oro, con una linea sottile oro accanto.
-   Oro scuro sui fondi chiari (5,4:1 sulla crema), oro chiaro sul blu notte. */
+/* Etichette: piccole, maiuscolo spaziato, oro. Dal 28/11 (sessione 7) restano solo sopra i tre sistemi, sul caso
+   SCLN e sul risultato del calcolatore, senza linea. Oro scuro sui fondi chiari (5,4:1 sulla crema), oro chiaro sul blu notte. */
 .etichetta,
-.eroe-marchio,
 .cr-etichetta,
 .caso-cliente {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
   color: var(--oro-testo);
   font-size: var(--text-etichetta);
   font-weight: 600;
@@ -110,19 +106,7 @@
   text-transform: uppercase;
 }
 
-.etichetta::before,
-.eroe-marchio::before,
-.cr-etichetta::before,
-.caso-cliente::before {
-  content: '';
-  flex: none;
-  width: 2rem;
-  height: 1px;
-  background: currentColor;
-}
-
 .etichetta-scura,
-.eroe-marchio,
 .cr-etichetta {
   color: var(--oro-chiaro);
 }
@@ -204,11 +188,7 @@
   padding-block: clamp(2.5rem, 7vh, 5rem) clamp(3.5rem, 9vh, 6.5rem);
 }
 
-.eroe-marchio {
-}
-
 .eroe-titolo {
-  margin-top: 1rem;
   font-family: var(--font-serif);
   font-size: var(--text-display);
   text-wrap: balance;
