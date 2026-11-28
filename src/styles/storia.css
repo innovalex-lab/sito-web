@@ -1179,6 +1179,298 @@
   border-top: 0;
 }
 
+/* ---------- 5. Ordine Operativo: la fascia Documenti (dal 29/11, sessione 8) ----------
+   Apre Ordine Operativo: l'etichetta sta sopra, sulla crema, al posto dell'inizio del sistema (stessa linea
+   oro di 1 px e stesso spazio); poi la fascia a tutta larghezza su --carta, un grigio freddo che si stacca
+   dalla crema calda e su cui le lastre bianche restano nette; poi "Ogni email al posto giusto." sulla crema.
+   Titolo al corpo di quello della Visibilità Economica: le due fasce sono i due punti forti della pagina. */
+
+.sistema-apertura {
+  margin-top: clamp(5rem, 11vw, 9.5rem);
+  padding-top: clamp(2.5rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--linea-oro);
+}
+
+.df-fascia {
+  margin-top: var(--spazio-titolo);
+  padding-block: var(--spacing-sezione);
+  background: var(--carta);
+}
+
+.df {
+  row-gap: 0;
+}
+
+.df-titolo span {
+  display: block;
+}
+
+.df-intro {
+  margin-top: 1.25rem;
+}
+
+.df-passi {
+  display: grid;
+  gap: 2rem;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* La cifra sta in una colonna sua, piccola, allineata alla prima riga del titolo */
+.df-passo {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-content: start;
+  align-items: baseline;
+}
+
+.df-numero {
+  grid-row: 1;
+  color: var(--oro-testo);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.df-passo-titolo {
+  grid-column: 2;
+  font-family: var(--font-serif);
+  font-size: var(--text-voce);
+  font-weight: 600;
+  line-height: var(--interlinea-titoli);
+  letter-spacing: var(--spaziatura-titoli);
+  color: var(--inchiostro);
+}
+
+.df-passo-testo {
+  grid-column: 2;
+  max-width: var(--misura);
+  margin-top: 0.45rem;
+  line-height: 1.6;
+  color: var(--testo-2);
+  /* I nomi dei file vanno a capo solo se non c'è altro modo */
+  overflow-wrap: anywhere;
+}
+
+.df-scena {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.df-chiusura {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  font-family: var(--font-serif);
+  font-size: var(--text-sottotitolo);
+  font-weight: var(--peso-titoli);
+  line-height: var(--interlinea-titoli);
+  letter-spacing: var(--spaziatura-titoli);
+  color: var(--inchiostro);
+}
+
+/* Ordine Operativo dopo la fascia: lo stacco lo fa il cambio di fondo, non una linea */
+.sistema-dopo-documenti {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* ---- La lastra: Download a sinistra, la cartella della pratica a destra (sotto, sul telefono) ---- */
+
+.bn-documenti {
+  font-size: min(calc((100cqw - 2em) / 26), 1.5rem);
+}
+
+.dc-lati {
+  display: grid;
+  /* La cartella della pratica prende più spazio: i nomi nuovi si leggono per intero */
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+}
+
+.dc-prima {
+  border-right: 1px solid var(--ui-linea);
+  background: #fbfbfc;
+}
+
+.dc-testa {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 3.2em;
+  margin: 0;
+  padding: 0 1.1em;
+  border-bottom: 1px solid var(--ui-linea);
+  color: var(--ui-2);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dc-icona-scarica {
+  flex: none;
+  width: 1.15em;
+  height: auto;
+}
+
+.dc-percorso {
+  overflow: hidden;
+  font-weight: 400;
+}
+
+.dc-percorso > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dc-percorso i {
+  margin: 0 0.25em;
+  font-style: normal;
+  color: #8a8ea6;
+}
+
+.dc-percorso b {
+  color: var(--inchiostro);
+  font-weight: 650;
+}
+
+.dc-percorso .ct-icona {
+  flex: none;
+}
+
+.dc-elenco {
+  margin: 0;
+  padding: 0.35em 0 0.6em;
+  list-style: none;
+}
+
+.dc-riga {
+  display: grid;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 2.45em;
+  padding: 0 1.1em;
+}
+
+.dc-prima .dc-riga {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  color: var(--ui-2);
+}
+
+.dc-dopo .dc-riga {
+  grid-template-columns: 1.9em minmax(0, 1fr);
+  padding-block: 0.4em;
+  border-top: 1px solid #f0eee9;
+}
+
+.dc-dopo .dc-riga.dc-mail {
+  background: #fbf6ea;
+}
+
+/* Nella cartella della pratica il nome si legge per intero: va a capo dopo un trattino basso, se serve */
+.dc-dopo .dc-nome {
+  white-space: normal;
+}
+
+.dc-dopo .dc-riga:first-child {
+  border-top: 0;
+}
+
+.dc-doc {
+  width: 0.85em;
+  height: auto;
+}
+
+.dc-nome {
+  overflow: hidden;
+  font-weight: 560;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dc-prima .dc-nome {
+  color: var(--inchiostro);
+  font-weight: 500;
+}
+
+.dc-quando {
+  font-size: 0.88em;
+  white-space: nowrap;
+}
+
+.dc-numero {
+  color: var(--ui-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Il vecchio nome sta sotto il nuovo, nello stesso posto: durante l'animazione uno lascia il posto all'altro */
+.dc-nomi {
+  display: grid;
+  min-width: 0;
+}
+
+.dc-nomi > * {
+  grid-area: 1 / 1;
+}
+
+.dc-vecchio {
+  opacity: 0;
+}
+
+/* Stato finale: il disordine resta, attenuato; i file spostati sono solo un'ombra di quello che erano */
+.dc-prima .dc-riga {
+  opacity: 0.55;
+}
+
+.dc-prima .dc-via {
+  opacity: 0.3;
+}
+
+.dc-piede {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0;
+  padding: 0.8em 1.1em;
+  border-top: 1px solid var(--ui-linea);
+  color: var(--ui-2);
+}
+
+.dc-piede .ct-icona {
+  flex: none;
+  width: 1.25em;
+  height: 1em;
+}
+
+/* Prima dell'animazione (solo con lo script e con movimento): Download pieno, cartella della pratica vuota */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-documenti]:not([data-fatto]) .dc-prima .dc-riga {
+    opacity: 1;
+  }
+
+  .js [data-documenti]:not([data-fatto]) .dc-dopo .dc-riga,
+  .js [data-documenti]:not([data-fatto]) .dc-piede {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .bn-documenti {
+    font-size: 16px;
+  }
+
+  /* Sul telefono: prima sopra, dopo sotto */
+  .dc-lati {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dc-prima {
+    border-right: 0;
+    border-bottom: 1px solid var(--ui-linea);
+  }
+
+  .dc-percorso {
+    padding-block: 0.6em;
+    white-space: normal;
+  }
+}
+
 @media (min-width: 768px) {
   /* La lastra piccola delle ore confermate si posa in basso a destra, sotto la legenda, che resta leggibile
      (nello schema di prima la copriva per metà) */

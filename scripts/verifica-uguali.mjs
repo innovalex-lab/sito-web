@@ -98,14 +98,27 @@ export function aggiuntePiano() {
 
 // Etichette tolte (dal 28/11, sessione 7): nel piano sono righe [-28/11] Etichetta tolta ...: "Testo", con (era [=])
 // se il testo era quello di main. Nella pagina non c'è più nessuna etichetta con quel testo.
+// Voci tolte (dal 29/11, sessione 8): righe [-29/11] Voce tolta ...: "Nome" "Testo". Nome e testo non sono più nella pagina.
 export function toltePiano() {
   const righe = readFileSync(new URL('docs/PIANO-STORYLINE.md', radice), 'utf8').split('\n');
   const tolte = [];
   for (const [n, riga] of righe.entries()) {
-    const m = riga.match(/\[-(\d{1,2}\/\d{1,2})\] Etichetta tolta[^"]*"([^"]+)"(.*)$/);
-    if (m) tolte.push({ riga: n + 1, data: m[1], testo: m[2], daMain: /\(era \[=\]\)/.test(m[3]) });
+    const m = riga.match(/\[-(\d{1,2}\/\d{1,2})\] (Etichetta|Voce) tolta[^"]*"([^"]+)"(.*)$/);
+    if (m) tolte.push({ riga: n + 1, data: m[1], tipo: m[2] === 'Voce' ? 'voce' : 'etichetta', testo: m[3], altri: [...m[4].matchAll(/"([^"]+)"/g)].map((x) => x[1]), daMain: /\(era \[=\]\)/.test(m[4]) });
   }
   return tolte;
+}
+
+// Testi nuovi con la data della decisione (dal 29/11, sessione 8): righe [+29/11] con uno o più testi tra virgolette.
+// Ogni frase è nella pagina e non è in main; ogni elemento data-aggiunto="29/11" della pagina ha la sua riga.
+export function nuoviPiano() {
+  const righe = readFileSync(new URL('docs/PIANO-STORYLINE.md', radice), 'utf8').split('\n');
+  const nuovi = [];
+  for (const [n, riga] of righe.entries()) {
+    const data = riga.split('"')[0].match(/\[\+(\d{1,2}\/\d{1,2})\]/)?.[1];
+    if (data) for (const m of riga.matchAll(/"([^"]+)"/g)) nuovi.push({ riga: n + 1, data, testo: m[1] });
+  }
+  return nuovi;
 }
 
 export function confrontaUguali({ uguali, modificati = [], aggiunti = [], etichette = [], testoPagina }) {
@@ -132,14 +145,26 @@ export function confrontaUguali({ uguali, modificati = [], aggiunti = [], etiche
     }
   }
   const aggiunte = aggiuntePiano();
+  const nuovi = nuoviPiano();
+  for (const t of nuovi) {
+    for (const f of inFrasi(t.testo)) {
+      if (!pagina.includes(normalizza(f))) differenze.push(`piano riga ${t.riga}, testo nuovo del ${t.data}: manca nella pagina: "${f}"`);
+      if (main.includes(normalizza(f))) differenze.push(`piano riga ${t.riga}, testo nuovo del ${t.data}: è già in main: "${f}"`);
+    }
+  }
   for (const e of aggiunti) {
-    if (!aggiunte.some((a) => a.data === e.data && normalizza(a.testo) === normalizza(e.testo))) differenze.push(`pagina, data-aggiunto="${e.data}": non c'è una riga [+] "dal ${e.data}" nel piano per "${e.testo}"`);
+    const etichetta = aggiunte.some((a) => a.data === e.data && normalizza(a.testo) === normalizza(e.testo));
+    const testo = nuovi.some((t) => t.data === e.data && normalizza(t.testo) === normalizza(e.testo));
+    if (!etichetta && !testo) differenze.push(`pagina, data-aggiunto="${e.data}": non c'è una riga [+] o [+${e.data}] nel piano per "${e.testo}"`);
   }
   for (const a of aggiunte) {
     if (!aggiunti.some((e) => e.data === a.data && normalizza(a.testo) === normalizza(e.testo))) differenze.push(`piano riga ${a.riga}: l'etichetta "${a.testo}" (dal ${a.data}) non è nella pagina`);
   }
   const tolte = toltePiano();
-  for (const t of tolte) {
+  for (const t of tolte.filter((x) => x.tipo === 'voce')) {
+    for (const f of [t.testo, ...t.altri]) if (pagina.includes(normalizza(f))) differenze.push(`piano riga ${t.riga}, voce tolta il ${t.data}: "${f}" è ancora nella pagina`);
+  }
+  for (const t of tolte.filter((x) => x.tipo === 'etichetta')) {
     const dove = `piano riga ${t.riga}, etichetta tolta il ${t.data}`;
     if (etichette.some((e) => normalizza(e) === normalizza(t.testo))) differenze.push(`${dove}: "${t.testo}" è ancora un'etichetta nella pagina`);
     if (t.daMain && !main.includes(normalizza(t.testo))) differenze.push(`${dove}: "${t.testo}" non era il testo di main`);
@@ -154,7 +179,7 @@ export function confrontaUguali({ uguali, modificati = [], aggiunti = [], etiche
       if (normalizza(f) && !main.includes(normalizza(f))) differenze.push(`pagina, data-uguale: diverso da main: "${f.trim()}"`);
     }
   }
-  return { frasi: frasiPiano().length, elementi: uguali.length, modifiche, elementiModificati: modificati.length, aggiunte, tolte, differenze };
+  return { frasi: frasiPiano().length, elementi: uguali.length, modifiche, elementiModificati: modificati.length, aggiunte, tolte, nuovi, elementiNuovi: aggiunti.length, differenze };
 }
 
 // Testo della pagina con uno spazio tra i nodi, compresi gli esiti nascosti (riuscito, errore)
@@ -199,8 +224,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     for (const a of esito.aggiunte) console.log(`- dal ${a.data}: "${a.testo}"`);
   }
   if (esito.tolte.length) {
-    console.log(`Etichette tolte, non sono errori (${esito.tolte.length}). Per data:`);
-    for (const data of [...new Set(esito.tolte.map((t) => t.data))]) console.log(`${data}: ${esito.tolte.filter((t) => t.data === data).map((t) => `"${t.testo}"`).join(', ')}`);
+    console.log(`Etichette e voci tolte, non sono errori (${esito.tolte.length}). Per data:`);
+    for (const data of [...new Set(esito.tolte.map((t) => t.data))]) console.log(`${data}: ${esito.tolte.filter((t) => t.data === data).map((t) => `${t.tipo} "${t.testo}"`).join(', ')}`);
+  }
+  if (esito.nuovi.length) {
+    console.log(`Testi nuovi con la data della decisione, non sono errori (${esito.nuovi.length} testi del piano, ${esito.elementiNuovi} elementi data-aggiunto). Per data:`);
+    for (const data of [...new Set(esito.nuovi.map((t) => t.data))]) {
+      console.log(`${data}:`);
+      for (const t of esito.nuovi.filter((x) => x.data === data)) console.log(`- "${t.testo}"`);
+    }
   }
   console.log(esito.differenze.length ? `Differenze (${esito.differenze.length}):\n- ${esito.differenze.join('\n- ')}` : 'Nessuna differenza.');
   process.exit(esito.differenze.length ? 1 : 0);

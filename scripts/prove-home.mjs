@@ -20,6 +20,8 @@
 // il resto della pagina è identico al commit 4add0b1 (scripts/riferimenti/).
 // Dal 28/11, sessione 7: nessuna etichetta sopra i titoli di sezione e nessuna linea oro davanti alle etichette.
 // Restano cinque etichette, senza linea: i tre sistemi, il caso SCLN e il risultato del calcolatore.
+// Dal 29/11, sessione 8: la fascia Documenti apre Ordine Operativo (testi, quattro passaggi, impaginazione, grafica
+// prima e dopo con la sua animazione); la voce "Archiviazione PDF automatica" non c'è più, Ordine ha tre voci.
 // Nessun contatto vero: /api/roi-lead e /api/lead sono sempre intercettate e non escono dal browser.
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
@@ -634,6 +636,7 @@ for (const ridotto of [false, true]) {
     // in ogni sezione ogni titolo più piccolo di quelli di livello superiore. La misura di un titolo è il corpo
     // più grande del suo testo (in Riepilogo la parola chiave è più grande del resto).
     // Dalla sessione 5, da 1024 px il titolo della Visibilità Economica (un H3) ha il corpo di un titolo di sezione: qui conta come tale.
+    // Dalla sessione 8 vale lo stesso per il titolo della fascia Documenti.
     const ger = await pagina.evaluate(() => {
       const corpo = (h) => {
         let m = 0;
@@ -643,7 +646,7 @@ for (const ridotto of [false, true]) {
       };
       const titoli = [...document.querySelectorAll('main h1, main h2, main h3, main h4')]
         .filter((h) => h.getClientRects().length)
-        .map((h) => ({ l: h.matches('.sp-titolo') && innerWidth >= 1024 ? 2 : Number(h.tagName[1]), c: corpo(h), s: h.closest('section')?.id ?? '', t: h.textContent.trim().slice(0, 30) }));
+        .map((h) => ({ l: h.matches('.sp-titolo, .df-titolo') && innerWidth >= 1024 ? 2 : Number(h.tagName[1]), c: corpo(h), s: h.closest('section')?.id ?? '', t: h.textContent.trim().slice(0, 30) }));
       return titoli;
     });
     const perLivello = (l) => ger.filter((h) => h.l === l).map((h) => h.c);
@@ -1137,12 +1140,12 @@ for (const ridotto of [false, true]) {
         const visti = (s) => [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length);
         const corpi = (s) => [...new Set(visti(s).map((e) => Math.round(parseFloat(getComputedStyle(e).fontSize) * 10) / 10))];
         return {
-          titoli: corpi('main h2, .sp-titolo, .cf-prima, .notte-frase-grande'),
-          sottotitoli: corpi('.sistema-titolo:not(.sp-titolo), .gt-titolo, .spreco-titolo, .scena-titolo, .caso-titolo, .rb-chiave'),
-          voci: corpi('.sv-nome, .sp-leva-titolo, .giro-scegli, .cv-nome, .rb-resto'),
-          vociFont: [...new Set(visti('.sv-nome, .sp-leva-titolo, .giro-scegli, .cv-nome, .rb-resto').map((e) => getComputedStyle(e).fontFamily))],
+          titoli: corpi('main h2, .sp-titolo, .df-titolo, .cf-prima, .notte-frase-grande'),
+          sottotitoli: corpi('.sistema-titolo:not(.sp-titolo, .df-titolo), .gt-titolo, .spreco-titolo, .scena-titolo, .caso-titolo, .rb-chiave, .df-chiusura'),
+          voci: corpi('.sv-nome, .sp-leva-titolo, .giro-scegli, .cv-nome, .rb-resto, .df-passo-titolo'),
+          vociFont: [...new Set(visti('.sv-nome, .sp-leva-titolo, .giro-scegli, .cv-nome, .rb-resto, .df-passo-titolo').map((e) => getComputedStyle(e).fontFamily))],
           intro: corpi('main .lead, .sistema-intro, .studio-intro, .riepilogo-testo, .chiusura-testo, .faq-sottotitolo, .gt-testo, .notte-frase-resto, .cf-resto'),
-          corrente: corpi('.sv-testo, .sp-leva-testo, .blocco-testo, .rb-testo, .cv-testo, .compliance-dpa, .caso-testo, .faq-voce p, .cp-resto, .so-testo, .pn-calcolo'),
+          corrente: corpi('.sv-testo, .sp-leva-testo, .blocco-testo, .rb-testo, .cv-testo, .compliance-dpa, .caso-testo, .faq-voce p, .cp-resto, .so-testo, .pn-calcolo, .df-passo-testo'),
           note: corpi('main .fonte, .calc-nota, .cr-formula, .cr-stima, .cr-sotto, .mo-aiuto'),
         };
       });
@@ -1253,7 +1256,8 @@ for (const ridotto of [false, true]) {
       );
 
       if (w >= 1024) {
-        // Ordine e Governance: titolo e testo accanto alla lastra, le quattro voci sotto a tutta larghezza
+        // Ordine e Governance: titolo e testo accanto alla lastra, le voci sotto a tutta larghezza
+        // (dalla sessione 8 Ordine ha tre voci, su tre colonne)
         const vo = await pagina.evaluate(() =>
           ['#ordine-operativo', '#governance-operativa'].map((id) => {
             const a = document.querySelector(id);
@@ -1272,8 +1276,8 @@ for (const ridotto of [false, true]) {
           }),
         );
         ok(
-          `${tag} Ordine e Governance: testo e lastra affiancati, quattro voci ${w >= 1280 ? 'in una riga' : 'su due colonne'} a tutta larghezza`,
-          vo.every((v) => v.tutta && v.sotto && v.affiancati && (w >= 1280 ? v.x === 4 && v.y === 1 : v.x === 2 && v.y === 2)),
+          `${tag} Ordine e Governance: testo e lastra affiancati; tre voci di Ordine in una riga, quattro di Governance ${w >= 1280 ? 'in una riga' : 'su due colonne'}; a tutta larghezza`,
+          vo.every((v) => v.tutta && v.sotto && v.affiancati) && vo[0].x === 3 && vo[0].y === 1 && (w >= 1280 ? vo[1].x === 4 && vo[1].y === 1 : vo[1].x === 2 && vo[1].y === 2),
           JSON.stringify(vo),
         );
 
@@ -1422,6 +1426,165 @@ for (const ridotto of [false, true]) {
       );
     }
 
+    // ---------- Sessione 8: fascia Documenti in Ordine Operativo ----------
+    {
+      const df = await pagina.evaluate(() => {
+        const r = (e) => e.getBoundingClientRect();
+        const f = document.querySelector('.df-fascia');
+        const a = document.querySelector('#documenti');
+        const c = f.querySelector('.contenitore');
+        const sc = getComputedStyle(c);
+        const largo = r(c).width - parseFloat(sc.paddingLeft) - parseFloat(sc.paddingRight);
+        const colonna = (largo - 11 * 32) / 12;
+        const sinistra = r(c).left + parseFloat(sc.paddingLeft);
+        const passi = [...a.querySelectorAll('.df-passo')];
+        return {
+          etichetta: document.querySelector('.sistema-apertura .etichetta')?.textContent.trim(),
+          ordine: [r(document.querySelector('.sistema-apertura')).bottom <= r(f).top + 1, r(f).bottom <= r(document.querySelector('#t-ordine-operativo')).top],
+          largo: Math.round(r(f).width) === document.documentElement.clientWidth,
+          fondo: getComputedStyle(f).backgroundColor,
+          crema: getComputedStyle(document.querySelector('#sistemi')).backgroundColor,
+          titolo: a.querySelector('h3').innerText.replace(/\s+/g, ' ').trim(),
+          righeTitolo: [...a.querySelectorAll('h3 span')].map((x) => Math.round(r(x).top)),
+          corpoTitolo: parseFloat(getComputedStyle(a.querySelector('h3')).fontSize),
+          corpoVe: parseFloat(getComputedStyle(document.querySelector('.sp-titolo')).fontSize),
+          testo: a.querySelector('.df-intro').textContent.trim(),
+          corpoTesto: parseFloat(getComputedStyle(a.querySelector('.df-intro')).fontSize),
+          passi: passi.map((p) => ({
+            n: p.querySelector('.df-numero').textContent.trim(),
+            corpoNumero: parseFloat(getComputedStyle(p.querySelector('.df-numero')).fontSize),
+            titolo: p.querySelector('h4').textContent.trim(),
+            font: getComputedStyle(p.querySelector('h4')).fontFamily,
+            peso: Number(getComputedStyle(p.querySelector('h4')).fontWeight),
+            testo: p.querySelector('.df-passo-testo').textContent.trim(),
+          })),
+          chiusura: a.querySelector('.df-chiusura').textContent.trim(),
+          chiusuraFont: getComputedStyle(a.querySelector('.df-chiusura')).fontFamily,
+          corpoChiusura: parseFloat(getComputedStyle(a.querySelector('.df-chiusura')).fontSize),
+          // Impaginazione
+          testa: { x: Math.round(r(a.querySelector('.df-testa')).left - sinistra), w: Math.round(r(a.querySelector('.df-testa')).width) },
+          col10: Math.round(10 * colonna + 9 * 32),
+          col5: Math.round(5 * colonna + 4 * 32),
+          col6: Math.round(6 * colonna + 5 * 32),
+          xCol7: Math.round(6 * colonna + 6 * 32),
+          largoContenuto: Math.round(largo),
+          passiBox: (() => { const b = r(a.querySelector('.df-passi')); return { x: Math.round(b.left - sinistra), w: Math.round(b.width), top: Math.round(b.top), bottom: Math.round(b.bottom) }; })(),
+          scenaBox: (() => { const b = r(a.querySelector('.df-scena')); return { x: Math.round(b.left - sinistra), w: Math.round(b.width), top: Math.round(b.top), bottom: Math.round(b.bottom) }; })(),
+          testaBottom: Math.round(r(a.querySelector('.df-testa')).bottom),
+          chiusuraTop: Math.round(r(a.querySelector('.df-chiusura')).top),
+          // Ordine Operativo dopo la fascia
+          voci: [...document.querySelectorAll('#ordine-operativo .sv-nome')].map((h) => h.textContent.trim()),
+          archiviazione: document.body.innerText.includes('Archiviazione PDF automatica'),
+        };
+      });
+      const passiAttesi = [
+        ['Salvi la mail dal pannello.', 'Scegli cliente e pratica. È l’unico gesto che fai.'],
+        ['Gli allegati vengono letti.', 'INNOVALEX analizza ogni documento: che cos’è e se contiene un termine da non perdere.'],
+        ['Prendono un nome chiaro.', 'scan_0042.pdf diventa 2026-11-12_015_Diffida_Edilvetta.pdf: data, numero progressivo, tipo di documento, controparte.'],
+        ['Finiscono nella cartella della pratica.', 'La mail in PDF e i suoi allegati, in ordine, nella cartella del cliente e della pratica. Se assegni la pratica, il collaboratore li trova anche nella sua cartella di lavoro, con il riepilogo.'],
+      ];
+      ok(
+        `${tag} fascia Documenti: apre Ordine Operativo (sotto l'etichetta, prima di "Ogni email al posto giusto."), a tutta larghezza su fondo chiaro diverso dalla crema`,
+        df.etichetta === 'Ordine Operativo' && df.ordine.every(Boolean) && df.largo && df.fondo === 'rgb(246, 247, 249)' && df.fondo !== df.crema,
+        JSON.stringify({ etichetta: df.etichetta, ordine: df.ordine, largo: df.largo, fondo: df.fondo }),
+      );
+      ok(
+        `${tag} fascia Documenti: titolo su due righe al corpo della Visibilità Economica, testo e chiusura esatti`,
+        df.titolo === 'Ogni documento al suo posto. Con un nome che si capisce.' && df.righeTitolo[1] > df.righeTitolo[0] && df.corpoTitolo === df.corpoVe &&
+          df.testo === 'Cercare un documento è una delle perdite di tempo più grandi di uno studio: allegati sparsi tra mail, cartelle e computer diversi, con nomi come scan_0042.pdf. Con INNOVALEX salvi la mail dal pannello e il resto lo fa il sistema.' &&
+          df.chiusura === 'Tre mesi dopo, sai esattamente dove cercarlo.' && serif(df.chiusuraFont) && df.corpoChiusura > df.corpoTesto,
+        JSON.stringify({ titolo: df.titolo, corpi: [df.corpoTitolo, df.corpoVe, df.corpoChiusura, df.corpoTesto] }),
+      );
+      ok(
+        `${tag} fascia Documenti: quattro passaggi esatti, cifra piccola 1-4, titolo in grassetto serif`,
+        df.passi.length === 4 && df.passi.every((p, i) => p.n === String(i + 1) && p.corpoNumero <= 16 && p.titolo === passiAttesi[i][0] && p.testo === passiAttesi[i][1] && serif(p.font) && p.peso >= 600),
+        JSON.stringify(df.passi.map((p) => [p.n, p.corpoNumero, p.titolo, p.peso])),
+      );
+      const { passiBox: pb, scenaBox: sb } = df;
+      const impaginazione =
+        w >= 1280
+          ? Math.abs(df.testa.x) <= 1 && Math.abs(df.testa.w - df.col10) <= 1 && Math.abs(pb.x) <= 1 && Math.abs(pb.w - df.col5) <= 1 && Math.abs(sb.x - df.xCol7) <= 1 && Math.abs(sb.w - df.col6) <= 1 && sb.top < pb.bottom && pb.top >= df.testaBottom && df.chiusuraTop >= Math.max(pb.bottom, sb.bottom)
+          : w >= 1024
+            ? Math.abs(df.testa.w - df.col10) <= 1 && sb.top >= pb.bottom && Math.abs(sb.x) <= 1 && Math.abs(sb.w - df.largoContenuto) <= 1 && df.chiusuraTop >= sb.bottom
+            : pb.top >= df.testaBottom && sb.top >= pb.bottom && df.chiusuraTop >= sb.bottom && Math.abs(sb.x) <= 1;
+      ok(
+        `${tag} fascia Documenti: ${w >= 1280 ? 'titolo e testo sulle colonne 1-10, passaggi sulle 1-5, grafica sulle 7-12' : w >= 1024 ? 'grafica sotto i passaggi, a tutta larghezza' : 'tutto in colonna'}`,
+        impaginazione,
+        JSON.stringify({ testa: df.testa, passi: pb, scena: sb, col10: df.col10, col5: df.col5, col6: df.col6, xCol7: df.xCol7, chiusura: df.chiusuraTop }),
+      );
+      ok(
+        `${tag} Ordine Operativo dopo la fascia: tre voci (Classificazione AI, Scadenzario, Nuovo contatto), nessuna "Archiviazione PDF automatica"`,
+        df.voci.join(' | ') === 'Classificazione AI | Scadenzario | Nuovo contatto' && !df.archiviazione,
+        JSON.stringify(df.voci),
+      );
+
+      // La grafica. Con movimento ridotto lo stato finale si vede subito, prima ancora di arrivarci;
+      // con movimento l'animazione parte quando la lastra entra nello schermo, una volta sola, solo transform e opacity.
+      const statoGrafica = (p = pagina) =>
+        p.evaluate(() => {
+          const l = document.querySelector('[data-documenti]');
+          const op = (e) => Number(getComputedStyle(e).opacity);
+          let minimo = 99;
+          const giro = document.createTreeWalker(l, NodeFilter.SHOW_TEXT);
+          while (giro.nextNode()) if (giro.currentNode.nodeValue.trim()) minimo = Math.min(minimo, parseFloat(getComputedStyle(giro.currentNode.parentElement).fontSize));
+          return {
+            fatto: l.hasAttribute('data-fatto'),
+            download: l.querySelector('.dc-prima .dc-testa').textContent.trim(),
+            vecchi: [...l.querySelectorAll('.dc-prima .dc-nome')].map((e) => e.textContent.trim()),
+            percorso: l.querySelector('.dc-percorso').textContent.replace(/\s+/g, ' ').trim(),
+            nuovi: [...l.querySelectorAll('.dc-nuovo')].map((e) => e.textContent.trim()),
+            numeri: [...l.querySelectorAll('.dc-numero')].map((e) => e.textContent.trim()),
+            piede: l.querySelector('.dc-piede').textContent.trim(),
+            visibili: [...l.querySelectorAll('.dc-dopo .dc-riga, .dc-nuovo, .dc-numero, .dc-piede')].every((e) => op(e) === 1),
+            vecchiNascosti: [...l.querySelectorAll('.dc-vecchio')].every((e) => op(e) === 0),
+            attenuato: [...l.querySelectorAll('.dc-prima .dc-riga')].every((e) => op(e) < 0.6),
+            ferma: l.getAnimations({ subtree: true }).length === 0,
+            minimo,
+            affiancati: (() => { const [p, d] = [l.querySelector('.dc-prima'), l.querySelector('.dc-dopo')].map((e) => e.getBoundingClientRect()); return d.left >= p.right - 1 && Math.abs(d.top - p.top) <= 1; })(),
+            sopraSotto: (() => { const [p, d] = [l.querySelector('.dc-prima'), l.querySelector('.dc-dopo')].map((e) => e.getBoundingClientRect()); return d.top >= p.bottom - 1; })(),
+          };
+        });
+      const finaleGiusto = (g) =>
+        g.download === 'Download' && g.vecchi.join() === 'scan_0042.pdf,WhatsApp Image 2026-11-02.jpeg,IMG_2231.jpg,documento (3).pdf,Allegato (1).pdf,Allegato.pdf' &&
+        g.percorso === 'Clienti › Rossi Srl › Rossi Srl c. Edilvetta' &&
+        g.nuovi.join() === '2026-10-28_011_Mandato-professionale_Rossi.pdf,2026-11-04_012_Contratto-appalto_Edilvetta.pdf,2026-11-07_013_Foto-cantiere_Rossi.pdf,2026-11-12_014_Email_Diffida_Edilvetta.pdf,2026-11-12_015_Diffida_Edilvetta.pdf' &&
+        g.numeri.join() === '011,012,013,014,015' && g.piede === 'Anche nella cartella di lavoro di Avv. Paolo Neri' &&
+        g.visibili && g.vecchiNascosti && g.attenuato && g.ferma && g.minimo >= 11 && (w >= 768 ? g.affiancati : g.sopraSotto);
+      if (ridotto) {
+        const g = await statoGrafica();
+        ok(`${tag} fascia Documenti, grafica: con movimento ridotto lo stato finale si vede subito (file nella pratica, Download attenuato), testo mai sotto 11 px`, finaleGiusto(g), JSON.stringify(g));
+      } else {
+        // Pagina nuova: le prove di sopra hanno già fatto scorrere la pagina oltre la fascia
+        const nuova = await browser.newPage({ viewport: { width: w, height: h }, reducedMotion: 'no-preference' });
+        await nuova.goto(url, { waitUntil: 'networkidle' });
+        const g0 = await statoGrafica(nuova);
+        await nuova.evaluate(() => { const e = document.querySelector('[data-documenti]'); scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight * 0.25); });
+        await nuova.waitForFunction(() => document.querySelector('[data-documenti]').hasAttribute('data-fatto'), null, { timeout: 5000 });
+        const an = await nuova.evaluate(() =>
+          document.querySelector('[data-documenti]').getAnimations({ subtree: true }).map((a) => {
+            const t = a.effect.getTiming();
+            return {
+              prop: [...new Set(a.effect.getKeyframes().flatMap((k) => Object.keys(k).filter((x) => !['offset', 'computedOffset', 'easing', 'composite'].includes(x))))],
+              fine: t.delay + t.duration,
+              curva: t.easing,
+            };
+          }),
+        );
+        await nuova.waitForTimeout(2300);
+        const g1 = await statoGrafica(nuova);
+        await nuova.close();
+        const fine = Math.max(...an.map((a) => a.fine));
+        const prop = [...new Set(an.flatMap((a) => a.prop))];
+        // Una curva con un valore y fuori da 0-1 rimbalza
+        const rimbalzo = an.some((a) => (a.curva.match(/cubic-bezier\(([^)]+)\)/)?.[1].split(',').map(Number) ?? [0, 0, 1, 1]).some((v, i) => i % 2 === 1 && (v < 0 || v > 1)));
+        ok(
+          `${tag} fascia Documenti, grafica: prima di entrare nello schermo la pratica è vuota; poi un'animazione sola, ${Math.round(fine)} ms, solo transform e opacity, senza rimbalzo, e lo stato finale giusto`,
+          !g0.fatto && an.length >= 10 && prop.every((p) => p === 'transform' || p === 'opacity') && fine >= 1500 && fine <= 2000 && !rimbalzo && finaleGiusto(g1),
+          JSON.stringify({ prima: g0.fatto, animazioni: an.length, prop, fine, rimbalzo, finale: g1 }),
+        );
+      }
+    }
+
     ok(`${tag} console pulita`, console_.length === 0, console_.join(' | '));
 
     if (w === 1440 && !ridotto) {
@@ -1443,9 +1606,15 @@ for (const ridotto of [false, true]) {
         uguali.modifiche.map((m) => `"${m.era}" > "${m.ora}"`).join(' | '),
       );
       ok(
-        `etichette tolte il 28/11 (sessione 7) elencate a parte, non errori (${uguali.tolte.length}); nessuna etichetta aggiunta rimasta`,
-        uguali.tolte.length === 13 && uguali.tolte.every((t) => t.data === '28/11') && uguali.tolte.filter((t) => t.daMain).length === 8 && uguali.aggiunte.length === 0,
+        `etichette tolte il 28/11 (sessione 7) e voce tolta il 29/11 (sessione 8) elencate a parte, non errori (${uguali.tolte.length}); nessuna etichetta aggiunta rimasta`,
+        uguali.tolte.filter((t) => t.tipo === 'etichetta').length === 13 && uguali.tolte.filter((t) => t.tipo === 'etichetta').every((t) => t.data === '28/11') && uguali.tolte.filter((t) => t.daMain).length === 8 &&
+          uguali.tolte.filter((t) => t.tipo === 'voce').map((t) => `${t.data} ${t.testo}`).join() === '29/11 Archiviazione PDF automatica' && uguali.aggiunte.length === 0,
         uguali.tolte.map((t) => t.testo).join(' | '),
+      );
+      ok(
+        `testi nuovi del 29/11 (fascia Documenti) elencati a parte, non errori (${uguali.nuovi.length} testi del piano, ${uguali.elementiNuovi} elementi)`,
+        uguali.nuovi.length === 11 && uguali.nuovi.every((t) => t.data === '29/11') && uguali.elementiNuovi === 11 && uguali.differenze.length === 0,
+        uguali.nuovi.map((t) => t.testo.slice(0, 30)).join(' | '),
       );
       const avvisi = await pagina.locator('.avvisi-anteprima li').allTextContents();
       ok(
@@ -1501,7 +1670,10 @@ for (const ridotto of [false, true]) {
   // Le cinque etichette che restano hanno perso la linea (2rem) e lo spazio dopo (0,75rem): partono 44 px più a sinistra.
   const restano = new Set(['Risultato', 'Ordine Operativo', 'Visibilità Economica', 'Governance Operativa', 'SCLN Legal Network']);
   const etichettaTolta = (v) => tolte.has(v.t) && v.h === 15;
+  // Sessione 8: Ordine Operativo (con la fascia Documenti) esce dal confronto; dopo di lui la pagina scende,
+  // e lo scalino cade sul primo testo della Visibilità Economica.
   const ammessi = new Set([
+    'Visibilità Economica',
     ...riferimento.voci.map((v, i) => (etichettaTolta(v) ? riferimento.voci[i + 1].t : null)).filter(Boolean),
     ...riferimento.aggiunti.filter((a) => tolte.has(a.t)).map((a) => riferimento.voci.find((v) => v.y > a.y).t),
   ]);

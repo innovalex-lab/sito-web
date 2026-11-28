@@ -1,0 +1,33 @@
+---
+// Fascia Documenti (fase 4, sessione 8, testi approvati il 29/11): apre Ordine Operativo, sotto la sua etichetta.
+// Fascia chiara a tutta larghezza. Da 1280 px titolo e testo sulle colonne 1-10, i quattro passaggi sulle
+// colonne 1-5 e la grafica sulle colonne 7-12; tra 1024 e 1279 la grafica sotto i passaggi, a tutta larghezza;
+// sotto i 1024 in colonna. Il titolo ha il corpo di quello della Visibilità Economica.
+import LastraDocumenti from '../filo/LastraDocumenti.astro';
+import { documenti as c } from '../../content/storia';
+---
+<div class="df-fascia">
+  <div class="contenitore">
+    <article id={c.id} class="df griglia-12" aria-labelledby={`t-${c.id}`}>
+      <div class="df-testa">
+        <h3 id={`t-${c.id}`} class="sistema-titolo df-titolo" data-aggiunto="29/11">
+          <span>{c.titoloParti[0]}</span> <span>{c.titoloParti[1]}</span>
+        </h3>
+        <p class="sistema-intro df-intro" data-aggiunto="29/11">{c.testo}</p>
+      </div>
+      <ol class="df-passi">
+        {c.passi.map((p, i) => (
+          <li class="df-passo">
+            <span class="df-numero" aria-hidden="true">{i + 1}</span>
+            <h4 class="df-passo-titolo" data-aggiunto="29/11">{p.nome}</h4>
+            <p class="df-passo-testo" data-aggiunto="29/11">{p.testo}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="df-scena bn-palco">
+        <LastraDocumenti />
+      </div>
+      <p class="df-chiusura" data-aggiunto="29/11">{c.chiusura.testo}</p>
+    </article>
+  </div>
+</div>

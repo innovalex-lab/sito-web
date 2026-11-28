@@ -227,6 +227,64 @@ export const comeFunziona = {
 
 // ---------- 5. Tre sistemi, una sola infrastruttura ----------
 
+// [+29/11] Fascia "Documenti" (fase 4, sessione 8): apre Ordine Operativo, sotto la sua etichetta e prima di
+// "Ogni email al posto giusto.". Testi approvati da Federico il 29/11. Prende il posto della voce
+// "Archiviazione PDF automatica". I file della grafica sono quelli della cartella della scena (LastraCartella).
+export const documenti = {
+  id: 'documenti',
+  titolo: 'Ogni documento al suo posto. Con un nome che si capisce.',
+  titoloParti: ['Ogni documento al suo posto.', 'Con un nome che si capisce.'],
+  testo:
+    'Cercare un documento è una delle perdite di tempo più grandi di uno studio: allegati sparsi tra mail, cartelle e computer diversi, con nomi come scan_0042.pdf. Con INNOVALEX salvi la mail dal pannello e il resto lo fa il sistema.',
+  funzioni: ['pannello-outlook', 'archiviazione', 'analisi-documenti', 'nomi-progressivi'] as IdFunzione[],
+  passi: [
+    {
+      nome: 'Salvi la mail dal pannello.',
+      testo: 'Scegli cliente e pratica. È l’unico gesto che fai.',
+      funzioni: ['pannello-outlook', 'archiviazione'],
+    },
+    {
+      nome: 'Gli allegati vengono letti.',
+      testo: 'INNOVALEX analizza ogni documento: che cos’è e se contiene un termine da non perdere.',
+      funzioni: ['analisi-documenti', 'scadenze-da-mail'],
+    },
+    {
+      nome: 'Prendono un nome chiaro.',
+      testo: 'scan_0042.pdf diventa 2026-11-12_015_Diffida_Edilvetta.pdf: data, numero progressivo, tipo di documento, controparte.',
+      funzioni: ['nomi-progressivi'],
+    },
+    {
+      nome: 'Finiscono nella cartella della pratica.',
+      testo:
+        'La mail in PDF e i suoi allegati, in ordine, nella cartella del cliente e della pratica. Se assegni la pratica, il collaboratore li trova anche nella sua cartella di lavoro, con il riepilogo.',
+      funzioni: ['archiviazione', 'cartella-lavoro'],
+    },
+  ] satisfies Voce[],
+  chiusura: { testo: 'Tre mesi dopo, sai esattamente dove cercarlo.', funzioni: ['archiviazione', 'nomi-progressivi'] as IdFunzione[] },
+  // Grafica: a sinistra la cartella Download in disordine, a destra la cartella della pratica.
+  // `da` è il file di Download da cui nasce ogni file della pratica; la mail in PDF non ha un file di partenza.
+  // Dati fittizi, gli stessi della cartella della scena (src/components/filo/LastraCartella.astro), più la diffida 015.
+  download: [
+    { id: 'scan', nome: 'scan_0042.pdf', quando: '12 nov' },
+    { id: 'whatsapp', nome: 'WhatsApp Image 2026-11-02.jpeg', quando: '2 nov' },
+    { id: 'img', nome: 'IMG_2231.jpg', quando: '7 nov' },
+    { id: 'doc', nome: 'documento (3).pdf', quando: '4 nov' },
+    { id: 'allegato1', nome: 'Allegato (1).pdf', quando: 'ieri' },
+    { id: 'allegato', nome: 'Allegato.pdf', quando: '28 ott' },
+  ],
+  pratica: {
+    percorso: ['Clienti', 'Rossi Srl', 'Rossi Srl c. Edilvetta'],
+    file: [
+      { n: '011', nome: '2026-10-28_011_Mandato-professionale_Rossi.pdf', da: 'allegato' },
+      { n: '012', nome: '2026-11-04_012_Contratto-appalto_Edilvetta.pdf', da: 'doc' },
+      { n: '013', nome: '2026-11-07_013_Foto-cantiere_Rossi.pdf', da: 'img' },
+      { n: '014', nome: '2026-11-12_014_Email_Diffida_Edilvetta.pdf', da: '' },
+      { n: '015', nome: '2026-11-12_015_Diffida_Edilvetta.pdf', da: 'scan' },
+    ],
+    lavoro: 'Anche nella cartella di lavoro di Avv. Paolo Neri',
+  },
+};
+
 export const sistemi = {
   titolo: ['Una sola infrastruttura.', 'Tre risultati che cambiano come lavori.'],
   testo: 'I sistemi non sono tre prodotti da comprare separatamente. Sono i tre punti in cui oggi si brucia valore.',
@@ -243,11 +301,6 @@ export const sistemi = {
           nome: 'Classificazione AI',
           testo: 'L’AI legge contenuto, oggetto e allegati e propone la classificazione per urgenza, priorità e tipo. Tu confermi dal pannello con un click.',
           funzioni: ['analisi-mail', 'pannello-outlook'],
-        },
-        {
-          nome: 'Archiviazione PDF automatica',
-          testo: 'Ogni mail diventa un PDF nella cartella del cliente e della pratica giusti, con gli allegati, numerazione progressiva e zero intervento manuale.',
-          funzioni: ['archiviazione', 'nomi-progressivi'],
         },
         {
           nome: 'Scadenzario',

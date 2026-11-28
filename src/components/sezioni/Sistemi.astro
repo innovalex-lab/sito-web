@@ -8,7 +8,10 @@
 //   Ordine Operativo: la lastra del nuovo contatto (sessione 2: prima era la cartella del passo 3, ripetuta);
 //   Visibilità Economica: beneficio 1, il valore che sale; Governance Operativa: beneficio 2.
 // Una sola animazione per sistema: la scena, quando entra nello schermo.
+// Dal 29/11 (sessione 8) Ordine Operativo si apre con la fascia Documenti: etichetta "Ordine Operativo", poi la
+// fascia chiara a tutta larghezza, poi "Ogni email al posto giusto." con tre voci (l'archiviazione ha la sua fascia).
 import SistemaAffiancato from './SistemaAffiancato.astro';
+import DocumentiFascia from './DocumentiFascia.astro';
 import LastraContatto from '../filo/LastraContatto.astro';
 import ScenaValore from '../filo/ScenaValore.astro';
 import ScenaPassaggio from '../filo/ScenaPassaggio.astro';
@@ -23,7 +26,15 @@ const [ordine, visibilita, governance] = c.elenco;
       <p class="lead testa-intro">{c.testo}</p>
     </div>
 
-    <SistemaAffiancato s={ordine} lato="destra">
+    <div class="sistema-apertura">
+      <p class="etichetta">{ordine.etichetta}</p>
+    </div>
+  </div>
+
+  <DocumentiFascia />
+
+  <div class="contenitore">
+    <SistemaAffiancato s={ordine} lato="destra" etichetta={false} fila="fila-3" class="sistema-dopo-documenti">
       <div class="bn-palco bn-palco-contatto" data-lastra-entra>
         <LastraContatto class="lastra-libera bn-contatto" stato="futura" />
       </div>

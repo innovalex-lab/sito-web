@@ -137,6 +137,70 @@ const osservaLastreSingole = new IntersectionObserver(
 );
 document.querySelectorAll('[data-lastra-entra]').forEach((el) => osservaLastreSingole.observe(el));
 
+// Fascia Documenti (sessione 8): quando la lastra entra nello schermo, una volta sola, ogni file passa dalla
+// cartella Download alla cartella della pratica e il vecchio nome diventa il nuovo. Prima la mail in PDF, poi
+// i quattro file uno dopo l'altro (il vecchio nome vola, atterra e diventa il nuovo), poi la riga della cartella
+// di lavoro: 1,9 s in tutto. Solo transform e opacity.
+// Lo stato finale è quello del CSS: data-fatto lo mostra, le animazioni partono dallo stato iniziale (fill backwards).
+const curva = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
+function animaDocumenti(lastra: HTMLElement) {
+  const righe = [...lastra.querySelectorAll<HTMLElement>('.dc-dopo .dc-riga')];
+  const sorgente = (id: string) => lastra.querySelector<HTMLElement>(`.dc-prima [data-file="${id}"]`);
+  const misure = righe.map((r) => {
+    const s = r.dataset.da ? sorgente(r.dataset.da) : null;
+    if (!s) return null;
+    // Dal nome al nome: il vecchio nome in volo parte esattamente da dove sta in Download
+    const [a, b] = [s.querySelector('.dc-nome')!.getBoundingClientRect(), r.querySelector('.dc-vecchio')!.getBoundingClientRect()];
+    return { s, dx: a.left - b.left, dy: a.top - b.top };
+  });
+  lastra.dataset.fatto = '';
+  const conDa = (ritardo: number, durata: number) => ({ delay: ritardo, duration: durata, easing: curva, fill: 'backwards' as const });
+  let k = 0;
+  righe.forEach((r, i) => {
+    const m = misure[i];
+    if (!m) {
+      // La mail in PDF: non viene da Download, compare per prima
+      r.animate([{ opacity: 0, transform: 'translateY(0.6em)' }, { opacity: 1, transform: 'none' }], conDa(0, 500));
+      return;
+    }
+    const ritardo = 250 + k++ * 280;
+    // Vola solo il nome, senza fondo: la riga resta al suo posto e aspetta
+    r.querySelector('.dc-nomi')?.animate(
+      [
+        { opacity: 0, transform: `translate(${m.dx}px, ${m.dy}px)` },
+        { opacity: 1, transform: `translate(${m.dx}px, ${m.dy}px)`, offset: 0.01 },
+        { opacity: 1, transform: 'none' },
+      ],
+      conDa(ritardo, 700),
+    );
+    // Il cambio di nome avviene all'arrivo, nella cartella della pratica
+    // prima sparisce il vecchio, poi compare il nuovo: i due nomi non sono mai visibili insieme
+    const lin = { easing: 'linear' };
+    r.querySelector('.dc-vecchio')?.animate([{ opacity: 1 }, { opacity: 1, offset: 0.76, ...lin }, { opacity: 0, offset: 0.86 }, { opacity: 0 }], conDa(ritardo, 850));
+    const entra = [{ opacity: 0 }, { opacity: 0, offset: 0.86, ...lin }, { opacity: 1 }];
+    r.querySelector('.dc-nuovo')?.animate(entra, conDa(ritardo, 850));
+    r.querySelector('.dc-numero')?.animate(entra, conDa(ritardo, 850));
+    // In Download il file c'è finché parte; mentre vola il suo posto resta vuoto, poi ne resta l'ombra (CSS)
+    m.s.animate([{ opacity: 1 }, { opacity: 1 }], conDa(0, ritardo));
+    m.s.animate([{ opacity: 0 }, { opacity: 0, offset: 0.6 }, { opacity: 0.3 }], { ...conDa(ritardo, 700), fill: 'none' });
+  });
+  lastra.querySelectorAll<HTMLElement>('.dc-prima .dc-riga:not(.dc-via)').forEach((r) => r.animate([{ opacity: 1, offset: 0 }], conDa(1100, 700)));
+  lastra.querySelector('.dc-piede')?.animate([{ opacity: 0 }, { opacity: 1 }], conDa(1550, 350));
+}
+const osservaDocumenti = new IntersectionObserver(
+  (voci) => {
+    for (const v of voci) {
+      if (!v.isIntersecting) continue;
+      osservaDocumenti.unobserve(v.target);
+      const lastra = v.target as HTMLElement;
+      if (ridotto.matches || !lastra.animate) lastra.dataset.fatto = '';
+      else animaDocumenti(lastra);
+    }
+  },
+  { rootMargin: '0px 0px -15% 0px', threshold: 0.4 },
+);
+document.querySelectorAll('[data-documenti]').forEach((el) => osservaDocumenti.observe(el));
+
 preparaModo();
 fissata.addEventListener('change', preparaModo);
 ridotto.addEventListener('change', preparaModo);

@@ -123,17 +123,36 @@ Sezione per sezione, da 1024 px:
   - [=] "Una sola infrastruttura. Tre risultati che cambiano come lavori."
   - [=] "I sistemi non sono tre prodotti da comprare separatamente. Sono i tre punti in cui oggi si brucia valore."
   - È l'apertura della sezione "Architettura" in fondo al sito attuale. Quella sezione sparisce, perché ripeteva questa.
-- Ordine Operativo e Governance Operativa hanno la stessa forma: etichetta, titolo, testo, quattro voci brevi, una scena animata affiancata.
+- Ordine Operativo e Governance Operativa hanno la stessa forma: etichetta, titolo, testo, voci brevi, una scena animata affiancata. Dal 29/11 Ordine Operativo si apre con la fascia Documenti e ha tre voci.
 - Visibilità Economica (dal 26/11) esce da questo schema: è la sezione principale della pagina (vedi sotto).
 
 ### Ordine Operativo
+
+#### Fascia Documenti (dal 29/11, sessione 8, testi approvati da Federico)
+- Perché: per un avvocato documenti sparsi e nomi illeggibili sono una delle perdite di tempo più grandi. Prima archiviazione, analisi e rinomina comparivano solo come un passo della scena e una voce di Ordine Operativo.
+- Posizione: apre Ordine Operativo, sotto l'etichetta "Ordine Operativo" e prima di "Ogni email al posto giusto.". Fascia a tutta larghezza su fondo chiaro (--carta, grigio freddo che si stacca dalla crema). Il titolo ha il corpo di quello della Visibilità Economica: le due fasce sono i due punti forti della pagina, tempo e fatturato.
+- Impaginazione: da 1280 px titolo e testo sulle colonne 1-10, i quattro passaggi sulle colonne 1-5 e la grafica sulle colonne 7-12; tra 1024 e 1279 px i passaggi su due colonne e la grafica sotto, a tutta larghezza; sotto i 1024 px tutto in colonna. Chiusura sotto passaggi e grafica, in serif.
+- [+29/11] Titolo: "Ogni documento al suo posto. Con un nome che si capisce."
+- [+29/11] Testo: "Cercare un documento è una delle perdite di tempo più grandi di uno studio: allegati sparsi tra mail, cartelle e computer diversi, con nomi come scan_0042.pdf. Con INNOVALEX salvi la mail dal pannello e il resto lo fa il sistema."
+- Quattro passaggi, numerati con una cifra piccola, titolo in grassetto serif e testo sotto:
+  - [+29/11] 1: "Salvi la mail dal pannello." / "Scegli cliente e pratica. È l'unico gesto che fai."
+  - [+29/11] 2: "Gli allegati vengono letti." / "INNOVALEX analizza ogni documento: che cos'è e se contiene un termine da non perdere."
+  - [+29/11] 3: "Prendono un nome chiaro." / "scan_0042.pdf diventa 2026-11-12_015_Diffida_Edilvetta.pdf: data, numero progressivo, tipo di documento, controparte."
+  - [+29/11] 4: "Finiscono nella cartella della pratica." / "La mail in PDF e i suoi allegati, in ordine, nella cartella del cliente e della pratica. Se assegni la pratica, il collaboratore li trova anche nella sua cartella di lavoro, con il riepilogo."
+- [+29/11] Chiusura: "Tre mesi dopo, sai esattamente dove cercarlo."
+- Le frasi sono collegate alle funzioni in src/content/storia.ts (documenti): pannello, archiviazione, analisi dei documenti, scadenze dalle mail, nomi progressivi, cartella di lavoro.
+- Grafica: una lastra divisa in due, prima e dopo. A sinistra la cartella Download in disordine (scan_0042.pdf, WhatsApp Image 2026-11-02.jpeg, IMG_2231.jpg, documento (3).pdf, Allegato (1).pdf, Allegato.pdf); a destra "Clienti › Rossi Srl › Rossi Srl c. Edilvetta" con gli stessi file numerati e rinominati come nella cartella della scena (011 Mandato professionale, 012 Contratto appalto, 013 Foto cantiere, 015 Diffida) più la mail in PDF (014). Sotto: "Anche nella cartella di lavoro di Avv. Paolo Neri". Sul telefono prima sopra, dopo sotto.
+- Animazione, una sola, quando la lastra entra nello schermo: prima compare la mail in PDF, poi i quattro file passano uno alla volta da Download alla pratica e il vecchio nome diventa il nuovo all'arrivo; 1,9 s in tutto, solo transform e opacity, curva calma senza rimbalzo. Con movimento ridotto si vede subito lo stato finale, con Download attenuato.
+
+#### Ogni email al posto giusto
 - [≈] Titolo: "Ogni email al posto giusto." (tolto "prima ancora che tu la apra": dipende dai tempi di elaborazione)
 - [≈] Testo: "Le email vengono classificate, archiviate e collegate alla pratica giusta. Il pannello INNOVALEX, integrato in Outlook, ti permette di confermare con un click e governare l'intero flusso senza cambiare nulla nel modo in cui lavori." (tolta la PEC)
 - Voci:
   - [=] Classificazione AI: "L'AI legge contenuto, oggetto e allegati e propone la classificazione per urgenza, priorità e tipo. Tu confermi dal pannello con un click."
-  - [≈] Archiviazione PDF automatica: "Ogni mail diventa un PDF nella cartella del cliente e della pratica giusti, con gli allegati, numerazione progressiva e zero intervento manuale." (tolta l'incorporazione degli allegati nel PDF, non verificata)
+  - [-29/11] Voce tolta (ha la sua fascia, vedi sopra): "Archiviazione PDF automatica" "Ogni mail diventa un PDF nella cartella del cliente e della pratica giusti, con gli allegati, numerazione progressiva e zero intervento manuale."
   - [≈] Scadenzario: "INNOVALEX rileva udienze, termini e depositi e te li propone. Tu confermi e finiscono in calendario, anche in Outlook." (tolti gli avvisi a 30, 15, 7 e 1 giorno e il canale della cancelleria)
   - [≈] Nuovo contatto: "Quando scrive un mittente sconosciuto, INNOVALEX te lo segnala e con un click apri la pratica, creando cliente e cartella." (tolto "senza inserimento manuale": l'aggancio lo fa l'avvocato)
+- Da 1280 px le tre voci stanno su tre colonne a tutta larghezza.
 - Grafica: la lastra del nuovo contatto (mail da un mittente non in anagrafica, il pannello lo segnala, un click apre la pratica: cliente creato, pratica aperta, cartella pronta). Dal 25/11 sostituisce la cartella con i PDF numerati, che era identica al passo 3 della scena.
 
 ### Visibilità Economica: la sezione principale della pagina (dal 26/11)

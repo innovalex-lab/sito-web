@@ -258,8 +258,10 @@
     margin-top: 0.6rem;
   }
 
-  /* Visibilità Economica: la sezione principale. Il titolo ha il corpo di un titolo di sezione */
-  .sp-titolo {
+  /* Visibilità Economica: la sezione principale. Il titolo ha il corpo di un titolo di sezione.
+     La fascia Documenti (sessione 8) ha lo stesso titolo: sono i due punti forti della pagina */
+  .sp-titolo,
+  .df-titolo {
     font-size: var(--text-titolo);
   }
 
@@ -290,6 +292,32 @@
     grid-template-rows: subgrid;
     grid-row: span 2;
     row-gap: 0;
+  }
+
+  /* Fascia Documenti: titolo e testo sulle colonne 1-10. Tra 1024 e 1279 px i quattro passaggi su due colonne
+     e la grafica sotto, a tutta larghezza; da 1280 i passaggi sulle colonne 1-5 e la grafica sulle 7-12 */
+  .df-testa {
+    grid-column: 1 / span 10;
+  }
+
+  .df-intro {
+    max-width: var(--misura);
+    margin-top: var(--spazio-titolo);
+  }
+
+  .df-passi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--spazio-colonne);
+    row-gap: 2.5rem;
+  }
+
+  .df-passo-testo {
+    font-size: var(--text-corrente);
+  }
+
+  /* Ordine Operativo, dopo la fascia: tre voci su tre colonne */
+  .sistema-voci.fila-3 {
+    row-gap: 2.5rem;
   }
 
   /* ---------- 6. Tutto lo studio ---------- */
@@ -330,6 +358,22 @@
 @media (min-width: 1280px) {
   .fila-4 > * {
     grid-column: span 3;
+  }
+
+  .df-passi {
+    grid-column: 1 / span 5;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.25rem;
+  }
+
+  .df-scena {
+    grid-column: 7 / -1;
+    align-self: start;
+  }
+
+  .df-passi,
+  .df-scena {
+    grid-row: 2;
   }
 
 }

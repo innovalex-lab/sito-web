@@ -1,23 +1,27 @@
 ---
 // Un sistema nello schema comune (Ordine Operativo, Governance Operativa): etichetta, titolo, testo,
 // quattro voci brevi e la scena affiancata, passata come contenuto. Usato da Sistemi.astro.
+// Dal 29/11 (sessione 8) Ordine Operativo ha tre voci e l'etichetta sopra la fascia Documenti, che lo apre:
+// `etichetta={false}` non la ripete, `fila="fila-3"` mette le tre voci su tre colonne.
 import type { Voce } from '../../content/storia';
 
 interface Props {
   s: { id: string; etichetta: string; titolo: string; testo: string; voci: Voce[] };
   lato: 'destra' | 'sinistra';
   class?: string;
+  etichetta?: boolean;
+  fila?: 'fila-3' | 'fila-4';
 }
-const { s, lato, class: classi } = Astro.props;
+const { s, lato, class: classi, etichetta = true, fila = 'fila-4' } = Astro.props;
 ---
 <article id={s.id} class:list={['sistema griglia-12', `sistema-${lato}`, classi]} aria-labelledby={`t-${s.id}`}>
   <div class="sistema-testo">
     <div class="sistema-capo col-1-6">
-      <p class="etichetta">{s.etichetta}</p>
+      {etichetta && <p class="etichetta">{s.etichetta}</p>}
       <h3 id={`t-${s.id}`} class="sistema-titolo">{s.titolo}</h3>
       <p class="sistema-intro">{s.testo}</p>
     </div>
-    <ul class="sistema-voci fila-4">
+    <ul class:list={['sistema-voci', fila]}>
       {s.voci.map((v) => (
         <li>
           <h4 class="sv-nome">{v.nome}</h4>
