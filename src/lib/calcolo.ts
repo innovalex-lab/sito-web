@@ -1,7 +1,10 @@
-// Formula del calcolatore, identica a main (index.html, updateROI):
-//   ore perse all'anno = ore al giorno x 220 x avvocati; al mese = ore al giorno x 22 x avvocati
-//   quota recuperata = somma delle quote dei sistemi scelti, al massimo 0,93
-//   valore = ore recuperate x tariffa
+// Formula del calcolatore (dal 29/11, sessione 10: prudente e coerente).
+//   quota recuperata = somma delle quote dei sistemi scelti, al massimo 0,65
+//   ore recuperate all'anno = ore perse al giorno × 220 giorni × avvocati × quota
+//   valore annuale = ore recuperate all'anno × tariffa
+//   ore al mese = ore all'anno / 12; risparmio mensile = valore annuale / 12 (12 mesi fanno sempre l'anno)
+//   ore al giorno recuperate per avvocato = ore perse al giorno × quota
+// Prima il mensile usava 22 giorni al mese (264 l'anno) e l'annuale 220: 12 mensilità non davano l'annuale.
 // Usata dal rendering della pagina (valori iniziali) e da src/scripts/calcolatore.ts.
 
 export interface Ingresso {
@@ -16,34 +19,54 @@ export interface Esito {
   sistemi: number;
   annuale: number;
   mensile: number;
+  oreAnno: number;
   oreMese: number;
   oreGiorno: number;
 }
 
-export const MASSIMO = 0.93;
+export const MASSIMO = 0.65;
 export const GIORNI_ANNO = 220;
-export const GIORNI_MESE = 22;
+export const MESI = 12;
 
 export function calcola({ ore, tariffa, avvocati, quote }: Ingresso): Esito {
-  const quota = Math.min(quote.reduce((a, b) => a + b, 0), MASSIMO);
+  // Arrotondata ai centesimi: 0,5 + 0,08 + 0,07 in virgola mobile fa 0,6500000000000001
+  const quota = Math.min(Math.round(quote.reduce((a, b) => a + b, 0) * 100) / 100, MASSIMO);
   const oreAnno = ore * GIORNI_ANNO * avvocati * quota;
-  const oreMese = ore * GIORNI_MESE * avvocati * quota;
+  const annuale = Math.max(0, oreAnno * tariffa);
   return {
     quota,
     sistemi: quote.length,
-    annuale: Math.max(0, oreAnno * tariffa),
-    mensile: oreMese * tariffa,
-    oreMese,
+    annuale,
+    mensile: annuale / MESI,
+    oreAnno,
+    oreMese: oreAnno / MESI,
     oreGiorno: ore * quota,
   };
 }
 
-const formatoEuro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+// Formato italiano: punto per le migliaia (anche a quattro cifre), virgola per i decimali, spazio prima dell'unità.
+const formatoEuro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always' });
 export const euro = (v: number) => formatoEuro.format(v);
 
-const numero = (v: number) => String(v).replace('.', ',');
+const formatoOre = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: 'always' });
+/** Ore con un decimale: "91,7 h", "1,0 h". */
+export const ore1 = (v: number) => `${formatoOre.format(v)} h`;
 
-/** Il calcolo dichiarato, rifacibile a mano: "2 h x 220 giorni x 10 avvocati x 75% x 150 €/h". */
+const numero = (v: number) => new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1 }).format(v);
+
+/** Il calcolo dichiarato, rifacibile a mano: "2 h al giorno × 220 giorni × 5 avvocati × 50% × 150 €/h". */
 export function formula(e: Esito, ore: number, tariffa: number, avvocati: number) {
   return `${numero(ore)} h al giorno × ${GIORNI_ANNO} giorni × ${avvocati} avvocati × ${Math.round(e.quota * 100)}% × ${euro(tariffa)}/h`;
+}
+
+/** I testi del risultato, uguali nella pagina costruita e nello script. */
+export function testiEsito(e: Esito) {
+  return {
+    annuale: euro(e.annuale),
+    oreMese: ore1(e.oreMese),
+    oreGiorno: `${ore1(e.oreGiorno)} al giorno recuperate per avvocato`,
+    mensile: euro(e.mensile),
+    // Il mensile è un dodicesimo dell'annuale: lo dice la riga sotto, rifacibile a mano
+    mensileDettaglio: `${euro(e.annuale)} ÷ ${MESI} mesi`,
+  };
 }

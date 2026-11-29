@@ -32,23 +32,31 @@ export const menuPulsante = { nome: 'Analisi gratuita', href: '#contatti' };
 export const prenota = 'Prenota l’analisi gratuita';
 
 // ---------- 1. Prima schermata ----------
+// Dal 29/11 (sessione 10, decisione di Federico) titolo, sottotitolo, pulsanti, numeri e nota sono nuovi.
+// I tre numeri sono il costo del problema, coerenti con la nota: 2 h × 220 giorni = 440 h; 440 h × 150 € = 66.000 €.
 
 export const eroe = {
-  titolo: ['Il tuo Studio Legale', 'sotto controllo.'],
+  titolo: 'Ogni mail diventa ordine, ore e valore.',
   sottotitolo: {
     testo:
-      'INNOVALEX riunisce il funzionamento dello studio in un unico centro di controllo: email, clienti, pratiche, documenti, team e risultati economici. Meno ricerche, meno passaggi manuali, più chiarezza su ciò che conta.',
-    funzioni: ['pannello-outlook', 'archiviazione', 'pratiche', 'carichi-team', 'report'] as IdFunzione[],
+      'INNOVALEX trasforma la posta che gestisci ogni giorno in documenti ordinati, ore registrate e numeri chiari su ogni cliente e collaboratore. Senza timesheet.',
+    funzioni: ['pannello-outlook', 'archiviazione', 'report', 'carichi-team'] as IdFunzione[],
   },
-  pulsante: { testo: 'Scopri il problema', href: '#problema' },
+  // Principale: al form, pieno oro (lo stile dei pulsanti sui fondi scuri). Secondario: al problema, a filo sottile.
+  pulsanti: {
+    principale: { testo: prenota, href: '#contatti', cta: 'hero-diagnosi' },
+    secondario: { testo: 'Scopri il problema', href: '#problema', cta: 'hero-demo' },
+  },
   numeri: [
-    { cifra: '€66.000', unita: '/anno', etichetta: 'valore recuperabile per avvocato', uguale: true, funzioni: [] as IdFunzione[] },
-    { cifra: '440h', unita: '', etichetta: 'di lavoro non fatturabile, ogni anno', uguale: true, funzioni: [] as IdFunzione[] },
-    { cifra: 'Dentro Outlook', unita: '', etichetta: 'lavori dalla posta che usi già', uguale: false, funzioni: ['pannello-outlook'] as IdFunzione[] },
+    // `uguale`: la cifra è quella di main ("440h"), solo con lo spazio prima dell'unità
+    { cifra: '440 h', uguale: true, etichetta: 'l’anno perse sulla posta, per avvocato', funzioni: [] as IdFunzione[] },
+    { cifra: '66.000 €', uguale: false, etichetta: 'di lavoro che ogni anno non diventa fattura, per avvocato', funzioni: [] as IdFunzione[] },
+    { cifra: 'Dentro Outlook', uguale: false, etichetta: 'lavori dalla posta che usi già, PEC comprese', funzioni: ['pannello-outlook'] as IdFunzione[] },
   ],
   nota: {
-    prima: 'Esempio per un avvocato che perde 2 ore al giorno sulla posta, a 150 € l’ora, per 220 giorni lavorativi.',
-    link: 'Calcola il tuo studio qui sotto.',
+    prima: 'Esempio per un avvocato che perde 2 ore al giorno sulla posta, a 150 € l’ora, per 220 giorni lavorativi. Quanto puoi recuperare',
+    link: 'lo calcoli qui sotto',
+    dopo: '.',
   },
   foto: 'Studio legale con professionista al lavoro',
 };
@@ -95,17 +103,19 @@ export const problema = {
 };
 
 // ---------- 3. Calcolatore ----------
-// Campi, intervalli, valori iniziali e formule identici a main. Le percentuali sono quelle di main,
-// ora collegate ai sistemi giusti (in main la casella Governance usava i dati dell'archiviazione).
+// Campi e intervalli identici a main. Dal 29/11 (sessione 10, decisione di Federico) il calcolo è prudente:
+// Ordine Operativo 50%, Visibilità Economica 8%, Governance Operativa 7%, al massimo 65%; 5 avvocati di partenza.
+// Mensile = annuale / 12 (prima il mensile usava 22 giorni al mese e l'annuale 220: 12 mesi non davano l'anno).
 
 export const calcolatore = {
   titolo: 'Quanto vi sta costando il “facciamo come sempre”?',
   lead: 'La domanda vera non è quanto costa INNOVALEX. È quanto ti sta già costando non averlo. Inserisci i dati del tuo studio, il calcolo confronta il costo reale del tuo metodo attuale, non quello di altri software.',
   nota: 'Il calcolo usa i tuoi numeri. L’unica ipotesi è quanto tempo recupera ogni sistema, ed è scritta accanto a ognuno.',
+  ipotesi: 'Ipotesi prudente: Ordine Operativo recupera metà del tempo che oggi perdi sulla posta.',
   campi: [
     { id: 'ore', etichetta: 'Ore/giorno perse su email', min: 0.5, max: 6, passo: 0.5, valore: 2, unita: 'h' },
     { id: 'tariffa', etichetta: 'Tariffa oraria media', min: 100, max: 300, passo: 10, valore: 150, unita: '€' },
-    { id: 'avvocati', etichetta: 'Numero avvocati', min: 3, max: 20, passo: 1, valore: 10, unita: '' },
+    { id: 'avvocati', etichetta: 'Numero avvocati', min: 3, max: 20, passo: 1, valore: 5, unita: '' },
   ],
   legenda: 'Modulo INNOVALEX da simulare',
   // Ordine di main: Ordine Operativo, Visibilità Economica, Governance Operativa.
@@ -115,7 +125,7 @@ export const calcolatore = {
     {
       id: 'ordine',
       nome: 'Ordine Operativo',
-      quota: 0.75,
+      quota: 0.5,
       invio: 'ORDINE OPERATIVO',
       etichettaLead: 'Ordine Operativo',
       iniziale: true,
@@ -135,7 +145,7 @@ export const calcolatore = {
     {
       id: 'governance',
       nome: 'Governance Operativa',
-      quota: 0.1,
+      quota: 0.07,
       invio: 'GOVERNANCE OPERATIVA',
       etichettaLead: 'Governance Operativa',
       iniziale: false,
@@ -143,9 +153,7 @@ export const calcolatore = {
       funzioni: ['cartella-lavoro', 'carichi-team'] as IdFunzione[],
     },
   ],
-  massimo: 0.93,
-  giorniAnno: 220,
-  giorniMese: 22,
+  massimo: 0.65,
   risultato: {
     etichetta: 'Risultato',
     annuale: 'Valore annuale recuperabile',
@@ -155,18 +163,20 @@ export const calcolatore = {
     risparmio: 'Risparmio mensile',
     soluzione: 'Scopri la Soluzione',
   },
+  // Richiesta via email dopo il risultato. Dal 29/11 niente "analisi" in questo blocco: non si confonde con
+  // l'analisi gratuita in call. Le chiavi interne (analisi, data-analisi) non sono testo visibile.
   analisi: {
-    titolo: 'Vuoi l’analisi completa per il tuo studio?',
+    titolo: 'Vuoi il calcolo dettagliato per il tuo studio?',
     testo: 'Ti inviamo un report personalizzato con il dettaglio del costo nascosto e la configurazione INNOVALEX più adatta alla dimensione del tuo studio.',
     campo: 'La tua email professionale',
-    pulsante: 'Ricevi l’analisi personalizzata',
+    pulsante: 'Ricevi il calcolo dettagliato',
     invio: 'Invio in corso',
-    privacy: 'Usiamo la tua email solo per inviarti l’analisi richiesta.',
+    privacy: 'Usiamo la tua email solo per inviarti il calcolo richiesto.',
     privacyLink: 'Privacy Policy',
     errore: 'Invio non riuscito. Riprova tra pochi minuti.',
     emailNonValida: 'Inserisci un indirizzo email valido.',
     fatto: 'Perfetto.',
-    fattoTesto: 'Riceverai l’analisi personalizzata entro 24 ore.',
+    fattoTesto: 'Riceverai il calcolo dettagliato entro 24 ore.',
   },
 };
 
@@ -427,12 +437,12 @@ export const compliance = {
   voci: [
     {
       nome: 'GDPR',
-      testo: 'Tutto il processo avviene su server in Europa. I dati del vostro studio non vengono usati per addestrare modelli AI.',
+      testo: 'I dati dello studio restano su server in Europa e non vengono usati per addestrare modelli AI.',
       funzioni: ['server-ue'],
     },
     {
       nome: 'Segreto professionale',
-      testo: 'I dati del vostro studio, nomi dei clienti, contenuto delle pratiche e comunicazioni riservate, li vede solo chi ha il ruolo per vederli.',
+      testo: 'Nomi dei clienti, contenuto delle pratiche e comunicazioni riservate: dentro lo studio ognuno vede solo ciò che il suo ruolo consente.',
       funzioni: ['ruoli'],
     },
     {
@@ -448,12 +458,12 @@ export const compliance = {
 // ---------- 8. Risultati reali ----------
 
 export const risultati = {
-  titolo: 'Non una demo. Un cliente reale, con numeri reali, su flussi reali.',
+  titolo: 'Non una demo. Uno studio reale, con numeri reali, su flussi reali.',
   cliente: 'SCLN Legal Network',
   casoTitolo: 'Da ore disperse ogni settimana a un’Infrastruttura Operativa misurabile.',
   casoTesto: {
     testo:
-      'Il progetto ha lavorato su archiviazione automatica di tutte le comunicazioni, report economici per pratica e cliente, dashboard collaboratori in tempo reale. Il valore è stato misurato su tempo recuperato, governance operativa e visibilità economica.',
+      'SCLN Legal Network è lo studio del nostro co-fondatore, l’Avv. Francesco Cocola: qui INNOVALEX è nato e qui lavora ogni giorno. Il progetto ha lavorato su archiviazione automatica di tutte le comunicazioni, report economici per pratica e cliente, dashboard collaboratori in tempo reale.',
     funzioni: ['archiviazione', 'report', 'carichi-team'] as IdFunzione[],
   },
 };

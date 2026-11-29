@@ -24,13 +24,16 @@
 // prima e dopo con la sua animazione); la voce "Archiviazione PDF automatica" non c'è più, Ordine ha tre voci.
 // Dal 29/11, sessione 9: titoli a 600 e numeri grandi a 500, senza grassetto sintetizzato; l'etichetta "Ordine
 // Operativo" dentro la fascia Documenti; nella lastra i nomi della pratica su una riga.
+// Dal 29/11, sessione 10: prima schermata nuova (titolo, due pulsanti, tre numeri del costo, nota), calcolatore
+// prudente (50%, 8%, 7%, massimo 65%, 5 avvocati, mensile = annuale / 12), richiesta via email senza "analisi",
+// compliance e Risultati reali con i testi nuovi; l'impaginazione a 390 si confronta con 070c15e.
 // Nessun contatto vero: /api/roi-lead e /api/lead sono sempre intercettate e non escono dal browser.
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { misuraGriglia, misuraImpaginazione, confrontaImpaginazione } from './griglia.mjs';
 import { verificaTesti, testoVisibile } from './verifica-testi.mjs';
-import { confrontaUguali, leggiPagina, toltePiano } from './verifica-uguali.mjs';
+import { confrontaUguali, leggiPagina } from './verifica-uguali.mjs';
 
 const url = process.argv[2] ?? 'http://localhost:4329/';
 const esiti = [];
@@ -150,7 +153,9 @@ function misuraContrasti() {
 // il pixel più chiaro dietro di lei (caso peggiore). Il contrasto si calcola con il colore del testo.
 async function contrastiEroe(pagina, browser) {
   const caselle = await pagina.evaluate(() => {
-    const els = [...document.querySelectorAll('.eroe-interno :is(p, h1, dt, dd, a)')].filter((e) => !e.matches('.btn'));
+    // Dal 29/11 si misura anche il pulsante a filo (testo bianco sulla foto); il pulsante pieno oro ha il suo fondo
+    // e si misura con gli altri pulsanti. La riga dei pulsanti non conta come testo suo.
+    const els = [...document.querySelectorAll('.eroe-interno :is(p, h1, dt, dd, a)')].filter((e) => !e.matches('.btn:not(.btn-filo-chiaro), .eroe-pulsanti'));
     // Le righe di testo vere (Range), non il riquadro del blocco: un paragrafo largo quanto la pagina
     // finirebbe per misurare zone della foto dove non c'è testo.
     const out = els.flatMap((e) => {
@@ -226,7 +231,7 @@ for (const ridotto of [false, true]) {
     const console_ = [];
     pagina.on('console', (m) => {
       // la risposta 502 e l'avviso della prova d'errore del calcolatore sono voluti
-      if (modo === 'errore' && /status of 502|Analisi del calcolatore non inviata|Richiesta di diagnosi non inviata/.test(m.text())) return;
+      if (modo === 'errore' && /status of 502|Richiesta del calcolo dettagliato non inviata|Richiesta di diagnosi non inviata/.test(m.text())) return;
       console_.push(`${m.type()}: ${m.text()}`);
     });
     pagina.on('pageerror', (e) => console_.push(`errore: ${e.message}`));
@@ -246,12 +251,37 @@ for (const ridotto of [false, true]) {
         srcset: document.querySelectorAll('.eroe-foto source[srcset*="960w"][srcset*="1600w"]').length,
         preload: pre?.getAttribute('imagesrcset')?.includes('1600w') && pre.getAttribute('fetchpriority') === 'high',
         numeri: document.querySelectorAll('.eroe-numeri > div').length,
+        sottotitolo: document.querySelector('.eroe-lead').textContent.trim(),
+        coppie: [...document.querySelectorAll('.eroe-numeri > div')].map((d) => [d.querySelector('dt').textContent.trim(), d.querySelector('dd').textContent.trim()]),
+        nota: document.querySelector('.eroe-nota').textContent.replace(/\s+/g, ' ').trim(),
+        link: (() => { const a = document.querySelector('.eroe-nota a'); return [a.textContent.trim(), a.getAttribute('href')]; })(),
+        pulsanti: [...document.querySelectorAll('.eroe-pulsanti .btn')].map((b) => ({ t: b.textContent.trim(), href: b.getAttribute('href'), cta: b.dataset.cta, fondo: getComputedStyle(b).backgroundColor, x: Math.round(b.getBoundingClientRect().left), y: Math.round(b.getBoundingClientRect().top) })),
+        title: document.title,
+        descrizione: document.querySelector('meta[name="description"]').content,
         altezza: Math.round(r.height),
         pila: !document.querySelector('.eroe .lastra'),
       };
     });
     ok(`${tag} prima schermata: foto come elemento LCP (priorità alta, preload, srcset, misure)`, eroe.priorita === 'high' && eroe.lazy !== 'lazy' && eroe.misure && eroe.srcset === 2 && eroe.preload, JSON.stringify(eroe));
-    ok(`${tag} prima schermata: titolo, tre numeri, nessuna lastra`, eroe.h1 === 'Il tuo Studio Legale sotto controllo.' && eroe.numeri === 3 && eroe.pila, JSON.stringify(eroe));
+    ok(`${tag} prima schermata: titolo, tre numeri, nessuna lastra`, eroe.h1 === 'Ogni mail diventa ordine, ore e valore.' && eroe.numeri === 3 && eroe.pila, JSON.stringify(eroe));
+    // Sessione 10: H1, sottotitolo, numeri, nota e pulsanti nuovi; title e meta description invariati
+    ok(
+      `${tag} prima schermata (29/11): sottotitolo, tre numeri del costo in ordine, nota con il link al calcolatore`,
+      eroe.sottotitolo === 'INNOVALEX trasforma la posta che gestisci ogni giorno in documenti ordinati, ore registrate e numeri chiari su ogni cliente e collaboratore. Senza timesheet.' &&
+        JSON.stringify(eroe.coppie) === JSON.stringify([['440 h', 'l’anno perse sulla posta, per avvocato'], ['66.000 €', 'di lavoro che ogni anno non diventa fattura, per avvocato'], ['Dentro Outlook', 'lavori dalla posta che usi già, PEC comprese']]) &&
+        eroe.nota === 'Esempio per un avvocato che perde 2 ore al giorno sulla posta, a 150 € l’ora, per 220 giorni lavorativi. Quanto puoi recuperare lo calcoli qui sotto.' &&
+        eroe.link[0] === 'lo calcoli qui sotto' && eroe.link[1] === '#calcolatore',
+      JSON.stringify({ sottotitolo: eroe.sottotitolo, coppie: eroe.coppie, nota: eroe.nota, link: eroe.link }),
+    );
+    const [pp, ps] = eroe.pulsanti;
+    ok(
+      `${tag} prima schermata (29/11): principale "Prenota l’analisi gratuita" al form, pieno oro; accanto "Scopri il problema", a filo; title e descrizione invariati`,
+      eroe.pulsanti.length === 2 && pp.t === 'Prenota l’analisi gratuita' && pp.href === '#contatti' && pp.fondo === 'rgb(210, 176, 114)' &&
+        ps.t === 'Scopri il problema' && ps.href === '#problema' && ps.cta === 'hero-demo' && ps.fondo === 'rgba(0, 0, 0, 0)' && (ps.y === pp.y ? ps.x > pp.x : ps.y > pp.y) &&
+        eroe.title === 'INNOVALEX | Gestione dello studio legale dalla posta' &&
+        eroe.descrizione === 'Da Outlook qualifichi ogni email con cliente, pratica, collaboratore e ore. Archivio, pratiche, team e valore economico in un solo posto.',
+      JSON.stringify({ pulsanti: eroe.pulsanti, title: eroe.title }),
+    );
     const lcp = await pagina.evaluate(
       () =>
         new Promise((f) => {
@@ -415,7 +445,7 @@ for (const ridotto of [false, true]) {
         nome.sotto === 'Partiamo dai tuoi numeri reali.',
       JSON.stringify(nome),
     );
-    ok(`${tag} origine del clic dei pulsanti verso il form identica a prima`, nome.cta === `menu-diagnosi,${w >= 1024 ? 'visibilita-diagnosi,' : ''}sistemi-diagnosi,riepilogo-diagnosi,risultati-diagnosi${CHI_SIAMO ? ',founder-demo' : ''}`, nome.cta);
+    ok(`${tag} origine del clic dei pulsanti verso il form identica a prima`, nome.cta === `menu-diagnosi,hero-diagnosi,${w >= 1024 ? 'visibilita-diagnosi,' : ''}sistemi-diagnosi,riepilogo-diagnosi,risultati-diagnosi${CHI_SIAMO ? ',founder-demo' : ''}`, nome.cta);
 
     // Proporzioni: nei blocchi affiancati la grafica sta entro metà larghezza
     const proporzioni = await pagina.evaluate(() =>
@@ -947,15 +977,65 @@ for (const ridotto of [false, true]) {
     }));
     ok(`${tag} ${CHI_SIAMO ? 'ruolo, ' : ''}citazione, 600+ e piè di pagina`, testiChi.ruolo === (CHI_SIAMO ? 'Fondatore' : null) && testiChi.citazione.includes('Il valore non è stato aggiungere') && testiChi.email && testiChi.piede, JSON.stringify(testiChi));
 
+    // Sessione 10: compliance e Risultati reali con i testi decisi dopo la verifica
+    const cr = await pagina.evaluate(() => {
+      const voci = Object.fromEntries([...document.querySelectorAll('#compliance .cv-nome')].map((h) => [h.textContent.trim(), h.parentElement.textContent.replace(h.textContent, '').replace(/\s+/g, ' ').trim()]));
+      return {
+        voci,
+        corpo: document.body.textContent.replace(/\s+/g, ' '),
+        titolo: document.querySelector('#t-risultati').textContent.trim(),
+        caso: document.querySelector('.caso-testo').textContent.trim(),
+        firma: [...document.querySelectorAll('.voce-firma > *')].map((e) => e.textContent.trim()),
+        logo: document.querySelector('.voce-logo')?.getAttribute('src'),
+        numeri: [...document.querySelectorAll('.caso-numeri > div > dd:not(.avviso-anteprima)')].map((d) => d.textContent.trim()),
+      };
+    });
+    ok(
+      `${tag} compliance (29/11): GDPR e segreto professionale nuovi, AI Act e DPA invariati, nessun "Tutto il processo"`,
+      cr.voci['GDPR']?.startsWith('I dati dello studio restano su server in Europa e non vengono usati per addestrare modelli AI.') &&
+        cr.voci['Segreto professionale']?.startsWith('Nomi dei clienti, contenuto delle pratiche e comunicazioni riservate: dentro lo studio ognuno vede solo ciò che il suo ruolo consente.') &&
+        cr.voci['AI Act e Legge 132/2025']?.startsWith('L’Infrastruttura Operativa di INNOVALEX è progettata in coerenza') && cr.corpo.includes('DPA disponibile in fase contrattuale.') &&
+        !cr.corpo.includes('Tutto il processo'),
+      JSON.stringify(cr.voci),
+    );
+    ok(
+      `${tag} Risultati reali (29/11): titolo, testo con lo studio del co-fondatore, senza "Il valore è stato misurato", firma nuova, logo e numeri invariati`,
+      cr.titolo === 'Non una demo. Uno studio reale, con numeri reali, su flussi reali.' &&
+        cr.caso === 'SCLN Legal Network è lo studio del nostro co-fondatore, l’Avv. Francesco Cocola: qui INNOVALEX è nato e qui lavora ogni giorno. Il progetto ha lavorato su archiviazione automatica di tutte le comunicazioni, report economici per pratica e cliente, dashboard collaboratori in tempo reale.' &&
+        !cr.corpo.includes('Il valore è stato misurato') && cr.firma.join(', ') === 'Avv. Francesco Cocola, co-fondatore di INNOVALEX, SCLN Legal Network' &&
+        cr.logo === '/clienti/scln-legal-network.webp' && cr.numeri.join() === '600+,8,80,41',
+      JSON.stringify({ titolo: cr.titolo, caso: cr.caso, firma: cr.firma, numeri: cr.numeri }),
+    );
+
     // ---- Calcolatore ----
     const leggiCalc = () =>
       pagina.evaluate(() => {
         const t = (s) => document.querySelector(`[data-esito="${s}"]`).textContent.replace(/[  ]/g, ' ').trim();
-        return { annuale: t('annuale'), oreMese: t('oreMese'), mensile: t('mensile'), oreGiorno: t('oreGiorno'), formula: t('formula'), analisi: !document.querySelector('[data-analisi]').hidden };
+        return { annuale: t('annuale'), oreMese: t('oreMese'), mensile: t('mensile'), oreGiorno: t('oreGiorno'), formula: t('formula'), dettaglio: t('mensileDettaglio'), analisi: !document.querySelector('[data-analisi]').hidden };
       });
     await pagina.locator('#calcolatore').scrollIntoViewIfNeeded();
     const iniziale = await leggiCalc();
-    ok(`${tag} calcolatore: valori iniziali come main (495.000 €, 330h, 49.500 €), analisi nascosta`, iniziale.annuale === '495.000 €' && iniziale.oreMese === '330h' && iniziale.mensile === '49.500 €' && !iniziale.analisi, JSON.stringify(iniziale));
+    // Sessione 10: calcolo prudente. Di partenza 2 h, 150 €, 5 avvocati, solo Ordine Operativo (50%):
+    // 2 × 220 × 5 × 50% = 1.100 h l'anno × 150 € = 165.000 €; al mese 1.100 / 12 = 91,7 h e 165.000 / 12 = 13.750 €.
+    const cifra = (t) => Number(t.replace(/[^\d,]/g, '').replace(',', '.'));
+    ok(
+      `${tag} calcolatore: valori di partenza prudenti (165.000 €, 91,7 h, 13.750 €, 1,0 h al giorno), richiesta via email nascosta`,
+      iniziale.annuale === '165.000 €' && iniziale.oreMese === '91,7 h' && iniziale.mensile === '13.750 €' && iniziale.oreGiorno === '1,0 h al giorno recuperate per avvocato' &&
+        iniziale.formula === '2 h al giorno × 220 giorni × 5 avvocati × 50% × 150 €/h' && iniziale.dettaglio === '165.000 € ÷ 12 mesi' && !iniziale.analisi,
+      JSON.stringify(iniziale),
+    );
+    const partenza = await pagina.evaluate(() => ({
+      ore: document.querySelector('#calc-ore').value, tariffa: document.querySelector('#calc-tariffa').value, avvocati: document.querySelector('#calc-avvocati').value,
+      ipotesi: document.querySelector('.calc-ipotesi')?.textContent.trim(),
+      massimo: document.querySelector('.cs-massimo').textContent.trim(),
+    }));
+    ok(
+      `${tag} calcolatore: 2 h, 150 €, 5 avvocati di partenza; ipotesi prudente sotto la nota; massimo 65%`,
+      partenza.ore === '2' && partenza.tariffa === '150' && partenza.avvocati === '5' &&
+        partenza.ipotesi === 'Ipotesi prudente: Ordine Operativo recupera metà del tempo che oggi perdi sulla posta.' && partenza.massimo === 'Con tutti e tre: 65%, il massimo del calcolo.',
+      JSON.stringify(partenza),
+    );
+    ok(`${tag} calcolatore: mensile × 12 = annuale con i valori di partenza (13.750 € × 12 = 165.000 €; 91,7 h ≈ 1.100 h / 12)`, cifra(iniziale.mensile) * 12 === cifra(iniziale.annuale) && Math.abs(cifra(iniziale.oreMese) * 12 - 1100) < 0.6, JSON.stringify(iniziale));
     const sistemi = await pagina.evaluate(() =>
       [...document.querySelectorAll('.cs-voce')].map((v) => {
         const i = v.querySelector('input');
@@ -964,15 +1044,25 @@ for (const ridotto of [false, true]) {
     );
     const coerenti = sistemi.every((s) => s.invio === s.nome.toUpperCase() && s.quota.includes(`${Math.round(Number(s.dataQuota) * 100)}%`));
     const quote = Object.fromEntries(sistemi.map((s) => [s.nome, Number(s.dataQuota)]));
-    ok(`${tag} calcolatore: nome, percentuale e dato inviato coerenti (75%, 8%, 10%)`, coerenti && quote['Ordine Operativo'] === 0.75 && quote['Visibilità Economica'] === 0.08 && quote['Governance Operativa'] === 0.1, JSON.stringify(sistemi));
+    ok(`${tag} calcolatore: nome, percentuale e dato inviato coerenti (50%, 8%, 7%)`, coerenti && quote['Ordine Operativo'] === 0.5 && quote['Visibilità Economica'] === 0.08 && quote['Governance Operativa'] === 0.07, JSON.stringify(sistemi));
 
     await pagina.locator('#calc-tariffa-numero').fill('150');
     for (const n of ['Visibilità Economica', 'Governance Operativa']) await pagina.locator('.cs-voce', { hasText: n }).locator('input').check();
     const tutti = await leggiCalc();
-    ok(`${tag} calcolatore: con i tre sistemi 93% (613.800 €, 409h, 61.380 €) e analisi visibile`, tutti.annuale === '613.800 €' && tutti.oreMese === '409h' && tutti.mensile === '61.380 €' && tutti.formula.includes('93%') && tutti.analisi, JSON.stringify(tutti));
+    ok(`${tag} calcolatore: con i tre sistemi 65% (214.500 €, 119,2 h, 17.875 €) e richiesta via email visibile`, tutti.annuale === '214.500 €' && tutti.oreMese === '119,2 h' && tutti.mensile === '17.875 €' && tutti.formula.includes('× 65% ×') && tutti.oreGiorno === '1,3 h al giorno recuperate per avvocato' && tutti.analisi, JSON.stringify(tutti));
+    // Mensile × 12 = annuale anche con altri valori (gli euro sono arrotondati all'unità: al più 6 € di scarto)
+    const coerenza = [];
+    for (const [o, t, a] of [['0.5', '100', '3'], ['3.5', '220', '7'], ['6', '300', '20'], ['1.5', '180', '12']]) {
+      for (const [id, v] of [['ore', o], ['tariffa', t], ['avvocati', a]]) await pagina.locator(`#calc-${id}-numero`).fill(v);
+      const r = await leggiCalc();
+      const oreAnno = Number(o) * 220 * Number(a) * 0.65;
+      coerenza.push({ v: [o, t, a], ok: Math.abs(cifra(r.mensile) * 12 - cifra(r.annuale)) <= 6 && Math.abs(cifra(r.annuale) - oreAnno * Number(t)) <= 0.5 && Math.abs(cifra(r.oreMese) - oreAnno / 12) <= 0.05, r: [r.annuale, r.mensile, r.oreMese] });
+    }
+    ok(`${tag} calcolatore: mensile × 12 = annuale e ore al mese = ore annue / 12 con altri valori (${coerenza.length} casi)`, coerenza.every((x) => x.ok), JSON.stringify(coerenza.filter((x) => !x.ok)));
+    for (const [id, v] of [['ore', '2'], ['tariffa', '150'], ['avvocati', '5']]) await pagina.locator(`#calc-${id}-numero`).fill(v);
     for (const n of ['Ordine Operativo', 'Visibilità Economica']) await pagina.locator('.cs-voce', { hasText: n }).locator('input').uncheck();
     const governance = await leggiCalc();
-    ok(`${tag} calcolatore: Governance da sola usa il 10% (66.000 €)`, governance.annuale === '66.000 €', JSON.stringify(governance));
+    ok(`${tag} calcolatore: Governance da sola usa il 7% (23.100 €)`, governance.annuale === '23.100 €', JSON.stringify(governance));
     await pagina.locator('.cs-voce', { hasText: 'Governance Operativa' }).locator('input').uncheck();
     const nessuno = await leggiCalc();
     ok(`${tag} calcolatore: nessun sistema, 0 € e invito a sceglierne uno`, nessuno.annuale === '0 €' && nessuno.oreGiorno === 'Seleziona almeno un modulo' && !nessuno.analisi, JSON.stringify(nessuno));
@@ -1007,15 +1097,32 @@ for (const ridotto of [false, true]) {
       p.email === 'prova@esempio.it' &&
       p.ore_giorno === '2' &&
       p.tariffa_oraria === '150' &&
-      p.numero_avvocati === '10' &&
+      p.numero_avvocati === '5' &&
       p.modulo_simulato === 'ORDINE OPERATIVO, VISIBILITÀ ECONOMICA, GOVERNANCE OPERATIVA' &&
-      spazi(p.valore_annuale_calcolato) === '613.800 €' &&
-      p.ore_mese_recuperate === '409h' &&
-      spazi(p.risparmio_mensile) === '61.380 €' &&
+      spazi(p.valore_annuale_calcolato) === '214.500 €' &&
+      p.ore_mese_recuperate === '119h' &&
+      spazi(p.risparmio_mensile) === '17.875 €' &&
       p.source === 'calcolatore_roi' &&
       !Number.isNaN(Date.parse(p.timestamp));
     ok(`${tag} calcolatore: payload con gli stessi campi e lo stesso formato di main`, payloadOk, JSON.stringify(p));
     ok(`${tag} calcolatore: chiamata solo a /api/roi-lead`, chiamate.every((c) => new URL(c.url).pathname === '/api/roi-lead'));
+    // Sessione 10: la richiesta via email non dice mai "analisi" (testo visibile, esiti nascosti e attributi che diventano testo)
+    const bloccoEmail = await pagina.evaluate(() => {
+      const b = document.querySelector('[data-analisi]');
+      const attributi = [...b.querySelectorAll('*')].flatMap((e) => [...e.attributes].filter((a) => /^(aria-label|title|placeholder|data-testo|data-invio|data-errore-.*)$/.test(a.name)).map((a) => a.value));
+      return {
+        testi: [b.textContent.replace(/\s+/g, ' ').trim(), ...attributi].join(' | '),
+        titolo: b.querySelector('h3.ca-titolo').textContent.trim(),
+        pulsante: b.querySelector('button[type="submit"]').dataset.testo,
+        conferma: [...b.querySelectorAll('[data-analisi-fatto] p')].map((x) => x.textContent.trim()).join(' '),
+      };
+    });
+    ok(
+      `${tag} calcolatore: richiesta via email senza "analisi" ("Vuoi il calcolo dettagliato per il tuo studio?", "Ricevi il calcolo dettagliato", conferma entro 24 ore)`,
+      !/analisi/i.test(bloccoEmail.testi) && bloccoEmail.titolo === 'Vuoi il calcolo dettagliato per il tuo studio?' && bloccoEmail.pulsante === 'Ricevi il calcolo dettagliato' &&
+        bloccoEmail.conferma === 'Perfetto. Riceverai il calcolo dettagliato entro 24 ore.',
+      JSON.stringify(bloccoEmail),
+    );
 
     // ---- Form dell'analisi gratuita (i nomi interni restano "diagnosi") ----
     chiamate.length = 0;
@@ -1111,9 +1218,9 @@ for (const ridotto of [false, true]) {
     const attesoForm = {
       name: 'Prova Automatica', studio: 'Studio di Prova', email: 'prova@esempio.it', phone: '+39 000 0000000', role: 'Managing Partner', teamSize: '4-10 persone',
       dailyEmailVolume: '40 email + 12 PEC', currentTools: 'Outlook, PEC', urgentProblem: 'Email, PEC, Collaboratori',
-      // il calcolatore è stato usato poco sopra: tre sistemi, 2 ore, 10 avvocati, 150 €
-      hoursPerDay: '2.0', lawyers: '10', hourlyRate: '150', selectedFeatures: 'Ordine Operativo, Visibilità Economica, Governance Operativa',
-      estimatedAnnualValue: '613800', estimatedMonthlyHours: '409', sourceCta: 'riepilogo-diagnosi',
+      // il calcolatore è stato usato poco sopra: tre sistemi, 2 ore, 5 avvocati, 150 € (dal 29/11 al massimo 65%)
+      hoursPerDay: '2.0', lawyers: '5', hourlyRate: '150', selectedFeatures: 'Ordine Operativo, Visibilità Economica, Governance Operativa',
+      estimatedAnnualValue: '214500', estimatedMonthlyHours: '119', sourceCta: 'riepilogo-diagnosi',
     };
     const diversi = Object.entries(attesoForm).filter(([k, v]) => pf[k] !== v).map(([k]) => `${k}=${JSON.stringify(pf[k])}`);
     ok(`${tag} form: chiavi inviate uguali a main, nello stesso ordine (${formMain.chiavi.length})`, Object.keys(pf).join(',') === formMain.chiavi.join(','), `${Object.keys(pf).join(',')} / main ${formMain.chiavi.join(',')}`);
@@ -1218,6 +1325,8 @@ for (const ridotto of [false, true]) {
             return {
               t: b.textContent.trim(),
               scuro: Boolean(b.closest('.eroe, .notte, .sistema-fascia, .riepilogo, .compliance, .calc-risultato')),
+              filo: b.classList.contains('btn-filo-chiaro'),
+              bordo: s.borderTopColor,
               alto: Math.round(b.getBoundingClientRect().height),
               raggio: s.borderTopLeftRadius,
               fondo: s.backgroundColor,
@@ -1228,7 +1337,9 @@ for (const ridotto of [false, true]) {
       });
       ok(
         `${tag} pulsanti: uno stile per tipo, stessa altezza e stesso raggio (${pu.length} a schermo)`,
-        pu.length >= 5 && pu.every((b) => b.alto === 44 && b.raggio === '3px' && b.contrasto >= 4.5 && (b.scuro ? b.fondo === 'rgb(210, 176, 114)' && b.testo === 'rgb(20, 26, 61)' : b.fondo === 'rgb(30, 38, 86)' && b.testo === 'rgb(255, 255, 255)')) && pu.some((b) => b.scuro),
+        // Dal 29/11 sui fondi scuri c'è anche il secondario a filo (prima schermata): trasparente, testo bianco, bordo chiaro.
+        // Il suo contrasto si misura sui pixel della prima schermata, non qui (il fondo è la foto velata).
+        pu.length >= 5 && pu.every((b) => b.alto === 44 && b.raggio === '3px' && (b.filo ? b.scuro && b.fondo === 'rgba(0, 0, 0, 0)' && b.testo === 'rgb(255, 255, 255)' && b.bordo === 'rgba(255, 255, 255, 0.72)' : b.contrasto >= 4.5 && (b.scuro ? b.fondo === 'rgb(210, 176, 114)' && b.testo === 'rgb(20, 26, 61)' : b.fondo === 'rgb(30, 38, 86)' && b.testo === 'rgb(255, 255, 255)'))) && pu.some((b) => b.scuro),
         JSON.stringify(pu.map((b) => [b.t, b.scuro ? 'scuro' : 'chiaro', b.alto, b.raggio, b.contrasto])),
       );
 
@@ -1633,17 +1744,18 @@ for (const ridotto of [false, true]) {
     if (w === 1440 && !ridotto) {
       const html = await pagina.content();
       const testi = verificaTesti(html);
-      ok('testi vietati: nessuno (eccezioni esatte: "Posta in arrivo", "€66.000 /anno")', testi.length === 0, testi.map((t) => `${t.regola}: ${t.contesto}`).join(' | '));
+      ok('testi vietati: nessuno (eccezione esatta: "Posta in arrivo")', testi.length === 0, testi.map((t) => `${t.regola}: ${t.contesto}`).join(' | '));
       const uguali = confrontaUguali(await leggiPagina(pagina));
       ok(`testi [=] uguali a main (${uguali.frasi} frasi del piano, ${uguali.elementi} elementi)`, uguali.differenze.length === 0, uguali.differenze.join(' | '));
       // Non errori: testi che erano [=] e che Federico ha deciso di cambiare. Il confronto li elenca a parte.
       ok(
-        `testi modificati per decisione di Federico del 25/11, del 26/11 e del 28/11, non errori (${uguali.modifiche.length} testi del piano, ${uguali.elementiModificati} elementi)`,
+        `testi modificati per decisione di Federico del 25/11, del 26/11, del 28/11 e del 29/11 (sessione 10), non errori (${uguali.modifiche.length} testi del piano, ${uguali.elementiModificati} elementi)`,
         uguali.modifiche.filter((m) => m.data === '25/11').length === 4 &&
           uguali.modifiche.filter((m) => m.data === '26/11').length === 2 &&
           uguali.modifiche.filter((m) => m.data === '28/11').length === 1 &&
-          uguali.modifiche.length === 7 &&
-          uguali.elementiModificati === (CHI_SIAMO ? 7 : 6) &&
+          uguali.modifiche.filter((m) => m.data === '29/11').length === 11 &&
+          uguali.modifiche.length === 18 &&
+          uguali.elementiModificati === (CHI_SIAMO ? 7 : 6) + 7 &&
           uguali.modifiche.every((m) => m.era) &&
           uguali.differenze.length === 0,
         uguali.modifiche.map((m) => `"${m.era}" > "${m.ora}"`).join(' | '),
@@ -1655,8 +1767,8 @@ for (const ridotto of [false, true]) {
         uguali.tolte.map((t) => t.testo).join(' | '),
       );
       ok(
-        `testi nuovi del 29/11 (fascia Documenti) elencati a parte, non errori (${uguali.nuovi.length} testi del piano, ${uguali.elementiNuovi} elementi)`,
-        uguali.nuovi.length === 11 && uguali.nuovi.every((t) => t.data === '29/11') && uguali.elementiNuovi === 11 && uguali.differenze.length === 0,
+        `testi nuovi del 29/11 (fascia Documenti; dalla sessione 10 anche prima schermata, calcolatore e firma) elencati a parte, non errori (${uguali.nuovi.length} testi del piano, ${uguali.elementiNuovi} elementi)`,
+        uguali.nuovi.length === 20 && uguali.nuovi.every((t) => t.data === '29/11') && uguali.elementiNuovi === 19 && uguali.differenze.length === 0,
         uguali.nuovi.map((t) => t.testo.slice(0, 30)).join(' | '),
       );
       const avvisi = await pagina.locator('.avvisi-anteprima li').allTextContents();
@@ -1697,66 +1809,29 @@ for (const ridotto of [false, true]) {
   ok('form senza calcolatore: chiavi del calcolatore vuote, telefono vuoto, origine direct', chiamate.length === 1 && vuoti && p.phone === '' && p.sourceCta === 'direct' && p.urgentProblem === 'Email, PEC', JSON.stringify(p));
   await pagina.close();
 }
-// A 390 px, fuori dalle parti cambiate apposta, l'impaginazione è quella del commit 4add0b1 (fine della sessione 5):
+// A 390 px, fuori dalle parti cambiate apposta, l'impaginazione è quella del commit 070c15e (fine della sessione 9):
 // ogni testo e ogni elemento grafico ha la stessa posizione orizzontale, la stessa misura e le stesse righe.
-// Cambiate apposta nella sessione 6: la sezione Problema (anche sul telefono) e le lastre Avviso al cliente, Scadenze, Team e Contatti.
-// La pagina può solo scendere o salire tutta insieme dopo il Problema, che ha cambiato altezza.
-// Il riferimento si rigenera con: node scripts/griglia.mjs impaginazione <url> 390 '#problema, #studio-cliente, #studio-scadenze, #studio-team, #studio-crm'
+// Dalla sessione 10 il riferimento è 070c15e (prima era 4add0b1, sessione 5: la catena delle sessioni 6-9 è nei report).
+// Cambiate apposta nella sessione 10: prima schermata, calcolatore, compliance e Risultati reali. Restano fuori anche
+// Problema e quattro immagini del giro dello studio, come prima. La pagina può solo scendere o salire tutta insieme,
+// e solo sul primo elemento dopo una parte esclusa.
+// Il riferimento si rigenera sulla build di 070c15e con:
+//   node scripts/griglia.mjs impaginazione <url> 390 '#problema, #studio-cliente, #studio-scadenze, #studio-team, #studio-crm, #home, #calcolatore, #compliance, #risultati'
 {
   const pagina = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   await pagina.goto(url, { waitUntil: 'networkidle' });
-  const riferimento = JSON.parse(readFileSync(new URL('riferimenti/impaginazione-390-4add0b1.json', import.meta.url), 'utf8'));
-  // Sessione 7: le etichette tolte (alte 15 px, sopra un titolo) escono dal confronto. Dopo ognuna la pagina sale:
-  // gli scalini ammessi sono sul primo elemento che segue un'etichetta tolta. Il Problema, che ha cambiato altezza
-  // nella sessione 6, è subito prima dell'etichetta del calcolatore: il suo scalino cade sullo stesso elemento.
-  const tolte = new Set(toltePiano().map((t) => t.testo));
-  // Le cinque etichette che restano hanno perso la linea (2rem) e lo spazio dopo (0,75rem): partono 44 px più a sinistra.
-  const restano = new Set(['Risultato', 'Ordine Operativo', 'Visibilità Economica', 'Governance Operativa', 'SCLN Legal Network']);
-  const etichettaTolta = (v) => tolte.has(v.t) && v.h === 15;
-  // Sessione 8: Ordine Operativo (con la fascia Documenti) esce dal confronto; dopo di lui la pagina scende,
-  // e lo scalino cade sul primo testo della Visibilità Economica.
-  const ammessi = new Set([
-    'Visibilità Economica',
-    ...riferimento.voci.map((v, i) => (etichettaTolta(v) ? riferimento.voci[i + 1].t : null)).filter(Boolean),
-    ...riferimento.aggiunti.filter((a) => tolte.has(a.t)).map((a) => riferimento.voci.find((v) => v.y > a.y).t),
-  ]);
-  const via = riferimento.voci.filter(etichettaTolta).length + riferimento.aggiunti.filter((a) => tolte.has(a.t)).length;
-  const prima = {
-    ...riferimento,
-    voci: riferimento.voci.filter((v) => !etichettaTolta(v)).map((v) => (restano.has(v.t) && v.h === 15 ? { ...v, x: v.x - 44 } : v)),
-  };
-  // Sessione 9: titoli a 600 e numeri a 500. I testi in serif da 500 in su (fuori dalle lastre) possono cambiare
-  // larghezza, x e righe; la pagina può scendere solo subito dopo uno di loro. Tutto il resto resta com'era.
-  const misuraDopo = await misuraImpaginazione(pagina, prima.escludi);
-  const pesati = new Set(await pagina.evaluate(() => {
-    const out = [];
-    const giro = document.createTreeWalker(document.querySelector('.pagina-filo'), NodeFilter.SHOW_TEXT);
-    while (giro.nextNode()) {
-      const n = giro.currentNode, e = n.parentElement, st = getComputedStyle(e);
-      if (n.nodeValue.trim() && st.fontFamily.includes('Filo Serif') && Number(st.fontWeight) >= 500 && !e.closest('.carta')) out.push(n.nodeValue.replace(/\s+/g, ' ').trim().slice(0, 40));
-    }
-    return out;
-  }));
-  // La citazione del caso è in semi-grassetto e va su più righe: il suo riquadro si allunga e il logo, sotto, scende
-  const nellaCitazione = new Set(['<figure.voce>', '<img.voce-logo>']);
-  let cambiati = 0;
-  const dopo = { ...misuraDopo, voci: misuraDopo.voci.map((v, i) => {
-    const a = prima.voci[i];
-    if (a && a.t === v.t && v.t === '<figure.voce>') return { ...v, h: a.h };
-    if (!a || a.t !== v.t || !pesati.has(v.t)) return v;
-    if (['x', 'w', 'h', 'righe'].some((k) => a[k] !== v[k])) cambiati++;
-    return { ...v, x: a.x, w: a.w, h: a.h, righe: a.righe };
-  }) };
+  const prima = JSON.parse(readFileSync(new URL('riferimenti/impaginazione-390-070c15e.json', import.meta.url), 'utf8'));
+  const dopo = await misuraImpaginazione(pagina, prima.escludi);
+  const fondi = await pagina.evaluate((sel) => [...document.querySelectorAll(sel)].map((e) => e.getBoundingClientRect().bottom + scrollY), prima.escludi);
+  const ammessi = new Set(fondi.map((b) => dopo.voci.find((v) => v.y >= b - 1)?.t).filter(Boolean));
   const c = confrontaImpaginazione(prima, dopo);
-  const dopoUnPesato = (t) => { const i = prima.voci.findIndex((v) => v.t === t); return i > 0 && (pesati.has(prima.voci[i - 1].t) || pesati.has(t) || nellaCitazione.has(t)); };
   ok(
-    `390 impaginazione identica alla sessione 5 (${prima.voci.length} elementi) fuori da Problema e da quattro immagini del giro; sale solo dove c'era un'etichetta (${via}); cambiano solo i ${pesati.size} testi in semi-grassetto (${cambiati} di forma) e la pagina scende solo dopo di loro`,
-    via === 10 && !c.diversi.length && c.scalini.every((s) => ammessi.has(s.prima) || dopoUnPesato(s.prima)),
-    JSON.stringify({ diversi: c.diversi.slice(0, 5), scalini: c.scalini.filter((s) => !ammessi.has(s.prima) && !dopoUnPesato(s.prima)), alto: c.alto }),
+    `390 impaginazione identica alla sessione 9 (${prima.voci.length} elementi) fuori da prima schermata, Problema, calcolatore, compliance, Risultati e quattro immagini del giro; si sposta solo dopo una parte esclusa`,
+    !c.diversi.length && c.scalini.every((x) => ammessi.has(x.prima)),
+    JSON.stringify({ diversi: c.diversi.slice(0, 5), scalini: c.scalini.filter((x) => !ammessi.has(x.prima)), alto: c.alto }),
   );
   await pagina.close();
 }
-await browser.close();
 
 // Nome dell'offerta: nessun testo visibile con "diagnosi" in nessuna pagina costruita (dist), compresi title,
 // meta description e attributi che diventano testo. Unica eccezione, frase per frase: la Privacy Policy, testo

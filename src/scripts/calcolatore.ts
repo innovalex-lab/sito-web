@@ -1,9 +1,10 @@
-// Calcolatore: stesso comportamento di main (index.html), con la grafica nuova.
+// Calcolatore: stesso comportamento di main (index.html), con la grafica nuova e, dal 29/11 (sessione 10),
+// il calcolo prudente di src/lib/calcolo.ts (mensile = annuale / 12).
 // - I campi a cursore e numerici restano allineati; il calcolo usa il cursore, come in main.
-// - La richiesta dell'analisi compare dopo il primo intervento, se c'è un risultato.
+// - La richiesta del calcolo dettagliato via email compare dopo il primo intervento, se c'è un risultato.
 // - Invio a /api/roi-lead con gli stessi campi e lo stesso formato di main (api/roi-lead.js non cambia).
 // - Esiti sempre visibili: riuscito, errore con l'email ancora nel campo, doppio invio bloccato.
-import { calcola, euro, formula } from '../lib/calcolo';
+import { calcola, formula, testiEsito, type Esito } from '../lib/calcolo';
 
 const radice = document.querySelector<HTMLElement>('[data-calcolatore]');
 if (radice) avvia(radice);
@@ -25,6 +26,7 @@ function avvia(radice: HTMLElement) {
   const stima = esito('stima').textContent ?? '';
 
   let toccato = false;
+  let ultimo: Esito | undefined;
   let inviata = false;
   let inVolo = false;
 
@@ -35,14 +37,16 @@ function avvia(radice: HTMLElement) {
     const tariffa = parseFloat(cursore('tariffa').value) || 0;
     const avvocati = parseFloat(cursore('avvocati').value) || 0;
     const e = calcola({ ore, tariffa, avvocati, quote: scelti().map((s) => Number(s.dataset.quota)) });
+    const t = testiEsito(e);
+    ultimo = e;
 
-    esito('annuale').textContent = euro(e.annuale);
+    esito('annuale').textContent = t.annuale;
     esito('formula').textContent = formula(e, ore, tariffa, avvocati);
     esito('stima').textContent = e.sistemi ? stima : 'Seleziona almeno un modulo.';
-    esito('oreMese').textContent = `${e.oreMese.toFixed(0)}h`;
-    esito('oreGiorno').textContent = e.sistemi ? `${e.oreGiorno.toFixed(1)}h/giorno recuperate per avvocato` : 'Seleziona almeno un modulo';
-    esito('mensile').textContent = euro(e.mensile);
-    esito('mensileDettaglio').textContent = `${e.oreMese.toFixed(0)}h x ${euro(tariffa)}/h`;
+    esito('oreMese').textContent = t.oreMese;
+    esito('oreGiorno').textContent = e.sistemi ? t.oreGiorno : 'Seleziona almeno un modulo';
+    esito('mensile').textContent = t.mensile;
+    esito('mensileDettaglio').textContent = t.mensileDettaglio;
 
     // Per il form della diagnosi (src/scripts/diagnosi.ts): i dati che main passava a /api/lead,
     // nello stesso formato di main, e i sistemi scelti con le etichette corrette.
@@ -108,7 +112,8 @@ function avvia(radice: HTMLElement) {
       return;
     }
 
-    // Stessi campi e formato di main: valori dei cursori come testo, risultati come mostrati a schermo.
+    // Stessi campi e formato di main: valori dei cursori come testo, euro come mostrati a schermo,
+    // ore al mese intere seguite da "h" (come main, anche se a schermo ora hanno un decimale).
     const payload = {
       email: indirizzo,
       ore_giorno: cursore('ore').value,
@@ -116,7 +121,7 @@ function avvia(radice: HTMLElement) {
       numero_avvocati: cursore('avvocati').value,
       modulo_simulato: scelti().map((s) => s.dataset.invio).join(', ') || '-',
       valore_annuale_calcolato: esito('annuale').textContent!.trim(),
-      ore_mese_recuperate: esito('oreMese').textContent!.trim(),
+      ore_mese_recuperate: `${Math.round(ultimo?.oreMese ?? 0)}h`,
       risparmio_mensile: esito('mensile').textContent!.trim(),
       source: 'calcolatore_roi',
       timestamp: new Date().toISOString(),
@@ -144,7 +149,7 @@ function avvia(radice: HTMLElement) {
       modulo.hidden = true;
       fatto.hidden = false;
     } catch (e) {
-      console.warn('Analisi del calcolatore non inviata:', e);
+      console.warn('Richiesta del calcolo dettagliato non inviata:', e);
       // L'email resta nel campo: basta premere di nuovo.
       mostraErrore(errore.dataset.erroreRete!);
     } finally {

@@ -186,6 +186,20 @@
   color: var(--profondo);
 }
 
+/* Pulsante secondario sui fondi scuri (dal 29/11, prima schermata): a filo sottile, come .btn-secondario sui fondi
+   chiari. Stessa altezza e stesso raggio; testo bianco sul blu notte velato. */
+.btn-filo-chiaro {
+  background: transparent;
+  border-color: rgb(255 255 255 / 0.72);
+  color: #fff;
+}
+
+.btn-filo-chiaro:hover {
+  background: rgb(255 255 255 / 0.1);
+  border-color: #fff;
+  color: #fff;
+}
+
 /* ---------- 1. Prima schermata ---------- */
 
 .eroe {
@@ -229,6 +243,9 @@
 }
 
 .eroe-titolo {
+  /* Dal 29/11 il titolo è una frase sola: la misura lo tiene su due righe nella colonna del testo, come prima,
+     invece di attraversare la foto */
+  max-width: 11em;
   font-family: var(--font-serif);
   font-size: var(--text-display);
   letter-spacing: var(--spaziatura-eroe);
@@ -243,7 +260,11 @@
   color: rgb(255 255 255 / 0.9);
 }
 
-.eroe-pulsante {
+/* Dal 29/11 due pulsanti affiancati (uno sotto l'altro se non c'è posto): principale pieno oro, secondario a filo */
+.eroe-pulsanti {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-top: 2.25rem;
 }
 
@@ -267,12 +288,6 @@
   font-weight: var(--peso-cifre);
   line-height: 1.15;
   letter-spacing: var(--spaziatura-titoli);
-}
-
-.eroe-unita {
-  font-size: 0.62em;
-  letter-spacing: 0;
-  white-space: nowrap;
 }
 
 .eroe-etichetta {
@@ -585,6 +600,12 @@
   font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--testo-2);
+}
+
+/* L'ipotesi prudente (dal 29/11) segue la nota, come seconda riga dello stesso blocco:
+   toglie lo spazio della griglia dei campi (1.75rem) e ne lascia mezzo rem */
+.calc-ipotesi {
+  margin-top: calc(0.5rem - 1.75rem);
 }
 
 .cc-riga {

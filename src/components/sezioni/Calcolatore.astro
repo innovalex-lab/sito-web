@@ -1,10 +1,11 @@
 ---
-// 3. Calcolatore. Campi, intervalli, valori iniziali e formule identici a main (index.html, updateROI).
-// I risultati iniziali sono calcolati qui, così si leggono anche prima dello script.
+// 3. Calcolatore. Campi e intervalli identici a main. Dal 29/11 (sessione 10) percentuali prudenti, 5 avvocati di
+// partenza e mensile = annuale / 12 (src/lib/calcolo.ts). I risultati iniziali sono calcolati qui, così si leggono
+// anche prima dello script.
 // L'unica animazione della sezione: la richiesta dell'analisi che compare dopo il primo calcolo.
 // Invio a /api/roi-lead con gli stessi campi di main: src/scripts/calcolatore.ts.
 import { calcolatore as c } from '../../content/storia';
-import { calcola, euro, formula } from '../../lib/calcolo';
+import { calcola, formula, testiEsito } from '../../lib/calcolo';
 
 const iniziale = calcola({
   ore: c.campi[0].valore,
@@ -13,6 +14,7 @@ const iniziale = calcola({
   quote: c.sistemi.filter((s) => s.iniziale).map((s) => s.quota),
 });
 const percento = (q: number) => `${Math.round(q * 100)}%`;
+const t = testiEsito(iniziale);
 ---
 <section id="calcolatore" class="calcolatore" aria-labelledby="t-calcolatore">
   <span id="roi" class="ancora-vecchia" aria-hidden="true"></span>
@@ -25,6 +27,7 @@ const percento = (q: number) => `${Math.round(q * 100)}%`;
     <div class="calc-griglia griglia-12" data-calcolatore>
       <div class="calc-campi col-1-6">
         <p class="calc-nota">{c.nota}</p>
+        <p class="calc-nota calc-ipotesi" data-aggiunto="29/11">{c.ipotesi}</p>
         {c.campi.map((f) => (
           <div class="calc-campo">
             <div class="cc-riga">
@@ -61,7 +64,7 @@ const percento = (q: number) => `${Math.round(q * 100)}%`;
               <span class="cs-testo" data-uguale>{s.testo}</span>
             </label>
           ))}
-          <p class="cs-massimo">Con tutti e tre: {percento(c.massimo)}, il massimo del calcolo.</p>
+          <p class="cs-massimo" data-aggiunto="29/11">Con tutti e tre: {percento(c.massimo)}, il massimo del calcolo.</p>
         </fieldset>
       </div>
 
@@ -69,19 +72,19 @@ const percento = (q: number) => `${Math.round(q * 100)}%`;
         <div class="calc-risultato">
           <p class="cr-etichetta" data-uguale>{c.risultato.etichetta}</p>
           <p class="cr-voce" id="cr-annuale-etichetta" data-uguale>{c.risultato.annuale}</p>
-          <output class="cr-annuale" id="cr-annuale" aria-labelledby="cr-annuale-etichetta" data-esito="annuale">{euro(iniziale.annuale)}</output>
+          <output class="cr-annuale" id="cr-annuale" aria-labelledby="cr-annuale-etichetta" data-esito="annuale">{t.annuale}</output>
           <p class="cr-formula" data-esito="formula">{formula(iniziale, c.campi[0].valore, c.campi[1].valore, c.campi[2].valore)}</p>
           <p class="cr-stima" data-esito="stima">{c.risultato.stima}</p>
           <dl class="cr-dettagli">
             <div>
               <dt data-uguale>{c.risultato.oreMese}</dt>
-              <dd class="cr-cifra" data-esito="oreMese">{iniziale.oreMese.toFixed(0)}h</dd>
-              <dd class="cr-sotto" data-esito="oreGiorno">{iniziale.oreGiorno.toFixed(1)}h/giorno recuperate per avvocato</dd>
+              <dd class="cr-cifra" data-esito="oreMese">{t.oreMese}</dd>
+              <dd class="cr-sotto" data-esito="oreGiorno">{t.oreGiorno}</dd>
             </div>
             <div>
               <dt data-uguale>{c.risultato.risparmio}</dt>
-              <dd class="cr-cifra" data-esito="mensile">{euro(iniziale.mensile)}</dd>
-              <dd class="cr-sotto" data-esito="mensileDettaglio">{iniziale.oreMese.toFixed(0)}h x {euro(c.campi[1].valore)}/h</dd>
+              <dd class="cr-cifra" data-esito="mensile">{t.mensile}</dd>
+              <dd class="cr-sotto" data-esito="mensileDettaglio">{t.mensileDettaglio}</dd>
             </div>
           </dl>
           <a class="btn btn-oro cr-pulsante" href="#come-funziona" data-cta="roi-demo" data-uguale>{c.risultato.soluzione}</a>
@@ -89,7 +92,7 @@ const percento = (q: number) => `${Math.round(q * 100)}%`;
 
         <div class="calc-analisi" id="calc-analisi" hidden data-analisi>
           <div data-analisi-modulo>
-            <h3 class="ca-titolo" data-uguale>{c.analisi.titolo}</h3>
+            <h3 class="ca-titolo" data-modificato="29/11">{c.analisi.titolo}</h3>
             <p class="ca-testo">{c.analisi.testo}</p>
             <form class="ca-modulo" novalidate data-analisi-form>
               <label for="ca-email" data-uguale>{c.analisi.campo}</label>
@@ -103,7 +106,7 @@ const percento = (q: number) => `${Math.round(q * 100)}%`;
           </div>
           <div class="ca-fatto" role="status" hidden data-analisi-fatto>
             <p class="ca-titolo" data-uguale>{c.analisi.fatto}</p>
-            <p class="ca-testo" data-uguale>{c.analisi.fattoTesto}</p>
+            <p class="ca-testo" data-modificato="29/11">{c.analisi.fattoTesto}</p>
           </div>
         </div>
       </div>

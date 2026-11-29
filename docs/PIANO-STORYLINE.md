@@ -2,7 +2,7 @@
 
 Stato: confermato da Federico il 24/11/2026, con la prima schermata del sito attuale. Sessione 1 di Claude Code in preparazione.
 
-Legenda dei testi: **[=]** testo del sito attuale, invariato. **[≈]** testo del sito attuale, corretto solo dove dice una cosa non vera oggi (motivo tra parentesi). **[+]** testo nuovo (le etichette aggiunte il 28/11 sono righe [+] con la data: lo script di confronto le elenca a parte). **[25/11]**, **[26/11]** testo del sito attuale cambiato per decisione di Federico in quella data (tra parentesi il testo di prima): lo script di confronto con main lo elenca tra i modificati, non tra gli errori. **[-28/11]** etichetta tolta il 28/11 (sessione 7): lo script controlla che non sia più nella pagina e, se era [=], che fosse il testo di main.
+Legenda dei testi (dal 29/11 anche **[29/11]** e **[+29/11]**, sessione 10: correzioni dopo la verifica ostile della pagina e prima schermata nuova): **[=]** testo del sito attuale, invariato. **[≈]** testo del sito attuale, corretto solo dove dice una cosa non vera oggi (motivo tra parentesi). **[+]** testo nuovo (le etichette aggiunte il 28/11 sono righe [+] con la data: lo script di confronto le elenca a parte). **[25/11]**, **[26/11]** testo del sito attuale cambiato per decisione di Federico in quella data (tra parentesi il testo di prima): lo script di confronto con main lo elenca tra i modificati, non tra gli errori. **[-28/11]** etichetta tolta il 28/11 (sessione 7): lo script controlla che non sia più nella pagina e, se era [=], che fosse il testo di main.
 
 Leve commerciali del 26/11/2026: dalla call con un'esperta di marketing legale, testi approvati da Federico (fase 4, sessione 4). Toccano le sezioni 2, 4, 5, 7 e 11. La Visibilità Economica diventa la sezione principale della pagina.
 
@@ -50,18 +50,19 @@ Sezione per sezione, da 1024 px:
 
 [25/11] Pulsante del menu: "Analisi gratuita" (era "Diagnosi Gratuita").
 
-## 1. Prima schermata (aggiornata il 24/11: come il sito attuale)
+## 1. Prima schermata (aggiornata il 24/11: come il sito attuale; testi nuovi dal 29/11)
 
-- Impostazione [=]: quella del sito attuale. Foto dello studio legale a tutto schermo come sfondo, velatura blu, testo bianco a sinistra. La pila di lastre esce dalla prima schermata.
+- Impostazione [=]: quella del sito attuale. Foto dello studio legale a tutto schermo come sfondo, velatura blu, testo bianco a sinistra. La pila di lastre esce dalla prima schermata. Foto, velatura e impaginazione restano anche dopo il 29/11; il title della pagina e la meta description non cambiano.
 - [-28/11] Etichetta tolta: "INNOVALEX" (era [=])
-- Titolo [=]: "Il tuo Studio Legale sotto controllo."
-- Sottotitolo [=]: "INNOVALEX riunisce il funzionamento dello studio in un unico centro di controllo: email, clienti, pratiche, documenti, team e risultati economici. Meno ricerche, meno passaggi manuali, più chiarezza su ciò che conta."
-- Pulsante [=]: "Scopri il problema".
-- Tre numeri:
-  - [=] "€66.000 /anno, valore recuperabile per avvocato"
-  - [=] "440h di lavoro non fatturabile, ogni anno"
-  - [≈] "Dentro Outlook: lavori dalla posta che usi già" (sostituisce "ROI < 30 giorni documentato": non c'è un documento di calcolo)
-- Nota sotto i numeri [≈]: "Esempio per un avvocato che perde 2 ore al giorno sulla posta, a 150 € l'ora, per 220 giorni lavorativi. Calcola il tuo studio qui sotto." (sostituisce "valore documentato" e "studio medio oltre 150.000 €", senza metodo)
+- [29/11] Titolo: "Ogni mail diventa ordine, ore e valore." (era "Il tuo Studio Legale sotto controllo.")
+- [29/11] Sottotitolo: "INNOVALEX trasforma la posta che gestisci ogni giorno in documenti ordinati, ore registrate e numeri chiari su ogni cliente e collaboratore. Senza timesheet." (era "INNOVALEX riunisce il funzionamento dello studio in un unico centro di controllo: email, clienti, pratiche, documenti, team e risultati economici. Meno ricerche, meno passaggi manuali, più chiarezza su ciò che conta.")
+- Pulsanti (dal 29/11 due): il principale "Prenota l'analisi gratuita", al form, pieno oro come ogni pulsante principale sui fondi scuri; accanto il secondario, testo [=] "Scopri il problema", a filo sottile.
+- Tre numeri, dal 29/11 il costo del problema, in quest'ordine (coerenti con la nota: 2 h × 220 giorni = 440 h; 440 h × 150 € = 66.000 €):
+  - [=] "440h" (con lo spazio: 440 h)
+  - [+29/11] "l'anno perse sulla posta, per avvocato"
+  - [+29/11] "66.000 €" "di lavoro che ogni anno non diventa fattura, per avvocato" (prima €66.000 /anno, valore recuperabile per avvocato: era il valore recuperabile, ora è il costo)
+  - [+29/11] "Dentro Outlook" "lavori dalla posta che usi già, PEC comprese" (prima [≈] Dentro Outlook: lavori dalla posta che usi già)
+- [29/11] Nota sotto i numeri: "Esempio per un avvocato che perde 2 ore al giorno sulla posta, a 150 € l'ora, per 220 giorni lavorativi. Quanto puoi recuperare lo calcoli qui sotto." (era [≈] "Esempio per un avvocato che perde 2 ore al giorno sulla posta, a 150 € l'ora, per 220 giorni lavorativi. Calcola il tuo studio qui sotto.") Il link è "lo calcoli qui sotto", al calcolatore.
 - Grafica: solo la foto, con un leggero movimento allo scorrimento come oggi. Il titolo nuovo delle slide resta alle slide.
 
 ## 2. Il problema
@@ -97,14 +98,20 @@ Sezione per sezione, da 1024 px:
   - Governance Operativa: "Sostituisce rincorse e messaggi interni con visibilità reale sul lavoro del team e soci."
 - Risultato [=]: valore annuale recuperabile, ore al mese recuperate, risparmio mensile.
 - Nota [≈]: "Il calcolo usa i tuoi numeri. L'unica ipotesi è quanto tempo recupera ogni sistema, ed è scritta accanto a ognuno." (prima diceva "non è una proiezione", ma le percentuali sono fisse nel codice)
-- Ipotesi visibili, uguali a quelle di oggi: Ordine Operativo 75%, Governance Operativa 10%, Visibilità Economica 8%, massimo 93%. I risultati non cambiano.
+- [+29/11] Sotto la nota: "Ipotesi prudente: Ordine Operativo recupera metà del tempo che oggi perdi sulla posta."
+- Ipotesi visibili, dal 29/11 prudenti (decisione di Federico dopo la verifica): Ordine Operativo 50%, Visibilità Economica 8%, Governance Operativa 7%, massimo 65% (prima 75%, 8%, 10%, massimo 93%, come main). Accanto a ogni sistema "recupera il 50% delle ore perse", e così via.
+- [+29/11] Sotto i sistemi: "Con tutti e tre: 65%, il massimo del calcolo."
+- Valori di partenza: 2 ore al giorno, 150 € l'ora, dal 29/11 5 avvocati (prima 10). Risultato di partenza: 165.000 € l'anno, 1.100 h l'anno, 91,7 h al mese, 13.750 € al mese.
+- Calcolo, dal 29/11: ore annue recuperate = ore perse × 220 giorni × avvocati × percentuale; valore annuale = ore annue × tariffa; ore al mese = ore annue / 12; risparmio mensile = valore annuale / 12. Sotto le ore: "1,0 h al giorno recuperate per avvocato" (ore perse × percentuale). Prima il mensile usava 22 giorni al mese (264 l'anno) e l'annuale 220, quindi 12 mensilità non davano l'annuale. Numeri in formato italiano: 91,7 h, 13.750 €, simbolo ×.
 - Correzione tecnica: oggi la casella "Governance" usa la percentuale e l'etichetta dell'archiviazione. Si allineano nome, percentuale e dato inviato.
-- Richiesta dell'analisi dopo il risultato:
-  - [=] "Vuoi l'analisi completa per il tuo studio?"
+- Richiesta del calcolo dettagliato via email dopo il risultato. Dal 29/11 in questo blocco non compare più "analisi", per non confonderlo con l'analisi gratuita in call:
+  - [29/11] "Vuoi il calcolo dettagliato per il tuo studio?" (era "Vuoi l'analisi completa per il tuo studio?")
   - [≈] "Ti inviamo un report personalizzato con il dettaglio del costo nascosto e la configurazione INNOVALEX più adatta alla dimensione del tuo studio." (tolto "confronto con studi simili": non esiste)
-  - [≈] "Usiamo la tua email solo per inviarti l'analisi richiesta. Privacy Policy." (prima: "non condivisi con terzi", ma la privacy policy indica fornitori)
-  - [=] "Perfetto. Riceverai l'analisi personalizzata entro 24 ore."
-- Invio: stessa chiamata a /api/roi-lead di oggi, stessi campi. Funziona già e arriva su ClickUp.
+  - [+29/11] Pulsante: "Ricevi il calcolo dettagliato" (prima Ricevi l'analisi personalizzata)
+  - [29/11] "Usiamo la tua email solo per inviarti il calcolo richiesto." (era [≈] "Usiamo la tua email solo per inviarti l'analisi richiesta.") Poi il link "Privacy Policy". Il brief non lo citava: è cambiato perché conteneva "analisi".
+  - [=] "Perfetto."
+  - [29/11] "Riceverai il calcolo dettagliato entro 24 ore." (era "Riceverai l'analisi personalizzata entro 24 ore.")
+- Invio: stessa chiamata a /api/roi-lead di oggi, stessi campi e stesso formato (le ore al mese restano un intero seguito da "h"). Cambiano solo i valori calcolati. Funziona già e arriva su ClickUp.
 
 ## 4. Come funziona
 
@@ -204,8 +211,8 @@ Sezione per sezione, da 1024 px:
   - Sopra i tre blocchi c'è posto per un video futuro; oggi non si mostra nulla.
 - Compliance, al posto delle quattro frasi di sicurezza:
   - [=] "La Compliance non è un dettaglio. È la condizione per lavorare con uno studio legale."
-  - [≈] GDPR: "Tutto il processo avviene su server in Europa. I dati del vostro studio non vengono usati per addestrare modelli AI." (tolti "certificati" e "non escono mai dall'UE", non documentati)
-  - [≈] Segreto professionale: "I dati del vostro studio, nomi dei clienti, contenuto delle pratiche e comunicazioni riservate, li vede solo chi ha il ruolo per vederli." (tolto "controllo esclusivo", assoluto)
+  - [29/11] GDPR: "I dati dello studio restano su server in Europa e non vengono usati per addestrare modelli AI." (era [≈] "Tutto il processo avviene su server in Europa. I dati del vostro studio non vengono usati per addestrare modelli AI.")
+  - [29/11] Segreto professionale: "Nomi dei clienti, contenuto delle pratiche e comunicazioni riservate: dentro lo studio ognuno vede solo ciò che il suo ruolo consente." (era [≈] "I dati del vostro studio, nomi dei clienti, contenuto delle pratiche e comunicazioni riservate, li vede solo chi ha il ruolo per vederli.")
   - [=] AI Act e Legge 132/2025: "L'Infrastruttura Operativa di INNOVALEX è progettata in coerenza con i principi di trasparenza, supervisione umana e responsabilità previsti dal quadro normativo italiano ed europeo."
   - [=] "DPA disponibile in fase contrattuale."
 - Il testo "AI Act" resta da far rileggere a Cocola prima della pubblicazione, come già previsto.
@@ -213,11 +220,14 @@ Sezione per sezione, da 1024 px:
 ## 8. Risultati reali
 
 - [-28/11] Etichetta tolta: "Risultati reali" (era [=])
-- [=] "Non una demo. Un cliente reale, con numeri reali, su flussi reali."
+- [29/11] "Non una demo. Uno studio reale, con numeri reali, su flussi reali." (era "Non una demo. Un cliente reale, con numeri reali, su flussi reali.")
 - [=] "SCLN Legal Network. Da ore disperse ogni settimana a un'Infrastruttura Operativa misurabile."
-- [≈] "Il progetto ha lavorato su archiviazione automatica di tutte le comunicazioni, report economici per pratica e cliente, dashboard collaboratori in tempo reale. Il valore è stato misurato su tempo recuperato, governance operativa e visibilità economica." (tolto "settimanali")
-- Numeri: 600+ email al mese, 8 caselle collegate, 80 pratiche aperte, 41 clienti attivi. Questi ultimi tre restano bloccati dal test finché Cocola non li conferma.
-- [=] Citazione: "Il valore non è stato aggiungere un altro software. È stato avere un'infrastruttura che segue il modo in cui lo studio lavora davvero." Francesco Cocola, SCLN Legal Network. Con il logo di SCLN Legal Network, come nel sito precedente (dal 26/11, prima era la sua foto).
+- [29/11] "SCLN Legal Network è lo studio del nostro co-fondatore, l'Avv. Francesco Cocola: qui INNOVALEX è nato e qui lavora ogni giorno. Il progetto ha lavorato su archiviazione automatica di tutte le comunicazioni, report economici per pratica e cliente, dashboard collaboratori in tempo reale." (era [≈] "Il progetto ha lavorato su archiviazione automatica di tutte le comunicazioni, report economici per pratica e cliente, dashboard collaboratori in tempo reale. Il valore è stato misurato su tempo recuperato, governance operativa e visibilità economica.") Dal 29/11 la frase "Il valore è stato misurato su tempo recuperato, governance operativa e visibilità economica." non c'è più.
+- Numeri invariati: 600+ email al mese (confermato), 8 caselle collegate, 80 pratiche aperte, 41 clienti attivi. Questi ultimi tre restano bloccati dal test finché Cocola non li conferma.
+- [=] Citazione: "Il valore non è stato aggiungere un altro software. È stato avere un'infrastruttura che segue il modo in cui lo studio lavora davvero." Con il logo di SCLN Legal Network, come nel sito precedente (dal 26/11, prima era la sua foto).
+- Firma della citazione, dal 29/11 "Avv. Francesco Cocola, co-fondatore di INNOVALEX, SCLN Legal Network", su due righe: il nome, poi ruolo e studio.
+  - [29/11] Nome: "Avv. Francesco Cocola" (era "Francesco Cocola")
+  - [+29/11] Ruolo e studio: "co-fondatore di INNOVALEX, SCLN Legal Network" (prima solo SCLN Legal Network)
 - Pulsante: "Prenota l'analisi gratuita".
 
 ## 9. Analisi gratuita e form

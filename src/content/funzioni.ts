@@ -142,9 +142,9 @@ export const casoScln = {
   // Già pubblicata sul sito attuale (caso studio SCLN, "Voce dal progetto").
   citazione: {
     testo: 'Il valore non è stato aggiungere un altro software. È stato avere un’infrastruttura che segue il modo in cui lo studio lavora davvero.',
-    // Firma come sul sito attuale (caso studio SCLN, "Voce dal progetto").
-    autore: 'Francesco Cocola',
-    ente: 'SCLN Legal Network',
+    // Firma dal 29/11 (sessione 10, decisione di Federico): "Avv. Francesco Cocola, co-fondatore di INNOVALEX, SCLN Legal Network".
+    autore: 'Avv. Francesco Cocola',
+    ente: 'co-fondatore di INNOVALEX, SCLN Legal Network',
     stato: 'confermato' as StatoDato,
     fonte: 'sito attuale',
   },

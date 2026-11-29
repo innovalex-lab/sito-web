@@ -11,7 +11,7 @@ const q = casoScln.citazione;
 <section id="risultati" class="risultati" aria-labelledby="t-risultati">
   <div class="contenitore">
     <div class="risultati-testa testa-sezione">
-      <h2 id="t-risultati" class="sezione-titolo" data-uguale>{c.titolo}</h2>
+      <h2 id="t-risultati" class="sezione-titolo" data-modificato="29/11">{c.titolo}</h2>
     </div>
 
     <div class="risultati-griglia griglia-12">
@@ -33,7 +33,7 @@ const q = casoScln.citazione;
       <figure class="voce col-7-12">
         <img class="voce-logo" src="/clienti/scln-legal-network.webp" width="182" height="110" alt="Logo SCLN Legal Network" loading="lazy" decoding="async" />
         <blockquote class="voce-citazione"><p data-uguale>“{q.testo}”</p></blockquote>
-        <figcaption class="voce-firma"><b data-uguale>{q.autore}</b><span data-uguale>{q.ente}</span></figcaption>
+        <figcaption class="voce-firma"><b data-modificato="29/11">{q.autore}</b><span data-aggiunto="29/11">{q.ente}</span></figcaption>
         {!produzione && q.stato !== 'confermato' && <p class="avviso-anteprima">Citazione da confermare</p>}
       </figure>
     </div>
