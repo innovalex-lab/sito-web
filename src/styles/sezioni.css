@@ -1367,7 +1367,7 @@
   order: 1;
   font-family: var(--font-serif);
   font-size: var(--text-numero-piccolo);
-  font-weight: var(--peso-titoli);
+  font-weight: var(--peso-cifre);
   line-height: 1;
   letter-spacing: var(--spaziatura-titoli);
   color: var(--inchiostro);

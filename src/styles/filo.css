@@ -1545,7 +1545,7 @@
   margin-top: 0.1em;
   font-family: var(--font-serif);
   font-size: 2.6em;
-  font-weight: 560;
+  font-weight: var(--peso-cifre);
   line-height: 1.05;
   color: var(--oro);
 }

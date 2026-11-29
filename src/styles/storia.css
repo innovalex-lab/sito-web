@@ -10,8 +10,12 @@
   --velo: 16 21 50;
 
   /* Fase 4, sessione 3: token della passata di eleganza. Ogni sezione li usa, nessun valore a mano. */
-  /* Titoli: peso regolare, spaziatura neutra, interlinea ariosa */
-  --peso-titoli: 400;
+  /* Titoli: semi-grassetto dal 29/11 (sessione 9), dal file variabile del serif, mai sintetizzato.
+     Un token per peso: titoli, titoletti e citazioni brevi 600; numeri grandi 500; il testo resta 400. */
+  --peso-titoli: 600;
+  --peso-cifre: 500;
+  /* Il titolo della prima schermata, il più grande: lettere un po' più strette */
+  --spaziatura-eroe: -0.01em;
   --interlinea-titoli: 1.18;
   --spaziatura-titoli: -0.005em;
   /* Titoli di terzo livello (sistemi, giornata tipo, caso, FAQ): 28 px a 1440, 22 px a 390 */
@@ -65,10 +69,46 @@
 .voce-citazione p,
 .come-frase,
 .sp-leva-titolo,
+.giro-titolo,
 .persona-citazione p {
   font-weight: var(--peso-titoli);
   line-height: var(--interlinea-titoli);
   letter-spacing: var(--spaziatura-titoli);
+}
+
+/* Nessun grassetto finto: titoli e numeri in serif usano solo i pesi del file (asse wght 380-650) */
+.sezione-titolo,
+.scena-titolo,
+.eroe-titolo,
+.riepilogo-titolo,
+.compliance-titolo,
+.sistema-titolo,
+.gt-titolo,
+.spreco-titolo,
+.cp-titolo,
+.ca-titolo,
+.caso-titolo,
+.cv-nome,
+.rb-titolo,
+.blocco-titolo,
+.persona-nome,
+.faq-titolo,
+.mo-fatto-titolo,
+.voce-citazione p,
+.come-frase,
+.sp-leva-titolo,
+.giro-titolo,
+.sv-nome,
+.df-passo-titolo,
+.df-chiusura,
+.persona-citazione p,
+.eroe-cifra,
+.dato-cifra,
+.cr-annuale,
+.cr-cifra,
+.caso-numeri dd,
+.bc-cifra {
+  font-synthesis: none;
 }
 
 /* Cifre allineate nei numeri */
@@ -81,7 +121,7 @@
 }
 
 /* Nei nomi dei file le cifre restano proporzionali: sono testo, non colonne */
-.carta :is(.ui-file, .ct-nome, .rn-nuovo, .rn-vecchio, .a-scrivi) {
+.carta :is(.ui-file, .ct-nome, .rn-nuovo, .rn-vecchio, .a-scrivi, .dc-nome) {
   font-variant-numeric: normal;
 }
 
@@ -191,6 +231,7 @@
 .eroe-titolo {
   font-family: var(--font-serif);
   font-size: var(--text-display);
+  letter-spacing: var(--spaziatura-eroe);
   text-wrap: balance;
 }
 
@@ -223,7 +264,7 @@
 .eroe-cifra {
   font-family: var(--font-serif);
   font-size: var(--text-numero-piccolo);
-  font-weight: var(--peso-titoli);
+  font-weight: var(--peso-cifre);
   line-height: 1.15;
   letter-spacing: var(--spaziatura-titoli);
 }
@@ -353,12 +394,17 @@
 .dato-frase {
   display: block;
   font-family: var(--font-serif);
-  font-weight: var(--peso-titoli);
   letter-spacing: var(--spaziatura-titoli);
+}
+
+/* La frase accanto al numero è testo: resta al peso regolare */
+.dato-frase {
+  font-weight: 400;
 }
 
 .dato-cifra {
   font-size: var(--text-cifra);
+  font-weight: var(--peso-cifre);
   line-height: 1;
   color: var(--oro-chiaro);
 }
@@ -703,7 +749,7 @@
   margin-top: 0.3rem;
   font-family: var(--font-serif);
   font-size: var(--text-numero);
-  font-weight: var(--peso-titoli);
+  font-weight: var(--peso-cifre);
   line-height: 1.05;
   letter-spacing: var(--spaziatura-titoli);
   color: var(--oro-chiaro);
@@ -744,6 +790,7 @@
   margin-top: 0.3rem;
   font-family: var(--font-serif);
   font-size: 1.5rem;
+  font-weight: var(--peso-cifre);
   line-height: 1.1;
 }
 
@@ -917,6 +964,8 @@
 
 .cf-resto {
   display: block;
+  /* Il seguito della frase è testo: peso regolare */
+  font-weight: 400;
   max-width: 32em;
   margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
   font-size: clamp(1.125rem, 1.05rem + 0.2vw, 1.25rem);
@@ -1180,19 +1229,13 @@
 }
 
 /* ---------- 5. Ordine Operativo: la fascia Documenti (dal 29/11, sessione 8) ----------
-   Apre Ordine Operativo: l'etichetta sta sopra, sulla crema, al posto dell'inizio del sistema (stessa linea
-   oro di 1 px e stesso spazio); poi la fascia a tutta larghezza su --carta, un grigio freddo che si stacca
-   dalla crema calda e su cui le lastre bianche restano nette; poi "Ogni email al posto giusto." sulla crema.
+   Apre Ordine Operativo: la fascia a tutta larghezza su --carta, un grigio freddo che si stacca dalla crema
+   calda e su cui le lastre bianche restano nette, con l'etichetta dentro, sopra il titolo (sessione 9: come la
+   Visibilità Economica, stesso spazio dalla sezione prima); poi "Ogni email al posto giusto." sulla crema.
    Titolo al corpo di quello della Visibilità Economica: le due fasce sono i due punti forti della pagina. */
 
-.sistema-apertura {
-  margin-top: clamp(5rem, 11vw, 9.5rem);
-  padding-top: clamp(2.5rem, 4vw, 3.5rem);
-  border-top: 1px solid var(--linea-oro);
-}
-
 .df-fascia {
-  margin-top: var(--spazio-titolo);
+  margin-top: clamp(5rem, 11vw, 9.5rem);
   padding-block: var(--spacing-sezione);
   background: var(--carta);
 }
@@ -1237,7 +1280,7 @@
   grid-column: 2;
   font-family: var(--font-serif);
   font-size: var(--text-voce);
-  font-weight: 600;
+  font-weight: var(--peso-titoli);
   line-height: var(--interlinea-titoli);
   letter-spacing: var(--spaziatura-titoli);
   color: var(--inchiostro);
@@ -1363,9 +1406,40 @@
   background: #fbf6ea;
 }
 
-/* Nella cartella della pratica il nome si legge per intero: va a capo dopo un trattino basso, se serve */
-.dc-dopo .dc-nome {
-  white-space: normal;
+/* Sessione 9: ogni nome sta su una riga. Nella pratica un po' più piccolo (mai sotto 11 px: prova in
+   scripts/prove-home.mjs); se non entra, i puntini vanno a metà: si accorcia l'inizio, la fine resta.
+   In Download i nomi lunghi si accorciano in fondo, come prima */
+.dc-dopo .dc-nuovo {
+  display: flex;
+  min-width: 0;
+  font-size: 0.88em;
+}
+
+.dc-prima .dc-nome {
+  font-size: 0.94em;
+}
+
+/* Da 1280 px la lastra sta in sei colonne: la cartella della pratica prende la larghezza del suo nome più lungo,
+   Download il resto */
+@media (min-width: 1280px) {
+  .dc-lati {
+    grid-template-columns: minmax(7em, 1fr) minmax(0, max-content);
+  }
+
+  /* Un po' meno margine ai lati delle righe di Download: "documento (3).pdf" resta intero */
+  .dc-prima .dc-riga {
+    padding-inline: 0.9em;
+  }
+}
+
+.dc-inizio {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.dc-fine {
+  flex: none;
 }
 
 .dc-dopo .dc-riga:first-child {
@@ -1584,6 +1658,7 @@
 .rb-titolo {
   margin-top: 1.1rem;
   font-family: var(--font-serif);
+  font-weight: var(--peso-titoli);
 }
 
 /* La parola chiave: una riga sua, in oro chiaro, più grande del resto */

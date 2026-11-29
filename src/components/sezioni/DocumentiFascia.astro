@@ -1,15 +1,19 @@
 ---
-// Fascia Documenti (fase 4, sessione 8, testi approvati il 29/11): apre Ordine Operativo, sotto la sua etichetta.
+// Fascia Documenti (fase 4, sessione 8, testi approvati il 29/11): apre Ordine Operativo. Dalla sessione 9
+// l'etichetta "Ordine Operativo" sta dentro la fascia, sopra il titolo, sullo stesso fondo.
 // Fascia chiara a tutta larghezza. Da 1280 px titolo e testo sulle colonne 1-10, i quattro passaggi sulle
 // colonne 1-5 e la grafica sulle colonne 7-12; tra 1024 e 1279 la grafica sotto i passaggi, a tutta larghezza;
 // sotto i 1024 in colonna. Il titolo ha il corpo di quello della Visibilità Economica.
 import LastraDocumenti from '../filo/LastraDocumenti.astro';
 import { documenti as c } from '../../content/storia';
+
+const { etichetta } = Astro.props as { etichetta: string };
 ---
 <div class="df-fascia">
   <div class="contenitore">
     <article id={c.id} class="df griglia-12" aria-labelledby={`t-${c.id}`}>
       <div class="df-testa">
+        <p class="etichetta">{etichetta}</p>
         <h3 id={`t-${c.id}`} class="sistema-titolo df-titolo" data-aggiunto="29/11">
           <span>{c.titoloParti[0]}</span> <span>{c.titoloParti[1]}</span>
         </h3>

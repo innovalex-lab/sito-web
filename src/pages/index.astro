@@ -44,6 +44,14 @@ const avvisi = verificaPerBuild();
             font-display: swap;
             src: url('/anteprima/titoli/eb-garamond-latin-400-normal.woff2') format('woff2');
           }
+          /* Il 600 dei titoli (sessione 9): come il 400, si scarica solo con l'interruttore attivo */
+          @font-face {
+            font-family: 'EB Garamond Anteprima';
+            font-style: normal;
+            font-weight: 600;
+            font-display: swap;
+            src: url('/anteprima/titoli/eb-garamond-latin-600-normal.woff2') format('woff2');
+          }
           html.titoli-classico {
             --font-serif: 'EB Garamond Anteprima', Georgia, serif;
           }

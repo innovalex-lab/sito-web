@@ -25,13 +25,17 @@ const verificaContenuti = {
 };
 
 // Anteprima del font dei titoli (fase 4, sessione 3): con ?titoli=classico i titoli della home passano a EB Garamond
-// (@fontsource/eb-garamond, licenza SIL OFL 1.1), solo latino e solo il peso 400.
+// (@fontsource/eb-garamond, licenza SIL OFL 1.1), solo latino, pesi 400 e 600 (il 600 dalla sessione 9, per i titoli).
 // Solo nelle build non di produzione: a fine build il font e la sua licenza si copiano in dist/anteprima/titoli/;
 // con astro dev si servono dallo stesso indirizzo. In produzione non si copia nulla e la home non ha l'interruttore
 // (src/pages/index.astro), quindi la build di produzione non contiene né il font né l'interruttore.
 const fontTitoliClassici = {
   cartella: new URL('./node_modules/@fontsource/eb-garamond/', import.meta.url),
-  file: { 'eb-garamond-latin-400-normal.woff2': 'files/eb-garamond-latin-400-normal.woff2', 'OFL.txt': 'LICENSE' },
+  file: {
+    'eb-garamond-latin-400-normal.woff2': 'files/eb-garamond-latin-400-normal.woff2',
+    'eb-garamond-latin-600-normal.woff2': 'files/eb-garamond-latin-600-normal.woff2',
+    'OFL.txt': 'LICENSE',
+  },
 };
 const titoliClassici = {
   name: 'titoli-classici',

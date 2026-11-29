@@ -22,6 +22,8 @@
 // Restano cinque etichette, senza linea: i tre sistemi, il caso SCLN e il risultato del calcolatore.
 // Dal 29/11, sessione 8: la fascia Documenti apre Ordine Operativo (testi, quattro passaggi, impaginazione, grafica
 // prima e dopo con la sua animazione); la voce "Archiviazione PDF automatica" non c'è più, Ordine ha tre voci.
+// Dal 29/11, sessione 9: titoli a 600 e numeri grandi a 500, senza grassetto sintetizzato; l'etichetta "Ordine
+// Operativo" dentro la fascia Documenti; nella lastra i nomi della pratica su una riga.
 // Nessun contatto vero: /api/roi-lead e /api/lead sono sempre intercettate e non escono dal browser.
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
@@ -1251,7 +1253,7 @@ for (const ridotto of [false, true]) {
       ok(
         `${tag} come funziona: un solo titolo di sezione, ${w >= 1024 ? 'la prima frase del pannello in serif grassetto sulla riga del testo, senza linea oro' : 'il pannello come prima'}`,
         cm.h2 === 1 && cm.h3.join() === 'scena-titolo' && cm.tag === 'STRONG' && cm.testo === 'Il tuo centro di comando, dentro la tua email.' && serif(cm.font) && cm.dopoParagrafi &&
-          (w >= 1024 ? cm.peso >= 600 && cm.stessaRiga && cm.linea === '0px' : cm.peso === 400 && cm.sopra && cm.linea === '1px'),
+          (w >= 1024 ? cm.peso >= 600 && cm.stessaRiga && cm.linea === '0px' : cm.peso === 600 && cm.sopra && cm.linea === '1px'), // sotto i 1024 è un titoletto: 600 dalla sessione 9
         JSON.stringify(cm),
       );
 
@@ -1426,6 +1428,39 @@ for (const ridotto of [false, true]) {
       );
     }
 
+    // ---------- Sessione 9: titoli in semi-grassetto, numeri a 500, mai grassetto sintetizzato ----------
+    {
+      const pesi = await pagina.evaluate(() => {
+        const vis = (e) => e.getClientRects().length > 0;
+        const dati = (sel) => [...document.querySelectorAll(sel)].filter(vis).map((e) => { const s = getComputedStyle(e); return { t: e.textContent.trim().slice(0, 24), peso: Number(s.fontWeight), font: s.fontFamily, sintesi: s.fontSynthesisWeight, ls: parseFloat(s.letterSpacing) / parseFloat(s.fontSize) }; });
+        // Il serif: l'asse dei pesi dichiarato nel @font-face (380-650) deve contenere ogni peso chiesto
+        const facce = [...document.fonts].filter((f) => f.family.replace(/"/g, '') === 'Filo Serif' && f.style === 'normal').map((f) => f.weight.split(' ').map(Number));
+        return {
+          h1: dati('main h1'), h2: dati('main h2'), h3: dati('main h3'),
+          titoletti: dati('.sv-nome, .sp-leva-titolo, .df-passo-titolo, .cv-nome, .rb-titolo, .giro-titolo, .gt-titolo, .voce-citazione p, .df-chiusura, .mo-fatto-titolo'),
+          numeri: dati('.dato-cifra, .cr-annuale, .caso-numeri dd:not(.avviso-anteprima), .bc-cifra'),
+          testo: dati('.testa-intro, .sv-testo, .sp-leva-testo, .df-passo-testo, .df-intro, .dato-frase, .cf-resto'),
+          facce,
+          serifCaricato: document.fonts.check('600 20px "Filo Serif"'),
+        };
+      });
+      const serifF = (f) => f.includes('Filo Serif');
+      const titoli = [...pesi.h1, ...pesi.h2, ...pesi.h3];
+      const inAsse = (x) => pesi.facce.some(([a, b = a]) => x >= a && x <= b);
+      ok(
+        `${tag} titoli: H1, H2 e H3 a peso 600 (${titoli.length}), titoletti di voci, leve, passaggi e citazioni brevi a 600 (${pesi.titoletti.length}), numeri grandi a 500 (${pesi.numeri.length}), testo a 400`,
+        titoli.length >= 15 && titoli.every((x) => x.peso === 600) && pesi.titoletti.length >= 20 && pesi.titoletti.every((x) => x.peso === 600) &&
+          pesi.numeri.length >= 6 && pesi.numeri.every((x) => x.peso === 500) && pesi.testo.length >= 10 && pesi.testo.every((x) => x.peso === 400),
+        JSON.stringify([...titoli, ...pesi.titoletti, ...pesi.numeri, ...pesi.testo].filter((x) => ![600, 500, 400].includes(x.peso)).slice(0, 5)),
+      );
+      ok(
+        `${tag} titoli: nessun grassetto sintetizzato (font-synthesis none; ogni peso nel file variabile del serif, asse ${JSON.stringify(pesi.facce)}); titolo della prima schermata a -0,01em`,
+        [...titoli, ...pesi.titoletti, ...pesi.numeri].every((x) => x.sintesi === 'none' && (!serifF(x.font) || inAsse(x.peso))) && pesi.serifCaricato &&
+          Math.abs(pesi.h1[0].ls + 0.01) < 0.001,
+        JSON.stringify({ facce: pesi.facce, sintesi: [...titoli, ...pesi.titoletti, ...pesi.numeri].filter((x) => x.sintesi !== 'none').map((x) => x.t).slice(0, 5), ls: pesi.h1[0]?.ls }),
+      );
+    }
+
     // ---------- Sessione 8: fascia Documenti in Ordine Operativo ----------
     {
       const df = await pagina.evaluate(() => {
@@ -1439,8 +1474,11 @@ for (const ridotto of [false, true]) {
         const sinistra = r(c).left + parseFloat(sc.paddingLeft);
         const passi = [...a.querySelectorAll('.df-passo')];
         return {
-          etichetta: document.querySelector('.sistema-apertura .etichetta')?.textContent.trim(),
-          ordine: [r(document.querySelector('.sistema-apertura')).bottom <= r(f).top + 1, r(f).bottom <= r(document.querySelector('#t-ordine-operativo')).top],
+          // Sessione 9: l'etichetta sta dentro la fascia, sopra il titolo, sullo stesso fondo
+          etichetta: f.querySelector('.df-testa > .etichetta:first-child')?.textContent.trim(),
+          etichettaSopra: (() => { const e = f.querySelector('.df-testa > .etichetta'); return !!e && r(e).top >= r(f).top && r(e).bottom <= r(a.querySelector('h3')).top; })(),
+          etichettaFuori: [...document.querySelectorAll('#sistemi .etichetta')].filter((e) => e.textContent.trim() === 'Ordine Operativo' && !f.contains(e)).length,
+          ordine: [r(document.querySelector('#sistemi .sistemi-testa')).bottom <= r(f).top + 1, r(f).bottom <= r(document.querySelector('#t-ordine-operativo')).top],
           largo: Math.round(r(f).width) === document.documentElement.clientWidth,
           fondo: getComputedStyle(f).backgroundColor,
           crema: getComputedStyle(document.querySelector('#sistemi')).backgroundColor,
@@ -1484,9 +1522,9 @@ for (const ridotto of [false, true]) {
         ['Finiscono nella cartella della pratica.', 'La mail in PDF e i suoi allegati, in ordine, nella cartella del cliente e della pratica. Se assegni la pratica, il collaboratore li trova anche nella sua cartella di lavoro, con il riepilogo.'],
       ];
       ok(
-        `${tag} fascia Documenti: apre Ordine Operativo (sotto l'etichetta, prima di "Ogni email al posto giusto."), a tutta larghezza su fondo chiaro diverso dalla crema`,
-        df.etichetta === 'Ordine Operativo' && df.ordine.every(Boolean) && df.largo && df.fondo === 'rgb(246, 247, 249)' && df.fondo !== df.crema,
-        JSON.stringify({ etichetta: df.etichetta, ordine: df.ordine, largo: df.largo, fondo: df.fondo }),
+        `${tag} fascia Documenti: apre Ordine Operativo (prima di "Ogni email al posto giusto."), a tutta larghezza su fondo chiaro diverso dalla crema, con l'etichetta "Ordine Operativo" dentro, sopra il titolo`,
+        df.etichetta === 'Ordine Operativo' && df.etichettaSopra && df.etichettaFuori === 0 && df.ordine.every(Boolean) && df.largo && df.fondo === 'rgb(246, 247, 249)' && df.fondo !== df.crema,
+        JSON.stringify({ etichetta: df.etichetta, sopra: df.etichettaSopra, fuori: df.etichettaFuori, ordine: df.ordine, largo: df.largo, fondo: df.fondo }),
       );
       ok(
         `${tag} fascia Documenti: titolo su due righe al corpo della Visibilità Economica, testo e chiusura esatti`,
@@ -1538,6 +1576,10 @@ for (const ridotto of [false, true]) {
             visibili: [...l.querySelectorAll('.dc-dopo .dc-riga, .dc-nuovo, .dc-numero, .dc-piede')].every((e) => op(e) === 1),
             vecchiNascosti: [...l.querySelectorAll('.dc-vecchio')].every((e) => op(e) === 0),
             attenuato: [...l.querySelectorAll('.dc-prima .dc-riga')].every((e) => op(e) < 0.6),
+            // Sessione 9: ogni nome della pratica su una riga; da 1280 px interi, sotto con i puntini a metà se serve
+            unaRiga: [...l.querySelectorAll('.dc-nuovo')].every((e) => e.getBoundingClientRect().height < parseFloat(getComputedStyle(e).fontSize) * 1.6),
+            accorciati: [...l.querySelectorAll('.dc-nuovo .dc-inizio')].filter((e) => e.scrollWidth > e.clientWidth + 0.5).length,
+            fineIntera: [...l.querySelectorAll('.dc-nuovo .dc-fine')].every((e) => e.scrollWidth <= e.clientWidth + 0.5 && /\.pdf$/.test(e.textContent)),
             ferma: l.getAnimations({ subtree: true }).length === 0,
             minimo,
             affiancati: (() => { const [p, d] = [l.querySelector('.dc-prima'), l.querySelector('.dc-dopo')].map((e) => e.getBoundingClientRect()); return d.left >= p.right - 1 && Math.abs(d.top - p.top) <= 1; })(),
@@ -1549,10 +1591,11 @@ for (const ridotto of [false, true]) {
         g.percorso === 'Clienti › Rossi Srl › Rossi Srl c. Edilvetta' &&
         g.nuovi.join() === '2026-10-28_011_Mandato-professionale_Rossi.pdf,2026-11-04_012_Contratto-appalto_Edilvetta.pdf,2026-11-07_013_Foto-cantiere_Rossi.pdf,2026-11-12_014_Email_Diffida_Edilvetta.pdf,2026-11-12_015_Diffida_Edilvetta.pdf' &&
         g.numeri.join() === '011,012,013,014,015' && g.piede === 'Anche nella cartella di lavoro di Avv. Paolo Neri' &&
-        g.visibili && g.vecchiNascosti && g.attenuato && g.ferma && g.minimo >= 11 && (w >= 768 ? g.affiancati : g.sopraSotto);
+        g.visibili && g.vecchiNascosti && g.attenuato && g.ferma && g.minimo >= 11 && (w >= 768 ? g.affiancati : g.sopraSotto) &&
+        g.unaRiga && g.fineIntera && (w >= 1280 ? g.accorciati === 0 : true);
       if (ridotto) {
         const g = await statoGrafica();
-        ok(`${tag} fascia Documenti, grafica: con movimento ridotto lo stato finale si vede subito (file nella pratica, Download attenuato), testo mai sotto 11 px`, finaleGiusto(g), JSON.stringify(g));
+        ok(`${tag} fascia Documenti, grafica: con movimento ridotto lo stato finale si vede subito (file nella pratica, Download attenuato), testo mai sotto 11 px, nomi della pratica su una riga${w >= 1280 ? ' e interi' : ', puntini a metà se non entrano'}`, finaleGiusto(g), JSON.stringify(g));
       } else {
         // Pagina nuova: le prove di sopra hanno già fatto scorrere la pagina oltre la fascia
         const nuova = await browser.newPage({ viewport: { width: w, height: h }, reducedMotion: 'no-preference' });
@@ -1682,11 +1725,34 @@ for (const ridotto of [false, true]) {
     ...riferimento,
     voci: riferimento.voci.filter((v) => !etichettaTolta(v)).map((v) => (restano.has(v.t) && v.h === 15 ? { ...v, x: v.x - 44 } : v)),
   };
-  const c = confrontaImpaginazione(prima, await misuraImpaginazione(pagina, prima.escludi));
+  // Sessione 9: titoli a 600 e numeri a 500. I testi in serif da 500 in su (fuori dalle lastre) possono cambiare
+  // larghezza, x e righe; la pagina può scendere solo subito dopo uno di loro. Tutto il resto resta com'era.
+  const misuraDopo = await misuraImpaginazione(pagina, prima.escludi);
+  const pesati = new Set(await pagina.evaluate(() => {
+    const out = [];
+    const giro = document.createTreeWalker(document.querySelector('.pagina-filo'), NodeFilter.SHOW_TEXT);
+    while (giro.nextNode()) {
+      const n = giro.currentNode, e = n.parentElement, st = getComputedStyle(e);
+      if (n.nodeValue.trim() && st.fontFamily.includes('Filo Serif') && Number(st.fontWeight) >= 500 && !e.closest('.carta')) out.push(n.nodeValue.replace(/\s+/g, ' ').trim().slice(0, 40));
+    }
+    return out;
+  }));
+  // La citazione del caso è in semi-grassetto e va su più righe: il suo riquadro si allunga e il logo, sotto, scende
+  const nellaCitazione = new Set(['<figure.voce>', '<img.voce-logo>']);
+  let cambiati = 0;
+  const dopo = { ...misuraDopo, voci: misuraDopo.voci.map((v, i) => {
+    const a = prima.voci[i];
+    if (a && a.t === v.t && v.t === '<figure.voce>') return { ...v, h: a.h };
+    if (!a || a.t !== v.t || !pesati.has(v.t)) return v;
+    if (['x', 'w', 'h', 'righe'].some((k) => a[k] !== v[k])) cambiati++;
+    return { ...v, x: a.x, w: a.w, h: a.h, righe: a.righe };
+  }) };
+  const c = confrontaImpaginazione(prima, dopo);
+  const dopoUnPesato = (t) => { const i = prima.voci.findIndex((v) => v.t === t); return i > 0 && (pesati.has(prima.voci[i - 1].t) || pesati.has(t) || nellaCitazione.has(t)); };
   ok(
-    `390 impaginazione identica alla sessione 5 (${prima.voci.length} elementi) fuori da Problema e da quattro immagini del giro; sale solo dove c'era un'etichetta (${via})`,
-    via === 10 && !c.diversi.length && c.scalini.every((s) => ammessi.has(s.prima)),
-    JSON.stringify({ diversi: c.diversi.slice(0, 5), scalini: c.scalini.filter((s) => !ammessi.has(s.prima)), alto: c.alto }),
+    `390 impaginazione identica alla sessione 5 (${prima.voci.length} elementi) fuori da Problema e da quattro immagini del giro; sale solo dove c'era un'etichetta (${via}); cambiano solo i ${pesati.size} testi in semi-grassetto (${cambiati} di forma) e la pagina scende solo dopo di loro`,
+    via === 10 && !c.diversi.length && c.scalini.every((s) => ammessi.has(s.prima) || dopoUnPesato(s.prima)),
+    JSON.stringify({ diversi: c.diversi.slice(0, 5), scalini: c.scalini.filter((s) => !ammessi.has(s.prima) && !dopoUnPesato(s.prima)), alto: c.alto }),
   );
   await pagina.close();
 }

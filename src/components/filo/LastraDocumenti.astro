@@ -8,8 +8,12 @@ import { documenti } from '../../content/storia';
 const { download, pratica } = documenti;
 const nomeDi = Object.fromEntries(download.map((f) => [f.id, f.nome]));
 const [radice, cliente, nomePratica] = pratica.percorso;
-// I nomi nuovi possono andare a capo solo dopo un trattino basso: interi, mai tagliati (nomi fissi, senza markup)
-const spezzabile = (nome: string) => nome.replaceAll('_', '_<wbr>');
+// I nomi nuovi stanno su una riga (sessione 9). Se non entrano, i puntini vanno a metà nome: l'inizio si accorcia,
+// la fine (dall'ultimo trattino basso: cliente ed estensione) resta sempre intera.
+const parti = (nome: string) => {
+  const i = nome.lastIndexOf('_');
+  return i > 0 ? [nome.slice(0, i), nome.slice(i)] : [nome, ''];
+};
 const descrizione = `Prima: nella cartella Download ${download.map((f) => f.nome).join(', ')}. Dopo: nella cartella ${pratica.percorso.join(', ')}, gli stessi file rinominati e numerati, più la mail in PDF: ${pratica.file.map((f) => f.nome).join(', ')}. ${pratica.lavoro}.`;
 ---
 <div class="lastra lastra-libera bn-documenti" data-ui data-documenti>
@@ -41,7 +45,7 @@ const descrizione = `Prima: nella cartella Download ${download.map((f) => f.nome
             <li class:list={['dc-riga', !f.da && 'dc-mail']} data-da={f.da || undefined}>
               <span class="dc-numero">{f.n}</span>
               <span class="dc-nomi">
-                <span class="dc-nome dc-nuovo" set:html={spezzabile(f.nome)} />
+                <span class="dc-nome dc-nuovo"><span class="dc-inizio">{parti(f.nome)[0]}</span><span class="dc-fine">{parti(f.nome)[1]}</span></span>
                 {f.da && <span class="dc-nome dc-vecchio">{nomeDi[f.da]}</span>}
               </span>
             </li>
