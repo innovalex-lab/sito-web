@@ -72,6 +72,8 @@
 .giro-titolo,
 .ciclo-titolo,
 .ciclo-passo-titolo,
+.meccanismo-titolo,
+.meccanismo-passo-titolo,
 .persona-citazione p {
   font-weight: var(--peso-titoli);
   line-height: var(--interlinea-titoli);
@@ -102,6 +104,8 @@
 .giro-titolo,
 .ciclo-titolo,
 .ciclo-passo-titolo,
+.meccanismo-titolo,
+.meccanismo-passo-titolo,
 .ft-importo,
 .sv-nome,
 .df-passo-titolo,
@@ -1015,6 +1019,21 @@
   background: var(--crema);
 }
 
+/* Dal 29/11 (sessione 12) la sezione comincia con la fascia Documenti, che ne porta l'apertura: niente spazio crema
+   sopra, la fascia parte subito dopo la Visibilità Economica con lo spazio normale di una sezione al suo interno */
+.sistemi {
+  padding-top: 0;
+}
+
+.sistemi > .df-fascia {
+  margin-top: 0;
+}
+
+/* Tra l'apertura e l'etichetta "Ordine Operativo" lo stacco di un blocco nuovo, come tra i sistemi */
+.df-fascia .sistemi-testa + .df {
+  margin-top: clamp(5rem, 10vw, 8rem);
+}
+
 /* Sotto i 1024 px il testo resta alla distanza di prima dal titolo */
 @media (max-width: 1023px) {
   .sistemi-testa .lead {
@@ -1239,6 +1258,54 @@
 .sp-leva-testo {
   max-width: var(--misura);
   margin-top: 0.9rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.84);
+}
+
+/* Il meccanismo (sessione 12): dall'attività al report, senza timesheet. Titolo (H3) e tre passaggi numerati con
+   una cifra piccola, come il ciclo e la fascia Documenti: è una sequenza vera. Sotto i 1024 px viene dopo il testo
+   e prima della scena; da 1024 sta sotto il testo, sulle colonne 1-6, con la scena accanto (griglia.css). */
+.meccanismo-titolo {
+  font-family: var(--font-serif);
+  font-size: var(--text-sottotitolo);
+  color: #fff;
+}
+
+.meccanismo-passi {
+  display: grid;
+  gap: 1.75rem;
+  margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meccanismo-passo {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-content: start;
+  align-items: baseline;
+}
+
+.meccanismo-numero {
+  grid-row: 1;
+  color: var(--oro-chiaro);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.meccanismo-passo-titolo {
+  grid-column: 2;
+  font-family: var(--font-serif);
+  font-size: var(--text-voce);
+  color: #fff;
+}
+
+.meccanismo-passo-testo {
+  grid-column: 2;
+  max-width: var(--misura);
+  margin-top: 0.45rem;
   font-size: 1.0625rem;
   line-height: 1.6;
   color: rgb(255 255 255 / 0.84);
@@ -1834,20 +1901,7 @@
   }
 }
 
-@media (min-width: 768px) {
-  /* La lastra piccola delle ore confermate si posa in basso a destra, sotto la legenda, che resta leggibile
-     (nello schema di prima la copriva per metà) */
-  .sistema-principale .bn-conferma {
-    right: -0.5em;
-    bottom: -4.9em;
-    left: auto;
-  }
-
-  .sp-leve {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(3rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 5rem);
-  }
-}
+/* Dal 29/11 (sessione 12) tre leve: in colonna sotto i 1024 px, su tre colonne da 1024 (fila-3, griglia.css) */
 
 /* ---------- 6. Tutto lo studio: la pipeline nel palco del giro, funzione Pratiche ---------- */
 
@@ -2359,6 +2413,11 @@
   /* La lastra piccola si posa sotto la grande, senza coprirne la legenda */
   .bn-conferma {
     margin-top: 0.4em;
+  }
+
+  /* La richiesta di conferma: il nome dell'attività può andare a capo */
+  .bc-cosa b {
+    white-space: normal;
   }
 
   .bv-totale {

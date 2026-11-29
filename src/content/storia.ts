@@ -32,28 +32,31 @@ export const menuPulsante = { nome: 'Analisi gratuita', href: '#contatti' };
 export const prenota = 'Prenota l’analisi gratuita';
 
 // ---------- Title, meta description e Open Graph (dal 29/11, sessione 11: il controllo economico al centro) ----------
-// La descrizione cita l'incasso: è collegata alle sue funzioni come le frasi della pagina.
+// La descrizione è collegata alle sue funzioni come le frasi della pagina. Sessione 12 (29/11): descrizione nuova,
+// sul filo del fatturato (le ore che non segni e il lavoro manuale); title invariato.
 
 export const pagina = {
   title: 'INNOVALEX | Controllo di gestione per studi legali, senza timesheet',
   descrizione: {
     testo:
-      'Recupera il fatturato che il tuo studio non vede: ore, valore e margine per cliente, pratica e socio, dalla posta fino all’incasso. Senza timesheet.',
-    funzioni: ['pannello-outlook', 'report', 'costo-interno', 'valore-persona', 'fatturazione', 'riconciliazione'] as IdFunzione[],
+      'INNOVALEX trasforma email e attività che non segni in ore fatturate e toglie allo studio il lavoro manuale. Il controllo di gestione dei grandi studi, senza timesheet.',
+    funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'stima-ore', 'conferma-ore', 'report', 'archiviazione', 'cartella-lavoro'] as IdFunzione[],
   },
 };
 
 // ---------- 1. Prima schermata ----------
 // Dal 29/11 (sessione 10, decisione di Federico) titolo, sottotitolo, pulsanti, numeri e nota sono nuovi.
 // Sessione 11 (29/11): titolo e sottotitolo di nuovo nuovi, sul controllo economico. Il resto invariato.
+// Sessione 12 (29/11): il filo del fatturato. Titolo con "studio legale", sottotitolo sui due modi di recuperarlo:
+// le attività che non segni diventano ore fatturate, il lavoro manuale lo fa INNOVALEX.
 // I tre numeri sono il costo del problema, coerenti con la nota: 2 h × 220 giorni = 440 h; 440 h × 150 € = 66.000 €.
 
 export const eroe = {
-  titolo: 'Recupera il fatturato che il tuo studio oggi non vede.',
+  titolo: 'Recupera il fatturato che il tuo studio legale oggi non vede.',
   sottotitolo: {
     testo:
-      'INNOVALEX trasforma la posta e il calendario in ore, valore e margine per ogni cliente, pratica e socio, fino alla fattura e all’incasso. Il controllo di gestione dei grandi studi, senza timesheet.',
-    funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'report', 'costo-interno', 'valore-persona', 'fatturazione', 'riconciliazione'] as IdFunzione[],
+      'INNOVALEX trasforma le email e le attività che oggi non segni in ore fatturate, e toglie allo studio il lavoro manuale. Più fatturato, meno carico di lavoro: il controllo di gestione dei grandi studi, senza timesheet.',
+    funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'stima-ore', 'conferma-ore', 'report', 'archiviazione', 'cartella-lavoro'] as IdFunzione[],
   },
   // Principale: al form, pieno oro (lo stile dei pulsanti sui fondi scuri). Secondario: al problema, a filo sottile.
   pulsanti: {
@@ -101,17 +104,20 @@ export const problema = {
     testo:
       'Il problema non è l’organizzazione personale. È l’assenza di un’Infrastruttura Operativa costruita sul modo in cui lo studio lavora davvero.',
   },
+  // Dal 29/11 (sessione 12, il filo del fatturato) la timeline racconta tutta la giornata: titolo nuovo [29/11],
+  // tre orari nuovi sul lavoro che non si segna (8:00, 15:00, 18:00) [+29/11]; escono 8:42 e 10:04 [-29/11].
   timeline: {
-    titolo: 'La mattina scorre. Il lavoro vero aspetta.',
+    titolo: 'La giornata scorre. Il lavoro fatturabile sparisce.',
     ore: [
-      { ora: '8:42', testo: 'L’email è già piena.', uguale: true },
+      { ora: '8:00', testo: 'Arriva un contratto da analizzare. Ci lavori due ore. Non le segni.', uguale: false, aggiunto: '29/11' },
       { ora: '9:30', testo: 'Un cliente cerca un allegato di tre mesi fa.', uguale: true },
-      { ora: '10:04', testo: 'Il collaboratore dice: “sì, ci guardo”.', uguale: true },
       { ora: '11:00', testo: 'Cinque messaggi WhatsApp per sapere a che punto siete.', uguale: true },
       { ora: '13:00', testo: 'Quattro ore lavorate. Una e mezza fatturabili.', uguale: true },
+      { ora: '15:00', testo: 'Videocall di due ore con il cliente. Non finirà in fattura.', uguale: false, aggiunto: '29/11' },
+      { ora: '18:00', testo: 'Telefonata di un’ora. Nessuno la segna.', uguale: false, aggiunto: '29/11' },
       // [+] 26/11 (call con l'esperta di marketing legale): il venerdì sera, il timesheet da ricostruire.
       { ora: 'Venerdì, 18:30', testo: 'Il timesheet della settimana, ricostruito a memoria.', uguale: false },
-    ],
+    ] as { ora: string; testo: string; uguale: boolean; aggiunto?: string }[],
   },
 };
 
@@ -319,7 +325,7 @@ export const documenti = {
 // e riconciliazione sono "in rilascio" (src/content/funzioni.ts), quindi in anteprima le frasi si vedono con l'avviso
 // e in produzione la build si ferma finché Federico non le segna attive.
 
-const funzioniCiclo: IdFunzione[] = ['report', 'proforma', 'fatturazione', 'solleciti', 'avvisi-insoluto', 'riconciliazione'];
+const funzioniCiclo: IdFunzione[] = ['report', 'proforma', 'invio-proforma', 'fatturazione', 'solleciti', 'avvisi-insoluto', 'riconciliazione'];
 
 export const visibilita = {
   id: 'visibilita-economica',
@@ -329,12 +335,33 @@ export const visibilita = {
   testo:
     'I grandi studi sanno quanto vale ogni cliente, ogni pratica, ogni professionista. Lo sanno perché hanno un ufficio finance e chiedono il timesheet ogni venerdì. INNOVALEX ti dà gli stessi numeri partendo dalle mail che gestisci già.',
   funzioni: ['pannello-outlook', 'report', 'attivita-valore', 'valore-socio'] as IdFunzione[],
-  voci: [
-    {
-      nome: 'Niente timesheet.',
-      testo: 'Le ore nascono dalle mail che qualifichi dal pannello e dagli appuntamenti in calendario. Quelle che non hai segnato le stima INNOVALEX, tu le confermi.',
-      funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'report'],
+  // Sessione 12 (29/11): il meccanismo, al posto della leva "Niente timesheet." Tre passaggi a sinistra, la scena
+  // del valore a destra; la scheda piccola della scena è la richiesta di conferma del prodotto.
+  meccanismo: {
+    titolo: { testo: 'Dall’attività al report, senza timesheet.', funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'stima-ore', 'conferma-ore', 'report'] as IdFunzione[] },
+    passi: [
+      { nome: 'Includi.', testo: 'Dalla mail o dal calendario includi l’attività nel report, con un click. Le ore non servono.', funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'report'] },
+      { nome: 'Stima.', testo: 'L’AI legge l’attività e stima quanto tempo ha richiesto: il contratto analizzato, la videocall, la telefonata.', funzioni: ['stima-ore', 'attivita-valore'] },
+      { nome: 'Conferma.', testo: 'Prima di generare il report, INNOVALEX ti chiede di confermare le ore stimate. L’ultima parola è tua.', funzioni: ['conferma-ore', 'report'] },
+    ] satisfies Voce[],
+    // La richiesta di conferma nella scena: ore per pratica coerenti con la scena del valore
+    // (Rossi 2,0, Bianchi 2,5 + 1,0 = 3,5, Ferraro 1,0: 6,5 h; il valore passa da 2.775 a 3.750 €).
+    conferma: {
+      titolo: 'Prima di generare il report',
+      riga: '4 attività con ore stimate da confermare',
+      attivita: [
+        { nome: 'Bozza di risposta alla diffida', pratica: 'Rossi Srl c. Edilvetta', ore: '2,0 h' },
+        { nome: 'Analisi del contratto', pratica: 'Appalto Bianchi', ore: '2,5 h' },
+        { nome: 'Videocall con il cliente', pratica: 'Appalto Bianchi', ore: '1,0 h' },
+        { nome: 'Telefonata con il cliente', pratica: 'Locazione Ferraro', ore: '1,0 h' },
+      ],
+      totale: '6,5 h',
+      pulsante: 'Conferma',
+      funzioni: ['attivita-valore', 'stima-ore', 'conferma-ore', 'report'] as IdFunzione[],
     },
+  },
+  // Le tre leve che restano, invariate (sessione 12): da 1280 px su tre colonne.
+  voci: [
     {
       nome: 'Quanto rende ogni cliente e ogni pratica.',
       testo: 'Valore del lavoro e costo interno, pratica per pratica: sai quali clienti ti fanno guadagnare e quali no. Anche a forfait vedi se il compenso copre il lavoro.',
@@ -354,11 +381,12 @@ export const visibilita = {
     },
   ] satisfies Voce[],
   ciclo: {
-    titolo: { testo: 'Dal lavoro all’incasso, in automatico.', funzioni: funzioniCiclo },
+    titolo: { testo: 'Dal report all’incasso, in automatico.', funzioni: funzioniCiclo },
     testo: { testo: 'Il ciclo che oggi richiede segreteria, commercialista e telefonate, dentro un solo sistema.', funzioni: funzioniCiclo },
     passi: [
-      { nome: 'Report', testo: 'Ore e valore per cliente e pratica, sempre aggiornati.', funzioni: ['report', 'attivita-valore'] },
-      { nome: 'Proforma', testo: 'Nasce dal report. La controlli e la mandi.', funzioni: ['proforma'] },
+      // Sessione 12 (29/11): testi nuovi di Report e Proforma; gli altri tre invariati
+      { nome: 'Report', testo: 'Comprende tutto: mail, appuntamenti, ore confermate.', funzioni: ['report', 'calendario-valore', 'conferma-ore'] },
+      { nome: 'Proforma', testo: 'Parte da sola verso il cliente, appena confermi il report.', funzioni: ['proforma', 'invio-proforma', 'conferma-ore'] },
       { nome: 'Fattura', testo: 'Emessa dalla proforma, senza ricopiare nulla.', funzioni: ['fatturazione'] },
       { nome: 'Solleciti', testo: 'Se il cliente non paga, gli avvisi partono da soli, con i tempi che decidi tu.', funzioni: ['solleciti', 'avvisi-insoluto'] },
       { nome: 'Incasso', testo: 'Il pagamento si riconcilia con l’estratto conto e la pratica si chiude.', funzioni: ['riconciliazione'] },
@@ -382,15 +410,17 @@ export const visibilita = {
   },
 };
 
-// ---------- 6. E intanto lo studio si mette in ordine (dal 29/11, sessione 11) ----------
+// ---------- 6. Il lavoro manuale (dal 29/11, sessione 11; apertura nuova nella sessione 12) ----------
 // Al posto di "Una sola infrastruttura. Tre risultati che cambiano come lavori." (testo [=] di main, tolto il 29/11).
-// Sotto, nell'ordine: fascia Documenti (con l'etichetta Ordine Operativo), "Ogni email al posto giusto.", Governance Operativa.
+// Sessione 12: titolo e testo aprono la fascia Documenti, sullo stesso fondo e nello stesso blocco (prima
+// "E intanto lo studio si mette in ordine.", su una fascia crema a sé). Sotto, nell'ordine: Documenti (con
+// l'etichetta Ordine Operativo), "Ogni email al posto giusto.", Governance Operativa.
 
 export const sistemi = {
-  titolo: 'E intanto lo studio si mette in ordine.',
+  titolo: 'E le ore che oggi spendi in lavoro manuale tornano fatturabili.',
   testo: {
-    testo: 'Le stesse mail che diventano valore mettono in ordine tutto il resto: documenti, scadenze, collaboratori.',
-    funzioni: ['archiviazione', 'scadenze-da-mail', 'cartella-lavoro', 'carichi-team'] as IdFunzione[],
+    testo: 'Archiviare, cercare documenti, scrivere recap, rincorrere i collaboratori: ore che non fatturi a nessuno. INNOVALEX le fa al posto tuo.',
+    funzioni: ['archiviazione', 'nomi-progressivi', 'cartella-lavoro', 'carichi-team'] as IdFunzione[],
   },
   elenco: [
     {
@@ -461,12 +491,12 @@ export const riepilogo = {
   // A schermo i due punti non si vedono (c'è l'a capo); restano nel testo letto dai lettori di schermo.
   blocchi: [
     {
-      // [+29/11] (sessione 11): primo blocco, con fattura e solleciti
+      // [+29/11] (sessione 11): primo blocco, con fattura e solleciti; sessione 12: conferma prima del report, proforma che parte da sola
       id: 'fatturato',
       chiave: 'Fatturato',
       resto: 'il valore nascosto entra nel report.',
-      testo: 'Niente timesheet. Ogni email e ogni appuntamento che conta diventano ore e valore, anche quelli che non avevi segnato: INNOVALEX li stima, tu li confermi. Dal report nascono proforma e fattura, e se il cliente non paga i solleciti partono da soli.',
-      funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'report', 'proforma', 'fatturazione', 'solleciti'] as IdFunzione[],
+      testo: 'Niente timesheet. Ogni email e ogni appuntamento che conta diventano ore e valore, anche quelli che non avevi segnato: INNOVALEX li stima, tu li confermi prima del report. Poi la proforma parte da sola, e se il cliente non paga partono i solleciti.',
+      funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'stima-ore', 'conferma-ore', 'report', 'proforma', 'invio-proforma', 'solleciti'] as IdFunzione[],
     },
     {
       id: 'tempo',

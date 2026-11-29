@@ -35,6 +35,10 @@ export const funzioni = {
   fatturazione: { nome: 'Fatturazione: fattura emessa dalla proforma', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   'costo-interno': { nome: 'Costo orario interno di soci e collaboratori', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   'valore-persona': { nome: 'Valore e costo per persona', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  // Dal 29/11/2026 (fase 4, sessione 12: il filo del fatturato). Attive per Federico:
+  'stima-ore': { nome: 'Stima AI delle ore di ogni attività inclusa nel report', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  'conferma-ore': { nome: 'Conferma delle ore stimate prima di generare il report', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  'invio-proforma': { nome: 'Invio automatico della proforma al cliente alla conferma del report', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   // In rilascio: in anteprima le frasi che le citano si vedono con l'avviso, in produzione fermano la build
   // finché qui lo stato non diventa "attiva".
   solleciti: { nome: 'Solleciti automatici ai clienti che non pagano', stato: 'in rilascio', fonte: 'Federico, 29/11/2026' },
@@ -170,6 +174,7 @@ export const casoScln = {
 export const faqSottotitolo = 'Le domande reali che ogni studio fa, con risposte dirette, non rassicuranti.';
 
 // Dal 29/11/2026 (sessione 11) cambiano le risposte su gestionale e parcella ed entra la domanda sui collaboratori.
+// Sessione 12 (29/11): la risposta sulla parcella cambia di nuovo (conferma delle ore, proforma che parte da sola).
 // Ogni risposta che cita funzioni le collega in `funzioni`: src/content/verifica.ts le controlla come le frasi della storia.
 export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: string; nuova?: boolean }[] = [
   {
@@ -190,8 +195,8 @@ export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: str
   },
   {
     d: 'Posso preparare la parcella direttamente dal report?',
-    r: 'Sì. Dal report nasce la proforma, dalla proforma la fattura. Se il cliente non paga partono i solleciti, e quando paga l’incasso si riconcilia con l’estratto conto.',
-    funzioni: ['report', 'proforma', 'fatturazione', 'solleciti', 'riconciliazione'],
+    r: 'Sì. Prima di generare il report confermi le ore stimate; poi la proforma parte da sola verso il cliente, e da lì fattura, solleciti e incasso riconciliato.',
+    funzioni: ['report', 'stima-ore', 'conferma-ore', 'proforma', 'invio-proforma', 'fatturazione', 'solleciti', 'riconciliazione'],
     aggiunto: '29/11',
   },
   { d: 'L’AI decide al posto dell’avvocato?', r: 'No. L’AI propone, l’avvocato conferma.', funzioni: [] },

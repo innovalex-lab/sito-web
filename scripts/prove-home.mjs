@@ -27,12 +27,16 @@
 // Dal 29/11, sessione 10: prima schermata nuova (titolo, due pulsanti, tre numeri del costo, nota), calcolatore
 // prudente (50%, 8%, 7%, massimo 65%, 5 avvocati, mensile = annuale / 12), richiesta via email senza "analisi",
 // compliance e Risultati reali con i testi nuovi.
+// Dal 29/11, sessione 12 (il filo del fatturato): H1, sottotitolo, meta description nuovi, pulsanti visibili a
+// 390 × 844; timeline con sette orari; Visibilità Economica con il meccanismo (Includi, Stima, Conferma), la richiesta
+// di conferma nella scena (6,5 h) e tre leve; ciclo "Dal report all'incasso"; apertura della parte organizzativa
+// dentro la fascia Documenti; riepilogo e FAQ aggiornati. L'impaginazione a 390 si confronta con aff8a19.
 // Dal 29/11, sessione 11 (il controllo economico al centro): H1, sottotitolo, title, meta e Open Graph nuovi; ordine
 // delle sezioni nuovo, con la Visibilità Economica subito dopo Come funziona e il ciclo economico (cinque passaggi,
 // fattura che avanza fino a "Riconciliata", stato finale con movimento ridotto); "E intanto lo studio si mette in
 // ordine" al posto di "Una sola infrastruttura", Governance senza "Pipeline delle pratiche"; calcolatore con la
 // Visibilità Economica prima e al 50%; riepilogo con Fatturato primo; FAQ nuova; avvisi delle funzioni in rilascio.
-// L'impaginazione a 390 si confronta con 85fb87f.
+// (sessione 11: l'impaginazione a 390 si confrontava con 85fb87f)
 // Nessun contatto vero: /api/roi-lead e /api/lead sono sempre intercettate e non escono dal browser.
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
@@ -270,23 +274,32 @@ for (const ridotto of [false, true]) {
       };
     });
     ok(`${tag} prima schermata: foto come elemento LCP (priorità alta, preload, srcset, misure)`, eroe.priorita === 'high' && eroe.lazy !== 'lazy' && eroe.misure && eroe.srcset === 2 && eroe.preload, JSON.stringify(eroe));
-    ok(`${tag} prima schermata: titolo, tre numeri, nessuna lastra`, eroe.h1 === 'Recupera il fatturato che il tuo studio oggi non vede.' && eroe.numeri === 3 && eroe.pila, JSON.stringify(eroe));
-    // Sessione 10: numeri, nota e pulsanti nuovi. Sessione 11: H1, sottotitolo, title, meta description e Open Graph nuovi
+    ok(`${tag} prima schermata: titolo, tre numeri, nessuna lastra`, eroe.h1 === 'Recupera il fatturato che il tuo studio legale oggi non vede.' && eroe.numeri === 3 && eroe.pila, JSON.stringify(eroe));
+    // Sessione 10: numeri, nota e pulsanti nuovi. Sessione 11: H1, sottotitolo, title, meta description e Open Graph nuovi.
+    // Sessione 12 (il filo del fatturato): H1, sottotitolo, meta description e Open Graph di nuovo nuovi; title invariato
     ok(
-      `${tag} prima schermata (29/11, sessione 11): sottotitolo nuovo; tre numeri del costo in ordine, nota con il link al calcolatore invariati`,
-      eroe.sottotitolo === 'INNOVALEX trasforma la posta e il calendario in ore, valore e margine per ogni cliente, pratica e socio, fino alla fattura e all’incasso. Il controllo di gestione dei grandi studi, senza timesheet.' &&
+      `${tag} prima schermata (29/11, sessione 12): sottotitolo nuovo; tre numeri del costo in ordine, nota con il link al calcolatore invariati`,
+      eroe.sottotitolo === 'INNOVALEX trasforma le email e le attività che oggi non segni in ore fatturate, e toglie allo studio il lavoro manuale. Più fatturato, meno carico di lavoro: il controllo di gestione dei grandi studi, senza timesheet.' &&
         JSON.stringify(eroe.coppie) === JSON.stringify([['440 h', 'l’anno perse sulla posta, per avvocato'], ['66.000 €', 'di lavoro che ogni anno non diventa fattura, per avvocato'], ['Dentro Outlook', 'lavori dalla posta che usi già, PEC comprese']]) &&
         eroe.nota === 'Esempio per un avvocato che perde 2 ore al giorno sulla posta, a 150 € l’ora, per 220 giorni lavorativi. Quanto puoi recuperare lo calcoli qui sotto.' &&
         eroe.link[0] === 'lo calcoli qui sotto' && eroe.link[1] === '#calcolatore',
       JSON.stringify({ sottotitolo: eroe.sottotitolo, coppie: eroe.coppie, nota: eroe.nota, link: eroe.link }),
     );
+    // Sessione 12: a 390 × 844 i due pulsanti si vedono interi senza scorrere (pagina appena aperta, in cima)
+    if (w === 390) {
+      const fondoPulsanti = await pagina.evaluate(() => {
+        scrollTo(0, 0);
+        return { fondo: Math.max(...[...document.querySelectorAll('.eroe-pulsanti .btn')].map((b) => b.getBoundingClientRect().bottom)), alto: innerHeight };
+      });
+      ok(`390 × 844${ridotto ? ' ridotto' : ''} prima schermata: i due pulsanti visibili senza scorrere`, fondoPulsanti.fondo <= fondoPulsanti.alto, JSON.stringify(fondoPulsanti));
+    }
     const [pp, ps] = eroe.pulsanti;
     ok(
-      `${tag} prima schermata (29/11): principale "Prenota l’analisi gratuita" al form, pieno oro; accanto "Scopri il problema", a filo; title, descrizione e Open Graph della sessione 11`,
+      `${tag} prima schermata (29/11): principale "Prenota l’analisi gratuita" al form, pieno oro; accanto "Scopri il problema", a filo; title della sessione 11, descrizione e Open Graph della sessione 12`,
       eroe.pulsanti.length === 2 && pp.t === 'Prenota l’analisi gratuita' && pp.href === '#contatti' && pp.fondo === 'rgb(210, 176, 114)' &&
         ps.t === 'Scopri il problema' && ps.href === '#problema' && ps.cta === 'hero-demo' && ps.fondo === 'rgba(0, 0, 0, 0)' && (ps.y === pp.y ? ps.x > pp.x : ps.y > pp.y) &&
         eroe.title === 'INNOVALEX | Controllo di gestione per studi legali, senza timesheet' &&
-        eroe.descrizione === 'Recupera il fatturato che il tuo studio non vede: ore, valore e margine per cliente, pratica e socio, dalla posta fino all’incasso. Senza timesheet.' &&
+        eroe.descrizione === 'INNOVALEX trasforma email e attività che non segni in ore fatturate e toglie allo studio il lavoro manuale. Il controllo di gestione dei grandi studi, senza timesheet.' &&
         eroe.og.join(' | ') === [eroe.title, eroe.descrizione, eroe.title, eroe.descrizione].join(' | '),
       JSON.stringify({ pulsanti: eroe.pulsanti, title: eroe.title, descrizione: eroe.descrizione, og: eroe.og }),
     );
@@ -384,12 +397,26 @@ for (const ridotto of [false, true]) {
     });
     ok(`${tag} FAQ in fondo alla pagina; la sezione "Una sola infrastruttura" non c'è più`, fine.faqUltima && !fine.infrastruttura, JSON.stringify(fine));
 
-    // "E intanto lo studio si mette in ordine" (sessione 11): intestazione nuova; sotto Documenti, Ordine Operativo,
-    // Governance Operativa; Governance con tre voci senza "Pipeline delle pratiche"; nessun pulsante nella sezione
+    // Il passaggio alla parte organizzativa (sessione 12): niente fascia a sé. Titolo (H2) e testo aprono la fascia
+    // Documenti, sullo stesso fondo e nello stesso blocco, sopra l'etichetta "Ordine Operativo"; la fascia comincia
+    // subito dopo il blu della Visibilità Economica. Sotto Documenti, Ordine Operativo, Governance Operativa;
+    // Governance con tre voci senza "Pipeline delle pratiche"; nessun pulsante nella sezione.
     const ord = await pagina.evaluate(() => {
       const sez = document.querySelector('#sistemi');
       const t = (e) => (e?.textContent ?? '').replace(/\s+/g, ' ').trim();
+      const fascia = sez.querySelector('.df-fascia');
+      const ve = document.querySelector('#visibilita-economica');
+      const r = (e) => e.getBoundingClientRect();
+      const testa = sez.querySelector('.sistemi-testa');
       return {
+        dentro: fascia.contains(testa) && fascia.contains(sez.querySelector('#t-sistemi')),
+        primaFascia: sez.firstElementChild === fascia && Math.abs(r(fascia).top - r(ve).bottom) <= 1,
+        stessoFondo: getComputedStyle(testa).backgroundColor === 'rgba(0, 0, 0, 0)' && getComputedStyle(fascia).backgroundColor === 'rgb(246, 247, 249)',
+        sopraEtichetta: r(testa).bottom <= r(fascia.querySelector('.df-testa > .etichetta')).top,
+        spazioSopra: Math.round(r(testa).top - r(fascia).top),
+        spazioSezione: Math.round(parseFloat(getComputedStyle(fascia).paddingTop)),
+        crema: [...sez.children].filter((e) => e !== fascia && e.getClientRects().length && r(e).bottom <= r(fascia).top + 1).length,
+        vecchio: /E intanto lo studio si mette in ordine/.test(document.body.innerText),
         titolo: t(sez.querySelector('h2')),
         testo: t(sez.querySelector('.sistemi-testa .lead')),
         ordine: [...sez.querySelectorAll('#documenti, #ordine-operativo, #governance-operativa')].map((e) => e.id).join(' '),
@@ -399,8 +426,10 @@ for (const ridotto of [false, true]) {
       };
     });
     ok(
-      `${tag} "E intanto lo studio si mette in ordine": titolo e testo esatti; Documenti, Ordine Operativo, Governance Operativa; Governance con tre voci, senza "Pipeline delle pratiche"; nessun pulsante`,
-      ord.titolo === 'E intanto lo studio si mette in ordine.' && ord.testo === 'Le stesse mail che diventano valore mettono in ordine tutto il resto: documenti, scadenze, collaboratori.' &&
+      `${tag} passaggio alla parte organizzativa: titolo e testo esatti; nessuna fascia separata, aprono la fascia Documenti sullo stesso fondo, subito dopo la Visibilità e con lo spazio normale sopra; Documenti, Ordine Operativo, Governance Operativa; Governance con tre voci, senza "Pipeline delle pratiche"; nessun pulsante`,
+      ord.titolo === 'E le ore che oggi spendi in lavoro manuale tornano fatturabili.' && ord.testo === 'Archiviare, cercare documenti, scrivere recap, rincorrere i collaboratori: ore che non fatturi a nessuno. INNOVALEX le fa al posto tuo.' &&
+        ord.dentro && ord.primaFascia && ord.stessoFondo && ord.sopraEtichetta && ord.crema === 0 && Math.abs(ord.spazioSopra - ord.spazioSezione) <= 1 &&
+        !ord.vecchio &&
         ord.ordine === 'documenti ordine-operativo governance-operativa' && ord.governance.join('|') === 'Assegnazione dal pannello|Dashboard collaboratori|Avviso al cliente' && !ord.pipeline && ord.pulsanti === 0,
       JSON.stringify(ord),
     );
@@ -514,10 +543,10 @@ for (const ridotto of [false, true]) {
     const faqR = Object.fromEntries(faq.voci);
     const faqD = faq.voci.map((v) => v[0]);
     ok(
-      `${tag} FAQ: sei domande con sottotitolo; gestionale e parcella con le risposte del 29/11; "I collaboratori si sentiranno controllati?" dopo quella sull'AI`,
+      `${tag} FAQ: sei domande con sottotitolo; gestionale e parcella con le risposte del 29/11 (parcella della sessione 12); "I collaboratori si sentiranno controllati?" dopo quella sull'AI`,
       faq.n === 6 && faq.sotto?.startsWith('Le domande reali') &&
         faqR['Dobbiamo cambiare gestionale?'] === 'No. INNOVALEX si affianca agli strumenti che usi e ti dà i numeri che mancano. Se vuoi, pratiche, clienti e scadenze li gestisci anche qui.' &&
-        faqR['Posso preparare la parcella direttamente dal report?'] === 'Sì. Dal report nasce la proforma, dalla proforma la fattura. Se il cliente non paga partono i solleciti, e quando paga l’incasso si riconcilia con l’estratto conto.' &&
+        faqR['Posso preparare la parcella direttamente dal report?'] === 'Sì. Prima di generare il report confermi le ore stimate; poi la proforma parte da sola verso il cliente, e da lì fattura, solleciti e incasso riconciliato.' &&
         faqD.indexOf('I collaboratori si sentiranno controllati?') === faqD.indexOf('L’AI decide al posto dell’avvocato?') + 1 &&
         faqR['I collaboratori si sentiranno controllati?'] === 'INNOVALEX misura il valore del lavoro, non le persone. Le ore le conferma chi le ha lavorate, e ognuno vede solo ciò che il suo ruolo consente.' &&
         faqR['L’AI decide al posto dell’avvocato?'] === 'No. L’AI propone, l’avvocato conferma.',
@@ -688,12 +717,15 @@ for (const ridotto of [false, true]) {
     const norm = (t) => (t ?? '').replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
     const serif = (f) => /Source Serif|Garamond|Georgia|serif/i.test(f) && !/^Inter/.test(f);
 
-    // Timeline: sesto orario dopo le 13:00, stesso elemento e stessa accensione degli altri
+    // Timeline (sessione 12): sette orari nell'ordine, titolo nuovo; tutti stesso elemento e stessa accensione
     const tl = await pagina.evaluate(() => {
       const righe = [...document.querySelectorAll('.spreco-ora')];
       const r = (e) => e.getBoundingClientRect();
       return {
         n: righe.length,
+        titolo: document.querySelector('.spreco-titolo').textContent.trim(),
+        voci: righe.map((l) => [l.querySelector('.so-ora').textContent.trim(), l.querySelector('.so-testo').textContent.trim()]),
+        stesse: righe.every((l) => getComputedStyle(l).animationName === getComputedStyle(righe[0]).animationName && l.querySelector('.so-ora').tagName === 'TIME'),
         ore: righe.map((l) => l.querySelector('.so-ora').textContent.trim()),
         ultimo: righe.at(-1).querySelector('.so-testo').textContent.trim(),
         tag: righe.at(-1).querySelector('.so-ora').tagName,
@@ -713,12 +745,22 @@ for (const ridotto of [false, true]) {
         })(),
       };
     });
+    const vociTimeline = [
+      ['8:00', 'Arriva un contratto da analizzare. Ci lavori due ore. Non le segni.'],
+      ['9:30', 'Un cliente cerca un allegato di tre mesi fa.'],
+      ['11:00', 'Cinque messaggi WhatsApp per sapere a che punto siete.'],
+      ['13:00', 'Quattro ore lavorate. Una e mezza fatturabili.'],
+      ['15:00', 'Videocall di due ore con il cliente. Non finirà in fattura.'],
+      ['18:00', 'Telefonata di un’ora. Nessuno la segna.'],
+      ['Venerdì, 18:30', 'Il timesheet della settimana, ricostruito a memoria.'],
+    ];
     ok(
-      `${tag} timeline: sei orari, l'ultimo "Venerdì, 18:30" con il suo testo, stesso stile e stessa accensione`,
-      tl.n === 6 && tl.ore.join('|') === '8:42|9:30|10:04|11:00|13:00|Venerdì, 18:30' && tl.ultimo === 'Il timesheet della settimana, ricostruito a memoria.' && tl.tag === 'TIME' && tl.animazione && tl.colore && tl.oraUnaRiga,
-      JSON.stringify(tl),
+      `${tag} timeline: titolo "La giornata scorre. Il lavoro fatturabile sparisce."; sette orari nell'ordine, senza 8:42 e 10:04; stesso stile e stessa accensione`,
+      tl.titolo === 'La giornata scorre. Il lavoro fatturabile sparisce.' && tl.n === 7 && JSON.stringify(tl.voci) === JSON.stringify(vociTimeline) &&
+        tl.stesse && tl.tag === 'TIME' && tl.animazione && tl.colore && tl.oraUnaRiga,
+      JSON.stringify({ titolo: tl.titolo, voci: tl.voci }),
     );
-    if (w >= 640) ok(`${tag} timeline: i sei testi allineati sulla stessa colonna`, tl.sinistreTesto.length === 1, JSON.stringify(tl.sinistreTesto));
+    if (w >= 640) ok(`${tag} timeline: i sette testi allineati sulla stessa colonna`, tl.sinistreTesto.length === 1, JSON.stringify(tl.sinistreTesto));
     else ok(`${tag} timeline (telefono): l'orario sta sopra il testo`, tl.oraSopra && tl.sinistreTesto.length === 1, JSON.stringify(tl));
 
     // Gerarchia visiva dei titoli (27/11; l'ordine dei livelli è nella prova "titoli in ordine"): H1 più grande di ogni H2, ogni H2 di ogni H3;
@@ -822,8 +864,8 @@ for (const ridotto of [false, true]) {
         tutto: f.textContent,
       };
     });
+    // Sessione 12: tre leve, invariate; "Niente timesheet." non è più una leva (al suo posto il meccanismo)
     const leveAttese = [
-      ['Niente timesheet.', 'Le ore nascono dalle mail che qualifichi dal pannello e dagli appuntamenti in calendario. Quelle che non hai segnato le stima INNOVALEX, tu le confermi.'],
       ['Quanto rende ogni cliente e ogni pratica.', 'Valore del lavoro e costo interno, pratica per pratica: sai quali clienti ti fanno guadagnare e quali no. Anche a forfait vedi se il compenso copre il lavoro.'],
       ['Quanto vale e quanto costa ogni persona.', 'Per ogni socio e collaboratore: pratiche originate e gestite, ore, valore generato e costo interno. La base oggettiva per dividere gli utili e organizzare il team.'],
       ['Numeri che puoi mostrare al cliente.', 'Ogni euro del report è collegato alle mail e agli appuntamenti da cui nasce.'],
@@ -841,9 +883,10 @@ for (const ridotto of [false, true]) {
     );
     const posizioni = ve ? { x: new Set(ve.leve.map((l) => l.x)).size, y: new Set(ve.leve.map((l) => l.y)).size } : {};
     ok(
-      `${tag} visibilità economica: quattro leve del 29/11 esatte, titolo in serif, ${w >= 1280 ? 'quattro in fila' : w >= 768 ? 'griglia 2 x 2' : 'in colonna'}`,
-      ve && ve.leve.length === 4 && ve.leve.every((l, i) => l.titolo === leveAttese[i][0] && l.testo === leveAttese[i][1] && serif(l.font) && l.corpo >= 20) && ve.voceVecchia === 0 &&
-        (w >= 1280 ? posizioni.x === 4 && posizioni.y === 1 : w >= 768 ? posizioni.x === 2 && posizioni.y === 2 : posizioni.x === 1 && posizioni.y === 4),
+      `${tag} visibilità economica: tre leve esatte, senza "Niente timesheet." come leva, titolo in serif, ${w >= 1024 ? 'tre in fila' : 'in colonna'}`,
+      ve && ve.leve.length === 3 && ve.leve.every((l, i) => l.titolo === leveAttese[i][0] && l.testo === leveAttese[i][1] && serif(l.font) && l.corpo >= 20) && ve.voceVecchia === 0 &&
+        !ve.leve.some((l) => l.titolo === 'Niente timesheet.') &&
+        (w >= 1024 ? posizioni.x === 3 && posizioni.y === 1 : posizioni.x === 1 && posizioni.y === 3),
       JSON.stringify({ ...posizioni, leve: ve?.leve.map((l) => [l.titolo, l.corpo, l.x, l.y]) }),
     );
     ok(
@@ -851,6 +894,110 @@ for (const ridotto of [false, true]) {
       ve && !/preventiv|ogni lunedì|Il lavoro che fai diventa valore|Questo report normalmente non esiste|Quanto vale ogni persona dello studio|Dal report nasce la proforma\./i.test(ve.tutto),
       '',
     );
+
+    // Il meccanismo (sessione 12): H3 e tre passaggi numerati, Includi, Stima, Conferma, con cifra piccola, titolo in
+    // serif 600 e testo; a sinistra della scena da 1024 px, prima della scena sotto
+    const mc = await pagina.evaluate(() => {
+      const f = document.querySelector('section#visibilita-economica');
+      const m = f.querySelector('.meccanismo');
+      if (!m) return null;
+      const r = (e) => e.getBoundingClientRect();
+      const passi = [...m.querySelectorAll('.meccanismo-passo')];
+      const sc = f.querySelector('.sistema-scena');
+      return {
+        h3: m.querySelector('h3')?.textContent.trim(),
+        passi: passi.map((p) => [p.querySelector('.meccanismo-numero').textContent.trim(), p.querySelector('.meccanismo-passo-titolo').textContent.trim(), p.querySelector('.meccanismo-passo-testo').textContent.trim()]),
+        serif: passi.every((p) => /Serif|Garamond/.test(getComputedStyle(p.querySelector('.meccanismo-passo-titolo')).fontFamily) && getComputedStyle(p.querySelector('.meccanismo-passo-titolo')).fontWeight === '600'),
+        cifraPiccola: passi.every((p) => parseFloat(getComputedStyle(p.querySelector('.meccanismo-numero')).fontSize) < parseFloat(getComputedStyle(p.querySelector('.meccanismo-passo-titolo')).fontSize)),
+        sottoTesto: r(m).top >= r(f.querySelector('.sp-intro')).bottom,
+        aSinistra: r(m).right <= r(sc).left,
+        primaDellaScena: r(m).bottom <= r(sc).top,
+        sopraLeve: r(m).bottom <= r(f.querySelector('.sp-leve')).top,
+      };
+    });
+    ok(
+      `${tag} visibilità economica, meccanismo: "Dall’attività al report, senza timesheet." e tre passaggi Includi, Stima, Conferma esatti, numerati, titolo in serif 600; ${w >= 1024 ? 'a sinistra della scena' : 'prima della scena'}`,
+      mc && mc.h3 === 'Dall’attività al report, senza timesheet.' &&
+        JSON.stringify(mc.passi) === JSON.stringify([
+          ['1', 'Includi.', 'Dalla mail o dal calendario includi l’attività nel report, con un click. Le ore non servono.'],
+          ['2', 'Stima.', 'L’AI legge l’attività e stima quanto tempo ha richiesto: il contratto analizzato, la videocall, la telefonata.'],
+          ['3', 'Conferma.', 'Prima di generare il report, INNOVALEX ti chiede di confermare le ore stimate. L’ultima parola è tua.'],
+        ]) && mc.serif && mc.cifraPiccola && mc.sottoTesto && mc.sopraLeve && (w >= 1024 ? mc.aSinistra : mc.primaDellaScena),
+      JSON.stringify(mc),
+    );
+
+    // La richiesta di conferma nella scena (sessione 12): titolo, riga, quattro attività, totale 6,5 h, "Conferma";
+    // ore per pratica coerenti con la scena (Rossi 2,0, Bianchi 3,5, Ferraro 1,0) e valore da 2.775 a 3.750 €
+    const statoConferma = (p) =>
+      p.evaluate(() => {
+        const sc = document.querySelector('#visibilita-economica .bn-palco-valore');
+        const c = sc.querySelector('.bn-conferma');
+        const vis = (e) => Number(getComputedStyle(e).opacity) > 0.95;
+        const testi = [...c.querySelectorAll('.carta *')].filter((e) => e.childElementCount === 0 && e.textContent.trim() && e.getClientRects().length);
+        const cifre = [...sc.querySelectorAll('.bv-cifre > span')];
+        return {
+          titolo: c.querySelector('.bc-titolo').textContent.trim(),
+          riga: c.querySelector('.bc-riga').textContent.trim(),
+          attivita: [...c.querySelectorAll('.bc-voce')].map((v) => [v.querySelector('.bc-cosa b').textContent.trim(), v.querySelector('.bc-cosa small').textContent.trim(), v.querySelector('.bc-ore').textContent.trim()]),
+          totale: c.querySelector('.bc-cifra').textContent.trim(),
+          pulsante: c.querySelector('.bc-pulsante').textContent.trim(),
+          scheda: vis(c),
+          segnati: [...c.querySelectorAll('.bc-segno')].filter((g) => Number(getComputedStyle(g, '::before').opacity) > 0.95 && vis(g.querySelector('svg'))).length,
+          valore: cifre.filter(vis).map((e) => e.textContent.trim()).join(),
+          prima: cifre[0].textContent.trim(),
+          ritardi: {
+            segno: parseFloat(getComputedStyle(c.querySelector('.bc-segno svg')).transitionDelay),
+            oro: parseFloat(getComputedStyle(sc.querySelector('.bv-stim-oro')).transitionDelay),
+            valore: parseFloat(getComputedStyle(cifre[1]).transitionDelay),
+          },
+          minimo: Math.min(...testi.map((e) => parseFloat(getComputedStyle(e).fontSize))),
+          dentro: (() => { const a = c.getBoundingClientRect(), b = sc.closest('.sistema-scena').getBoundingClientRect(); return a.left >= b.left - 24 && a.right <= b.right + 24; })(),
+          visto: sc.classList.contains('visto'),
+        };
+      });
+    const cf0 = await statoConferma(pagina);
+    const perPratica = {};
+    for (const [, pr, o] of cf0.attivita) perPratica[pr] = (perPratica[pr] ?? 0) + Number(o.replace(' h', '').replace(',', '.'));
+    ok(
+      `${tag} visibilità economica, richiesta di conferma: "Prima di generare il report", quattro attività esatte, totale 6,5 h, "Conferma"; ore per pratica coerenti con la scena, valore da 2.775 a 3.750 €${w < 768 ? '; testo mai sotto 11 px' : ''}`,
+      cf0.titolo === 'Prima di generare il report' && cf0.riga === '4 attività con ore stimate da confermare' &&
+        JSON.stringify(cf0.attivita) === JSON.stringify([
+          ['Bozza di risposta alla diffida', 'Rossi Srl c. Edilvetta', '2,0 h'],
+          ['Analisi del contratto', 'Appalto Bianchi', '2,5 h'],
+          ['Videocall con il cliente', 'Appalto Bianchi', '1,0 h'],
+          ['Telefonata con il cliente', 'Locazione Ferraro', '1,0 h'],
+        ]) &&
+        cf0.totale === '6,5 h' && cf0.pulsante === 'Conferma' && JSON.stringify(perPratica) === JSON.stringify({ 'Rossi Srl c. Edilvetta': 2, 'Appalto Bianchi': 3.5, 'Locazione Ferraro': 1 }) &&
+        cf0.prima === '2.775 €' && cf0.dentro && (w >= 768 || cf0.minimo >= 11),
+      JSON.stringify({ attivita: cf0.attivita, perPratica, minimo: cf0.minimo, dentro: cf0.dentro }),
+    );
+    if (ridotto) {
+      ok(
+        `${tag} visibilità economica, richiesta di conferma: con movimento ridotto lo stato confermato (quattro attività segnate, 3.750 €)`,
+        cf0.scheda && cf0.segnati === 4 && cf0.valore === '3.750 €',
+        JSON.stringify(cf0),
+      );
+    } else if (w === 1440 || w === 390) {
+      // Pagina nuova, ferma in cima: prima dell'ingresso la scheda non c'è e il valore è 2.775 €; poi la conferma
+      // (pulsante premuto, attività segnate) viene prima dell'oro sulle ore stimate e del valore che sale
+      const nuova = await browser.newPage({ viewport: { width: w, height: h }, reducedMotion: 'no-preference' });
+      await nuova.goto(url, { waitUntil: 'networkidle' });
+      const a0 = await statoConferma(nuova);
+      await nuova.evaluate(() => { const e = document.querySelector('#visibilita-economica .bn-palco-valore'); scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight * 0.15); });
+      await nuova.waitForFunction(() => document.querySelector('#visibilita-economica .bn-palco-valore').classList.contains('visto'), null, { timeout: 5000 });
+      await nuova.waitForTimeout(100);
+      const premi = await nuova.evaluate(() => document.querySelector('.bc-pulsante').getAnimations().map((a) => a.animationName));
+      await nuova.waitForTimeout(3800);
+      const a1 = await statoConferma(nuova);
+      await nuova.close();
+      ok(
+        `${tag} visibilità economica, richiesta di conferma: prima dell'ingresso scheda nascosta e 2.775 €; poi il pulsante si preme, le attività si segnano e solo dopo il valore sale a 3.750 €`,
+        !a0.visto && !a0.scheda && a0.segnati === 0 && a0.valore === '2.775 €' &&
+          premi.includes('premi') && a1.scheda && a1.segnati === 4 && a1.valore === '3.750 €' &&
+          a1.ritardi.segno < a1.ritardi.oro && a1.ritardi.oro < a1.ritardi.valore,
+        JSON.stringify({ prima: { scheda: a0.scheda, segnati: a0.segnati, valore: a0.valore }, premi, dopo: { segnati: a1.segnati, valore: a1.valore, ritardi: a1.ritardi } }),
+      );
+    }
 
     // Ciclo economico (sessione 11): titolo H3, testo, cinque passaggi (in fila da 1280 px, in colonna sotto) con cifra,
     // titolo in serif 600 e testo; la lastra della fattura; il pulsante chiude la sezione, dopo il ciclo, a ogni larghezza.
@@ -879,15 +1026,15 @@ for (const ridotto of [false, true]) {
       };
     });
     const passiAttesi = [
-      ['1', 'Report', 'Ore e valore per cliente e pratica, sempre aggiornati.'],
-      ['2', 'Proforma', 'Nasce dal report. La controlli e la mandi.'],
+      ['1', 'Report', 'Comprende tutto: mail, appuntamenti, ore confermate.'],
+      ['2', 'Proforma', 'Parte da sola verso il cliente, appena confermi il report.'],
       ['3', 'Fattura', 'Emessa dalla proforma, senza ricopiare nulla.'],
       ['4', 'Solleciti', 'Se il cliente non paga, gli avvisi partono da soli, con i tempi che decidi tu.'],
       ['5', 'Incasso', 'Il pagamento si riconcilia con l’estratto conto e la pratica si chiude.'],
     ];
     ok(
-      `${tag} ciclo economico: titolo e testo esatti, cinque passaggi numerati in ordine, titolo in serif 600, ${w >= 1280 ? 'in fila su una riga' : 'in colonna'}`,
-      ciclo && ciclo.titolo === 'Dal lavoro all’incasso, in automatico.' && ciclo.testo === 'Il ciclo che oggi richiede segreteria, commercialista e telefonate, dentro un solo sistema.' &&
+      `${tag} ciclo economico: titolo e testo esatti (sessione 12: "Dal report all’incasso", Report e Proforma nuovi), cinque passaggi numerati in ordine, titolo in serif 600, ${w >= 1280 ? 'in fila su una riga' : 'in colonna'}`,
+      ciclo && ciclo.titolo === 'Dal report all’incasso, in automatico.' && ciclo.testo === 'Il ciclo che oggi richiede segreteria, commercialista e telefonate, dentro un solo sistema.' &&
         JSON.stringify(ciclo.passi) === JSON.stringify(passiAttesi) && ciclo.serif && ciclo.cifra < ciclo.corpoTitolo && ciclo.lastra &&
         (w >= 1280 ? ciclo.x === 5 && ciclo.y === 1 : ciclo.x === 1 && ciclo.y === 5),
       JSON.stringify(ciclo && { passi: ciclo.passi.map((p) => p[1]), x: ciclo.x, y: ciclo.y, serif: ciclo.serif, cifra: ciclo.cifra }),
@@ -960,8 +1107,8 @@ for (const ridotto of [false, true]) {
     // Riepilogo: dal 29/11 (sessione 11) il blocco Fatturato è il primo, con il testo nuovo
     const fatt = await pagina.evaluate(() => [...document.querySelectorAll('.riepilogo-blocco')][0].querySelector('.rb-testo').textContent.trim());
     ok(
-      `${tag} riepilogo: primo blocco Fatturato, con il testo del 29/11`,
-      fatt === 'Niente timesheet. Ogni email e ogni appuntamento che conta diventano ore e valore, anche quelli che non avevi segnato: INNOVALEX li stima, tu li confermi. Dal report nascono proforma e fattura, e se il cliente non paga i solleciti partono da soli.',
+      `${tag} riepilogo: primo blocco Fatturato, con il testo del 29/11 (sessione 12)`,
+      fatt === 'Niente timesheet. Ogni email e ogni appuntamento che conta diventano ore e valore, anche quelli che non avevi segnato: INNOVALEX li stima, tu li confermi prima del report. Poi la proforma parte da sola, e se il cliente non paga partono i solleciti.',
       fatt,
     );
 
@@ -1566,7 +1713,7 @@ for (const ridotto of [false, true]) {
           JSON.stringify(vo),
         );
 
-        // Visibilità Economica: titolo al corpo di un H2 (dal 29/11 è un H2), scheda "6,5 h" dentro l'area della scena, pulsante dopo le leve
+        // Visibilità Economica: titolo al corpo di un H2 (dal 29/11 è un H2), richiesta di conferma dentro l'area della scena, pulsante dopo le leve
         const vp = await pagina.evaluate(() => {
           const a = document.querySelector('#visibilita-economica');
           const r = (s) => a.querySelector(s).getBoundingClientRect();
@@ -1584,7 +1731,7 @@ for (const ridotto of [false, true]) {
           };
         });
         ok(
-          `${tag} visibilità economica: titolo al corpo di un titolo di sezione, scheda "6,5 h" dentro la scena, pulsante dopo le leve`,
+          `${tag} visibilità economica: titolo al corpo di un titolo di sezione, richiesta di conferma dentro la scena, pulsante dopo le leve`,
           vp.titolo === vp.h2 && vp.schedaDentro && vp.scenaSopraLeve && vp.testoASinistra && vp.pulsante === 'Prenota l’analisi gratuita' && vp.dopoLeve && vp.cta === 'visibilita-diagnosi',
           JSON.stringify(vp),
         );
@@ -1761,7 +1908,8 @@ for (const ridotto of [false, true]) {
           etichetta: f.querySelector('.df-testa > .etichetta:first-child')?.textContent.trim(),
           etichettaSopra: (() => { const e = f.querySelector('.df-testa > .etichetta'); return !!e && r(e).top >= r(f).top && r(e).bottom <= r(a.querySelector('h3')).top; })(),
           etichettaFuori: [...document.querySelectorAll('#sistemi .etichetta')].filter((e) => e.textContent.trim() === 'Ordine Operativo' && !f.contains(e)).length,
-          ordine: [r(document.querySelector('#sistemi .sistemi-testa')).bottom <= r(f).top + 1, r(f).bottom <= r(document.querySelector('#t-ordine-operativo')).top],
+          // dalla sessione 12 l'apertura della sezione sta dentro la fascia, sopra l'etichetta
+          ordine: [f.contains(document.querySelector('#sistemi .sistemi-testa')), r(f).bottom <= r(document.querySelector('#t-ordine-operativo')).top],
           largo: Math.round(r(f).width) === document.documentElement.clientWidth,
           fondo: getComputedStyle(f).backgroundColor,
           crema: getComputedStyle(document.querySelector('#sistemi')).backgroundColor,
@@ -1923,27 +2071,31 @@ for (const ridotto of [false, true]) {
       ok(`testi [=] uguali a main (${uguali.frasi} frasi del piano, ${uguali.elementi} elementi)`, uguali.differenze.length === 0, uguali.differenze.join(' | '));
       // Non errori: testi che erano [=] e che Federico ha deciso di cambiare. Il confronto li elenca a parte.
       ok(
-        `testi modificati per decisione di Federico del 25/11, del 26/11, del 28/11 e del 29/11 (sessioni 10 e 11), non errori (${uguali.modifiche.length} testi del piano, ${uguali.elementiModificati} elementi)`,
+        `testi modificati per decisione di Federico del 25/11, del 26/11, del 28/11 e del 29/11 (sessioni 10, 11 e 12), non errori (${uguali.modifiche.length} testi del piano, ${uguali.elementiModificati} elementi)`,
         uguali.modifiche.filter((m) => m.data === '25/11').length === 4 &&
           // dal 29/11 (sessione 11) la leva "Quanto vale ogni persona" passa da [26/11] a [29/11]
           uguali.modifiche.filter((m) => m.data === '26/11').length === 1 &&
           uguali.modifiche.filter((m) => m.data === '28/11').length === 1 &&
-          uguali.modifiche.filter((m) => m.data === '29/11').length === 12 &&
-          uguali.modifiche.length === 18 &&
-          uguali.elementiModificati === (CHI_SIAMO ? 7 : 6) + 7 &&
+          // sessione 12: in più il titolo della timeline
+          uguali.modifiche.filter((m) => m.data === '29/11').length === 13 &&
+          uguali.modifiche.length === 19 &&
+          uguali.elementiModificati === (CHI_SIAMO ? 7 : 6) + 8 &&
           uguali.modifiche.every((m) => m.era) &&
           uguali.differenze.length === 0,
         uguali.modifiche.map((m) => `"${m.era}" > "${m.ora}"`).join(' | '),
       );
       ok(
-        `etichette tolte il 28/11 (sessione 7), voce tolta il 29/11 (sessione 8), apertura "Una sola infrastruttura" e voce "Pipeline delle pratiche" tolte il 29/11 (sessione 11) elencate a parte, non errori (${uguali.tolte.length}); nessuna etichetta aggiunta rimasta`,
+        `etichette tolte il 28/11 (sessione 7), voce tolta il 29/11 (sessione 8), apertura "Una sola infrastruttura" e voce "Pipeline delle pratiche" tolte il 29/11 (sessione 11), orari 8:42 e 10:04, leva "Niente timesheet." e apertura "E intanto…" tolti il 29/11 (sessione 12) elencati a parte, non errori (${uguali.tolte.length}); nessuna etichetta aggiunta rimasta`,
         uguali.tolte.filter((t) => t.tipo === 'etichetta').length === 13 && uguali.tolte.filter((t) => t.tipo === 'etichetta').every((t) => t.data === '28/11') && uguali.tolte.filter((t) => t.daMain).length === 8 &&
-          uguali.tolte.filter((t) => t.tipo === 'voce').map((t) => `${t.data} ${t.testo}`).join() === '29/11 Una sola infrastruttura. Tre risultati che cambiano come lavori.,29/11 Archiviazione PDF automatica,29/11 Pipeline delle pratiche' && uguali.aggiunte.length === 0,
+          // sessione 12: in più gli orari 8:42 e 10:04, il testo della leva "Niente timesheet." e l'apertura "E intanto…"
+          uguali.tolte.filter((t) => t.tipo === 'voce').map((t) => t.testo.slice(0, 24)).join(' | ') ===
+            "L'email è già piena. | Il collaboratore dice: ' | Le ore nascono dalle mai | E intanto lo studio si m | Una sola infrastruttura. | Archiviazione PDF automa | Pipeline delle pratiche" &&
+          uguali.tolte.filter((t) => t.tipo === 'voce').every((t) => t.data === '29/11') && uguali.aggiunte.length === 0,
         uguali.tolte.map((t) => t.testo).join(' | '),
       );
       ok(
-        `testi nuovi del 29/11 (fascia Documenti; sessione 10 prima schermata, calcolatore e firma; sessione 11 leve, ciclo, "E intanto lo studio si mette in ordine", riepilogo, Tutto lo studio e FAQ) elencati a parte, non errori (${uguali.nuovi.length} testi del piano, ${uguali.elementiNuovi} elementi)`,
-        uguali.nuovi.length === 42 && uguali.nuovi.every((t) => t.data === '29/11') && uguali.elementiNuovi === 40 && uguali.differenze.length === 0,
+        `testi nuovi del 29/11 (fascia Documenti; sessione 10 prima schermata, calcolatore e firma; sessione 11 leve, ciclo, riepilogo, Tutto lo studio e FAQ; sessione 12 timeline, meccanismo, apertura della parte organizzativa) elencati a parte, non errori (${uguali.nuovi.length} testi del piano, ${uguali.elementiNuovi} elementi)`,
+        uguali.nuovi.length === 47 && uguali.nuovi.every((t) => t.data === '29/11') && uguali.elementiNuovi === 45 && uguali.differenze.length === 0,
         uguali.nuovi.map((t) => t.testo.slice(0, 30)).join(' | '),
       );
       const avvisi = await pagina.locator('.avvisi-anteprima li').allTextContents();
@@ -1958,8 +2110,10 @@ for (const ridotto of [false, true]) {
           inRilascio.every((n) => funzioniAvvisi.some((a) => a.includes(`${n} (in rilascio)`))) &&
           funzioniAvvisi.every((a) => inRilascio.some((n) => a.includes(`${n} (in rilascio)`))) &&
           avvisi.length === 3 + funzioniAvvisi.length + (CHI_SIAMO ? 1 : 0) &&
-          // dove compaiono: ciclo economico, riepilogo, FAQ, prima schermata e meta description
-          ['visibilita.ciclo', 'riepilogo.blocchi', 'FAQ', 'eroe.sottotitolo', 'pagina.descrizione'].every((d) => funzioniAvvisi.some((a) => a.startsWith(d))),
+          // dove compaiono: ciclo economico, riepilogo, FAQ
+          ['visibilita.ciclo', 'riepilogo.blocchi', 'FAQ'].every((d) => funzioniAvvisi.some((a) => a.startsWith(d))) &&
+          // dalla sessione 12 prima schermata e meta description citano solo funzioni attive
+          !funzioniAvvisi.some((a) => a.startsWith('eroe.') || a.startsWith('pagina.')),
         avvisi.join(' | '),
       );
     }
@@ -1993,26 +2147,26 @@ for (const ridotto of [false, true]) {
   ok('form senza calcolatore: chiavi del calcolatore vuote, telefono vuoto, origine direct', chiamate.length === 1 && vuoti && p.phone === '' && p.sourceCta === 'direct' && p.urgentProblem === 'Email, PEC', JSON.stringify(p));
   await pagina.close();
 }
-// A 390 px, fuori dalle parti cambiate apposta, l'impaginazione è quella del commit 85fb87f (fine della sessione 10):
+// A 390 px, fuori dalle parti cambiate apposta, l'impaginazione è quella del commit aff8a19 (fine della sessione 11):
 // ogni testo e ogni elemento grafico ha la stessa posizione orizzontale, la stessa misura e le stesse righe.
-// Dalla sessione 11 il riferimento è 85fb87f (prima 070c15e e 4add0b1: la catena è nei report).
-// Cambiate apposta nella sessione 11: prima schermata (titolo e sottotitolo), calcolatore, Visibilità Economica (spostata,
-// con il ciclo), "E intanto lo studio si mette in ordine" (al posto dei tre sistemi), il blocco dei soci in Tutto lo
-// studio, il riepilogo e le FAQ; fuori anche il riquadro degli avvisi di anteprima, che elenca le funzioni in rilascio.
+// Dalla sessione 12 il riferimento è aff8a19 (prima 85fb87f, 070c15e e 4add0b1: la catena è nei report).
+// Cambiate apposta nella sessione 12: prima schermata (titolo e sottotitolo), timeline del Problema, Visibilità
+// Economica (meccanismo, richiesta di conferma, tre leve, ciclo), apertura della parte organizzativa (ora dentro la
+// fascia Documenti), riepilogo e FAQ; fuori anche il riquadro degli avvisi di anteprima.
 // La pagina può solo scendere o salire tutta insieme, e solo sul primo elemento dopo una parte esclusa.
-// Il riferimento si rigenera sulla build di 85fb87f con:
-//   node scripts/griglia.mjs impaginazione <url> 390 '#home, #calcolatore, #visibilita-economica, #sistemi, #studio-soci, #riepilogo, #faq, .avvisi-anteprima'
+// Il riferimento si rigenera sulla build di aff8a19 con:
+//   node scripts/griglia.mjs impaginazione <url> 390 '#home, .spreco, #visibilita-economica, .sistemi-testa, #riepilogo, #faq, .avvisi-anteprima'
 {
   const pagina = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   await pagina.goto(url, { waitUntil: 'networkidle' });
-  const prima = JSON.parse(readFileSync(new URL('riferimenti/impaginazione-390-85fb87f.json', import.meta.url), 'utf8'));
+  const prima = JSON.parse(readFileSync(new URL('riferimenti/impaginazione-390-aff8a19.json', import.meta.url), 'utf8'));
   const dopo = await misuraImpaginazione(pagina, prima.escludi);
   const fondi = await pagina.evaluate((sel) => [...document.querySelectorAll(sel)].map((e) => e.getBoundingClientRect().bottom + scrollY), prima.escludi);
   // Il riquadro di una riga di testo può cominciare qualche pixel sopra il suo elemento (interlinea): 8 px di margine
   const ammessi = new Set(fondi.map((b) => dopo.voci.find((v) => v.y >= b - 8)?.t).filter(Boolean));
   const c = confrontaImpaginazione(prima, dopo);
   ok(
-    `390 impaginazione identica alla sessione 10 (${prima.voci.length} elementi) fuori da prima schermata, calcolatore, Visibilità Economica, "E intanto lo studio si mette in ordine", blocco dei soci, riepilogo e FAQ; si sposta solo dopo una parte esclusa`,
+    `390 impaginazione identica alla sessione 11 (${prima.voci.length} elementi) fuori da prima schermata, timeline, Visibilità Economica, apertura della parte organizzativa, riepilogo e FAQ; si sposta solo dopo una parte esclusa`,
     !c.diversi.length && c.scalini.every((x) => ammessi.has(x.prima)),
     JSON.stringify({ diversi: c.diversi.slice(0, 5), scalini: c.scalini.filter((x) => !ammessi.has(x.prima)), alto: c.alto }),
   );

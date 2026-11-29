@@ -1,6 +1,8 @@
 ---
-// 6. E intanto lo studio si mette in ordine (dal 29/11, sessione 11; prima "Una sola infrastruttura. Tre risultati
-// che cambiano come lavori.", con la Visibilità Economica in mezzo). Dopo l'intestazione, nell'ordine:
+// 6. Il lavoro manuale che torna fatturabile (dal 29/11; nella sessione 11 "E intanto lo studio si mette in ordine.",
+// prima ancora "Una sola infrastruttura. Tre risultati che cambiano come lavori.", con la Visibilità Economica in mezzo).
+// Dalla sessione 12 niente fascia a sé: titolo (H2) e testo aprono la fascia Documenti, sullo stesso fondo, con lo
+// spazio normale di una sezione sopra. Così dopo il blu della Visibilità c'è un fondo solo, non due. Nell'ordine:
 //   la fascia Documenti, che apre Ordine Operativo, con l'etichetta "Ordine Operativo" dentro (sessione 9);
 //   "Ogni email al posto giusto." con tre voci e la lastra del nuovo contatto;
 //   Governance Operativa con tre voci su tre colonne da 1280 px ("Pipeline delle pratiche" è uscita: c'è già in
@@ -17,14 +19,12 @@ import { sistemi as c } from '../../content/storia';
 const [ordine, governance] = c.elenco;
 ---
 <section id="sistemi" class="sistemi" aria-labelledby="t-sistemi">
-  <div class="contenitore">
+  <DocumentiFascia etichetta={ordine.etichetta}>
     <div class="sistemi-testa testa-sezione">
       <h2 id="t-sistemi" class="sezione-titolo" data-aggiunto="29/11">{c.titolo}</h2>
       <p class="lead testa-intro" data-aggiunto="29/11">{c.testo.testo}</p>
     </div>
-  </div>
-
-  <DocumentiFascia etichetta={ordine.etichetta} />
+  </DocumentiFascia>
 
   <div class="contenitore">
     <SistemaAffiancato s={ordine} lato="destra" etichetta={false} fila="fila-3" class="sistema-dopo-documenti">

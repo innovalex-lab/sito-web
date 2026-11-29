@@ -4,6 +4,8 @@
 // Fascia chiara a tutta larghezza. Da 1280 px titolo e testo sulle colonne 1-10, i quattro passaggi sulle
 // colonne 1-5 e la grafica sulle colonne 7-12; tra 1024 e 1279 la grafica sotto i passaggi, a tutta larghezza;
 // sotto i 1024 in colonna. Il titolo ha il corpo di quello della Visibilità Economica.
+// Dal 29/11 (sessione 12) la fascia può avere un'apertura (lo slot): il titolo della sezione e il suo testo, sullo
+// stesso fondo e nello stesso blocco, sopra l'etichetta.
 import LastraDocumenti from '../filo/LastraDocumenti.astro';
 import { documenti as c } from '../../content/storia';
 
@@ -11,6 +13,7 @@ const { etichetta } = Astro.props as { etichetta: string };
 ---
 <div class="df-fascia">
   <div class="contenitore">
+    <slot />
     <article id={c.id} class="df griglia-12" aria-labelledby={`t-${c.id}`}>
       <div class="df-testa">
         <p class="etichetta">{etichetta}</p>

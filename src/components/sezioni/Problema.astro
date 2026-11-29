@@ -4,6 +4,7 @@
 // la giornata tipo e la timeline dello spreco.
 // Unica animazione della sezione: la timeline si accende un orario alla volta mentre scorri.
 // Dal 26/11 la timeline ha sei orari: dopo le 13:00, "Venerdì, 18:30" (stesso stile, stessa accensione).
+// Dal 29/11 (sessione 12) sette orari sulla giornata intera: 8:00, 9:30, 11:00, 13:00, 15:00, 18:00, "Venerdì, 18:30".
 // Solo CSS (timeline di scorrimento, src/styles/storia.css); senza supporto o con movimento ridotto è tutta accesa.
 import { problema as c } from '../../content/storia';
 ---
@@ -49,12 +50,12 @@ import { problema as c } from '../../content/storia';
     </div>
 
     <div class="spreco col-7-12">
-      <h3 class="spreco-titolo" data-uguale>{c.timeline.titolo}</h3>
+      <h3 class="spreco-titolo" data-modificato="29/11">{c.timeline.titolo}</h3>
       <ol class="spreco-ore">
         {c.timeline.ore.map((o) => (
           <li class="spreco-ora">
             <time class="so-ora">{o.ora}</time>
-            <span class="so-testo" data-uguale={o.uguale ? '' : undefined}>{o.testo}</span>
+            <span class="so-testo" data-uguale={o.uguale ? '' : undefined} data-aggiunto={o.aggiunto}>{o.testo}</span>
           </li>
         ))}
       </ol>

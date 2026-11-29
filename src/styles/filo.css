@@ -1471,12 +1471,12 @@
   box-shadow: inset 0 0 0 1px rgb(30 38 86 / 0.35);
 }
 
-/* Le ore stimate tratteggiate diventano confermate: l'oro le riempie da sinistra */
+/* Le ore stimate tratteggiate diventano confermate: l'oro le riempie da sinistra, dopo la conferma (sessione 12) */
 .bv-stim-oro {
   position: absolute;
   inset: 0;
   transform-origin: left;
-  transition: transform 0.7s calc(1.5s + var(--n) * 0.14s) var(--ease);
+  transition: transform 0.7s calc(2.05s + var(--n) * 0.14s) var(--ease);
 }
 
 .bv-euro {
@@ -1485,11 +1485,22 @@
 }
 
 .bv-euro > span {
-  transition-delay: calc(1.8s + var(--n) * 0.14s);
+  transition-delay: calc(2.35s + var(--n) * 0.14s);
 }
 
 .bv-cifre > span {
-  transition-delay: 2.3s;
+  transition-delay: 2.85s;
+}
+
+/* Il pulsante "Conferma" si preme una volta: solo transform, senza rimbalzo */
+@keyframes premi {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: scale(0.94);
+  }
 }
 
 .bv-legenda {
@@ -1520,38 +1531,121 @@
   box-shadow: inset 0 0 0 1px rgb(30 38 86 / 0.35);
 }
 
-/* La lastra piccola si posa davanti, in basso a sinistra */
+/* La lastra piccola (dal 29/11, sessione 12): la richiesta di conferma del prodotto, "Prima di generare il report".
+   Si posa sotto la grande, a destra, sovrapposta solo al bordo. Stato di base: confermato (attività segnate). */
 .bn-conferma {
-  position: absolute;
-  left: -0.5em;
-  bottom: -3.2em;
-  width: 13em;
+  position: relative;
+  width: min(21em, 100%);
+  margin: -1.1em 0 0 auto;
   font-size: calc((100cqw - 2em) / 26);
-  transition: transform 0.55s 2.4s var(--ease),
-    opacity 0.4s 2.4s;
+  transition: transform 0.55s 0.7s var(--ease),
+    opacity 0.4s 0.7s;
 }
 
 .bn-conferma .carta {
-  padding: 1.1em 1.3em 1.2em;
+  padding: 1.2em 1.35em 1.25em;
   font-size: 0.62em;
 }
 
 .bc-titolo {
+  font-size: 1.15em;
+  font-weight: 650;
+  color: var(--inchiostro);
+}
+
+.bc-riga {
+  margin-top: 0.15em;
   color: var(--ui-2);
-  font-weight: 560;
+}
+
+.bc-elenco {
+  display: grid;
+  margin: 0.8em 0 0;
+  padding: 0;
+  border-top: 1px solid var(--ui-linea);
+  list-style: none;
+}
+
+.bc-voce {
+  display: grid;
+  grid-template-columns: 1.35em minmax(0, 1fr) auto;
+  column-gap: 0.7em;
+  align-items: center;
+  padding: 0.55em 0;
+  border-bottom: 1px solid #f0eee9;
+}
+
+/* Il segno: un cerchio vuoto che si riempie d'oro con la spunta quando confermi */
+.bc-segno {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.35em;
+  height: 1.35em;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(30 38 86 / 0.3);
+  color: #fff;
+}
+
+.bc-segno::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--oro);
+  transition: transform 0.3s calc(1.85s + var(--n) * 0.1s) var(--ease), opacity 0.3s calc(1.85s + var(--n) * 0.1s);
+}
+
+.bc-segno svg {
+  position: relative;
+  width: 0.85em;
+  height: 0.85em;
+  transition: opacity 0.3s calc(1.85s + var(--n) * 0.1s);
+}
+
+.bc-cosa b {
+  display: block;
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.bc-cosa small {
+  display: block;
+  font-size: 0.85em;
+  color: var(--ui-2);
+}
+
+.bc-ore {
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+}
+
+.bc-piede {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  margin-top: 0.8em;
 }
 
 .bc-cifra {
-  margin-top: 0.1em;
   font-family: var(--font-serif);
-  font-size: 2.6em;
+  font-size: 2.2em;
   font-weight: var(--peso-cifre);
   line-height: 1.05;
-  color: var(--oro);
+  /* L'oro scuro dei testi su fondo chiaro: a 1024 px la cifra è più piccola di un testo grande, serve 4,5:1 */
+  color: var(--oro-testo, #7d5e26);
 }
 
-.bc-nota {
-  color: var(--ui-2);
+/* Il pulsante del prodotto, non un comando della pagina */
+.bc-pulsante {
+  padding: 0.55em 1.3em;
+  border-radius: 0.4em;
+  background: var(--inchiostro);
+  color: #fff;
+  font-weight: 600;
 }
 
 /* ---- Scena 2: passaggio di pratica ---- */
@@ -1791,13 +1885,10 @@
     font-size: calc((100cqw - 2em) / 14);
   }
 
-  /* Su telefono la lastra piccola si posa sotto, sovrapposta solo al bordo */
+  /* Su telefono la lastra piccola si posa sotto, sovrapposta solo al bordo, larga quanto serve all'elenco */
   .bn-conferma {
-    position: relative;
-    left: auto;
-    bottom: auto;
-    width: 62%;
-    margin: -1.8em 0.5em 0 auto;
+    width: calc(100% - 1em);
+    margin: -1.2em 0 0 auto;
   }
 }
 
@@ -1820,7 +1911,21 @@
 
   .js [data-entra]:not(.visto) .bn-conferma {
     opacity: 0;
-    transform: translate3d(0, -12px, 0);
+    transform: translate3d(0, 12px, 0);
+  }
+
+  /* La conferma: le attività ancora da segnare; il pulsante si preme una volta, poi si segnano */
+  .js [data-entra]:not(.visto) .bc-segno::before {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  .js [data-entra]:not(.visto) .bc-segno svg {
+    opacity: 0;
+  }
+
+  .js [data-entra].visto .bc-pulsante {
+    animation: premi 0.3s 1.55s var(--ease) both;
   }
 
   .js [data-entra]:not(.visto) .bp-cartella {

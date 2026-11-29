@@ -269,13 +269,23 @@
     margin-top: var(--spazio-titolo);
   }
 
-  /* La scheda delle ore confermate sta dentro l'area della scena: sotto la lastra, non sopra le leve */
-  .sistema-principale .bn-conferma {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    left: auto;
-    margin: -1.1em 0 0 auto;
+  /* Sessione 12: testata e meccanismo sulle colonne 1-6, uno sotto l'altro; la scena sulle 7-12, accanto a tutti e
+     due. La richiesta di conferma sta dentro l'area della scena: sotto la lastra, non sopra le leve */
+  .sistema-principale > .sistema-testo {
+    grid-row: 1;
+  }
+
+  .sistema-principale > .meccanismo {
+    grid-row: 2;
+  }
+
+  .sistema-principale > .sistema-scena {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  .meccanismo-passo-testo {
+    font-size: var(--text-corrente);
   }
 
   .sp-leve {
