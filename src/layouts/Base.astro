@@ -11,6 +11,8 @@ interface Props {
   fontPropri?: boolean;
   /** La home: stesse classi delle pagine di anteprima, ma indicizzabile in produzione. */
   sito?: boolean;
+  /** Open Graph e Twitter con title e description della pagina (la home, dal 29/11). Immagine e struttura come su main. */
+  og?: boolean;
 }
 
 const {
@@ -19,6 +21,7 @@ const {
   anteprima = false,
   fontPropri = false,
   sito = false,
+  og = false,
 } = Astro.props;
 
 // Solo la build di produzione è indicizzabile: le anteprime non devono finire su Google.
@@ -36,6 +39,23 @@ const classiBody = anteprima || sito
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {og && (
+      <Fragment>
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="INNOVALEX" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={new URL('/assets/innovalex-social.png', Astro.site)} />
+        <meta property="og:image:alt" content="Logo INNOVALEX" />
+        <meta property="og:image:width" content="1024" />
+        <meta property="og:image:height" content="1024" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={new URL('/assets/innovalex-social.png', Astro.site)} />
+      </Fragment>
+    )}
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
     <link rel="apple-touch-icon" href="/brand/favicon-180.png" />

@@ -1,30 +1,26 @@
 ---
-// 5. Tre sistemi, una sola infrastruttura. Ordine Operativo e Governance Operativa hanno la stessa forma:
-// etichetta, titolo, testo, quattro voci brevi e una scena affiancata (al massimo metà della larghezza).
-// Dal 26/11 Visibilità Economica è la sezione principale della pagina: resta tra i due, ma esce dallo schema,
-// in una fascia blu notte a tutta larghezza. Titolo in due righe, testo e scena affiancati, poi le quattro leve
-// in una griglia 2 x 2 (in colonna sotto i 768 px), ognuna con il suo titolo in serif.
-// Le scene sono quelle della fase 3, spostate e ridimensionate, non ridisegnate, tranne Ordine Operativo:
-//   Ordine Operativo: la lastra del nuovo contatto (sessione 2: prima era la cartella del passo 3, ripetuta);
-//   Visibilità Economica: beneficio 1, il valore che sale; Governance Operativa: beneficio 2.
-// Una sola animazione per sistema: la scena, quando entra nello schermo.
-// Dal 29/11 (sessione 8) Ordine Operativo si apre con la fascia Documenti, chiara e a tutta larghezza, poi
-// "Ogni email al posto giusto." con tre voci (l'archiviazione ha la sua fascia). Dalla sessione 9 l'etichetta
-// "Ordine Operativo" sta dentro la fascia, sopra il suo titolo, come nella Visibilità Economica.
+// 6. E intanto lo studio si mette in ordine (dal 29/11, sessione 11; prima "Una sola infrastruttura. Tre risultati
+// che cambiano come lavori.", con la Visibilità Economica in mezzo). Dopo l'intestazione, nell'ordine:
+//   la fascia Documenti, che apre Ordine Operativo, con l'etichetta "Ordine Operativo" dentro (sessione 9);
+//   "Ogni email al posto giusto." con tre voci e la lastra del nuovo contatto;
+//   Governance Operativa con tre voci su tre colonne da 1280 px ("Pipeline delle pratiche" è uscita: c'è già in
+//   Tutto lo studio) e la scena del passaggio della cartella.
+// La Visibilità Economica è una sezione sua, subito dopo Come funziona (Visibilita.astro), e il pulsante verso il form
+// sta alla fine di quella: qui non c'è più.
+// Una sola animazione per blocco: la scena, quando entra nello schermo.
 import SistemaAffiancato from './SistemaAffiancato.astro';
 import DocumentiFascia from './DocumentiFascia.astro';
 import LastraContatto from '../filo/LastraContatto.astro';
-import ScenaValore from '../filo/ScenaValore.astro';
 import ScenaPassaggio from '../filo/ScenaPassaggio.astro';
-import { sistemi as c, prenota } from '../../content/storia';
+import { sistemi as c } from '../../content/storia';
 
-const [ordine, visibilita, governance] = c.elenco;
+const [ordine, governance] = c.elenco;
 ---
 <section id="sistemi" class="sistemi" aria-labelledby="t-sistemi">
   <div class="contenitore">
     <div class="sistemi-testa testa-sezione">
-      <h2 id="t-sistemi" class="sezione-titolo" data-uguale>{c.titolo[0]}<br />{c.titolo[1]}</h2>
-      <p class="lead testa-intro">{c.testo}</p>
+      <h2 id="t-sistemi" class="sezione-titolo" data-aggiunto="29/11">{c.titolo}</h2>
+      <p class="lead testa-intro" data-aggiunto="29/11">{c.testo.testo}</p>
     </div>
   </div>
 
@@ -36,40 +32,9 @@ const [ordine, visibilita, governance] = c.elenco;
         <LastraContatto class="lastra-libera bn-contatto" stato="futura" />
       </div>
     </SistemaAffiancato>
-  </div>
 
-  <div class="sistema-fascia">
-    <div class="contenitore">
-      <article id={visibilita.id} class="sistema sistema-principale griglia-12" aria-labelledby={`t-${visibilita.id}`}>
-        <div class="sistema-testo col-1-6">
-          <p class="etichetta etichetta-scura">{visibilita.etichetta}</p>
-          <h3 id={`t-${visibilita.id}`} class="sistema-titolo sp-titolo" data-modificato="26/11">
-            <span>{visibilita.titoloParti[0]}</span> <span>{visibilita.titoloParti[1]}</span>
-          </h3>
-          <p class="sistema-intro sp-intro">{visibilita.testo}</p>
-        </div>
-        <div class="sistema-scena col-7-12">
-          <ScenaValore />
-        </div>
-        <ul class="sp-leve fila-4">
-          {visibilita.voci.map((v) => (
-            <li class="sp-leva">
-              <h4 class="sp-leva-titolo">{v.nome}</h4>
-              <p class="sp-leva-testo" data-modificato={v.modificato}>{v.testo}</p>
-            </li>
-          ))}
-        </ul>
-        {/* Da 1024 px in su (sessione 5): sotto, l'impaginazione resta quella di prima e il pulsante arriva dopo Governance */}
-        <p class="sp-azione"><a class="btn btn-oro" href="#contatti" data-cta="visibilita-diagnosi">{prenota}</a></p>
-      </article>
-    </div>
-  </div>
-
-  <div class="contenitore">
-    <SistemaAffiancato s={governance} lato="destra" class="sistema-dopo-fascia">
+    <SistemaAffiancato s={governance} lato="destra" fila="fila-3" class="sistema-governance">
       <ScenaPassaggio />
     </SistemaAffiancato>
-
-    <p class="sistemi-azione"><a class="btn btn-primario" href="#contatti" data-cta="sistemi-diagnosi">{prenota}</a></p>
   </div>
 </section>

@@ -231,7 +231,7 @@ const indicatori = [
             </h3>
             <div id={`giro-testo-${b.id}`} class="giro-testo">
               <div>
-                <p class="blocco-testo">{b.testo}</p>
+                <p class="blocco-testo" data-aggiunto={'aggiunto' in b ? b.aggiunto : undefined}>{b.testo}</p>
                 {!produzione && b.stato !== 'attiva' && (
                   <p class="avviso-anteprima">Avviso di anteprima: funzione {b.stato}, non pubblicabile come disponibile.</p>
                 )}

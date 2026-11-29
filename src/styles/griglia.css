@@ -283,10 +283,6 @@
     margin-top: clamp(1rem, 2vw, 2rem);
   }
 
-  .sp-azione {
-    margin-top: 0;
-  }
-
   .sp-leva {
     display: grid;
     grid-template-rows: subgrid;
@@ -312,6 +308,33 @@
   }
 
   .df-passo-testo {
+    font-size: var(--text-corrente);
+  }
+
+  /* Ciclo economico (sessione 11): titolo e testo sopra; i cinque passaggi in colonna sulle colonne 1-6,
+     la lastra della fattura sulle colonne 7-12. Da 1280 px la lastra sale accanto al titolo e i passaggi
+     vanno in fila sotto, a tutta larghezza. */
+  .ciclo-testa {
+    grid-column: 1 / span 8;
+  }
+
+  .ciclo-testo {
+    margin-top: var(--spazio-titolo);
+  }
+
+  .ciclo-passi {
+    grid-column: 1 / span 6;
+    grid-row: 2;
+    row-gap: 2.25rem;
+  }
+
+  .ciclo-scena {
+    grid-column: 7 / -1;
+    grid-row: 2;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .ciclo-passo-testo {
     font-size: var(--text-corrente);
   }
 
@@ -374,6 +397,22 @@
   .df-passi,
   .df-scena {
     grid-row: 2;
+  }
+
+  .ciclo-testa {
+    grid-column: 1 / span 6;
+    grid-row: 1;
+  }
+
+  .ciclo-scena {
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  .ciclo-passi {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: var(--spazio-colonne);
   }
 
 }

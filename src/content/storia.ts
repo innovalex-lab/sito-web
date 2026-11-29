@@ -31,16 +31,29 @@ export const menu = [
 export const menuPulsante = { nome: 'Analisi gratuita', href: '#contatti' };
 export const prenota = 'Prenota l’analisi gratuita';
 
+// ---------- Title, meta description e Open Graph (dal 29/11, sessione 11: il controllo economico al centro) ----------
+// La descrizione cita l'incasso: è collegata alle sue funzioni come le frasi della pagina.
+
+export const pagina = {
+  title: 'INNOVALEX | Controllo di gestione per studi legali, senza timesheet',
+  descrizione: {
+    testo:
+      'Recupera il fatturato che il tuo studio non vede: ore, valore e margine per cliente, pratica e socio, dalla posta fino all’incasso. Senza timesheet.',
+    funzioni: ['pannello-outlook', 'report', 'costo-interno', 'valore-persona', 'fatturazione', 'riconciliazione'] as IdFunzione[],
+  },
+};
+
 // ---------- 1. Prima schermata ----------
 // Dal 29/11 (sessione 10, decisione di Federico) titolo, sottotitolo, pulsanti, numeri e nota sono nuovi.
+// Sessione 11 (29/11): titolo e sottotitolo di nuovo nuovi, sul controllo economico. Il resto invariato.
 // I tre numeri sono il costo del problema, coerenti con la nota: 2 h × 220 giorni = 440 h; 440 h × 150 € = 66.000 €.
 
 export const eroe = {
-  titolo: 'Ogni mail diventa ordine, ore e valore.',
+  titolo: 'Recupera il fatturato che il tuo studio oggi non vede.',
   sottotitolo: {
     testo:
-      'INNOVALEX trasforma la posta che gestisci ogni giorno in documenti ordinati, ore registrate e numeri chiari su ogni cliente e collaboratore. Senza timesheet.',
-    funzioni: ['pannello-outlook', 'archiviazione', 'report', 'carichi-team'] as IdFunzione[],
+      'INNOVALEX trasforma la posta e il calendario in ore, valore e margine per ogni cliente, pratica e socio, fino alla fattura e all’incasso. Il controllo di gestione dei grandi studi, senza timesheet.',
+    funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'report', 'costo-interno', 'valore-persona', 'fatturazione', 'riconciliazione'] as IdFunzione[],
   },
   // Principale: al form, pieno oro (lo stile dei pulsanti sui fondi scuri). Secondario: al problema, a filo sottile.
   pulsanti: {
@@ -105,42 +118,46 @@ export const problema = {
 // ---------- 3. Calcolatore ----------
 // Campi e intervalli identici a main. Dal 29/11 (sessione 10, decisione di Federico) il calcolo è prudente:
 // Ordine Operativo 50%, Visibilità Economica 8%, Governance Operativa 7%, al massimo 65%; 5 avvocati di partenza.
+// Dal 29/11, sessione 11 (nuovo posizionamento): la voce principale è la Visibilità Economica, prima e selezionata
+// alla partenza, con il 50% (le ore perse che tornano nel report); Ordine Operativo 8%, Governance Operativa 7%.
+// Massimo e risultato di partenza invariati (165.000 € l'anno).
 // Mensile = annuale / 12 (prima il mensile usava 22 giorni al mese e l'annuale 220: 12 mesi non davano l'anno).
 
 export const calcolatore = {
   titolo: 'Quanto vi sta costando il “facciamo come sempre”?',
   lead: 'La domanda vera non è quanto costa INNOVALEX. È quanto ti sta già costando non averlo. Inserisci i dati del tuo studio, il calcolo confronta il costo reale del tuo metodo attuale, non quello di altri software.',
   nota: 'Il calcolo usa i tuoi numeri. L’unica ipotesi è quanto tempo recupera ogni sistema, ed è scritta accanto a ognuno.',
-  ipotesi: 'Ipotesi prudente: Ordine Operativo recupera metà del tempo che oggi perdi sulla posta.',
+  ipotesi: 'Ipotesi prudente: metà delle ore che oggi perdi sulla posta torna nel report e diventa fattura.',
   campi: [
     { id: 'ore', etichetta: 'Ore/giorno perse su email', min: 0.5, max: 6, passo: 0.5, valore: 2, unita: 'h' },
     { id: 'tariffa', etichetta: 'Tariffa oraria media', min: 100, max: 300, passo: 10, valore: 150, unita: '€' },
     { id: 'avvocati', etichetta: 'Numero avvocati', min: 3, max: 20, passo: 1, valore: 5, unita: '' },
   ],
   legenda: 'Modulo INNOVALEX da simulare',
-  // Ordine di main: Ordine Operativo, Visibilità Economica, Governance Operativa.
+  // Ordine dal 29/11 (sessione 11): Visibilità Economica, Ordine Operativo, Governance Operativa (su main era Ordine primo).
   // `invio` è l'etichetta mandata a /api/roi-lead (modulo_simulato), identica a main.
   // `etichettaLead` sostituisce le etichette sbagliate del campo selectedFeatures di main (form della diagnosi, sessione 2).
+  // Il 50% della Visibilità Economica sono le ore perse che tornano nel report: lo dice la riga dell'ipotesi prudente.
   sistemi: [
-    {
-      id: 'ordine',
-      nome: 'Ordine Operativo',
-      quota: 0.5,
-      invio: 'ORDINE OPERATIVO',
-      etichettaLead: 'Ordine Operativo',
-      iniziale: true,
-      testo: 'Elimina il lavoro manuale sulla casella email e rende visibile tutto ciò che oggi si disperde.',
-      funzioni: ['analisi-mail', 'archiviazione'] as IdFunzione[],
-    },
     {
       id: 'visibilita',
       nome: 'Visibilità Economica',
-      quota: 0.08,
+      quota: 0.5,
       invio: 'VISIBILITÀ ECONOMICA',
       etichettaLead: 'Visibilità Economica',
-      iniziale: false,
+      iniziale: true,
       testo: 'Trasforma il lavoro fatto in valore visibile, pratica per pratica, cliente per cliente.',
-      funzioni: ['report'] as IdFunzione[],
+      funzioni: ['report', 'attivita-valore'] as IdFunzione[],
+    },
+    {
+      id: 'ordine',
+      nome: 'Ordine Operativo',
+      quota: 0.08,
+      invio: 'ORDINE OPERATIVO',
+      etichettaLead: 'Ordine Operativo',
+      iniziale: false,
+      testo: 'Elimina il lavoro manuale sulla casella email e rende visibile tutto ciò che oggi si disperde.',
+      funzioni: ['analisi-mail', 'archiviazione'] as IdFunzione[],
     },
     {
       id: 'governance',
@@ -204,7 +221,7 @@ export const comeFunziona = {
     prima: fraseCome[0],
     resto: fraseCome[1],
     testo: fraseCome.join(' '),
-    funzioni: ['analisi-mail', 'pannello-outlook', 'archiviazione', 'cartella-lavoro', 'scadenze-da-mail', 'calendario', 'report'] as IdFunzione[],
+    funzioni: ['analisi-mail', 'pannello-outlook', 'archiviazione', 'cartella-lavoro', 'scadenze-da-mail', 'calendario', 'report', 'proforma'] as IdFunzione[],
   },
   // La scena a 5 passi: testi invariati dalla fase 3.
   scena: {
@@ -295,9 +312,86 @@ export const documenti = {
   },
 };
 
+// ---------- 5. Visibilità Economica: la sezione principale, subito dopo Come funziona (dal 29/11, sessione 11) ----------
+// Posizionamento del 29/11 (Federico): INNOVALEX è il controllo economico dello studio legale che nasce dalla posta.
+// Etichetta, titolo [26/11] e testo invariati. Le quattro leve sono nuove del 29/11 (la terza sostituisce il testo [=]
+// di "Valore per socio" di main). Sotto le leve il ciclo economico, dal report all'incasso: solleciti, avvisi di insoluto
+// e riconciliazione sono "in rilascio" (src/content/funzioni.ts), quindi in anteprima le frasi si vedono con l'avviso
+// e in produzione la build si ferma finché Federico non le segna attive.
+
+const funzioniCiclo: IdFunzione[] = ['report', 'proforma', 'fatturazione', 'solleciti', 'avvisi-insoluto', 'riconciliazione'];
+
+export const visibilita = {
+  id: 'visibilita-economica',
+  etichetta: 'Visibilità Economica',
+  titolo: 'Il controllo economico dei grandi studi internazionali. Senza timesheet.',
+  titoloParti: ['Il controllo economico dei grandi studi internazionali.', 'Senza timesheet.'],
+  testo:
+    'I grandi studi sanno quanto vale ogni cliente, ogni pratica, ogni professionista. Lo sanno perché hanno un ufficio finance e chiedono il timesheet ogni venerdì. INNOVALEX ti dà gli stessi numeri partendo dalle mail che gestisci già.',
+  funzioni: ['pannello-outlook', 'report', 'attivita-valore', 'valore-socio'] as IdFunzione[],
+  voci: [
+    {
+      nome: 'Niente timesheet.',
+      testo: 'Le ore nascono dalle mail che qualifichi dal pannello e dagli appuntamenti in calendario. Quelle che non hai segnato le stima INNOVALEX, tu le confermi.',
+      funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'report'],
+    },
+    {
+      nome: 'Quanto rende ogni cliente e ogni pratica.',
+      testo: 'Valore del lavoro e costo interno, pratica per pratica: sai quali clienti ti fanno guadagnare e quali no. Anche a forfait vedi se il compenso copre il lavoro.',
+      funzioni: ['report', 'costo-interno'],
+    },
+    {
+      // [29/11]: sostituisce il testo [=] di "Valore per socio" di main (docs/PIANO-STORYLINE.md, sezione 5)
+      nome: 'Quanto vale e quanto costa ogni persona.',
+      testo: 'Per ogni socio e collaboratore: pratiche originate e gestite, ore, valore generato e costo interno. La base oggettiva per dividere gli utili e organizzare il team.',
+      funzioni: ['valore-socio', 'valore-persona', 'costo-interno'],
+      modificato: '29/11',
+    },
+    {
+      nome: 'Numeri che puoi mostrare al cliente.',
+      testo: 'Ogni euro del report è collegato alle mail e agli appuntamenti da cui nasce.',
+      funzioni: ['report', 'calendario-valore'],
+    },
+  ] satisfies Voce[],
+  ciclo: {
+    titolo: { testo: 'Dal lavoro all’incasso, in automatico.', funzioni: funzioniCiclo },
+    testo: { testo: 'Il ciclo che oggi richiede segreteria, commercialista e telefonate, dentro un solo sistema.', funzioni: funzioniCiclo },
+    passi: [
+      { nome: 'Report', testo: 'Ore e valore per cliente e pratica, sempre aggiornati.', funzioni: ['report', 'attivita-valore'] },
+      { nome: 'Proforma', testo: 'Nasce dal report. La controlli e la mandi.', funzioni: ['proforma'] },
+      { nome: 'Fattura', testo: 'Emessa dalla proforma, senza ricopiare nulla.', funzioni: ['fatturazione'] },
+      { nome: 'Solleciti', testo: 'Se il cliente non paga, gli avvisi partono da soli, con i tempi che decidi tu.', funzioni: ['solleciti', 'avvisi-insoluto'] },
+      { nome: 'Incasso', testo: 'Il pagamento si riconcilia con l’estratto conto e la pratica si chiude.', funzioni: ['riconciliazione'] },
+    ] satisfies Voce[],
+    // La grafica: una fattura fittizia che avanza nei cinque stati. Dati coerenti con la scena del valore e con la
+    // pratica della scena (Rossi Srl c. Edilvetta). `nota` è la riga sotto ogni stato, nella lastra.
+    fattura: {
+      cliente: 'Rossi Srl',
+      pratica: 'Rossi Srl c. Edilvetta',
+      numero: 'Fattura 2026/118',
+      importo: '3.750 €',
+      stati: [
+        { nome: 'Proforma', nota: 'Dal report di novembre' },
+        { nome: 'Emessa', nota: 'Inviata a Rossi Srl' },
+        { nome: 'Sollecito inviato', nota: 'Scadenza superata da 7 giorni' },
+        { nome: 'Pagata', nota: 'Bonifico di 3.750 € ricevuto' },
+        { nome: 'Riconciliata', nota: 'Abbinata all’estratto conto' },
+      ],
+      funzioni: funzioniCiclo,
+    },
+  },
+};
+
+// ---------- 6. E intanto lo studio si mette in ordine (dal 29/11, sessione 11) ----------
+// Al posto di "Una sola infrastruttura. Tre risultati che cambiano come lavori." (testo [=] di main, tolto il 29/11).
+// Sotto, nell'ordine: fascia Documenti (con l'etichetta Ordine Operativo), "Ogni email al posto giusto.", Governance Operativa.
+
 export const sistemi = {
-  titolo: ['Una sola infrastruttura.', 'Tre risultati che cambiano come lavori.'],
-  testo: 'I sistemi non sono tre prodotti da comprare separatamente. Sono i tre punti in cui oggi si brucia valore.',
+  titolo: 'E intanto lo studio si mette in ordine.',
+  testo: {
+    testo: 'Le stesse mail che diventano valore mettono in ordine tutto il resto: documenti, scadenze, collaboratori.',
+    funzioni: ['archiviazione', 'scadenze-da-mail', 'cartella-lavoro', 'carichi-team'] as IdFunzione[],
+  },
   elenco: [
     {
       id: 'ordine-operativo',
@@ -325,43 +419,7 @@ export const sistemi = {
       ] satisfies Voce[],
     },
     {
-      // Dal 26/11 (call con l'esperta di marketing legale) è la sezione principale della pagina: esce dallo schema
-      // degli altri due sistemi (fascia a tutta larghezza in Sistemi.astro). Titolo [26/11]: era il testo [=]
-      // "Il lavoro che fai diventa valore che si vede." Testo e quattro leve sostituiscono testo e voci di prima.
-      // Non si scrivono costo, margine, preventivi o "ogni lunedì": non sono confermati.
-      id: 'visibilita-economica',
-      etichetta: 'Visibilità Economica',
-      titolo: 'Il controllo economico dei grandi studi internazionali. Senza timesheet.',
-      titoloParti: ['Il controllo economico dei grandi studi internazionali.', 'Senza timesheet.'],
-      testo:
-        'I grandi studi sanno quanto vale ogni cliente, ogni pratica, ogni professionista. Lo sanno perché hanno un ufficio finance e chiedono il timesheet ogni venerdì. INNOVALEX ti dà gli stessi numeri partendo dalle mail che gestisci già.',
-      funzioni: ['pannello-outlook', 'report', 'attivita-valore', 'valore-socio'] as IdFunzione[],
-      voci: [
-        {
-          nome: 'Niente timesheet.',
-          testo: 'Le ore nascono dalle mail che qualifichi dal pannello. Quelle che non hai segnato le stima INNOVALEX, tu le confermi.',
-          funzioni: ['pannello-outlook', 'attivita-valore', 'report'],
-        },
-        {
-          nome: 'Quanto vale ogni cliente e ogni pratica.',
-          testo: 'Ore e valore sempre aggiornati. Anche a forfait sai quanto lavoro c’è davvero dietro il compenso concordato.',
-          funzioni: ['report', 'attivita-valore'],
-        },
-        {
-          // [26/11]: sostituisce il testo [=] di "Valore per socio" (docs/PIANO-STORYLINE.md, sezione 5)
-          nome: 'Quanto vale ogni persona dello studio.',
-          testo: 'Per ogni socio e collaboratore: pratiche originate, pratiche gestite, ore e valore generato. La base oggettiva per dividere gli utili e organizzare il team.',
-          funzioni: ['valore-socio'],
-          modificato: '26/11',
-        },
-        {
-          nome: 'Numeri che puoi mostrare al cliente.',
-          testo: 'Ogni euro del report è collegato alle mail da cui nasce. Dal report nasce la proforma.',
-          funzioni: ['report'],
-        },
-      ] satisfies Voce[],
-    },
-    {
+      // Dal 29/11 (sessione 11) tre voci: "Pipeline delle pratiche" è uscita, c'è già in Tutto lo studio.
       id: 'governance-operativa',
       etichetta: 'Governance Operativa',
       titolo: 'Sai sempre chi sta facendo cosa. Senza rincorrere nessuno.',
@@ -378,11 +436,6 @@ export const sistemi = {
           nome: 'Dashboard collaboratori',
           testo: 'Una schermata mostra l’intero studio: chi sta lavorando su cosa, lo stato di ogni pratica, il livello di urgenza e le ore accumulate. Se una pratica si blocca, si vede subito.',
           funzioni: ['carichi-team', 'pratiche'],
-        },
-        {
-          nome: 'Pipeline delle pratiche',
-          testo: 'Ogni pratica nella sua fase, dalla prima mail alla chiusura.',
-          funzioni: ['pratiche'],
         },
         {
           nome: 'Avviso al cliente',
@@ -403,22 +456,24 @@ export const riepilogo = {
       'Oggi solo il 37% della giornata diventa fattura. Il resto se ne va tra archiviazione, ricerche, recap e rincorse. INNOVALEX toglie il lavoro manuale e porta nel report il valore che oggi si perde. Un’azione sola: qualifichi la mail dal pannello, il sistema fa il resto.',
     funzioni: ['pannello-outlook', 'archiviazione', 'report', 'cartella-lavoro'] as IdFunzione[],
   },
+  // Ordine dei blocchi dal 29/11 (sessione 11): Fatturato, Tempo, Organizzazione.
   // Titolo di ogni blocco in due parti: la parola chiave su una riga sua, in oro, e il resto sotto in bianco.
   // A schermo i due punti non si vedono (c'è l'a capo); restano nel testo letto dai lettori di schermo.
   blocchi: [
+    {
+      // [+29/11] (sessione 11): primo blocco, con fattura e solleciti
+      id: 'fatturato',
+      chiave: 'Fatturato',
+      resto: 'il valore nascosto entra nel report.',
+      testo: 'Niente timesheet. Ogni email e ogni appuntamento che conta diventano ore e valore, anche quelli che non avevi segnato: INNOVALEX li stima, tu li confermi. Dal report nascono proforma e fattura, e se il cliente non paga i solleciti partono da soli.',
+      funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'report', 'proforma', 'fatturazione', 'solleciti'] as IdFunzione[],
+    },
     {
       id: 'tempo',
       chiave: 'Tempo',
       resto: 'il lavoro manuale lo fa INNOVALEX.',
       testo: 'Archiviare, rinominare, cercare allegati, scrivere recap, segnare scadenze. Prima erano ore. Ora è un click dal pannello.',
       funzioni: ['archiviazione', 'nomi-progressivi', 'cartella-lavoro', 'scadenze-da-mail', 'calendario', 'pannello-outlook'] as IdFunzione[],
-    },
-    {
-      id: 'fatturato',
-      chiave: 'Fatturato',
-      resto: 'il valore nascosto entra nel report.',
-      testo: 'Niente timesheet. Ogni email che conta diventa ore e valore, anche quelle che non avevi segnato: INNOVALEX le stima, tu le confermi. Nel report entra solo quello che includi tu, quindi sono numeri che puoi mostrare al cliente. La proforma è già pronta.',
-      funzioni: ['pannello-outlook', 'attivita-valore', 'report'] as IdFunzione[],
     },
     {
       id: 'organizzazione',

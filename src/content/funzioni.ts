@@ -15,7 +15,7 @@ export const funzioni = {
   archiviazione: { nome: 'Archiviazione di mail e allegati in PDF per cliente e pratica', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   'nomi-progressivi': { nome: 'Nomi dei file con numerazione progressiva per pratica', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   'cartella-lavoro': { nome: 'Cartella di lavoro con riepilogo AI e avviso al collaboratore', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
-  report: { nome: 'Report per cliente e proforma', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
+  report: { nome: 'Report per cliente e pratica', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   pratiche: { nome: 'Pratiche in lista e in pipeline con scheda', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   ruoli: { nome: 'Ruoli e permessi', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   etichette: { nome: 'Etichette in Outlook dall’analisi', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
@@ -29,6 +29,17 @@ export const funzioni = {
   'valore-socio': { nome: 'Valore per socio: pratiche originate e gestite, ore e valore generato', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   'nuovo-contatto': { nome: 'Mittente sconosciuto segnalato, apertura della pratica con cliente e cartella', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   'server-ue': { nome: 'Elaborazione su server in Europa, dati non usati per addestrare modelli', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
+  // Dal 29/11/2026 (fase 4, sessione 11: il controllo economico al centro della pagina). Attive per Federico:
+  'calendario-valore': { nome: 'Calendario con eventi valorizzati: appuntamenti in ore e valore', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  proforma: { nome: 'Proforma dal report', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  fatturazione: { nome: 'Fatturazione: fattura emessa dalla proforma', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  'costo-interno': { nome: 'Costo orario interno di soci e collaboratori', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  'valore-persona': { nome: 'Valore e costo per persona', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  // In rilascio: in anteprima le frasi che le citano si vedono con l'avviso, in produzione fermano la build
+  // finché qui lo stato non diventa "attiva".
+  solleciti: { nome: 'Solleciti automatici ai clienti che non pagano', stato: 'in rilascio', fonte: 'Federico, 29/11/2026' },
+  'avvisi-insoluto': { nome: 'Avvisi di insoluto', stato: 'in rilascio', fonte: 'Federico, 29/11/2026' },
+  riconciliazione: { nome: 'Riconciliazione bancaria degli incassi', stato: 'in rilascio', fonte: 'Federico, 29/11/2026' },
 } satisfies Record<string, { nome: string; stato: StatoFunzione; fonte: string }>;
 
 export type IdFunzione = keyof typeof funzioni;
@@ -68,8 +79,10 @@ export const studio = [
     id: 'soci',
     taglia: 'grande',
     titolo: 'Valore per socio e collaboratore',
-    testo: 'Per ogni socio e collaboratore: pratiche originate, pratiche gestite, ore e valore generato. La base oggettiva per dividere gli utili, senza discussioni.',
-    funzioni: ['valore-socio'],
+    // [+29/11] (sessione 11): il costo interno entra accanto al valore
+    testo: 'Per ogni persona: pratiche, ore, valore generato e costo interno.',
+    funzioni: ['valore-socio', 'valore-persona', 'costo-interno'],
+    aggiunto: '29/11',
   },
   {
     id: 'team',
@@ -156,22 +169,37 @@ export const casoScln = {
 // in c) "l'Infrastruttura Operativa" diventa "INNOVALEX". Domande b) e d) e loro risposte decise da Federico il 24/11.
 export const faqSottotitolo = 'Le domande reali che ogni studio fa, con risposte dirette, non rassicuranti.';
 
-export const faq = [
+// Dal 29/11/2026 (sessione 11) cambiano le risposte su gestionale e parcella ed entra la domanda sui collaboratori.
+// Ogni risposta che cita funzioni le collega in `funzioni`: src/content/verifica.ts le controlla come le frasi della storia.
+export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: string; nuova?: boolean }[] = [
   {
     d: 'Abbiamo già una segretaria che gestisce email e PEC. Serve comunque?',
     r: 'Dipende da cosa fa la segretaria. Se gestisce le relazioni con i clienti, coordina le agende e supporta i soci, INNOVALEX non tocca nulla di questo. Se passa ore ad archiviare email, costruire report a mano e mandare recap ai collaboratori via WhatsApp, allora stai pagando una risorsa qualificata per fare lavoro che un sistema automatizzato fa meglio, più velocemente e senza errori. INNOVALEX libera quella persona per fare il lavoro che vale davvero. Oppure, se non hai ancora quella risorsa, ti dice se ti serve davvero assumerla.',
+    funzioni: [],
   },
   {
     d: 'Dobbiamo cambiare gestionale?',
-    r: 'No. Dentro INNOVALEX ci sono già pratiche, clienti, scadenze e team, quindi puoi gestire tutto lo studio da qui. Se preferisci, puoi continuare a usare il tuo gestionale: INNOVALEX parte dalla posta e non ti obbliga a lasciarlo. La scelta è tua.',
+    r: 'No. INNOVALEX si affianca agli strumenti che usi e ti dà i numeri che mancano. Se vuoi, pratiche, clienti e scadenze li gestisci anche qui.',
+    funzioni: ['report', 'pratiche', 'crm', 'scadenze-da-mail'],
+    aggiunto: '29/11',
   },
   {
     d: 'Cosa succede se INNOVALEX non soddisfa le aspettative?',
     r: 'Gli obiettivi vengono definiti prima della firma, non dopo. In discovery stabiliamo insieme cosa significa successo per il tuo studio: quante ore recuperate, che tipo di report ricevi, come funziona l’assegnazione ai collaboratori. Se INNOVALEX non raggiunge quegli obiettivi nei primi 30 giorni, interveniamo direttamente sui flussi fino a che non funziona come concordato.',
+    funzioni: [],
   },
   {
     d: 'Posso preparare la parcella direttamente dal report?',
-    r: 'Sì. Dal report per cliente INNOVALEX prepara la proforma con attività, ore e valore, senza ricopiare nulla.',
+    r: 'Sì. Dal report nasce la proforma, dalla proforma la fattura. Se il cliente non paga partono i solleciti, e quando paga l’incasso si riconcilia con l’estratto conto.',
+    funzioni: ['report', 'proforma', 'fatturazione', 'solleciti', 'riconciliazione'],
+    aggiunto: '29/11',
   },
-  { d: 'L’AI decide al posto dell’avvocato?', r: 'No. L’AI propone, l’avvocato conferma.' },
+  { d: 'L’AI decide al posto dell’avvocato?', r: 'No. L’AI propone, l’avvocato conferma.', funzioni: [] },
+  {
+    d: 'I collaboratori si sentiranno controllati?',
+    r: 'INNOVALEX misura il valore del lavoro, non le persone. Le ore le conferma chi le ha lavorate, e ognuno vede solo ciò che il suo ruolo consente.',
+    funzioni: ['attivita-valore', 'ruoli'],
+    aggiunto: '29/11',
+    nuova: true,
+  },
 ];

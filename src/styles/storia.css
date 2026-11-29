@@ -70,6 +70,8 @@
 .come-frase,
 .sp-leva-titolo,
 .giro-titolo,
+.ciclo-titolo,
+.ciclo-passo-titolo,
 .persona-citazione p {
   font-weight: var(--peso-titoli);
   line-height: var(--interlinea-titoli);
@@ -98,6 +100,9 @@
 .come-frase,
 .sp-leva-titolo,
 .giro-titolo,
+.ciclo-titolo,
+.ciclo-passo-titolo,
+.ft-importo,
 .sv-nome,
 .df-passo-titolo,
 .df-chiusura,
@@ -229,12 +234,14 @@
   object-position: center center;
 }
 
-/* Velatura blu: come su main, più fitta a sinistra dove sta il testo */
+/* Velatura blu: come su main, più fitta a sinistra dove sta il testo. Dal 29/11 (sessione 11) il titolo nuovo
+   va su tre righe e i tre numeri scendono sulla scrivania illuminata: la velatura resta fitta (0,84) fino al 60%,
+   dove finiscono i numeri, così il loro testo resta sopra 4,5:1; la parte destra della foto resta chiara. */
 .eroe-velo {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(105deg, rgb(var(--velo) / 0.9) 0%, rgb(var(--velo) / 0.74) 50%, rgb(var(--velo) / 0.3) 100%);
+  background: linear-gradient(105deg, rgb(var(--velo) / 0.9) 0%, rgb(var(--velo) / 0.84) 60%, rgb(var(--velo) / 0.3) 100%);
 }
 
 .eroe-interno {
@@ -1014,14 +1021,10 @@
     margin-top: calc(2 * var(--spazio-titolo));
   }
 
-  /* Il pulsante della Visibilità Economica c'è solo da 1024 px: sotto, la pagina resta com'era */
-  .sp-azione {
-    display: none;
-  }
 }
 
 .sp-azione {
-  margin-top: clamp(3.5rem, 6vw, 5rem);
+  margin-top: clamp(4rem, 8vw, 6rem);
 }
 
 .sistema {
@@ -1065,10 +1068,6 @@
   margin-top: 0.35rem;
   line-height: 1.6;
   color: var(--testo-2);
-}
-
-.sistemi-azione {
-  margin-top: clamp(4.5rem, 9vw, 7.5rem);
 }
 
 /* La lastra del nuovo contatto (Ordine Operativo): stessa misura delle altre due scene,
@@ -1170,7 +1169,8 @@
 
 @media (min-width: 1024px) {
   .bn-valore,
-  .bn-contatto {
+  .bn-contatto,
+  .bn-fattura {
     transform: perspective(110em) rotateY(-9deg) rotateX(5deg);
   }
 
@@ -1202,8 +1202,9 @@
   border-top: 0;
 }
 
+/* Dal 29/11 (sessione 11) è l'H2 della sua sezione: a ogni larghezza ha il corpo dei titoli di sezione */
 .sp-titolo {
-  font-size: var(--text-sottotitolo);
+  font-size: var(--text-titolo);
   color: #fff;
 }
 
@@ -1243,10 +1244,277 @@
   color: rgb(255 255 255 / 0.84);
 }
 
-/* Governance Operativa riparte dopo la fascia: lo stacco lo fa il cambio di fondo, non una linea */
-.sistema-dopo-fascia {
+/* Governance Operativa dopo "Ogni email al posto giusto." (sessione 11): nessuna linea tra i due, lo stacco lo fanno
+   lo spazio e l'etichetta, come nel resto della sezione */
+.sistema-governance {
   padding-top: 0;
   border-top: 0;
+}
+
+/* Dal 29/11 (sessione 11) la Visibilità Economica è una sezione sua, subito dopo Come funziona: lo stacco
+   lo fa il cambio di fondo. Il pulsante verso il form chiude la sezione a ogni larghezza. */
+.sezione-visibilita {
+  margin-top: 0;
+}
+
+/* ---------- 5. Visibilità Economica: il ciclo economico, dal report all'incasso (dal 29/11, sessione 11) ----------
+   Sotto le leve, nella stessa fascia. Titolo e testo, la lastra della fattura che avanza nei cinque stati e i
+   cinque passaggi, numerati con una cifra piccola come quelli della fascia Documenti: è una sequenza vera.
+   Sotto i 1024 px in colonna: titolo, testo, lastra, passaggi. Tra 1024 e 1279 i passaggi in colonna sulle
+   colonne 1-6 accanto alla lastra; da 1280 la lastra accanto al titolo e i passaggi in fila sotto (griglia.css). */
+
+.ciclo {
+  display: grid;
+  margin-top: clamp(6rem, 12vw, 10rem);
+}
+
+.ciclo-titolo {
+  font-family: var(--font-serif);
+  font-size: var(--text-sottotitolo);
+  color: #fff;
+}
+
+.ciclo-testo {
+  max-width: var(--misura);
+  margin-top: 1.1rem;
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.86);
+}
+
+.ciclo-scena {
+  margin-top: clamp(2rem, 5vw, 3rem);
+}
+
+.ciclo-passi {
+  display: grid;
+  gap: 1.75rem;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ciclo-passo {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-content: start;
+  align-items: baseline;
+}
+
+.ciclo-numero {
+  grid-row: 1;
+  color: var(--oro-chiaro);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ciclo-passo-titolo {
+  grid-column: 2;
+  font-family: var(--font-serif);
+  font-size: var(--text-voce);
+  color: #fff;
+}
+
+.ciclo-passo-testo {
+  grid-column: 2;
+  max-width: var(--misura);
+  margin-top: 0.45rem;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.84);
+}
+
+/* ---- La lastra: la fattura di Rossi Srl che avanza da Proforma a Riconciliata ----
+   Stato di base: quello finale. Gli stati di partenza sono in fondo a questo foglio, solo con script e movimento. */
+
+.bn-fattura {
+  /* Mai più piccola di così: il testo minimo della lastra resta leggibile anche nelle colonne strette */
+  font-size: max(21px, min(calc((100cqw - 2em) / 26), 1.5rem));
+}
+
+.bn-fattura > .carta {
+  padding: 1.4em 1.6em 1.5em;
+}
+
+.ft-testa {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1em;
+  padding-bottom: 1.1em;
+  border-bottom: 1px solid var(--ui-linea);
+}
+
+.ft-chi b {
+  display: block;
+  font-size: 1.25em;
+  font-weight: 650;
+}
+
+.ft-chi small,
+.ft-quanto small {
+  display: block;
+  font-size: 0.85em;
+  color: var(--ui-2);
+}
+
+.ft-quanto {
+  text-align: right;
+}
+
+.ft-importo {
+  display: block;
+  margin-top: 0.15em;
+  font-family: var(--font-serif);
+  font-size: 2.4em;
+  font-weight: 560;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* Lo stato attuale: cinque pastiglie nello stesso posto, ognuna copre la precedente quando arriva */
+.ft-ora {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  margin-top: 1em;
+  color: var(--ui-2);
+}
+
+.ft-pastiglie {
+  display: grid;
+  justify-items: end;
+}
+
+.ft-pastiglia {
+  grid-area: 1 / 1;
+  min-width: 9.5em;
+  padding: 0.35em 0.75em;
+  border-radius: 0.4em;
+  background: #edf0f7;
+  color: var(--inchiostro);
+  font-weight: 600;
+  text-align: center;
+  transition: opacity 0.35s calc(var(--n) * 0.45s) var(--ease), transform 0.35s calc(var(--n) * 0.45s) var(--ease);
+}
+
+.ft-attesa {
+  background: #f6ecd8;
+  color: #5c4519;
+}
+
+.ft-chiusa {
+  background: #e3efe7;
+  color: #24553c;
+}
+
+/* I cinque stati: il binario si riempie dall'alto, ogni stato si segna quando il riempimento lo raggiunge */
+.ft-corso {
+  position: relative;
+  margin-top: 1.1em;
+}
+
+.ft-binario {
+  position: absolute;
+  top: 1.05em;
+  bottom: 1.05em;
+  left: 0.6em;
+  width: 1px;
+  background: var(--ui-linea);
+}
+
+.ft-binario-pieno {
+  position: absolute;
+  inset: 0;
+  background: var(--oro);
+  transform-origin: top;
+  transition: transform 1.8s 0.1s var(--ease);
+}
+
+.ft-stati {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ft-riga {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2em minmax(0, 1fr) auto;
+  gap: 0.85em;
+  align-items: center;
+  padding: 0.55em 0;
+  transition: opacity 0.35s calc(var(--n) * 0.45s) var(--ease);
+}
+
+.ft-segno {
+  display: grid;
+  width: 1.2em;
+  height: 1.2em;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--oro);
+  color: #fff;
+  transition: opacity 0.3s calc(var(--n) * 0.45s) var(--ease), transform 0.3s calc(var(--n) * 0.45s) var(--ease);
+}
+
+.ft-segno svg {
+  width: 0.8em;
+  height: 0.8em;
+}
+
+.ft-nome {
+  font-weight: 600;
+}
+
+.ft-nota {
+  color: var(--ui-2);
+  text-align: right;
+}
+
+/* Sul telefono la nota va sotto il nome: la riga resta leggibile a 14 px */
+@media (max-width: 479px) {
+  .ft-riga {
+    grid-template-columns: 1.2em minmax(0, 1fr);
+    row-gap: 0.1em;
+    align-items: start;
+  }
+
+  .ft-nota {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .ft-binario {
+    top: 1.2em;
+    bottom: 2.2em;
+  }
+
+  .ft-testa {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-fattura]:not(.visto) .ft-pastiglia:not(:first-child) {
+    opacity: 0;
+    transform: translate3d(0, 0.35em, 0);
+  }
+
+  .js [data-fattura]:not(.visto) .ft-binario-pieno {
+    transform: scaleY(0);
+  }
+
+  .js [data-fattura]:not(.visto) .ft-riga:not(:first-child) {
+    opacity: 0.45;
+  }
+
+  .js [data-fattura]:not(.visto) .ft-riga:not(:first-child) .ft-segno {
+    opacity: 0;
+    transform: scale(0.6);
+  }
 }
 
 /* ---------- 5. Ordine Operativo: la fascia Documenti (dal 29/11, sessione 8) ----------

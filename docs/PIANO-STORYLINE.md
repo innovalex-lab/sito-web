@@ -2,9 +2,11 @@
 
 Stato: confermato da Federico il 24/11/2026, con la prima schermata del sito attuale. Sessione 1 di Claude Code in preparazione.
 
-Legenda dei testi (dal 29/11 anche **[29/11]** e **[+29/11]**, sessione 10: correzioni dopo la verifica ostile della pagina e prima schermata nuova): **[=]** testo del sito attuale, invariato. **[≈]** testo del sito attuale, corretto solo dove dice una cosa non vera oggi (motivo tra parentesi). **[+]** testo nuovo (le etichette aggiunte il 28/11 sono righe [+] con la data: lo script di confronto le elenca a parte). **[25/11]**, **[26/11]** testo del sito attuale cambiato per decisione di Federico in quella data (tra parentesi il testo di prima): lo script di confronto con main lo elenca tra i modificati, non tra gli errori. **[-28/11]** etichetta tolta il 28/11 (sessione 7): lo script controlla che non sia più nella pagina e, se era [=], che fosse il testo di main.
+Legenda dei testi (dal 29/11 anche **[29/11]** e **[+29/11]**, sessione 10: correzioni dopo la verifica ostile della pagina e prima schermata nuova): **[=]** testo del sito attuale, invariato. **[≈]** testo del sito attuale, corretto solo dove dice una cosa non vera oggi (motivo tra parentesi). **[+]** testo nuovo (le etichette aggiunte il 28/11 sono righe [+] con la data: lo script di confronto le elenca a parte). **[25/11]**, **[26/11]** testo del sito attuale cambiato per decisione di Federico in quella data (tra parentesi il testo di prima): lo script di confronto con main lo elenca tra i modificati, non tra gli errori. **[-28/11]** etichetta tolta il 28/11 (sessione 7): lo script controlla che non sia più nella pagina e, se era [=], che fosse il testo di main. **[-29/11]** voce o testo tolto il 29/11: lo script controlla che non sia più nella pagina.
 
 Leve commerciali del 26/11/2026: dalla call con un'esperta di marketing legale, testi approvati da Federico (fase 4, sessione 4). Toccano le sezioni 2, 4, 5, 7 e 11. La Visibilità Economica diventa la sezione principale della pagina.
+
+Posizionamento del 29/11/2026 (decisione di Federico, fase 4, sessione 11): INNOVALEX è il controllo economico dello studio legale che nasce dalla posta. Recupera il fatturato che si perde, mostra valore, costo e margine di ogni cliente, pratica e persona, e porta il lavoro fino alla fattura e all'incasso, senza timesheet. Ordine dei documenti e organizzazione del team arrivano insieme, come benefici in più. Da qui il nuovo ordine della pagina: Prima schermata, Problema, Calcolatore, Come funziona, Visibilità Economica (con il ciclo dal report all'incasso), "E intanto lo studio si mette in ordine" (Documenti, Ordine Operativo, Governance Operativa), Tutto lo studio in un posto, Riepilogo, Compliance, Risultati reali, Analisi gratuita, FAQ. La sezione "Una sola infrastruttura. Tre risultati che cambiano come lavori." esce. I testi della sessione 11 sono marcati **[29/11]** e **[+29/11]** come quelli della sessione 10; i testi tolti **[-29/11]**.
 
 Nome dell'offerta: dal 25/11/2026 la "Diagnosi Operativa" si chiama "analisi gratuita" in tutto il testo visibile (decisione di Federico). I dati inviati a /api/lead e /api/roi-lead, gli id e le ancore non cambiano.
 
@@ -38,8 +40,8 @@ Sezione per sezione, da 1024 px:
 - Problema (dal 28/11): intestazione in colonna; i due numeri sulle colonne 1-6 e 7-12; barra della giornata a tutta larghezza. Giornata tipo sulle colonne 1-5, timeline sulle colonne 7-12.
 - Calcolatore: intestazione standard; comandi sulle colonne 1-6, risultato sulle colonne 7-12, che resta in vista mentre si scorrono i comandi.
 - Come funziona: un solo titolo di sezione. A destra del titolo i due paragrafi e il testo del pannello, che comincia con "Il tuo centro di comando, dentro la tua email." in serif grassetto sulla riga del testo. Poi la frase "Gli altri software aspettano che tu inserisca i dati." a tutta larghezza, al corpo di un titolo, con il resto sotto. "Segui una mail, dall'arrivo al valore." è il sottotitolo della scena. Nella scena il testo sta sulle colonne 1-5 e le lastre sulle colonne 7-12.
-- Tre sistemi: intestazione standard. Ordine Operativo e Governance Operativa: titolo e testo sulle colonne 1-6, lastra sulle colonne 7-12, le quattro voci sotto a tutta larghezza (una riga da 1280 px, due colonne tra 1024 e 1279).
-- Visibilità Economica: titolo al corpo di un titolo di sezione, con il testo, sulle colonne 1-6; scena del valore sulle colonne 7-12, con la scheda "6,5 h" dentro l'area della scena; le quattro leve a tutta larghezza (una riga da 1280 px, due per due sotto); poi il pulsante "Prenota l'analisi gratuita". Il pulsante c'è solo da 1024 px: sotto, la pagina resta com'era.
+- E intanto lo studio si mette in ordine (dal 29/11, al posto di "Tre sistemi"): intestazione standard. Ordine Operativo e Governance Operativa: titolo e testo sulle colonne 1-6, lastra sulle colonne 7-12, le tre voci sotto a tutta larghezza, su tre colonne.
+- Visibilità Economica (dal 29/11 sezione sua, subito dopo Come funziona): titolo al corpo di un titolo di sezione, con il testo, sulle colonne 1-6; scena del valore sulle colonne 7-12, con la scheda "6,5 h" dentro l'area della scena; le quattro leve a tutta larghezza (una riga da 1280 px, due per due sotto). Poi il ciclo economico: da 1280 px titolo e testo sulle colonne 1-6 e la lastra della fattura sulle colonne 7-12, i cinque passaggi in fila sotto, a tutta larghezza; tra 1024 e 1279 px titolo e testo sopra, i passaggi in colonna sulle colonne 1-6 e la lastra sulle colonne 7-12; sotto i 1024 px tutto in colonna. Alla fine il pulsante "Prenota l'analisi gratuita", dal 29/11 a ogni larghezza.
 - Tutto lo studio: intestazione standard; elenco sulle colonne 1-5, palco sulle colonne 6-12. Il giro guidato non cambia.
 - Riepilogo: intestazione standard, tre blocchi da quattro colonne. Compliance: titolo sulle colonne 1-10, tre voci da quattro colonne.
 - Risultati reali: caso sulle colonne 1-6, citazione sulle colonne 7-12. Form: testo sulle colonne 1-5, modulo sulle colonne 7-12. FAQ: titolo sulle colonne 1-5, domande sulle colonne 7-12.
@@ -52,10 +54,11 @@ Sezione per sezione, da 1024 px:
 
 ## 1. Prima schermata (aggiornata il 24/11: come il sito attuale; testi nuovi dal 29/11)
 
-- Impostazione [=]: quella del sito attuale. Foto dello studio legale a tutto schermo come sfondo, velatura blu, testo bianco a sinistra. La pila di lastre esce dalla prima schermata. Foto, velatura e impaginazione restano anche dopo il 29/11; il title della pagina e la meta description non cambiano.
+- Impostazione [=]: quella del sito attuale. Foto dello studio legale a tutto schermo come sfondo, velatura blu, testo bianco a sinistra. La pila di lastre esce dalla prima schermata. Foto, velatura e impaginazione restano anche dopo il 29/11.
+- Title della pagina (dal 29/11, sessione 11): INNOVALEX | Controllo di gestione per studi legali, senza timesheet (era INNOVALEX | Gestione dello studio legale dalla posta). Meta description: Recupera il fatturato che il tuo studio non vede: ore, valore e margine per cliente, pratica e socio, dalla posta fino all'incasso. Senza timesheet. Gli stessi due testi in Open Graph e Twitter, con l'immagine di main (assets/innovalex-social.png).
 - [-28/11] Etichetta tolta: "INNOVALEX" (era [=])
-- [29/11] Titolo: "Ogni mail diventa ordine, ore e valore." (era "Il tuo Studio Legale sotto controllo.")
-- [29/11] Sottotitolo: "INNOVALEX trasforma la posta che gestisci ogni giorno in documenti ordinati, ore registrate e numeri chiari su ogni cliente e collaboratore. Senza timesheet." (era "INNOVALEX riunisce il funzionamento dello studio in un unico centro di controllo: email, clienti, pratiche, documenti, team e risultati economici. Meno ricerche, meno passaggi manuali, più chiarezza su ciò che conta.")
+- [29/11] Titolo, dalla sessione 11: "Recupera il fatturato che il tuo studio oggi non vede." (era "Il tuo Studio Legale sotto controllo.") Nella sessione 10 era Ogni mail diventa ordine, ore e valore.
+- [29/11] Sottotitolo, dalla sessione 11: "INNOVALEX trasforma la posta e il calendario in ore, valore e margine per ogni cliente, pratica e socio, fino alla fattura e all'incasso. Il controllo di gestione dei grandi studi, senza timesheet." Collegato a pannello, calendario con eventi valorizzati, report, costo interno, fatturazione e riconciliazione degli incassi (in rilascio). (era "INNOVALEX riunisce il funzionamento dello studio in un unico centro di controllo: email, clienti, pratiche, documenti, team e risultati economici. Meno ricerche, meno passaggi manuali, più chiarezza su ciò che conta.")
 - Pulsanti (dal 29/11 due): il principale "Prenota l'analisi gratuita", al form, pieno oro come ogni pulsante principale sui fondi scuri; accanto il secondario, testo [=] "Scopri il problema", a filo sottile.
 - Tre numeri, dal 29/11 il costo del problema, in quest'ordine (coerenti con la nota: 2 h × 220 giorni = 440 h; 440 h × 150 € = 66.000 €):
   - [=] "440h" (con lo spazio: 440 h)
@@ -92,16 +95,16 @@ Sezione per sezione, da 1024 px:
 - [=] "Quanto vi sta costando il 'facciamo come sempre'?"
 - [=] "La domanda vera non è quanto costa INNOVALEX. È quanto ti sta già costando non averlo. Inserisci i dati del tuo studio, il calcolo confronta il costo reale del tuo metodo attuale, non quello di altri software."
 - Campi [=]: ore al giorno perse sulla posta (da 0,5 a 6), tariffa oraria media (da 100 a 300 €), numero di avvocati (da 3 a 20).
-- Sistemi da simulare [=], con le tue descrizioni:
-  - Ordine Operativo: "Elimina il lavoro manuale sulla casella email e rende visibile tutto ciò che oggi si disperde."
+- Sistemi da simulare [=], con le tue descrizioni. Dal 29/11 (sessione 11) in quest'ordine, con la Visibilità Economica prima e selezionata alla partenza (su main la prima era Ordine Operativo):
   - Visibilità Economica: "Trasforma il lavoro fatto in valore visibile, pratica per pratica, cliente per cliente."
+  - Ordine Operativo: "Elimina il lavoro manuale sulla casella email e rende visibile tutto ciò che oggi si disperde."
   - Governance Operativa: "Sostituisce rincorse e messaggi interni con visibilità reale sul lavoro del team e soci."
 - Risultato [=]: valore annuale recuperabile, ore al mese recuperate, risparmio mensile.
 - Nota [≈]: "Il calcolo usa i tuoi numeri. L'unica ipotesi è quanto tempo recupera ogni sistema, ed è scritta accanto a ognuno." (prima diceva "non è una proiezione", ma le percentuali sono fisse nel codice)
-- [+29/11] Sotto la nota: "Ipotesi prudente: Ordine Operativo recupera metà del tempo che oggi perdi sulla posta."
-- Ipotesi visibili, dal 29/11 prudenti (decisione di Federico dopo la verifica): Ordine Operativo 50%, Visibilità Economica 8%, Governance Operativa 7%, massimo 65% (prima 75%, 8%, 10%, massimo 93%, come main). Accanto a ogni sistema "recupera il 50% delle ore perse", e così via.
+- [+29/11] Sotto la nota, dalla sessione 11: "Ipotesi prudente: metà delle ore che oggi perdi sulla posta torna nel report e diventa fattura." (nella sessione 10: Ipotesi prudente: Ordine Operativo recupera metà del tempo che oggi perdi sulla posta.)
+- Ipotesi visibili, dal 29/11 prudenti (decisione di Federico dopo la verifica). Dalla sessione 11 la voce principale è la Visibilità Economica: Visibilità Economica 50% (le ore perse che tornano nel report), Ordine Operativo 8%, Governance Operativa 7%, massimo 65% (nella sessione 10 Ordine 50% e Visibilità 8%; su main 75%, 8%, 10%, massimo 93%). Accanto a ogni sistema "recupera il 50% delle ore perse", "recupera l'8% delle ore perse" (prima "il 8%"), "recupera il 7% delle ore perse".
 - [+29/11] Sotto i sistemi: "Con tutti e tre: 65%, il massimo del calcolo."
-- Valori di partenza: 2 ore al giorno, 150 € l'ora, dal 29/11 5 avvocati (prima 10). Risultato di partenza: 165.000 € l'anno, 1.100 h l'anno, 91,7 h al mese, 13.750 € al mese.
+- Valori di partenza: 2 ore al giorno, 150 € l'ora, dal 29/11 5 avvocati (prima 10). Risultato di partenza: 165.000 € l'anno, 1.100 h l'anno, 91,7 h al mese, 13.750 € al mese (invariato nella sessione 11: la casella di partenza è la Visibilità Economica, sempre al 50%).
 - Calcolo, dal 29/11: ore annue recuperate = ore perse × 220 giorni × avvocati × percentuale; valore annuale = ore annue × tariffa; ore al mese = ore annue / 12; risparmio mensile = valore annuale / 12. Sotto le ore: "1,0 h al giorno recuperate per avvocato" (ore perse × percentuale). Prima il mensile usava 22 giorni al mese (264 l'anno) e l'annuale 220, quindi 12 mensilità non davano l'annuale. Numeri in formato italiano: 91,7 h, 13.750 €, simbolo ×.
 - Correzione tecnica: oggi la casella "Governance" usa la percentuale e l'etichetta dell'archiviazione. Si allineano nome, percentuale e dato inviato.
 - Richiesta del calcolo dettagliato via email dopo il risultato. Dal 29/11 in questo blocco non compare più "analisi", per non confonderlo con l'analisi gratuita in call:
@@ -111,7 +114,7 @@ Sezione per sezione, da 1024 px:
   - [29/11] "Usiamo la tua email solo per inviarti il calcolo richiesto." (era [≈] "Usiamo la tua email solo per inviarti l'analisi richiesta.") Poi il link "Privacy Policy". Il brief non lo citava: è cambiato perché conteneva "analisi".
   - [=] "Perfetto."
   - [29/11] "Riceverai il calcolo dettagliato entro 24 ore." (era "Riceverai l'analisi personalizzata entro 24 ore.")
-- Invio: stessa chiamata a /api/roi-lead di oggi, stessi campi e stesso formato (le ore al mese restano un intero seguito da "h"). Cambiano solo i valori calcolati. Funziona già e arriva su ClickUp.
+- Invio: stessa chiamata a /api/roi-lead di oggi, stessi campi e stesso formato (le ore al mese restano un intero seguito da "h"). Cambiano solo i valori calcolati. Funziona già e arriva su ClickUp. Dal 29/11 i sistemi scelti si inviano nell'ordine della pagina (Visibilità Economica per prima) e con le loro percentuali nuove.
 
 ## 4. Come funziona
 
@@ -124,14 +127,42 @@ Sezione per sezione, da 1024 px:
   - Un paragrafo solo, in serif, isolato, con molto spazio sopra e sotto. Due livelli: la prima frase grande, il resto sotto più piccolo.
 - Grafica: la scena a 5 passi di adesso ("Segui una mail, dall'arrivo al valore"), testi dei passi invariati. Sostituisce lo schema vecchio con le emoji e "Agente AI".
 
-## 5. Tre sistemi, una sola infrastruttura
+## 5. Visibilità Economica: la sezione principale, subito dopo Come funziona (dal 29/11)
 
-- Apertura:
-  - [=] "Una sola infrastruttura. Tre risultati che cambiano come lavori."
-  - [=] "I sistemi non sono tre prodotti da comprare separatamente. Sono i tre punti in cui oggi si brucia valore."
-  - È l'apertura della sezione "Architettura" in fondo al sito attuale. Quella sezione sparisce, perché ripeteva questa.
-- Ordine Operativo e Governance Operativa hanno la stessa forma: etichetta, titolo, testo, voci brevi, una scena animata affiancata. Dal 29/11 Ordine Operativo si apre con la fascia Documenti e ha tre voci.
-- Visibilità Economica (dal 26/11) esce da questo schema: è la sezione principale della pagina (vedi sotto).
+Era dentro i tre sistemi, tra Ordine Operativo e Governance Operativa (dal 26/11 già fascia blu notte a tutta larghezza). Dal 29/11 (sessione 11, nuovo posizionamento) è una sezione sua, subito dopo Come funziona: il titolo diventa un H2, le leve H3.
+
+- Etichetta: "Visibilità Economica".
+- [26/11] Titolo: "Il controllo economico dei grandi studi internazionali. Senza timesheet." (era "Il lavoro che fai diventa valore che si vede.")
+- [+] Testo: "I grandi studi sanno quanto vale ogni cliente, ogni pratica, ogni professionista. Lo sanno perché hanno un ufficio finance e chiedono il timesheet ogni venerdì. INNOVALEX ti dà gli stessi numeri partendo dalle mail che gestisci già." (al posto del testo [≈] "Questo report normalmente non esiste...")
+- Scena del valore e posizione delle leve invariate. Quattro leve, ognuna con il suo titolo in serif e il testo sotto; dal 29/11 testi nuovi (prima, dal 26/11: Niente timesheet, Quanto vale ogni cliente e ogni pratica, Quanto vale ogni persona dello studio, Numeri che puoi mostrare al cliente):
+  - [+29/11] "Niente timesheet." "Le ore nascono dalle mail che qualifichi dal pannello e dagli appuntamenti in calendario. Quelle che non hai segnato le stima INNOVALEX, tu le confermi."
+  - [+29/11] "Quanto rende ogni cliente e ogni pratica." "Valore del lavoro e costo interno, pratica per pratica: sai quali clienti ti fanno guadagnare e quali no. Anche a forfait vedi se il compenso copre il lavoro."
+  - [29/11] Quanto vale e quanto costa ogni persona: "Per ogni socio e collaboratore: pratiche originate e gestite, ore, valore generato e costo interno. La base oggettiva per dividere gli utili e organizzare il team." (era "Per ogni socio e collaboratore INNOVALEX traccia pratiche originate, pratiche gestite, ore lavorate e valore economico generato. La base oggettiva per la distribuzione degli utili, senza discussioni e senza memoria.") Il 26/11 era: Per ogni socio e collaboratore: pratiche originate, pratiche gestite, ore e valore generato. La base oggettiva per dividere gli utili e organizzare il team.
+  - [+29/11] "Numeri che puoi mostrare al cliente." "Ogni euro del report è collegato alle mail e agli appuntamenti da cui nasce."
+- Dal 29/11 costo e margine si scrivono: costo orario interno di soci e collaboratori e valore e costo per persona sono attivi (Federico, 29/11). Preventivi e "ogni lunedì" restano fuori.
+- Grafica: la scena del beneficio 1 (il valore del mese che passa da 2.775 a 3.750 € quando confermi le ore stimate), accanto al testo, entro metà larghezza, con la lastra piccola delle ore confermate in basso a destra.
+
+### Il ciclo economico, dal lavoro all'incasso (dal 29/11)
+Sotto le leve, nella stessa fascia:
+- [+29/11] Titolo (H3): "Dal lavoro all'incasso, in automatico."
+- [+29/11] Testo: "Il ciclo che oggi richiede segreteria, commercialista e telefonate, dentro un solo sistema."
+- Cinque passaggi in fila da 1280 px, in colonna sotto, numerati con una cifra piccola, titolo in serif 600 e testo sotto (i titoli da una parola non si confrontano con main, che li usa altrove):
+  - [+29/11] 1, Report: "Ore e valore per cliente e pratica, sempre aggiornati."
+  - [+29/11] 2, Proforma: "Nasce dal report. La controlli e la mandi."
+  - [+29/11] 3, Fattura: "Emessa dalla proforma, senza ricopiare nulla."
+  - [+29/11] 4, Solleciti: "Se il cliente non paga, gli avvisi partono da soli, con i tempi che decidi tu."
+  - [+29/11] 5, Incasso: "Il pagamento si riconcilia con l'estratto conto e la pratica si chiude."
+- Grafica: una lastra nello stile delle altre con una fattura fittizia, Rossi Srl, pratica Rossi Srl c. Edilvetta, Fattura 2026/118, 3.750 €, che avanza nei cinque stati: Proforma (dal report di novembre), Emessa (inviata a Rossi Srl), Sollecito inviato (scadenza superata da 7 giorni), Pagata (bonifico di 3.750 € ricevuto), Riconciliata (abbinata all'estratto conto). In alto lo stato attuale. Un'animazione sola all'ingresso: il binario si riempie e gli stati si segnano uno dopo l'altro fino a "Riconciliata", circa 2,2 s, solo transform e opacity, curva calma senza rimbalzo. Con movimento ridotto si vede lo stato finale, con i cinque passaggi segnati. Sul telefono il testo non scende sotto 11 px reali.
+- Funzioni: report, proforma e fatturazione sono attive; solleciti automatici, avvisi di insoluto e riconciliazione bancaria sono in rilascio (src/content/funzioni.ts, Federico, 29/11). In anteprima le frasi si vedono con l'avviso; in produzione la build si ferma finché Federico non le segna attive.
+- Pulsante, alla fine della sezione, a ogni larghezza: "Prenota l'analisi gratuita".
+
+## 6. E intanto lo studio si mette in ordine (dal 29/11)
+
+- Apertura, dal 29/11 (sessione 11):
+  - [+29/11] Titolo: "E intanto lo studio si mette in ordine."
+  - [+29/11] Testo: "Le stesse mail che diventano valore mettono in ordine tutto il resto: documenti, scadenze, collaboratori."
+  - [-29/11] Testo tolto, l'apertura di prima (testo di main, dalla sezione Architettura): "Una sola infrastruttura. Tre risultati che cambiano come lavori." "I sistemi non sono tre prodotti da comprare separatamente. Sono i tre punti in cui oggi si brucia valore."
+- Sotto, nell'ordine: la fascia Documenti (invariata, con l'etichetta Ordine Operativo), "Ogni email al posto giusto." con le sue tre voci (invariata), Governance Operativa. Ordine Operativo e Governance Operativa hanno la stessa forma: titolo, testo, tre voci brevi, una scena animata affiancata.
 
 ### Ordine Operativo
 
@@ -162,32 +193,19 @@ Sezione per sezione, da 1024 px:
 - Da 1280 px le tre voci stanno su tre colonne a tutta larghezza.
 - Grafica: la lastra del nuovo contatto (mail da un mittente non in anagrafica, il pannello lo segnala, un click apre la pratica: cliente creato, pratica aperta, cartella pronta). Dal 25/11 sostituisce la cartella con i PDF numerati, che era identica al passo 3 della scena.
 
-### Visibilità Economica: la sezione principale della pagina (dal 26/11)
-- Resta al suo posto, tra Ordine Operativo e Governance Operativa, ma esce dallo schema degli altri due: fascia blu notte a tutta larghezza, la più curata della pagina.
-- Etichetta: "Visibilità Economica".
-- [26/11] Titolo: "Il controllo economico dei grandi studi internazionali. Senza timesheet." (era "Il lavoro che fai diventa valore che si vede.")
-- [+] Testo: "I grandi studi sanno quanto vale ogni cliente, ogni pratica, ogni professionista. Lo sanno perché hanno un ufficio finance e chiedono il timesheet ogni venerdì. INNOVALEX ti dà gli stessi numeri partendo dalle mail che gestisci già." (al posto del testo [≈] "Questo report normalmente non esiste...")
-- Quattro leve, ognuna con il suo titolo in serif e il testo sotto. Griglia 2 x 2 da 768 px in su, in colonna sotto. Al posto delle quattro voci di prima (Report economico, Ore stimate, Dal report alla parcella, Valore per socio):
-  - [+] "Niente timesheet." / "Le ore nascono dalle mail che qualifichi dal pannello. Quelle che non hai segnato le stima INNOVALEX, tu le confermi."
-  - [+] "Quanto vale ogni cliente e ogni pratica." / "Ore e valore sempre aggiornati. Anche a forfait sai quanto lavoro c'è davvero dietro il compenso concordato."
-  - [26/11] Quanto vale ogni persona dello studio: "Per ogni socio e collaboratore: pratiche originate, pratiche gestite, ore e valore generato. La base oggettiva per dividere gli utili e organizzare il team." (era "Per ogni socio e collaboratore INNOVALEX traccia pratiche originate, pratiche gestite, ore lavorate e valore economico generato. La base oggettiva per la distribuzione degli utili, senza discussioni e senza memoria.")
-  - [+] "Numeri che puoi mostrare al cliente." / "Ogni euro del report è collegato alle mail da cui nasce. Dal report nasce la proforma."
-- Non si scrivono costo, margine, preventivi o "ogni lunedì": non sono confermati.
-- Grafica: la scena del beneficio 1 (il valore del mese che passa da 2.775 a 3.750 € quando confermi le ore stimate), accanto al testo, entro metà larghezza. Dal 26/11 la lastra piccola delle ore confermate si posa in basso a destra, sotto la legenda, che prima copriva per metà.
-- Le frasi delle leve sono collegate alle funzioni in src/content/storia.ts: report, ore stimate da confermare, valore per socio, pannello.
-
 ### Governance Operativa
 - [=] Titolo: "Sai sempre chi sta facendo cosa. Senza rincorrere nessuno."
 - [=] Testo: "Quando assegni una pratica dal pannello INNOVALEX, il sistema fa tutto il resto. Il collaboratore riceve cartella e materiale. Tu vedi lo studio in tempo reale. E sai esattamente chi genera valore, senza chiederlo a nessuno."
 - Voci:
   - [=] Assegnazione dal pannello: "Dall'interno della casella email, con un click, assegni la pratica al collaboratore. Il sistema crea automaticamente la cartella con tutti gli allegati, invia il riepilogo operativo e popola la dashboard. Nessun WhatsApp, nessun forward manuale, nessun recap da scrivere."
   - [=] Dashboard collaboratori: "Una schermata mostra l'intero studio: chi sta lavorando su cosa, lo stato di ogni pratica, il livello di urgenza e le ore accumulate. Se una pratica si blocca, si vede subito."
-  - [+] Pipeline delle pratiche: "Ogni pratica nella sua fase, dalla prima mail alla chiusura."
+  - [-29/11] Voce tolta (c'è già in Tutto lo studio): "Pipeline delle pratiche" "Ogni pratica nella sua fase, dalla prima mail alla chiusura."
   - [+] Avviso al cliente: "Cambi fase e il cliente riceve l'aggiornamento, con il link per mandarti i documenti. Basta messaggi per sapere a che punto siete."
+- Dal 29/11 tre voci su tre colonne da 1280 px, come Ordine Operativo, senza linea sopra il titolo.
 - Grafica: la scena del beneficio 2 (la cartella che passa da Sara a Paolo; dal 26/11, sessione 3, con una curva morbida senza molla).
-- Pulsante dopo i tre sistemi: "Prenota l'analisi gratuita".
+- Il pulsante dopo i tre sistemi non c'è più (29/11): ce n'è uno alla fine della Visibilità Economica.
 
-## 6. Tutto lo studio in un posto
+## 7. Tutto lo studio in un posto
 
 - Titolo e, sotto, il sottotesto (dal 27/11, prima il sottotesto stava a fianco). Dal 28/11, da 1280 px, il sottotesto segue l'intestazione standard di tutte le sezioni: accanto al titolo, sulle colonne 7-12 (vedi "Impaginazione su desktop").
 - Dal 28/11 (sessione 6) le immagini di Team e Contatti seguono la struttura vera del prodotto: Team è la pagina Pratiche (collaboratori con ruolo e numero di pratiche, tabella con cliente, pratica, stato, urgenza, ore e cartelle di lavoro, pulsante "Nuova pratica"); Contatti è il CRM (quattro indicatori e le cinque colonne della pipeline, da Nuovo contatto a Vinto). Dati fittizi, con i nomi già presenti nella pagina. Sul telefono: i collaboratori; gli indicatori e la fine della pipeline. Anche Avviso al cliente (dal 28/11) è la finestra vera del prodotto, titolo "Avvisa il cliente": destinatario con email, oggetto, la mail già scritta per il cambio di fase di Rossi Srl c. Edilvetta, la richiesta dei documenti, Annulla e Invia al cliente. Sul telefono senza saluti e senza l'elenco dei documenti. Scadenze (dal 28/11) è la scheda "Scadenza rilevata" del pannello: data e orario, "Deposito del ricorso per decreto ingiuntivo", la pratica Rossi Srl c. Edilvetta, Conferma e Rifiuta.
@@ -197,14 +215,17 @@ Sezione per sezione, da 1024 px:
   - Parte da solo quando il palco è sullo schermo, 3 secondi per funzione; si ferma con il puntatore sopra, con il fuoco dentro e fuori dallo schermo. Scegliere una funzione o usare le frecce porta lì e ferma il giro; la pausa lo fa ripartire. Con movimento ridotto non parte da solo.
 - La scena del beneficio 3 (la pipeline) è il frammento di "Pratiche". Sul telefono mostra solo la pratica che cambia fase.
 - Dal 28/11 (Federico): "Valore per socio" diventa "Valore per socio e collaboratore", testo "Per ogni socio e collaboratore: pratiche originate, pratiche gestite, ore e valore generato. La base oggettiva per dividere gli utili, senza discussioni." Il frammento mostra il valore generato a novembre in euro da tre soci e tre collaboratori, con pratiche originate e gestite, ore e totale dello studio (dati fittizi, coerenti con la scena del valore: Sara Lombrici 3.750 €). Sul palco stretto restano persona, gestite e valore.
+- [+29/11] Testo del blocco "Valore per socio e collaboratore", dalla sessione 11: "Per ogni persona: pratiche, ore, valore generato e costo interno." Il resto del blocco invariato.
 
-## 7. Riepilogo e compliance
+## 8. Riepilogo e compliance
 
 - Riepilogo, al posto della sezione AI (decisione di Federico del 25/11/2026). Stessa fascia scura, prima della compliance, solo tipografia:
   - [+] Titolo: "Meno lavoro manuale. Più lavoro fatturato."
   - [+] Testo: "Oggi solo il 37% della giornata diventa fattura. Il resto se ne va tra archiviazione, ricerche, recap e rincorse. INNOVALEX toglie il lavoro manuale e porta nel report il valore che oggi si perde. Un'azione sola: qualifichi la mail dal pannello, il sistema fa il resto."
   - [+] "Tempo: il lavoro manuale lo fa INNOVALEX." "Archiviare, rinominare, cercare allegati, scrivere recap, segnare scadenze. Prima erano ore. Ora è un click dal pannello."
-  - [+] "Fatturato: il valore nascosto entra nel report." "Niente timesheet. Ogni email che conta diventa ore e valore, anche quelle che non avevi segnato: INNOVALEX le stima, tu le confermi. Nel report entra solo quello che includi tu, quindi sono numeri che puoi mostrare al cliente. La proforma è già pronta."
+  - Ordine dei blocchi dal 29/11 (sessione 11): Fatturato, Tempo, Organizzazione.
+  - [+] Titolo del blocco: "Fatturato: il valore nascosto entra nel report."
+  - [+29/11] Testo del blocco Fatturato, dalla sessione 11: "Niente timesheet. Ogni email e ogni appuntamento che conta diventano ore e valore, anche quelli che non avevi segnato: INNOVALEX li stima, tu li confermi. Dal report nascono proforma e fattura, e se il cliente non paga i solleciti partono da soli." (prima: Niente timesheet. Ogni email che conta diventa ore e valore, anche quelle che non avevi segnato: INNOVALEX le stima, tu le confermi. Nel report entra solo quello che includi tu, quindi sono numeri che puoi mostrare al cliente. La proforma è già pronta.) I solleciti sono in rilascio: avviso in anteprima.
   - [+] "Organizzazione: lo studio lavora in ordine." "Ogni pratica nella sua fase, ogni collaboratore con la sua cartella, il valore di ogni socio misurato. Nessun messaggio per sapere a che punto siete."
   - La sezione finisce con un solo pulsante, in oro: "Prenota l'analisi gratuita" (al form). Tolti il 25/11, per decisione di Federico, il conto in oro sotto i tre blocchi e il pulsante "Calcola il tuo studio".
   - La sezione AI esce con le sue due colonne e la scadenza interattiva. Il riconoscimento dei meeting dal calendario non si cita finché non è attivo.
@@ -217,7 +238,7 @@ Sezione per sezione, da 1024 px:
   - [=] "DPA disponibile in fase contrattuale."
 - Il testo "AI Act" resta da far rileggere a Cocola prima della pubblicazione, come già previsto.
 
-## 8. Risultati reali
+## 9. Risultati reali
 
 - [-28/11] Etichetta tolta: "Risultati reali" (era [=])
 - [29/11] "Non una demo. Uno studio reale, con numeri reali, su flussi reali." (era "Non una demo. Un cliente reale, con numeri reali, su flussi reali.")
@@ -230,7 +251,7 @@ Sezione per sezione, da 1024 px:
   - [+29/11] Ruolo e studio: "co-fondatore di INNOVALEX, SCLN Legal Network" (prima solo SCLN Legal Network)
 - Pulsante: "Prenota l'analisi gratuita".
 
-## 9. Analisi gratuita e form
+## 10. Analisi gratuita e form
 
 - [-28/11] Etichetta tolta: "Prima Call" (era [=])
 - [25/11] Titolo: "Analisi gratuita del tuo studio, in 30 minuti" (era "Diagnosi Operativa in 30 minuti").
@@ -250,11 +271,15 @@ Sezione per sezione, da 1024 px:
 - Pagina di conferma [≈]: tolte la mail di conferma e l'invio di caso studio e whitepaper, perché oggi non parte nulla. Tornano con il funnel email. Restano: "Analizziamo i dati che hai inviato nel form." e "In call partiamo dai flussi reali dello studio, non da una demo generica."
 - Invio: stessa chiamata a /api/lead di oggi, stessi campi. È già sistemata dal commit 58e6b05.
 
-## 10. FAQ
+## 11. FAQ
 
-Come nella fase 3.1, con il tuo sottotitolo: segretaria, gestionale (riscritta come hai detto), 30 giorni, parcella, AI.
+Come nella fase 3.1, con il tuo sottotitolo: segretaria, gestionale (riscritta come hai detto), 30 giorni, parcella, AI. Dal 29/11 (sessione 11) cambiano due risposte ed entra una domanda; le altre invariate:
+- [+29/11] Dobbiamo cambiare gestionale?: "No. INNOVALEX si affianca agli strumenti che usi e ti dà i numeri che mancano. Se vuoi, pratiche, clienti e scadenze li gestisci anche qui."
+- [+29/11] Posso preparare la parcella direttamente dal report?: "Sì. Dal report nasce la proforma, dalla proforma la fattura. Se il cliente non paga partono i solleciti, e quando paga l'incasso si riconcilia con l'estratto conto." (solleciti e riconciliazione in rilascio: avviso in anteprima)
+- [+29/11] Domanda nuova, dopo la domanda sull'AI: "I collaboratori si sentiranno controllati?" "INNOVALEX misura il valore del lavoro, non le persone. Le ore le conferma chi le ha lavorate, e ognuno vede solo ciò che il suo ruolo consente."
 
-## 11. Chi siamo
+
+## 12. Chi siamo
 
 **Tolta dalla pagina per il momento (27/11, decisione di Federico).** Testi, foto e componente restano com'erano: per rimetterla basta `chiSiamoInPagina = true` in `src/content/storia.ts` (e `CHI_SIAMO = true` in `scripts/prove-home.mjs`). Senza la sezione spariscono anche la voce "Chi Siamo" del menu, il pulsante "Prenota l'analisi gratuita" della sezione e l'avviso sulla citazione di Cocola, che quindi non ferma più la build di produzione.
 
@@ -267,7 +292,7 @@ Come nella fase 3.1, con il tuo sottotitolo: segretaria, gestionale (riscritta c
 - Foto: stessa cornice, stesso taglio, stesso fondo (è il lavoro della fase 3.2, che entra qui).
 - [25/11] Pulsante finale: "Prenota l'analisi gratuita" (era "Prenota la Diagnosi Operativa").
 
-## 12. Piè di pagina
+## 13. Piè di pagina
 
 - [=] "L'Infrastruttura Operativa per Studi Legali italiani. Costruita sull'email che già usi. Progettata per non cambiare il modo in cui lavori."
 - [=] Contatti, dati societari, LinkedIn, Privacy e Cookie Policy.

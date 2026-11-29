@@ -1,6 +1,7 @@
 ---
 // 3. Calcolatore. Campi e intervalli identici a main. Dal 29/11 (sessione 10) percentuali prudenti, 5 avvocati di
-// partenza e mensile = annuale / 12 (src/lib/calcolo.ts). I risultati iniziali sono calcolati qui, così si leggono
+// partenza e mensile = annuale / 12 (src/lib/calcolo.ts). Dal 29/11, sessione 11: Visibilità Economica prima e
+// selezionata alla partenza, con il 50%; Ordine Operativo 8%, Governance Operativa 7%. I risultati iniziali sono calcolati qui, così si leggono
 // anche prima dello script.
 // L'unica animazione della sezione: la richiesta dell'analisi che compare dopo il primo calcolo.
 // Invio a /api/roi-lead con gli stessi campi di main: src/scripts/calcolatore.ts.
@@ -14,6 +15,8 @@ const iniziale = calcola({
   quote: c.sistemi.filter((s) => s.iniziale).map((s) => s.quota),
 });
 const percento = (q: number) => `${Math.round(q * 100)}%`;
+// "l'8%", "il 50%": l'articolo segue il suono del numero
+const conArticolo = (q: number) => (/^(8|11)/.test(String(Math.round(q * 100))) ? `l’${percento(q)}` : `il ${percento(q)}`);
 const t = testiEsito(iniziale);
 ---
 <section id="calcolatore" class="calcolatore" aria-labelledby="t-calcolatore">
@@ -59,7 +62,7 @@ const t = testiEsito(iniziale);
               <input type="checkbox" checked={s.iniziale} data-sistema={s.id} data-quota={s.quota} data-invio={s.invio} data-etichetta-lead={s.etichettaLead} />
               <span class="cs-testa">
                 <span class="cs-nome">{s.nome}</span>
-                <span class="cs-quota">recupera il {percento(s.quota)} delle ore perse</span>
+                <span class="cs-quota">recupera {conArticolo(s.quota)} delle ore perse</span>
               </span>
               <span class="cs-testo" data-uguale>{s.testo}</span>
             </label>

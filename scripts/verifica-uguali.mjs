@@ -99,12 +99,13 @@ export function aggiuntePiano() {
 // Etichette tolte (dal 28/11, sessione 7): nel piano sono righe [-28/11] Etichetta tolta ...: "Testo", con (era [=])
 // se il testo era quello di main. Nella pagina non c'è più nessuna etichetta con quel testo.
 // Voci tolte (dal 29/11, sessione 8): righe [-29/11] Voce tolta ...: "Nome" "Testo". Nome e testo non sono più nella pagina.
+// Testi tolti (dal 29/11, sessione 11): righe [-29/11] Testo tolto ...: "Frase" "Frase". Si controllano come le voci.
 export function toltePiano() {
   const righe = readFileSync(new URL('docs/PIANO-STORYLINE.md', radice), 'utf8').split('\n');
   const tolte = [];
   for (const [n, riga] of righe.entries()) {
-    const m = riga.match(/\[-(\d{1,2}\/\d{1,2})\] (Etichetta|Voce) tolta[^"]*"([^"]+)"(.*)$/);
-    if (m) tolte.push({ riga: n + 1, data: m[1], tipo: m[2] === 'Voce' ? 'voce' : 'etichetta', testo: m[3], altri: [...m[4].matchAll(/"([^"]+)"/g)].map((x) => x[1]), daMain: /\(era \[=\]\)/.test(m[4]) });
+    const m = riga.match(/\[-(\d{1,2}\/\d{1,2})\] (Etichetta|Voce|Testo) tolt[ao][^"]*"([^"]+)"(.*)$/);
+    if (m) tolte.push({ riga: n + 1, data: m[1], tipo: m[2] === 'Etichetta' ? 'etichetta' : 'voce', testo: m[3], altri: [...m[4].matchAll(/"([^"]+)"/g)].map((x) => x[1]), daMain: /\(era \[=\]\)/.test(m[4]) });
   }
   return tolte;
 }
@@ -149,7 +150,8 @@ export function confrontaUguali({ uguali, modificati = [], aggiunti = [], etiche
   for (const t of nuovi) {
     for (const f of inFrasi(t.testo)) {
       if (!pagina.includes(normalizza(f))) differenze.push(`piano riga ${t.riga}, testo nuovo del ${t.data}: manca nella pagina: "${f}"`);
-      if (main.includes(normalizza(f))) differenze.push(`piano riga ${t.riga}, testo nuovo del ${t.data}: è già in main: "${f}"`);
+      // Una risposta di una parola ("No.", "Sì.") è in main per forza: conta il resto della frase
+      if (normalizza(f).length > 3 && main.includes(normalizza(f))) differenze.push(`piano riga ${t.riga}, testo nuovo del ${t.data}: è già in main: "${f}"`);
     }
   }
   for (const e of aggiunti) {

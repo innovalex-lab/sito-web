@@ -1,0 +1,50 @@
+---
+// Ciclo economico (fase 4, sessione 11): una fattura fittizia che avanza nei cinque stati, da Proforma a Riconciliata.
+// Stato di base: quello finale (cinque stati segnati, "Riconciliata"). Con movimento consentito e script, prima di
+// entrare nello schermo si vede solo la proforma; all'ingresso (data-entra, src/scripts/filo.ts) lo stato avanza
+// fino a "Riconciliata": solo transform e opacity, transizioni CSS in src/styles/storia.css. Nessuno script in più.
+// Dati in src/content/storia.ts (visibilita.ciclo.fattura).
+import { visibilita } from '../../content/storia';
+
+const f = visibilita.ciclo.fattura;
+const descrizione = `${f.numero} a ${f.cliente}, pratica ${f.pratica}, ${f.importo}: ${f.stati.map((s) => s.nome.toLowerCase()).join(', ')}.`;
+---
+<div class="bn-palco bn-palco-fattura" data-entra data-fattura>
+  <div class="lastra lastra-libera bn-fattura" data-ui>
+    <div class="vetro" aria-hidden="true"></div>
+    <div class="carta ft" role="img" aria-label={descrizione}>
+      <div class="ft-testa">
+        <span class="ft-chi">
+          <b>{f.cliente}</b>
+          <small>{f.pratica}</small>
+        </span>
+        <span class="ft-quanto">
+          <small>{f.numero}</small>
+          <span class="ft-importo">{f.importo}</span>
+        </span>
+      </div>
+      <p class="ft-ora">
+        <span>Stato</span>
+        <span class="ft-pastiglie">
+          {f.stati.map((s, i) => (
+            <span class:list={['ft-pastiglia', i === 2 && 'ft-attesa', i >= 3 && 'ft-chiusa']} style={`--n:${i}`}>{s.nome}</span>
+          ))}
+        </span>
+      </p>
+      <div class="ft-corso">
+      <span class="ft-binario" aria-hidden="true"><span class="ft-binario-pieno"></span></span>
+      <ol class="ft-stati">
+        {f.stati.map((s, i) => (
+          <li class="ft-riga" style={`--n:${i}`}>
+            <span class="ft-segno">
+              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 6.2 5.1 8.2 9 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+            <span class="ft-nome">{s.nome}</span>
+            <span class="ft-nota">{s.nota}</span>
+          </li>
+        ))}
+      </ol>
+      </div>
+    </div>
+  </div>
+</div>
