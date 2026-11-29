@@ -129,7 +129,7 @@ Sezione per sezione, da 1024 px:
 
 ## 5. Visibilità Economica: la sezione principale, subito dopo Come funziona (dal 29/11)
 
-Era dentro i tre sistemi, tra Ordine Operativo e Governance Operativa (dal 26/11 già fascia blu notte a tutta larghezza). Dal 29/11 (sessione 11, nuovo posizionamento) è una sezione sua, subito dopo Come funziona: il titolo diventa un H2, le leve H3.
+Era dentro i tre sistemi, tra Ordine Operativo e Governance Operativa (dal 26/11 già fascia blu notte a tutta larghezza). Dal 29/11 (sessione 11, nuovo posizionamento) è una sezione sua, subito dopo Come funziona: il titolo diventa un H2, le leve H3. Come ogni H2 ha il corpo dei titoli di sezione a ogni larghezza (sotto i 1024 px passa da 22 a 28 px; il titolo della fascia Documenti resta a 22).
 
 - Etichetta: "Visibilità Economica".
 - [26/11] Titolo: "Il controllo economico dei grandi studi internazionali. Senza timesheet." (era "Il lavoro che fai diventa valore che si vede.")
