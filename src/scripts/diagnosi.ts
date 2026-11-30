@@ -5,6 +5,8 @@
 // - sourceCta: l'ultimo link con data-cta cliccato, come su main ('direct' se nessuno).
 // - Esiti sempre visibili: conferma al posto del form, oppure errore con i dati ancora nel form. Doppio invio bloccato.
 
+import { evento } from './statistiche';
+
 let ultimoCta = 'direct';
 document.addEventListener('click', (ev) => {
   const link = (ev.target as Element | null)?.closest?.<HTMLAnchorElement>('a[data-cta]');
@@ -130,6 +132,7 @@ function avvia(area: HTMLElement) {
       const dati = await risposta.json().catch(() => ({}));
       if (!risposta.ok || !dati.ok) throw new Error(dati?.error || 'Richiesta non riuscita');
       // Richiesta ricevuta: la conferma prende il posto del form.
+      evento('Analisi inviata');
       form.reset();
       form.hidden = true;
       fatto.hidden = false;

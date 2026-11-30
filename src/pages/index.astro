@@ -16,6 +16,7 @@ import Diagnosi from '../components/sezioni/Diagnosi.astro';
 import ChiSiamo from '../components/sezioni/ChiSiamo.astro';
 import { chiSiamoInPagina, pagina } from '../content/storia';
 import PiePagina from '../components/sezioni/PiePagina.astro';
+import { datiStrutturati } from '../lib/dati-strutturati';
 import { fotoEroe } from '../content/foto-eroe';
 import { verificaPerBuild, produzione } from '../content/verifica';
 import serifTitolo from '../fonts/filo/serif-latino.woff2?url';
@@ -26,74 +27,15 @@ import '../styles/griglia.css';
 
 // Verifica dei contenuti: in produzione ferma la build, in anteprima mostra gli avvisi in fondo alla pagina.
 const avvisi = verificaPerBuild();
+// Il carattere < non può comparire dentro lo script
+const jsonLd = JSON.stringify(datiStrutturati(Astro.site!)).replace(/</g, '\\u003c');
 ---
-<Base sito fontPropri title={pagina.title} description={pagina.descrizione.testo} og>
+<Base sito fontPropri title={pagina.title} description={pagina.descrizione.testo} og percorso="/">
   <Fragment slot="head">
     <link rel="preload" as="image" type="image/avif" imagesrcset={fotoEroe.avif} imagesizes={fotoEroe.sizes} fetchpriority="high" />
     <link rel="preload" href={serifTitolo} as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js')</script>
-    {!produzione && (
-      <Fragment>
-        {/* Anteprima del font dei titoli, solo fuori produzione: con ?titoli=classico i titoli passano a EB Garamond.
-            Il font (dist/anteprima/titoli/, copiato da astro.config.mjs) si scarica solo quando l'interruttore è attivo. */}
-        <script is:inline>if (new URLSearchParams(location.search).get('titoli') === 'classico') document.documentElement.classList.add('titoli-classico')</script>
-        <style is:inline>
-          @font-face {
-            font-family: 'EB Garamond Anteprima';
-            font-style: normal;
-            font-weight: 400;
-            font-display: swap;
-            src: url('/anteprima/titoli/eb-garamond-latin-400-normal.woff2') format('woff2');
-          }
-          /* Il 600 dei titoli (sessione 9): come il 400, si scarica solo con l'interruttore attivo */
-          @font-face {
-            font-family: 'EB Garamond Anteprima';
-            font-style: normal;
-            font-weight: 600;
-            font-display: swap;
-            src: url('/anteprima/titoli/eb-garamond-latin-600-normal.woff2') format('woff2');
-          }
-          html.titoli-classico {
-            --font-serif: 'EB Garamond Anteprima', Georgia, serif;
-          }
-          /* Su telefono e tablet sta in fondo alla pagina, per non coprire il testo; da 1024 px resta in basso a destra */
-          .interruttore-titoli {
-            display: flex;
-            width: fit-content;
-            margin: 1rem;
-            gap: 0.75rem;
-            align-items: center;
-            padding: 0.5rem 0.75rem;
-            border: 1px solid #d8d3c7;
-            border-radius: 3px;
-            background: #fff;
-            color: #1e2656;
-            font-size: 0.8125rem;
-            line-height: 1.3;
-          }
-          @media (min-width: 1024px) {
-            .interruttore-titoli {
-              position: fixed;
-              right: 1rem;
-              bottom: 1rem;
-              z-index: 60;
-              margin: 0;
-            }
-          }
-          .interruttore-titoli a {
-            color: #454b6b;
-            text-decoration: none;
-          }
-          .interruttore-titoli a[aria-current] {
-            color: #1e2656;
-            font-weight: 600;
-            text-decoration: underline;
-            text-decoration-color: #9e7a35;
-            text-underline-offset: 0.25em;
-          }
-        </style>
-      </Fragment>
-    )}
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
   </Fragment>
 
   <div class="pagina-filo">
@@ -114,15 +56,6 @@ const avvisi = verificaPerBuild();
     </main>
     <PiePagina />
 
-    {!produzione && (
-      <nav class="interruttore-titoli" aria-label="Font dei titoli, solo in anteprima">
-        <span>Titoli</span>
-        <a href="./" data-titoli="moderno">Source Serif 4</a>
-        <a href="?titoli=classico" data-titoli="classico">EB Garamond</a>
-        <script is:inline>(function () { var c = document.documentElement.classList.contains('titoli-classico') ? 'classico' : 'moderno'; document.querySelector('[data-titoli="' + c + '"]').setAttribute('aria-current', 'page'); })()</script>
-      </nav>
-    )}
-
     {!produzione && avvisi.length > 0 && (
       <aside class="avvisi-anteprima" aria-label="Avvisi dell'anteprima">
         <div class="contenitore">
@@ -138,4 +71,5 @@ const avvisi = verificaPerBuild();
 
 <script>
   import '../scripts/filo';
+  import '../scripts/statistiche';
 </script>

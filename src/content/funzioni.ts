@@ -36,14 +36,13 @@ export const funzioni = {
   'costo-interno': { nome: 'Costo orario interno di soci e collaboratori', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   'valore-persona': { nome: 'Valore e costo per persona', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   // Dal 29/11/2026 (fase 4, sessione 12: il filo del fatturato). Attive per Federico:
-  'stima-ore': { nome: 'Stima AI delle ore di ogni attività inclusa nel report', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
-  'conferma-ore': { nome: 'Conferma delle ore stimate prima di generare il report', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  'stima-ore': { nome: 'Stima AI delle ore delle attività incluse nel report senza ore scritte a mano', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  'conferma-ore': { nome: 'Revisione e conferma delle ore stimate prima di generare il report o la proforma', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   'invio-proforma': { nome: 'Invio automatico della proforma al cliente alla conferma del report', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
-  // In rilascio: in anteprima le frasi che le citano si vedono con l'avviso, in produzione fermano la build
-  // finché qui lo stato non diventa "attiva".
-  solleciti: { nome: 'Solleciti automatici ai clienti che non pagano', stato: 'in rilascio', fonte: 'Federico, 29/11/2026' },
-  'avvisi-insoluto': { nome: 'Avvisi di insoluto', stato: 'in rilascio', fonte: 'Federico, 29/11/2026' },
-  riconciliazione: { nome: 'Riconciliazione bancaria degli incassi', stato: 'in rilascio', fonte: 'Federico, 29/11/2026' },
+  // In rilascio fino al 29/11, attive dal 30/11/2026 (fase 7):
+  solleciti: { nome: 'Solleciti automatici ai clienti che non pagano', stato: 'attiva', fonte: 'Federico, 30/11/2026' },
+  'avvisi-insoluto': { nome: 'Avvisi di insoluto', stato: 'attiva', fonte: 'Federico, 30/11/2026' },
+  riconciliazione: { nome: 'Riconciliazione bancaria degli incassi', stato: 'attiva', fonte: 'Federico, 30/11/2026' },
 } satisfies Record<string, { nome: string; stato: StatoFunzione; fonte: string }>;
 
 export type IdFunzione = keyof typeof funzioni;
@@ -148,14 +147,14 @@ export const persone: Persona[] = [
 
 export const casoScln = {
   studio: 'SCLN Legal Network',
-  // 8, 80 e 41: numeri al 17/11/2026 dal piano F.8, da far confermare all'Avv. Cocola prima della pubblicazione.
+  // 8, 80 e 41: numeri al 17/11/2026 dal piano F.8, confermati da Federico il 30/11/2026, aggiornabili.
   // 600+: già pubblicato sul sito attuale (caso studio SCLN, "600+ email/mese gestite automaticamente").
   numeri: [
     { valore: '600+', etichetta: 'email al mese', stato: 'confermato', fonte: 'sito attuale' },
-    { valore: '8', etichetta: 'caselle email collegate', stato: 'da confermare', fonte: 'piano F.8' },
-    { valore: '80', etichetta: 'pratiche aperte', stato: 'da confermare', fonte: 'piano F.8' },
-    { valore: '41', etichetta: 'clienti attivi', stato: 'da confermare', fonte: 'piano F.8' },
-  ] satisfies { valore: string; etichetta: string; stato: StatoDato; fonte: string }[],
+    { valore: '8', etichetta: 'caselle email collegate', stato: 'confermato', fonte: 'Federico, 30/11/2026, aggiornabili' },
+    { valore: '80', etichetta: 'pratiche aperte', stato: 'confermato', fonte: 'Federico, 30/11/2026, aggiornabili' },
+    { valore: '41', etichetta: 'clienti attivi', stato: 'confermato', fonte: 'Federico, 30/11/2026, aggiornabili' },
+  ] as { valore: string; etichetta: string; stato: StatoDato; fonte: string }[],
   // Già pubblicata sul sito attuale (caso studio SCLN, "Voce dal progetto").
   citazione: {
     testo: 'Il valore non è stato aggiungere un altro software. È stato avere un’infrastruttura che segue il modo in cui lo studio lavora davvero.',
@@ -174,7 +173,8 @@ export const casoScln = {
 export const faqSottotitolo = 'Le domande reali che ogni studio fa, con risposte dirette, non rassicuranti.';
 
 // Dal 29/11/2026 (sessione 11) cambiano le risposte su gestionale e parcella ed entra la domanda sui collaboratori.
-// Sessione 12 (29/11): la risposta sulla parcella cambia di nuovo (conferma delle ore, proforma che parte da sola).
+// Sessione 12 (29/11): la risposta sulla parcella cambia di nuovo (conferma delle ore, proforma che parte da sola);
+// il 30/11 ancora: le ore stimate sono eventuali.
 // Ogni risposta che cita funzioni le collega in `funzioni`: src/content/verifica.ts le controlla come le frasi della storia.
 export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: string; nuova?: boolean }[] = [
   {
@@ -195,9 +195,9 @@ export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: str
   },
   {
     d: 'Posso preparare la parcella direttamente dal report?',
-    r: 'Sì. Prima di generare il report confermi le ore stimate; poi la proforma parte da sola verso il cliente, e da lì fattura, solleciti e incasso riconciliato.',
+    r: 'Sì. Prima di generare il report rivedi le eventuali ore stimate; poi la proforma parte da sola verso il cliente, e da lì fattura, solleciti e incasso riconciliato.',
     funzioni: ['report', 'stima-ore', 'conferma-ore', 'proforma', 'invio-proforma', 'fatturazione', 'solleciti', 'riconciliazione'],
-    aggiunto: '29/11',
+    aggiunto: '30/11',
   },
   { d: 'L’AI decide al posto dell’avvocato?', r: 'No. L’AI propone, l’avvocato conferma.', funzioni: [] },
   {

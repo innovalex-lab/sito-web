@@ -5,6 +5,7 @@
 // - Invio a /api/roi-lead con gli stessi campi e lo stesso formato di main (api/roi-lead.js non cambia).
 // - Esiti sempre visibili: riuscito, errore con l'email ancora nel campo, doppio invio bloccato.
 import { calcola, formula, testiEsito, type Esito } from '../lib/calcolo';
+import { evento } from './statistiche';
 
 const radice = document.querySelector<HTMLElement>('[data-calcolatore]');
 if (radice) avvia(radice);
@@ -145,6 +146,7 @@ function avvia(radice: HTMLElement) {
       const dati = await risposta.json().catch(() => ({}));
       if (!risposta.ok || !dati.ok) throw new Error(dati?.error || 'Richiesta non riuscita');
       inviata = true;
+      evento('Calcolo richiesto');
       form.reset();
       modulo.hidden = true;
       fatto.hidden = false;

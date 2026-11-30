@@ -321,9 +321,8 @@ export const documenti = {
 // ---------- 5. Visibilità Economica: la sezione principale, subito dopo Come funziona (dal 29/11, sessione 11) ----------
 // Posizionamento del 29/11 (Federico): INNOVALEX è il controllo economico dello studio legale che nasce dalla posta.
 // Etichetta, titolo [26/11] e testo invariati. Le quattro leve sono nuove del 29/11 (la terza sostituisce il testo [=]
-// di "Valore per socio" di main). Sotto le leve il ciclo economico, dal report all'incasso: solleciti, avvisi di insoluto
-// e riconciliazione sono "in rilascio" (src/content/funzioni.ts), quindi in anteprima le frasi si vedono con l'avviso
-// e in produzione la build si ferma finché Federico non le segna attive.
+// di "Valore per socio" di main). Sotto le leve il ciclo economico, dal report all'incasso: dal 30/11 solleciti, avvisi
+// di insoluto e riconciliazione sono attivi (src/content/funzioni.ts).
 
 const funzioniCiclo: IdFunzione[] = ['report', 'proforma', 'invio-proforma', 'fatturazione', 'solleciti', 'avvisi-insoluto', 'riconciliazione'];
 
@@ -335,16 +334,19 @@ export const visibilita = {
   testo:
     'I grandi studi sanno quanto vale ogni cliente, ogni pratica, ogni professionista. Lo sanno perché hanno un ufficio finance e chiedono il timesheet ogni venerdì. INNOVALEX ti dà gli stessi numeri partendo dalle mail che gestisci già.',
   funzioni: ['pannello-outlook', 'report', 'attivita-valore', 'valore-socio'] as IdFunzione[],
+  // Dal 30/11 (fase 7, decisione di Federico) le ore si scrivono a mano quando si conoscono; la stima dell'AI serve solo
+  // quando la durata non si sa ancora, e si rivede prima del report o della proforma. Testi nuovi dei tre passaggi.
   // Sessione 12 (29/11): il meccanismo, al posto della leva "Niente timesheet." Tre passaggi a sinistra, la scena
   // del valore a destra; la scheda piccola della scena è la richiesta di conferma del prodotto.
   meccanismo: {
     titolo: { testo: 'Dall’attività al report, senza timesheet.', funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'stima-ore', 'conferma-ore', 'report'] as IdFunzione[] },
     passi: [
-      { nome: 'Includi.', testo: 'Dalla mail o dal calendario includi l’attività nel report, con un click. Le ore non servono.', funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'report'] },
-      { nome: 'Stima.', testo: 'L’AI legge l’attività e stima quanto tempo ha richiesto: il contratto analizzato, la videocall, la telefonata.', funzioni: ['stima-ore', 'attivita-valore'] },
-      { nome: 'Conferma.', testo: 'Prima di generare il report, INNOVALEX ti chiede di confermare le ore stimate. L’ultima parola è tua.', funzioni: ['conferma-ore', 'report'] },
+      { nome: 'Includi.', testo: 'Dalla mail o dal calendario includi l’attività nel report, con un click. Se sai quanto tempo ti ha preso, scrivi le ore: la videocall di due ore entra con le sue due ore.', funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'report'] },
+      { nome: 'Stima, se serve.', testo: 'Se ancora non lo sai, lascia il campo vuoto: l’AI legge l’attività e stima il tempo. Il contratto da analizzare entra subito nel report.', funzioni: ['stima-ore', 'attivita-valore'] },
+      { nome: 'Conferma.', testo: 'Prima di generare il report o la proforma rivedi le ore stimate e le correggi se serve. L’ultima parola è tua.', funzioni: ['conferma-ore', 'report', 'proforma'] },
     ] satisfies Voce[],
-    // La richiesta di conferma nella scena: ore per pratica coerenti con la scena del valore
+    // La richiesta di conferma nella scena: lavori di cui non si conosceva la durata (30/11: le call si inseriscono a mano).
+    // Ore per pratica coerenti con la scena del valore
     // (Rossi 2,0, Bianchi 2,5 + 1,0 = 3,5, Ferraro 1,0: 6,5 h; il valore passa da 2.775 a 3.750 €).
     conferma: {
       titolo: 'Prima di generare il report',
@@ -352,8 +354,8 @@ export const visibilita = {
       attivita: [
         { nome: 'Bozza di risposta alla diffida', pratica: 'Rossi Srl c. Edilvetta', ore: '2,0 h' },
         { nome: 'Analisi del contratto', pratica: 'Appalto Bianchi', ore: '2,5 h' },
-        { nome: 'Videocall con il cliente', pratica: 'Appalto Bianchi', ore: '1,0 h' },
-        { nome: 'Telefonata con il cliente', pratica: 'Locazione Ferraro', ore: '1,0 h' },
+        { nome: 'Revisione della relazione tecnica', pratica: 'Appalto Bianchi', ore: '1,0 h' },
+        { nome: 'Ricerca giurisprudenziale', pratica: 'Locazione Ferraro', ore: '1,0 h' },
       ],
       totale: '6,5 h',
       pulsante: 'Conferma',
@@ -491,11 +493,11 @@ export const riepilogo = {
   // A schermo i due punti non si vedono (c'è l'a capo); restano nel testo letto dai lettori di schermo.
   blocchi: [
     {
-      // [+29/11] (sessione 11): primo blocco, con fattura e solleciti; sessione 12: conferma prima del report, proforma che parte da sola
+      // [+29/11] (sessione 11): primo blocco, con fattura e solleciti; sessione 12: proforma che parte da sola; 30/11: ore scritte a mano o stimate
       id: 'fatturato',
       chiave: 'Fatturato',
       resto: 'il valore nascosto entra nel report.',
-      testo: 'Niente timesheet. Ogni email e ogni appuntamento che conta diventano ore e valore, anche quelli che non avevi segnato: INNOVALEX li stima, tu li confermi prima del report. Poi la proforma parte da sola, e se il cliente non paga partono i solleciti.',
+      testo: 'Niente timesheet. Ogni email e ogni appuntamento che conta diventano ore e valore: le ore le scrivi tu, oppure le stima INNOVALEX e tu le rivedi prima del report. Poi la proforma parte da sola, e se il cliente non paga partono i solleciti.',
       funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'stima-ore', 'conferma-ore', 'report', 'proforma', 'invio-proforma', 'solleciti'] as IdFunzione[],
     },
     {
@@ -545,7 +547,8 @@ export const compliance = {
 export const risultati = {
   titolo: 'Non una demo. Uno studio reale, con numeri reali, su flussi reali.',
   cliente: 'SCLN Legal Network',
-  casoTitolo: 'Da ore disperse ogni settimana a un’Infrastruttura Operativa misurabile.',
+  // [30/11] (era il titolo di main, "Da ore disperse ogni settimana a un'Infrastruttura Operativa misurabile.")
+  casoTitolo: 'Il controllo economico che usiamo ogni giorno, prima di proporlo a te.',
   casoTesto: {
     testo:
       'SCLN Legal Network è lo studio del nostro co-fondatore, l’Avv. Francesco Cocola: qui INNOVALEX è nato e qui lavora ogni giorno. Il progetto ha lavorato su archiviazione automatica di tutte le comunicazioni, report economici per pratica e cliente, dashboard collaboratori in tempo reale.',

@@ -1,0 +1,35 @@
+---
+// Pagine di testo (privacy, cookie) e 404: intestazione, piè di pagina, font e colori della home.
+import Base from './Base.astro';
+import Intestazione from '../components/Intestazione.astro';
+import PiePagina from '../components/sezioni/PiePagina.astro';
+import serifTitolo from '../fonts/filo/serif-latino.woff2?url';
+// Stessi fogli e stesso ordine della home: la cascata non cambia e il file CSS è uno solo, già in cache
+import '../styles/filo.css';
+import '../styles/sezioni.css';
+import '../styles/storia.css';
+import '../styles/griglia.css';
+import '../styles/pagine.css';
+
+interface Props {
+  title: string;
+  description: string;
+  percorso?: string;
+  errore?: boolean;
+}
+const { title, description, percorso, errore = false } = Astro.props;
+---
+<Base sito fontPropri {title} {description} {percorso} {errore} og={!errore}>
+  <link slot="head" rel="preload" href={serifTitolo} as="font" type="font/woff2" crossorigin />
+  <div class="pagina-filo">
+    <Intestazione />
+    <main id="contenuto" class="contenitore pagina-testo">
+      <slot />
+    </main>
+    <PiePagina />
+  </div>
+</Base>
+
+<script>
+  import '../scripts/statistiche';
+</script>

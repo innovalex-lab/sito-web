@@ -1,6 +1,7 @@
 ---
 // 8. Risultati reali. Testi del sito attuale; numeri e citazione da src/content/funzioni.ts (casoScln).
-// 8, 80 e 41 sono "da confermare": in anteprima hanno l'avviso, in produzione fermano la build.
+// Dal 30/11 anche 8, 80 e 41 sono confermati. Un dato "da confermare" mostrerebbe l'avviso in anteprima e in produzione
+// fermerebbe la build.
 // Accanto alla citazione il logo di SCLN Legal Network, come nel sito precedente (public/clienti/, ritagliato dal file di Federico).
 import { casoScln } from '../../content/funzioni';
 import { risultati as c, prenota } from '../../content/storia';
@@ -17,7 +18,7 @@ const q = casoScln.citazione;
     <div class="risultati-griglia griglia-12">
       <article class="caso col-1-6" aria-labelledby="t-caso">
         <p class="caso-cliente" data-uguale>{c.cliente}</p>
-        <h3 id="t-caso" class="caso-titolo" data-uguale>{c.casoTitolo}</h3>
+        <h3 id="t-caso" class="caso-titolo" data-modificato="30/11">{c.casoTitolo}</h3>
         <p class="caso-testo">{c.casoTesto.testo}</p>
         <dl class="caso-numeri">
           {casoScln.numeri.map((n) => (

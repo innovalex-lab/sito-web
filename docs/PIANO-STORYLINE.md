@@ -12,10 +12,12 @@ Il filo del fatturato del 29/11/2026 (decisione di Federico, fase 4, sessione 12
 
 Nome dell'offerta: dal 25/11/2026 la "Diagnosi Operativa" si chiama "analisi gratuita" in tutto il testo visibile (decisione di Federico). I dati inviati a /api/lead e /api/roi-lead, gli id e le ancore non cambiano.
 
+Fase 7 (30/11/2026, decisione di Federico): ore scritte a mano di norma, stimate dall'AI solo se servono; titolo di Risultati reali; numeri SCLN confermati; solleciti, avvisi di insoluto e riconciliazione attivi; Source Serif 4 resta, via il confronto con EB Garamond. Testi marcati **[30/11]**, **[+30/11]** e **[-30/11]**.
+
 ## Il filo conduttore (dal 29/11, sessione 12)
 
 Il filo che lega tutta la pagina è uno: ogni parte di INNOVALEX recupera fatturato, in due modi.
-1. Il lavoro che fai e non fatturi (la mail delle 8 con un contratto da analizzare, la videocall, la telefonata): INNOVALEX lo porta nel report, l'AI stima le ore, l'avvocato le conferma prima di generare il report.
+1. Il lavoro che fai e non fatturi (la mail delle 8 con un contratto da analizzare, la videocall, la telefonata): INNOVALEX lo porta nel report. Dal 30/11: le ore le scrive l'avvocato quando le conosce (una videocall di due ore entra con due ore); se ancora non le sa le stima l'AI, e l'avvocato le rivede prima del report o della proforma.
 2. Il lavoro che fai ma non dovresti fare (archiviare, cercare documenti, scrivere recap, rincorrere i collaboratori): ore tolte al lavoro fatturabile, che INNOVALEX fa al posto tuo.
 
 Dove si vede: la prima schermata dice tutti e due i modi; la timeline del Problema racconta la giornata in cui il lavoro fatturabile sparisce; la Visibilità Economica mostra il primo modo (includi, stima, conferma) e lo porta fino all'incasso; l'apertura della parte organizzativa, dentro la fascia Documenti, dice il secondo.
@@ -153,9 +155,10 @@ Era dentro i tre sistemi, tra Ordine Operativo e Governance Operativa (dal 26/11
 - Il meccanismo, dal 29/11 (sessione 12), al posto della leva "Niente timesheet": sotto il testo, a sinistra della scena (da 1024 px testata e meccanismo sulle colonne 1-6, la scena sulle 7-12 accanto a tutti e due; sotto i 1024 px prima del meccanismo, poi la scena).
   - [+29/11] Titolo (H3): "Dall'attività al report, senza timesheet."
   - Tre passaggi numerati con una cifra piccola, titolo in serif 600 e testo sotto (i titoli da una parola non si confrontano con main, come quelli del ciclo):
-    - [+29/11] 1, Includi.: "Dalla mail o dal calendario includi l'attività nel report, con un click. Le ore non servono."
-    - [+29/11] 2, Stima.: "L'AI legge l'attività e stima quanto tempo ha richiesto: il contratto analizzato, la videocall, la telefonata."
-    - [+29/11] 3, Conferma.: "Prima di generare il report, INNOVALEX ti chiede di confermare le ore stimate. L'ultima parola è tua."
+    - [+30/11] 1, Includi.: "Dalla mail o dal calendario includi l'attività nel report, con un click. Se sai quanto tempo ti ha preso, scrivi le ore: la videocall di due ore entra con le sue due ore."
+    - [+30/11] 2, Stima, se serve. (prima Stima.): "Se ancora non lo sai, lascia il campo vuoto: l'AI legge l'attività e stima il tempo. Il contratto da analizzare entra subito nel report."
+    - [+30/11] 3, Conferma.: "Prima di generare il report o la proforma rivedi le ore stimate e le correggi se serve. L'ultima parola è tua."
+    - [-30/11] Testo tolto, i passaggi della sessione 12: "Le ore non servono." "L'AI legge l'attività e stima quanto tempo ha richiesto" "INNOVALEX ti chiede di confermare le ore stimate."
   - [-29/11] Testo tolto, il testo della leva Niente timesheet (sessione 11): "Le ore nascono dalle mail che qualifichi dal pannello e dagli appuntamenti in calendario. Quelle che non hai segnato le stima INNOVALEX, tu le confermi."
   - Funzioni: stima AI delle ore e conferma prima del report, attive (Federico, 29/11).
 - Le leve: dal 29/11 (sessione 12) tre, invariate, ognuna con il suo titolo in serif e il testo sotto; su tre colonne da 1024 px, in colonna sotto (prima, dal 26/11: Niente timesheet, Quanto vale ogni cliente e ogni pratica, Quanto vale ogni persona dello studio, Numeri che puoi mostrare al cliente):
@@ -163,7 +166,9 @@ Era dentro i tre sistemi, tra Ordine Operativo e Governance Operativa (dal 26/11
   - [29/11] Quanto vale e quanto costa ogni persona: "Per ogni socio e collaboratore: pratiche originate e gestite, ore, valore generato e costo interno. La base oggettiva per dividere gli utili e organizzare il team." (era "Per ogni socio e collaboratore INNOVALEX traccia pratiche originate, pratiche gestite, ore lavorate e valore economico generato. La base oggettiva per la distribuzione degli utili, senza discussioni e senza memoria.") Il 26/11 era: Per ogni socio e collaboratore: pratiche originate, pratiche gestite, ore e valore generato. La base oggettiva per dividere gli utili e organizzare il team.
   - [+29/11] "Numeri che puoi mostrare al cliente." "Ogni euro del report è collegato alle mail e agli appuntamenti da cui nasce."
 - Dal 29/11 costo e margine si scrivono: costo orario interno di soci e collaboratori e valore e costo per persona sono attivi (Federico, 29/11). Preventivi e "ogni lunedì" restano fuori.
-- Grafica: la scena del beneficio 1 (il valore del mese che passa da 2.775 a 3.750 € quando confermi le ore stimate), accanto al testo e al meccanismo, entro metà larghezza. Dal 29/11 (sessione 12) la lastra piccola sotto, a destra, è la richiesta di conferma del prodotto: titolo Prima di generare il report, riga 4 attività con ore stimate da confermare, quattro attività (Bozza di risposta alla diffida, Rossi Srl c. Edilvetta, 2,0 h; Analisi del contratto, Appalto Bianchi, 2,5 h; Videocall con il cliente, Appalto Bianchi, 1,0 h; Telefonata con il cliente, Locazione Ferraro, 1,0 h), totale 6,5 h e il pulsante Conferma. Le ore sono quelle tratteggiate della scena: Rossi 2,0, Bianchi 3,5, Ferraro 1,0. Nell'animazione (una sola, quando la scena entra) la conferma è il momento in cui il valore sale: le barre crescono, arriva la richiesta, il pulsante si preme una volta, le quattro attività si segnano, poi l'oro riempie le ore stimate e le cifre passano a 3.750 €; circa 3,3 s, solo transform e opacity, senza rimbalzo. Con movimento ridotto si vede lo stato confermato. Sul telefono il testo non scende sotto 11 px reali.
+- [+30/11] Le due attività nuove della richiesta di conferma, per esteso: "Revisione della relazione tecnica" "Ricerca giurisprudenziale"
+- [-30/11] Voce tolta, le due attività di prima: "Videocall con il cliente" "Telefonata con il cliente"
+- Grafica: la scena del beneficio 1 (il valore del mese che passa da 2.775 a 3.750 € quando confermi le ore stimate), accanto al testo e al meccanismo, entro metà larghezza. Dal 29/11 (sessione 12) la lastra piccola sotto, a destra, è la richiesta di conferma del prodotto: titolo Prima di generare il report, riga 4 attività con ore stimate da confermare, quattro attività (Bozza di risposta alla diffida, Rossi Srl c. Edilvetta, 2,0 h; Analisi del contratto, Appalto Bianchi, 2,5 h; dal 30/11 Revisione della relazione tecnica, Appalto Bianchi, 1,0 h, e Ricerca giurisprudenziale, Locazione Ferraro, 1,0 h: lavori di cui non si conosceva la durata, perché le call si inseriscono a mano), totale 6,5 h e il pulsante Conferma. Le ore sono quelle tratteggiate della scena: Rossi 2,0, Bianchi 3,5, Ferraro 1,0. Nell'animazione (una sola, quando la scena entra) la conferma è il momento in cui il valore sale: le barre crescono, arriva la richiesta, il pulsante si preme una volta, le quattro attività si segnano, poi l'oro riempie le ore stimate e le cifre passano a 3.750 €; circa 3,3 s, solo transform e opacity, senza rimbalzo. Con movimento ridotto si vede lo stato confermato. Sul telefono il testo non scende sotto 11 px reali.
 
 ### Il ciclo economico, dal report all'incasso (dal 29/11)
 Sotto le leve, nella stessa fascia:
@@ -176,7 +181,7 @@ Sotto le leve, nella stessa fascia:
   - [+29/11] 4, Solleciti: "Se il cliente non paga, gli avvisi partono da soli, con i tempi che decidi tu."
   - [+29/11] 5, Incasso: "Il pagamento si riconcilia con l'estratto conto e la pratica si chiude."
 - Grafica: una lastra nello stile delle altre con una fattura fittizia, Rossi Srl, pratica Rossi Srl c. Edilvetta, Fattura 2026/118, 3.750 €, che avanza nei cinque stati: Proforma (dal report di novembre), Emessa (inviata a Rossi Srl), Sollecito inviato (scadenza superata da 7 giorni), Pagata (bonifico di 3.750 € ricevuto), Riconciliata (abbinata all'estratto conto). In alto lo stato attuale. Un'animazione sola all'ingresso: il binario si riempie e gli stati si segnano uno dopo l'altro fino a "Riconciliata", circa 2,2 s, solo transform e opacity, curva calma senza rimbalzo. Con movimento ridotto si vede lo stato finale, con i cinque passaggi segnati. Sul telefono il testo non scende sotto 11 px reali.
-- Funzioni: report, proforma, invio automatico della proforma (dalla sessione 12) e fatturazione sono attive; solleciti automatici, avvisi di insoluto e riconciliazione bancaria sono in rilascio (src/content/funzioni.ts, Federico, 29/11). In anteprima le frasi si vedono con l'avviso; in produzione la build si ferma finché Federico non le segna attive.
+- Funzioni: report, proforma, invio automatico della proforma (dalla sessione 12) e fatturazione sono attive; dal 30/11 anche solleciti automatici, avvisi di insoluto e riconciliazione bancaria (src/content/funzioni.ts, Federico, 30/11).
 - Pulsante, alla fine della sezione, a ogni larghezza: "Prenota l'analisi gratuita".
 
 ## 6. Il lavoro manuale che torna fatturabile (dal 29/11)
@@ -249,7 +254,8 @@ Sotto le leve, nella stessa fascia:
   - [+] "Tempo: il lavoro manuale lo fa INNOVALEX." "Archiviare, rinominare, cercare allegati, scrivere recap, segnare scadenze. Prima erano ore. Ora è un click dal pannello."
   - Ordine dei blocchi dal 29/11 (sessione 11): Fatturato, Tempo, Organizzazione.
   - [+] Titolo del blocco: "Fatturato: il valore nascosto entra nel report."
-  - [+29/11] Testo del blocco Fatturato, dalla sessione 12: "Niente timesheet. Ogni email e ogni appuntamento che conta diventano ore e valore, anche quelli che non avevi segnato: INNOVALEX li stima, tu li confermi prima del report. Poi la proforma parte da sola, e se il cliente non paga partono i solleciti." (nella sessione 11: Niente timesheet. Ogni email e ogni appuntamento che conta diventano ore e valore, anche quelli che non avevi segnato: INNOVALEX li stima, tu li confermi. Dal report nascono proforma e fattura, e se il cliente non paga i solleciti partono da soli.) I solleciti sono in rilascio: avviso in anteprima.
+  - [+30/11] Testo del blocco Fatturato, dalla fase 7: "Niente timesheet. Ogni email e ogni appuntamento che conta diventano ore e valore: le ore le scrivi tu, oppure le stima INNOVALEX e tu le rivedi prima del report. Poi la proforma parte da sola, e se il cliente non paga partono i solleciti." (nella sessione 12: Niente timesheet. Ogni email e ogni appuntamento che conta diventano ore e valore, anche quelli che non avevi segnato: INNOVALEX li stima, tu li confermi prima del report. Poi la proforma parte da sola, e se il cliente non paga partono i solleciti.)
+  - [-30/11] Testo tolto, dal blocco Fatturato della sessione 12: "INNOVALEX li stima, tu li confermi prima del report."
   - [+] "Organizzazione: lo studio lavora in ordine." "Ogni pratica nella sua fase, ogni collaboratore con la sua cartella, il valore di ogni socio misurato. Nessun messaggio per sapere a che punto siete."
   - La sezione finisce con un solo pulsante, in oro: "Prenota l'analisi gratuita" (al form). Tolti il 25/11, per decisione di Federico, il conto in oro sotto i tre blocchi e il pulsante "Calcola il tuo studio".
   - La sezione AI esce con le sue due colonne e la scadenza interattiva. Il riconoscimento dei meeting dal calendario non si cita finché non è attivo.
@@ -266,9 +272,10 @@ Sotto le leve, nella stessa fascia:
 
 - [-28/11] Etichetta tolta: "Risultati reali" (era [=])
 - [29/11] "Non una demo. Uno studio reale, con numeri reali, su flussi reali." (era "Non una demo. Un cliente reale, con numeri reali, su flussi reali.")
-- [=] "SCLN Legal Network. Da ore disperse ogni settimana a un'Infrastruttura Operativa misurabile."
+- [=] "SCLN Legal Network."
+- [30/11] Titolo (H3): "Il controllo economico che usiamo ogni giorno, prima di proporlo a te." (era "Da ore disperse ogni settimana a un'Infrastruttura Operativa misurabile.")
 - [29/11] "SCLN Legal Network è lo studio del nostro co-fondatore, l'Avv. Francesco Cocola: qui INNOVALEX è nato e qui lavora ogni giorno. Il progetto ha lavorato su archiviazione automatica di tutte le comunicazioni, report economici per pratica e cliente, dashboard collaboratori in tempo reale." (era [≈] "Il progetto ha lavorato su archiviazione automatica di tutte le comunicazioni, report economici per pratica e cliente, dashboard collaboratori in tempo reale. Il valore è stato misurato su tempo recuperato, governance operativa e visibilità economica.") Dal 29/11 la frase "Il valore è stato misurato su tempo recuperato, governance operativa e visibilità economica." non c'è più.
-- Numeri invariati: 600+ email al mese (confermato), 8 caselle collegate, 80 pratiche aperte, 41 clienti attivi. Questi ultimi tre restano bloccati dal test finché Cocola non li conferma.
+- Numeri invariati: 600+ email al mese (confermato), 8 caselle collegate, 80 pratiche aperte, 41 clienti attivi. Dal 30/11 confermati anche questi ultimi tre (Federico, 30/11/2026, aggiornabili).
 - [=] Citazione: "Il valore non è stato aggiungere un altro software. È stato avere un'infrastruttura che segue il modo in cui lo studio lavora davvero." Con il logo di SCLN Legal Network, come nel sito precedente (dal 26/11, prima era la sua foto).
 - Firma della citazione, dal 29/11 "Avv. Francesco Cocola, co-fondatore di INNOVALEX, SCLN Legal Network", su due righe: il nome, poi ruolo e studio.
   - [29/11] Nome: "Avv. Francesco Cocola" (era "Francesco Cocola")
@@ -299,7 +306,7 @@ Sotto le leve, nella stessa fascia:
 
 Come nella fase 3.1, con il tuo sottotitolo: segretaria, gestionale (riscritta come hai detto), 30 giorni, parcella, AI. Dal 29/11 (sessione 11) cambiano due risposte ed entra una domanda; le altre invariate:
 - [+29/11] Dobbiamo cambiare gestionale?: "No. INNOVALEX si affianca agli strumenti che usi e ti dà i numeri che mancano. Se vuoi, pratiche, clienti e scadenze li gestisci anche qui."
-- [+29/11] Posso preparare la parcella direttamente dal report?, risposta della sessione 12: "Sì. Prima di generare il report confermi le ore stimate; poi la proforma parte da sola verso il cliente, e da lì fattura, solleciti e incasso riconciliato." (nella sessione 11: Sì. Dal report nasce la proforma, dalla proforma la fattura. Se il cliente non paga partono i solleciti, e quando paga l'incasso si riconcilia con l'estratto conto.) Solleciti e riconciliazione in rilascio: avviso in anteprima.
+- [+30/11] Posso preparare la parcella direttamente dal report?, risposta della fase 7: "Sì. Prima di generare il report rivedi le eventuali ore stimate; poi la proforma parte da sola verso il cliente, e da lì fattura, solleciti e incasso riconciliato." (nella sessione 12: Sì. Prima di generare il report confermi le ore stimate; poi la proforma parte da sola verso il cliente, e da lì fattura, solleciti e incasso riconciliato.)
 - [+29/11] Domanda nuova, dopo la domanda sull'AI: "I collaboratori si sentiranno controllati?" "INNOVALEX misura il valore del lavoro, non le persone. Le ore le conferma chi le ha lavorate, e ognuno vede solo ciò che il suo ruolo consente."
 
 

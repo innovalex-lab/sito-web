@@ -1,0 +1,45 @@
+---
+// Cookie policy, /cookie-policy.html. Testo da far rileggere all'Avv. Cocola prima della pubblicazione.
+import Pagina from '../layouts/Pagina.astro';
+const email = 'federico.garau@innovalexai.it';
+---
+<Pagina
+  title="Cookie Policy | INNOVALEX"
+  description="Il sito di INNOVALEX usa solo cookie tecnici. Le statistiche delle visite funzionano senza cookie."
+  percorso="/cookie-policy.html"
+>
+  <h1 class="pag-titolo">Informativa sui cookie</h1>
+  <p class="pag-lead">Il sito www.innovalexai.it usa solo cookie tecnici. Le statistiche delle visite funzionano senza cookie, quindi non ti chiediamo un consenso con un banner.</p>
+  <p class="pag-data">Ultimo aggiornamento: <time datetime="2026-11-30">30 novembre 2026</time>.</p>
+
+  <section class="pag-sezione">
+    <h2>1. Cosa sono i cookie</h2>
+    <p>I cookie sono piccoli file di testo che un sito può salvare sul tuo dispositivo, per funzionare, ricordare preferenze o misurare le visite.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>2. Cookie tecnici</h2>
+    <p>Le pagine del sito non salvano cookie propri. L’hosting (Vercel) può usare cookie tecnici solo se servono alla sicurezza e alla consegna delle pagine. Per questi cookie non serve il consenso.</p>
+    <p>Non usiamo cookie di profilazione, pixel pubblicitari o strumenti di remarketing.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>3. Statistiche senza cookie</h2>
+    <p>Per contare le visite usiamo Vercel Web Analytics. Non salva cookie sul tuo dispositivo e raccoglie dati aggregati. Distingue le visite con un codice ricavato dalla richiesta, che non viene conservato oltre 24 ore. I dettagli sono nella <a href="/privacy-policy.html">Privacy Policy</a>.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>4. Risorse esterne</h2>
+    <p>Font e immagini sono ospitati su questo sito: aprire una pagina non chiama altri servizi. I link verso altri siti, come LinkedIn, seguono le regole di quei siti.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>5. Come gestire i cookie</h2>
+    <p>Puoi bloccare o cancellare i cookie dalle impostazioni del browser. Le pagine e i form del sito funzionano anche così.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>6. Contatti e aggiornamenti</h2>
+    <p>Per domande su questa pagina scrivi a <a href={`mailto:${email}`}>{email}</a>. Se il sito inizierà a usare altri cookie, aggiorneremo questa pagina e, dove serve, chiederemo prima il consenso.</p>
+  </section>
+</Pagina>

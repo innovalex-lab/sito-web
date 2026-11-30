@@ -21,4 +21,6 @@ Le funzioni in `api/` girano su Vercel. Le pagine `/contratti`, `/robots.txt` e 
 npm test
 ```
 
+Prove della home (build servita in locale): `node scripts/prove-home.mjs <url> [cartella della build] [produzione]`. Pubblicazione: `docs/PUBBLICAZIONE.md`.
+
 Le prove in `scripts/legacy` controllano il vecchio `index.html`, conservato nella stessa cartella.

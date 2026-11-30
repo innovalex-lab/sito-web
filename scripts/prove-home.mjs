@@ -37,6 +37,8 @@
 // ordine" al posto di "Una sola infrastruttura", Governance senza "Pipeline delle pratiche"; calcolatore con la
 // Visibilità Economica prima e al 50%; riepilogo con Fatturato primo; FAQ nuova; avvisi delle funzioni in rilascio.
 // (sessione 11: l'impaginazione a 390 si confrontava con 85fb87f)
+// Fase 7 (30/11): testi nuovi sulle ore, Risultati reali, nessun avviso, meta, JSON-LD, sitemap, favicon, pagine privacy,
+// cookie e 404, statistiche. uso completo: node scripts/prove-home.mjs <url> [cartella della build] [produzione]
 // Nessun contatto vero: /api/roi-lead e /api/lead sono sempre intercettate e non escono dal browser.
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
@@ -543,10 +545,10 @@ for (const ridotto of [false, true]) {
     const faqR = Object.fromEntries(faq.voci);
     const faqD = faq.voci.map((v) => v[0]);
     ok(
-      `${tag} FAQ: sei domande con sottotitolo; gestionale e parcella con le risposte del 29/11 (parcella della sessione 12); "I collaboratori si sentiranno controllati?" dopo quella sull'AI`,
+      `${tag} FAQ: sei domande con sottotitolo; gestionale (29/11) e parcella (30/11) con le risposte nuove; "I collaboratori si sentiranno controllati?" dopo quella sull'AI`,
       faq.n === 6 && faq.sotto?.startsWith('Le domande reali') &&
         faqR['Dobbiamo cambiare gestionale?'] === 'No. INNOVALEX si affianca agli strumenti che usi e ti dà i numeri che mancano. Se vuoi, pratiche, clienti e scadenze li gestisci anche qui.' &&
-        faqR['Posso preparare la parcella direttamente dal report?'] === 'Sì. Prima di generare il report confermi le ore stimate; poi la proforma parte da sola verso il cliente, e da lì fattura, solleciti e incasso riconciliato.' &&
+        faqR['Posso preparare la parcella direttamente dal report?'] === 'Sì. Prima di generare il report rivedi le eventuali ore stimate; poi la proforma parte da sola verso il cliente, e da lì fattura, solleciti e incasso riconciliato.' &&
         faqD.indexOf('I collaboratori si sentiranno controllati?') === faqD.indexOf('L’AI decide al posto dell’avvocato?') + 1 &&
         faqR['I collaboratori si sentiranno controllati?'] === 'INNOVALEX misura il valore del lavoro, non le persone. Le ore le conferma chi le ha lavorate, e ognuno vede solo ciò che il suo ruolo consente.' &&
         faqR['L’AI decide al posto dell’avvocato?'] === 'No. L’AI propone, l’avvocato conferma.',
@@ -715,7 +717,7 @@ for (const ridotto of [false, true]) {
 
     // ---- Leve commerciali del 26/11 ----
     const norm = (t) => (t ?? '').replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
-    const serif = (f) => /Source Serif|Garamond|Georgia|serif/i.test(f) && !/^Inter/.test(f);
+    const serif = (f) => /Source Serif|Georgia|serif/i.test(f) && !/^Inter/.test(f);
 
     // Timeline (sessione 12): sette orari nell'ordine, titolo nuovo; tutti stesso elemento e stessa accensione
     const tl = await pagina.evaluate(() => {
@@ -907,7 +909,7 @@ for (const ridotto of [false, true]) {
       return {
         h3: m.querySelector('h3')?.textContent.trim(),
         passi: passi.map((p) => [p.querySelector('.meccanismo-numero').textContent.trim(), p.querySelector('.meccanismo-passo-titolo').textContent.trim(), p.querySelector('.meccanismo-passo-testo').textContent.trim()]),
-        serif: passi.every((p) => /Serif|Garamond/.test(getComputedStyle(p.querySelector('.meccanismo-passo-titolo')).fontFamily) && getComputedStyle(p.querySelector('.meccanismo-passo-titolo')).fontWeight === '600'),
+        serif: passi.every((p) => /Serif/.test(getComputedStyle(p.querySelector('.meccanismo-passo-titolo')).fontFamily) && getComputedStyle(p.querySelector('.meccanismo-passo-titolo')).fontWeight === '600'),
         cifraPiccola: passi.every((p) => parseFloat(getComputedStyle(p.querySelector('.meccanismo-numero')).fontSize) < parseFloat(getComputedStyle(p.querySelector('.meccanismo-passo-titolo')).fontSize)),
         sottoTesto: r(m).top >= r(f.querySelector('.sp-intro')).bottom,
         aSinistra: r(m).right <= r(sc).left,
@@ -916,12 +918,12 @@ for (const ridotto of [false, true]) {
       };
     });
     ok(
-      `${tag} visibilità economica, meccanismo: "Dall’attività al report, senza timesheet." e tre passaggi Includi, Stima, Conferma esatti, numerati, titolo in serif 600; ${w >= 1024 ? 'a sinistra della scena' : 'prima della scena'}`,
+      `${tag} visibilità economica, meccanismo: "Dall’attività al report, senza timesheet." e tre passaggi (30/11) Includi, Stima, se serve, Conferma esatti, numerati, titolo in serif 600; ${w >= 1024 ? 'a sinistra della scena' : 'prima della scena'}`,
       mc && mc.h3 === 'Dall’attività al report, senza timesheet.' &&
         JSON.stringify(mc.passi) === JSON.stringify([
-          ['1', 'Includi.', 'Dalla mail o dal calendario includi l’attività nel report, con un click. Le ore non servono.'],
-          ['2', 'Stima.', 'L’AI legge l’attività e stima quanto tempo ha richiesto: il contratto analizzato, la videocall, la telefonata.'],
-          ['3', 'Conferma.', 'Prima di generare il report, INNOVALEX ti chiede di confermare le ore stimate. L’ultima parola è tua.'],
+          ['1', 'Includi.', 'Dalla mail o dal calendario includi l’attività nel report, con un click. Se sai quanto tempo ti ha preso, scrivi le ore: la videocall di due ore entra con le sue due ore.'],
+          ['2', 'Stima, se serve.', 'Se ancora non lo sai, lascia il campo vuoto: l’AI legge l’attività e stima il tempo. Il contratto da analizzare entra subito nel report.'],
+          ['3', 'Conferma.', 'Prima di generare il report o la proforma rivedi le ore stimate e le correggi se serve. L’ultima parola è tua.'],
         ]) && mc.serif && mc.cifraPiccola && mc.sottoTesto && mc.sopraLeve && (w >= 1024 ? mc.aSinistra : mc.primaDellaScena),
       JSON.stringify(mc),
     );
@@ -964,8 +966,8 @@ for (const ridotto of [false, true]) {
         JSON.stringify(cf0.attivita) === JSON.stringify([
           ['Bozza di risposta alla diffida', 'Rossi Srl c. Edilvetta', '2,0 h'],
           ['Analisi del contratto', 'Appalto Bianchi', '2,5 h'],
-          ['Videocall con il cliente', 'Appalto Bianchi', '1,0 h'],
-          ['Telefonata con il cliente', 'Locazione Ferraro', '1,0 h'],
+          ['Revisione della relazione tecnica', 'Appalto Bianchi', '1,0 h'],
+          ['Ricerca giurisprudenziale', 'Locazione Ferraro', '1,0 h'],
         ]) &&
         cf0.totale === '6,5 h' && cf0.pulsante === 'Conferma' && JSON.stringify(perPratica) === JSON.stringify({ 'Rossi Srl c. Edilvetta': 2, 'Appalto Bianchi': 3.5, 'Locazione Ferraro': 1 }) &&
         cf0.prima === '2.775 €' && cf0.dentro && (w >= 768 || cf0.minimo >= 11),
@@ -1013,7 +1015,7 @@ for (const ridotto of [false, true]) {
         titolo: c.querySelector('h3')?.textContent.trim(),
         testo: c.querySelector('.ciclo-testo').textContent.trim(),
         passi: passi.map((p) => [p.querySelector('.ciclo-numero').textContent.trim(), p.querySelector('.ciclo-passo-titolo').textContent.trim(), p.querySelector('.ciclo-passo-testo').textContent.trim()]),
-        serif: passi.every((p) => /Serif|Garamond/.test(getComputedStyle(p.querySelector('.ciclo-passo-titolo')).fontFamily) && getComputedStyle(p.querySelector('.ciclo-passo-titolo')).fontWeight === '600'),
+        serif: passi.every((p) => /Serif/.test(getComputedStyle(p.querySelector('.ciclo-passo-titolo')).fontFamily) && getComputedStyle(p.querySelector('.ciclo-passo-titolo')).fontWeight === '600'),
         x: new Set(passi.map((p) => Math.round(r(p).left))).size,
         y: new Set(passi.map((p) => Math.round(r(p).top))).size,
         cifra: parseFloat(getComputedStyle(passi[0].querySelector('.ciclo-numero')).fontSize),
@@ -1108,7 +1110,7 @@ for (const ridotto of [false, true]) {
     const fatt = await pagina.evaluate(() => [...document.querySelectorAll('.riepilogo-blocco')][0].querySelector('.rb-testo').textContent.trim());
     ok(
       `${tag} riepilogo: primo blocco Fatturato, con il testo del 29/11 (sessione 12)`,
-      fatt === 'Niente timesheet. Ogni email e ogni appuntamento che conta diventano ore e valore, anche quelli che non avevi segnato: INNOVALEX li stima, tu li confermi prima del report. Poi la proforma parte da sola, e se il cliente non paga partono i solleciti.',
+      fatt === 'Niente timesheet. Ogni email e ogni appuntamento che conta diventano ore e valore: le ore le scrivi tu, oppure le stima INNOVALEX e tu le rivedi prima del report. Poi la proforma parte da sola, e se il cliente non paga partono i solleciti.',
       fatt,
     );
 
@@ -1293,6 +1295,8 @@ for (const ridotto of [false, true]) {
         voci,
         corpo: document.body.textContent.replace(/\s+/g, ' '),
         titolo: document.querySelector('#t-risultati').textContent.trim(),
+        casoTitolo: document.querySelector('#t-caso').textContent.trim(),
+        avvisi: document.querySelectorAll('.avviso-anteprima, .avvisi-anteprima').length,
         caso: document.querySelector('.caso-testo').textContent.trim(),
         firma: [...document.querySelectorAll('.voce-firma > *')].map((e) => e.textContent.trim()),
         logo: document.querySelector('.voce-logo')?.getAttribute('src'),
@@ -1308,11 +1312,15 @@ for (const ridotto of [false, true]) {
       JSON.stringify(cr.voci),
     );
     ok(
-      `${tag} Risultati reali (29/11): titolo, testo con lo studio del co-fondatore, senza "Il valore è stato misurato", firma nuova, logo e numeri invariati`,
+      `${tag} Risultati reali (29/11): titolo, testo con lo studio del co-fondatore, senza "Il valore è stato misurato", firma nuova, logo e numeri invariati; titolo H3 del 30/11, nessun avviso, ore scritte a mano di norma`,
       cr.titolo === 'Non una demo. Uno studio reale, con numeri reali, su flussi reali.' &&
         cr.caso === 'SCLN Legal Network è lo studio del nostro co-fondatore, l’Avv. Francesco Cocola: qui INNOVALEX è nato e qui lavora ogni giorno. Il progetto ha lavorato su archiviazione automatica di tutte le comunicazioni, report economici per pratica e cliente, dashboard collaboratori in tempo reale.' &&
         !cr.corpo.includes('Il valore è stato misurato') && cr.firma.join(', ') === 'Avv. Francesco Cocola, co-fondatore di INNOVALEX, SCLN Legal Network' &&
-        cr.logo === '/clienti/scln-legal-network.webp' && cr.numeri.join() === '600+,8,80,41',
+        cr.logo === '/clienti/scln-legal-network.webp' && cr.numeri.join() === '600+,8,80,41' &&
+        // 30/11: titolo H3 nuovo, numeri confermati, nessun avviso nella pagina
+        cr.casoTitolo === 'Il controllo economico che usiamo ogni giorno, prima di proporlo a te.' && cr.avvisi === 0 && !/Da confermare/i.test(cr.corpo.replace(/Stimate, da confermare|ore stimate da confermare/g, '')) &&
+        // nessun testo dice che le ore non servono o che l'AI le stima sempre
+        !/ore non servono|stima quanto tempo ha richiesto|INNOVALEX li stima|anche quelli che non avevi segnato/i.test(cr.corpo),
       JSON.stringify({ titolo: cr.titolo, caso: cr.caso, firma: cr.firma, numeri: cr.numeri }),
     );
 
@@ -2071,15 +2079,17 @@ for (const ridotto of [false, true]) {
       ok(`testi [=] uguali a main (${uguali.frasi} frasi del piano, ${uguali.elementi} elementi)`, uguali.differenze.length === 0, uguali.differenze.join(' | '));
       // Non errori: testi che erano [=] e che Federico ha deciso di cambiare. Il confronto li elenca a parte.
       ok(
-        `testi modificati per decisione di Federico del 25/11, del 26/11, del 28/11 e del 29/11 (sessioni 10, 11 e 12), non errori (${uguali.modifiche.length} testi del piano, ${uguali.elementiModificati} elementi)`,
+        `testi modificati per decisione di Federico del 25/11, del 26/11, del 28/11, del 29/11 (sessioni 10, 11 e 12) e del 30/11 (fase 7), non errori (${uguali.modifiche.length} testi del piano, ${uguali.elementiModificati} elementi)`,
         uguali.modifiche.filter((m) => m.data === '25/11').length === 4 &&
           // dal 29/11 (sessione 11) la leva "Quanto vale ogni persona" passa da [26/11] a [29/11]
           uguali.modifiche.filter((m) => m.data === '26/11').length === 1 &&
           uguali.modifiche.filter((m) => m.data === '28/11').length === 1 &&
           // sessione 12: in più il titolo della timeline
           uguali.modifiche.filter((m) => m.data === '29/11').length === 13 &&
-          uguali.modifiche.length === 19 &&
-          uguali.elementiModificati === (CHI_SIAMO ? 7 : 6) + 8 &&
+          // fase 7: il titolo H3 di Risultati reali
+          uguali.modifiche.filter((m) => m.data === '30/11').length === 1 &&
+          uguali.modifiche.length === 20 &&
+          uguali.elementiModificati === (CHI_SIAMO ? 7 : 6) + 9 &&
           uguali.modifiche.every((m) => m.era) &&
           uguali.differenze.length === 0,
         uguali.modifiche.map((m) => `"${m.era}" > "${m.ora}"`).join(' | '),
@@ -2089,33 +2099,18 @@ for (const ridotto of [false, true]) {
         uguali.tolte.filter((t) => t.tipo === 'etichetta').length === 13 && uguali.tolte.filter((t) => t.tipo === 'etichetta').every((t) => t.data === '28/11') && uguali.tolte.filter((t) => t.daMain).length === 8 &&
           // sessione 12: in più gli orari 8:42 e 10:04, il testo della leva "Niente timesheet." e l'apertura "E intanto…"
           uguali.tolte.filter((t) => t.tipo === 'voce').map((t) => t.testo.slice(0, 24)).join(' | ') ===
-            "L'email è già piena. | Il collaboratore dice: ' | Le ore nascono dalle mai | E intanto lo studio si m | Una sola infrastruttura. | Archiviazione PDF automa | Pipeline delle pratiche" &&
-          uguali.tolte.filter((t) => t.tipo === 'voce').every((t) => t.data === '29/11') && uguali.aggiunte.length === 0,
+            "L'email è già piena. | Il collaboratore dice: ' | Le ore non servono. | Le ore nascono dalle mai | Videocall con il cliente | E intanto lo studio si m | Una sola infrastruttura. | Archiviazione PDF automa | Pipeline delle pratiche | INNOVALEX li stima, tu l" &&
+          uguali.tolte.filter((t) => t.tipo === 'voce').every((t) => t.data === '29/11' || t.data === '30/11') && uguali.aggiunte.length === 0,
         uguali.tolte.map((t) => t.testo).join(' | '),
       );
       ok(
-        `testi nuovi del 29/11 (fascia Documenti; sessione 10 prima schermata, calcolatore e firma; sessione 11 leve, ciclo, riepilogo, Tutto lo studio e FAQ; sessione 12 timeline, meccanismo, apertura della parte organizzativa) elencati a parte, non errori (${uguali.nuovi.length} testi del piano, ${uguali.elementiNuovi} elementi)`,
-        uguali.nuovi.length === 47 && uguali.nuovi.every((t) => t.data === '29/11') && uguali.elementiNuovi === 45 && uguali.differenze.length === 0,
+        `testi nuovi del 29/11 e del 30/11 (fase 7: tre passaggi, due attività, Fatturato, parcella) (fascia Documenti; sessione 10 prima schermata, calcolatore e firma; sessione 11 leve, ciclo, riepilogo, Tutto lo studio e FAQ; sessione 12 timeline, meccanismo, apertura della parte organizzativa) elencati a parte, non errori (${uguali.nuovi.length} testi del piano, ${uguali.elementiNuovi} elementi)`,
+        uguali.nuovi.length === 49 && uguali.nuovi.filter((t) => t.data === '29/11').length === 42 && uguali.nuovi.filter((t) => t.data === '30/11').length === 7 && uguali.elementiNuovi === 45 && uguali.differenze.length === 0,
         uguali.nuovi.map((t) => t.testo.slice(0, 30)).join(' | '),
       );
+      // Dal 30/11 (fase 7) ogni funzione citata è attiva e ogni dato è confermato: nessun avviso
       const avvisi = await pagina.locator('.avvisi-anteprima li').allTextContents();
-      // Dal 29/11 (sessione 11) anche le frasi che citano le tre funzioni in rilascio: solleciti, avvisi di insoluto e
-      // riconciliazione. Nessun altro avviso: ogni altra funzione citata è attiva.
-      const inRilascio = ['Solleciti automatici ai clienti che non pagano', 'Avvisi di insoluto', 'Riconciliazione bancaria degli incassi'];
-      const funzioniAvvisi = avvisi.filter((a) => a.includes('funzione non attiva'));
-      ok(
-        `avvisi di anteprima: i tre numeri SCLN${CHI_SIAMO ? ' e la citazione di Cocola' : ''} da confermare e le tre funzioni in rilascio (solleciti, avvisi di insoluto, riconciliazione), nessun altro (${avvisi.length})`,
-        avvisi.filter((a) => a.startsWith('Caso SCLN')).length === 3 &&
-          avvisi.some((a) => a.startsWith('Chi siamo: citazione di Avv. Francesco Cocola da confermare')) === CHI_SIAMO &&
-          inRilascio.every((n) => funzioniAvvisi.some((a) => a.includes(`${n} (in rilascio)`))) &&
-          funzioniAvvisi.every((a) => inRilascio.some((n) => a.includes(`${n} (in rilascio)`))) &&
-          avvisi.length === 3 + funzioniAvvisi.length + (CHI_SIAMO ? 1 : 0) &&
-          // dove compaiono: ciclo economico, riepilogo, FAQ
-          ['visibilita.ciclo', 'riepilogo.blocchi', 'FAQ'].every((d) => funzioniAvvisi.some((a) => a.startsWith(d))) &&
-          // dalla sessione 12 prima schermata e meta description citano solo funzioni attive
-          !funzioniAvvisi.some((a) => a.startsWith('eroe.') || a.startsWith('pagina.')),
-        avvisi.join(' | '),
-      );
+      ok('nessun avviso di anteprima (fase 7)', avvisi.length === 0 && !CHI_SIAMO, avvisi.join(' | '));
     }
     await pagina.close();
   }
@@ -2147,57 +2142,139 @@ for (const ridotto of [false, true]) {
   ok('form senza calcolatore: chiavi del calcolatore vuote, telefono vuoto, origine direct', chiamate.length === 1 && vuoti && p.phone === '' && p.sourceCta === 'direct' && p.urgentProblem === 'Email, PEC', JSON.stringify(p));
   await pagina.close();
 }
-// A 390 px, fuori dalle parti cambiate apposta, l'impaginazione è quella del commit aff8a19 (fine della sessione 11):
+// A 390 px, fuori dalle parti cambiate apposta, l'impaginazione è quella del commit 8a3a66a (fine della sessione 12):
 // ogni testo e ogni elemento grafico ha la stessa posizione orizzontale, la stessa misura e le stesse righe.
-// Dalla sessione 12 il riferimento è aff8a19 (prima 85fb87f, 070c15e e 4add0b1: la catena è nei report).
-// Cambiate apposta nella sessione 12: prima schermata (titolo e sottotitolo), timeline del Problema, Visibilità
-// Economica (meccanismo, richiesta di conferma, tre leve, ciclo), apertura della parte organizzativa (ora dentro la
-// fascia Documenti), riepilogo e FAQ; fuori anche il riquadro degli avvisi di anteprima.
-// La pagina può solo scendere o salire tutta insieme, e solo sul primo elemento dopo una parte esclusa.
-// Il riferimento si rigenera sulla build di aff8a19 con:
-//   node scripts/griglia.mjs impaginazione <url> 390 '#home, .spreco, #visibilita-economica, .sistemi-testa, #riepilogo, #faq, .avvisi-anteprima'
+// Dalla fase 7 il riferimento è 8a3a66a (prima aff8a19, 85fb87f, 070c15e e 4add0b1: la catena è nei report).
+// Cambiate apposta nella fase 7: Visibilità Economica (tre passaggi e richiesta di conferma), riepilogo, FAQ e la
+// scheda di Risultati reali (titolo, via gli avvisi); fuori anche interruttore dei font e avvisi di 8a3a66a, e il piè
+// di pagina, che si sposta dopo di loro. La pagina può solo scendere o salire tutta insieme, dopo una parte esclusa.
+// Il riferimento si rigenera sulla build di 8a3a66a con:
+//   node scripts/griglia.mjs impaginazione <url> 390 '#visibilita-economica, #riepilogo, #faq, .caso, .interruttore-titoli, .avvisi-anteprima, .piede'
 {
   const pagina = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   await pagina.goto(url, { waitUntil: 'networkidle' });
-  const prima = JSON.parse(readFileSync(new URL('riferimenti/impaginazione-390-aff8a19.json', import.meta.url), 'utf8'));
+  const prima = JSON.parse(readFileSync(new URL('riferimenti/impaginazione-390-8a3a66a.json', import.meta.url), 'utf8'));
   const dopo = await misuraImpaginazione(pagina, prima.escludi);
   const fondi = await pagina.evaluate((sel) => [...document.querySelectorAll(sel)].map((e) => e.getBoundingClientRect().bottom + scrollY), prima.escludi);
   // Il riquadro di una riga di testo può cominciare qualche pixel sopra il suo elemento (interlinea): 8 px di margine
   const ammessi = new Set(fondi.map((b) => dopo.voci.find((v) => v.y >= b - 8)?.t).filter(Boolean));
   const c = confrontaImpaginazione(prima, dopo);
   ok(
-    `390 impaginazione identica alla sessione 11 (${prima.voci.length} elementi) fuori da prima schermata, timeline, Visibilità Economica, apertura della parte organizzativa, riepilogo e FAQ; si sposta solo dopo una parte esclusa`,
+    `390 impaginazione identica alla sessione 12 (${prima.voci.length} elementi) fuori da Visibilità Economica, riepilogo, FAQ e scheda di Risultati reali; si sposta solo dopo una parte esclusa`,
     !c.diversi.length && c.scalini.every((x) => ammessi.has(x.prima)),
     JSON.stringify({ diversi: c.diversi.slice(0, 5), scalini: c.scalini.filter((x) => !ammessi.has(x.prima)), alto: c.alto }),
   );
   await pagina.close();
 }
 
-// Nome dell'offerta: nessun testo visibile con "diagnosi" in nessuna pagina costruita (dist), compresi title,
-// meta description e attributi che diventano testo. Unica eccezione, frase per frase: la Privacy Policy, testo
-// legale datato e identico a main, che resta com'è finché non lo decide Federico con l'Avv. Cocola.
+// Nome dell'offerta: nessun testo visibile con "diagnosi" in nessuna pagina costruita, compresi title, meta description
+// e attributi che diventano testo. Dalla fase 7 vale anche per la Privacy Policy, riscritta il 30/11. `dist` è la
+// cartella della build servita a `url`.
+const dist = new URL(`../${process.argv[3] ?? 'dist'}/`, import.meta.url);
 {
-  const dist = new URL('../dist/', import.meta.url);
   const pagine = readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => '/' + f.replace(/(^|\/)index\.html$/, '$1'));
-  const legali = {
-    '/privacy-policy.html': [
-      'richieste di diagnosi operativa, demo e approfondimento commerciale',
-      'preparare la diagnosi operativa e la call iniziale',
-      'della diagnosi iniziale e degli eventuali successivi scambi commerciali',
-    ],
-  };
   const trovati = [];
-  let lasciati = 0;
   for (const percorso of pagine) {
     const risposta = await fetch(new URL(percorso, url));
-    let testo = risposta.ok ? testoVisibile(await risposta.text()) : `pagina non servita (${risposta.status}): diagnosi`;
-    for (const frase of legali[percorso] ?? []) {
-      lasciati += testo.split(frase).length - 1;
-      testo = testo.replaceAll(frase, ' ');
-    }
+    const testo = risposta.ok || percorso === '/404.html' ? testoVisibile(await risposta.text()) : `pagina non servita (${risposta.status}): diagnosi`;
     for (const m of testo.matchAll(/diagnos\w*/gi)) trovati.push(`${percorso}: "${testo.slice(Math.max(0, m.index - 40), m.index + 40).trim()}"`);
   }
-  ok(`nessun testo visibile con "diagnosi" nelle ${pagine.length} pagine del sito (${pagine.join(', ')}); nella Privacy Policy restano ${lasciati} frasi legali`, pagine.length >= 4 && trovati.length === 0 && lasciati === 3, trovati.join(' | '));
+  ok(`nessun testo visibile con "diagnosi" nelle ${pagine.length} pagine del sito (${pagine.join(', ')})`, pagine.length === 5 && trovati.length === 0, trovati.join(' | '));
+}
+
+// ---- Fase 7: pronto per la pubblicazione ----
+// Con `produzione` come quarto argomento la build servita è quella di produzione (VERCEL_ENV=production).
+const PRODUZIONE = process.argv[4] === 'produzione';
+const leggi = (f) => readFileSync(new URL(f, dist), 'utf8');
+const SITO = 'https://www.innovalexai.it';
+{
+  const file = readdirSync(dist, { recursive: true });
+  ok('build: niente /contratti, /robots.txt, /sitemap.xml', !file.some((f) => /^(contratti(\/|\.html|$)|robots\.txt$|sitemap\.xml$)/.test(f)));
+  const testi = file.filter((f) => /\.(html|css|js|xml)$/.test(f) && !f.startsWith('assets/'));
+  ok('font di confronto: né interruttore né EB Garamond nella build, nel codice e nei pacchetti', !file.some((f) => /garamond|anteprima\/titoli/i.test(f)) && testi.every((f) => !/garamond|titoli-classico|interruttore-titoli/i.test(leggi(f))) && !/garamond/i.test(readFileSync(new URL('../package.json', import.meta.url), 'utf8') + readFileSync(new URL('../package-lock.json', import.meta.url), 'utf8')));
+  ok('nessun trattino lungo nelle pagine', file.filter((f) => f.endsWith('.html')).every((f) => !leggi(f).includes('\u2014')));
+  const loc = [...leggi('sitemap-0.xml').matchAll(/<loc>([^<]+)/g)].map((m) => m[1]).sort();
+  ok('sitemap-index.xml: home, privacy e cookie, nient’altro', leggi('sitemap-index.xml').includes(`${SITO}/sitemap-0.xml`) && loc.join() === [`${SITO}/`, `${SITO}/cookie-policy.html`, `${SITO}/privacy-policy.html`].join(), loc.join(' '));
+  ok(`statistiche: ${PRODUZIONE ? 'nella build di produzione' : 'assenti dalle anteprime'}`, testi.some((f) => /_vercel\/insights/.test(leggi(f))) === PRODUZIONE);
+  const ico = readFileSync(new URL('favicon.ico', dist));
+  const og = readFileSync(new URL('og-innovalex.jpg', dist));
+  ok('favicon ico (16, 32, 48), svg, apple-touch-icon; immagine Open Graph sotto 200 KB', ico.readUInt16LE(4) === 3 && file.includes('brand/favicon.svg') && file.includes('apple-touch-icon.png') && og.length < 200 * 1024, `${Math.round(og.length / 1024)} KB`);
+}
+for (const ridotto of [false, true]) {
+  for (const [w, h] of [[1440, 900], [1280, 800], [1024, 768], [390, 844]]) {
+    const tag = `${w}${ridotto ? ' ridotto' : ''}`;
+    const pagina = await browser.newPage({ viewport: { width: w, height: h }, reducedMotion: ridotto ? 'reduce' : 'no-preference' });
+    let attesi404 = false;
+    const console_ = [];
+    pagina.on('console', (m) => attesi404 || console_.push(m.text()));
+    pagina.on('pageerror', (e) => console_.push(e.message));
+    for (const [percorso, h1] of [['/', 'Recupera il fatturato che il tuo studio legale oggi non vede.'], ['/privacy-policy.html', 'Informativa sul trattamento dei dati personali'], ['/cookie-policy.html', 'Informativa sui cookie'], ['/pagina-che-non-esiste', 'Questa pagina non esiste.']]) {
+      const errore = percorso === '/pagina-che-non-esiste';
+      attesi404 = errore;
+      const r = await pagina.goto(new URL(percorso, url).href, { waitUntil: 'networkidle' });
+      const d = await pagina.evaluate(() => {
+        const m = (k) => document.querySelector(`meta[property="${k}"], meta[name="${k}"]`)?.content;
+        return {
+          lang: document.documentElement.lang,
+          h1: [...document.querySelectorAll('h1')].map((e) => e.textContent.trim()),
+          canonical: document.querySelector('link[rel="canonical"]')?.href,
+          robots: m('robots'),
+          og: [m('og:image'), m('og:image:width'), m('og:image:height'), m('twitter:card'), m('twitter:image'), m('og:url')],
+          icone: [...document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')].map((l) => l.getAttribute('href')),
+          largo: document.documentElement.scrollWidth - innerWidth,
+          azioni: [...document.querySelectorAll('.pag-azioni a')].map((a) => a.getAttribute('href')),
+          data: document.querySelector('.pag-data time')?.textContent,
+          esterni: [...document.querySelectorAll('script[src], link[rel="stylesheet"], link[rel="preconnect"]')].map((e) => e.src || e.href).filter((u) => !u.startsWith(location.origin)),
+        };
+      });
+      ok(`${tag} ${percorso}: ${errore ? '404 nello stile del sito, con home e analisi gratuita' : '200'}, lang it, un solo H1, nessuno scorrimento orizzontale, nessuna risorsa esterna`,
+        r.status() === (errore ? 404 : 200) && d.lang === 'it' && d.h1.join() === h1 && d.largo <= 0 && !d.esterni.length && (!errore || d.azioni.join() === '/,/#contatti') && (!/policy/.test(percorso) || d.data === '30 novembre 2026'), JSON.stringify(d));
+      ok(`${tag} ${percorso}: canonical, robots ${PRODUZIONE && !errore ? 'index' : 'noindex'}, Open Graph 1200 × 630 e icone`,
+        d.robots === (PRODUZIONE && !errore ? 'index, follow' : 'noindex, nofollow') && d.canonical === (errore ? undefined : SITO + percorso) &&
+        (errore || d.og.join() === [`${SITO}/og-innovalex.jpg`, '1200', '630', 'summary_large_image', `${SITO}/og-innovalex.jpg`, SITO + percorso].join()) &&
+        d.icone.join() === '/favicon.ico,/brand/favicon.svg,/apple-touch-icon.png', JSON.stringify(d));
+      const contrasti = await pagina.evaluate(misuraContrasti);
+      if (percorso !== '/') ok(`${tag} ${percorso}: contrasti sopra soglia (${contrasti.misurati} testi)`, contrasti.sotto.length === 0, JSON.stringify(contrasti.sotto));
+      if (percorso === '/') {
+        const j = await pagina.evaluate(() => ({
+          ld: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent),
+          faq: [...document.querySelectorAll('.faq-voce')].map((v) => [v.querySelector('summary').textContent.trim(), v.querySelector('p').textContent.trim()]),
+        }));
+        const per = Object.fromEntries(j.ld['@graph'].map((x) => [x['@type'], x]));
+        ok(`${tag} JSON-LD: Organization, WebSite, SoftwareApplication senza prezzo, FAQPage con testo identico alle FAQ visibili`,
+          Object.keys(per).join() === 'Organization,WebSite,SoftwareApplication,FAQPage' && per.Organization.vatID === 'IT01283740957' && per.SoftwareApplication.applicationCategory === 'BusinessApplication' &&
+          per.SoftwareApplication.operatingSystem === 'Web, Microsoft Outlook' && !/price|offers/i.test(JSON.stringify(j.ld)) &&
+          JSON.stringify(per.FAQPage.mainEntity.map((q) => [q.name, q.acceptedAnswer.text])) === JSON.stringify(j.faq), JSON.stringify(per.FAQPage.mainEntity.length));
+      }
+    }
+    ok(`${tag} pagine della fase 7: console pulita`, console_.length === 0, console_.join(' | '));
+    await pagina.close();
+  }
+}
+// Gli eventi delle statistiche, nella build di produzione: lo script di Vercel è intercettato, gli eventi restano in coda
+if (PRODUZIONE) {
+  const pagina = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await pagina.route('**/_vercel/insights/**', (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+  await pagina.route(/\/api\/(roi-lead|lead)(\?|$)/, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
+  await pagina.goto(url, { waitUntil: 'networkidle' });
+  for (const cta of ['menu-diagnosi', 'hero-diagnosi', 'visibilita-diagnosi', 'riepilogo-diagnosi', 'risultati-diagnosi']) await pagina.evaluate((c) => document.querySelector(`a[data-cta="${c}"]`).click(), cta);
+  await pagina.locator('[data-numero="ore"]').fill('3');
+  await pagina.locator('#ca-email').fill('prova@esempio.it');
+  await pagina.locator('[data-analisi-form] button').click();
+  const f = pagina.locator('[data-diagnosi-form]');
+  for (const [id, v] of [['name', 'Prova Automatica'], ['studio', 'Studio di Prova'], ['email', 'prova@esempio.it'], ['dailyEmailVolume', '20'], ['currentTools', 'Outlook']]) await f.locator(`#${id}`).fill(v);
+  await f.locator('#role').selectOption('Partner');
+  await f.locator('#teamSize').selectOption('1-3 persone');
+  await f.locator('input[name="urgentProblem"]').first().check();
+  await f.locator('#consenso').check();
+  await f.locator('button[type="submit"]').click();
+  await pagina.waitForTimeout(700);
+  const coda = await pagina.evaluate(() => (window.vaq ?? []).map(([tipo, d]) => [tipo, d?.name ?? '', d?.data?.posizione ?? '']));
+  const eventi = coda.filter((c) => c[0] === 'event').map((c) => c[1] + (c[2] ? `: ${c[2]}` : ''));
+  ok('statistiche: pagina vista e tre eventi, con la posizione dei pulsanti e senza dati dei form',
+    coda.some((c) => c[0] === 'pageview') && eventi.join(' | ') === ['menu', 'prima schermata', 'visibilità economica', 'riepilogo', 'risultati reali'].map((p) => `Clic su Prenota: ${p}`).concat('Calcolo richiesto', 'Analisi inviata').join(' | ') &&
+    !(await pagina.evaluate(() => JSON.stringify(window.vaq))).includes('prova@esempio.it') && (await pagina.context().cookies()).length === 0, eventi.join(' | '));
+  await pagina.close();
 }
 
 const falliti = esiti.filter((e) => !e.vero);
