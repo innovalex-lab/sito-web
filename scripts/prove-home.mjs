@@ -2232,7 +2232,7 @@ for (const ridotto of [false, true]) {
       ok(`${tag} ${percorso}: canonical, robots ${PRODUZIONE && !errore ? 'index' : 'noindex'}, Open Graph 1200 × 630 e icone`,
         d.robots === (PRODUZIONE && !errore ? 'index, follow' : 'noindex, nofollow') && d.canonical === (errore ? undefined : SITO + percorso) &&
         (errore || d.og.join() === [`${SITO}/og-innovalex.jpg`, '1200', '630', 'summary_large_image', `${SITO}/og-innovalex.jpg`, SITO + percorso].join()) &&
-        d.icone.join() === '/favicon.ico,/apple-touch-icon.png', JSON.stringify(d));
+        d.icone.join() === '/favicon.ico?v=20261130,/apple-touch-icon.png?v=20261130', JSON.stringify(d));
       const contrasti = await pagina.evaluate(misuraContrasti);
       if (percorso !== '/') ok(`${tag} ${percorso}: contrasti sopra soglia (${contrasti.misurati} testi)`, contrasti.sotto.length === 0, JSON.stringify(contrasti.sotto));
       if (percorso === '/') {
