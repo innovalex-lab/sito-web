@@ -1,0 +1,77 @@
+---
+// 5. Visibilità Economica: la sezione principale della pagina, subito dopo Come funziona (dal 29/11, sessione 11).
+// Fascia blu notte a tutta larghezza. Dall'alto: etichetta, titolo (H2), testo. Poi, dalla sessione 12 (il filo del
+// fatturato), il meccanismo al posto della leva "Niente timesheet.": titolo (H3) e tre passaggi numerati, Includi,
+// Stima, Conferma, a sinistra; a destra la scena del valore con la richiesta di conferma. Da 1024 px testata e
+// meccanismo sulle colonne 1-6, la scena sulle 7-12 accanto a tutti e due. Sotto, le tre leve che restano (su tre
+// colonne da 1024 px). Poi il ciclo economico, dal report all'incasso: titolo (H3), testo, la lastra della fattura
+// e i cinque passaggi. Alla fine il pulsante "Prenota l'analisi gratuita", a ogni larghezza.
+// Una sola animazione per blocco: la scena del valore e la fattura, ognuna quando entra nello schermo.
+import ScenaValore from '../filo/ScenaValore.astro';
+import LastraFattura from '../filo/LastraFattura.astro';
+import { visibilita as v, prenota } from '../../content/storia';
+
+const ciclo = v.ciclo;
+const m = v.meccanismo;
+---
+<section id={v.id} class="sistema-fascia sezione-visibilita" aria-labelledby={`t-${v.id}`}>
+  <div class="contenitore">
+    <div class="sistema sistema-principale griglia-12">
+      <div class="sistema-testo col-1-6">
+        <p class="etichetta etichetta-scura">{v.etichetta}</p>
+        <h2 id={`t-${v.id}`} class="sistema-titolo sp-titolo" data-modificato="26/11">
+          <span>{v.titoloParti[0]}</span> <span>{v.titoloParti[1]}</span>
+        </h2>
+        <p class="sistema-intro sp-intro">{v.testo}</p>
+      </div>
+      <div class="meccanismo col-1-6">
+        <h3 id="t-meccanismo" class="meccanismo-titolo" data-aggiunto="29/11">{m.titolo.testo}</h3>
+        <ol class="meccanismo-passi">
+          {m.passi.map((p, i) => (
+            <li class="meccanismo-passo">
+              <span class="meccanismo-numero" aria-hidden="true">{i + 1}</span>
+              <p class="meccanismo-passo-titolo">{p.nome}</p>
+              <p class="meccanismo-passo-testo" data-aggiunto="30/11">{p.testo}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="sistema-scena col-7-12">
+        <ScenaValore />
+      </div>
+      <ul class="sp-leve fila-3">
+        {v.voci.map((l) => (
+          <li class="sp-leva">
+            <h3 class="sp-leva-titolo" data-aggiunto={l.modificato ? undefined : '29/11'}>{l.nome}</h3>
+            {l.modificato ? (
+              <p class="sp-leva-testo" data-modificato={l.modificato}>{l.testo}</p>
+            ) : (
+              <p class="sp-leva-testo" data-aggiunto="29/11">{l.testo}</p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="ciclo griglia-12">
+      <div class="ciclo-testa">
+        <h3 id="t-ciclo" class="ciclo-titolo" data-aggiunto="29/11">{ciclo.titolo.testo}</h3>
+        <p class="ciclo-testo" data-aggiunto="29/11">{ciclo.testo.testo}</p>
+      </div>
+      <div class="ciclo-scena">
+        <LastraFattura />
+      </div>
+      <ol class="ciclo-passi">
+        {ciclo.passi.map((p, i) => (
+          <li class="ciclo-passo">
+            <span class="ciclo-numero" aria-hidden="true">{i + 1}</span>
+            <p class="ciclo-passo-titolo">{p.nome}</p>
+            <p class="ciclo-passo-testo" data-aggiunto="29/11">{p.testo}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <p class="sp-azione"><a class="btn btn-oro" href="#contatti" data-cta="visibilita-diagnosi">{prenota}</a></p>
+  </div>
+</section>

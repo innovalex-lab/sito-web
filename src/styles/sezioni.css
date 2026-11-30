@@ -1,0 +1,1829 @@
+/* Home, fase 3: intestazione fissa e sezioni nuove (studio, AI, chi siamo, diagnosi, FAQ, piè di pagina).
+   Usa le variabili di .pagina-filo (filo.css). Le interfacce sono frammenti stilizzati e parziali,
+   segnati con data-ui; nessuna schermata intera del prodotto. */
+
+/* ---------- Intestazione fissa ---------- */
+
+.barra-fissa {
+  /* sopra la scena fissata (z-index 13) */
+  z-index: 40;
+}
+
+@media (max-width: 479px) {
+  .barra-fissa .logo-barra {
+    width: 112px;
+    height: 34px;
+  }
+
+  .barra-fissa .btn-compatto {
+    padding-inline: 0.8rem;
+    font-size: 0.8125rem;
+  }
+
+  .barra-fissa .menu-mobile > summary {
+    padding-inline: 0.75rem;
+  }
+}
+
+/* ---------- Avvisi dell'anteprima (mai in produzione) ---------- */
+
+.avviso-anteprima {
+  display: inline-block;
+  margin-top: 0.6rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px dashed #d98a4a;
+  border-radius: 0.25rem;
+  background: #fdf5ec;
+  color: #8a3c06;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.avviso-scuro {
+  display: block;
+  width: fit-content;
+  margin-top: 0.4rem;
+  border-color: rgb(255 196 140 / 0.6);
+  background: rgb(181 71 8 / 0.22);
+  color: #ffdcb5;
+}
+
+.avvisi-anteprima {
+  padding: 1.5rem 0 2rem;
+  background: #fdf5ec;
+  color: #7a3505;
+  font-size: var(--text-piccolo);
+  line-height: 1.5;
+}
+
+.avvisi-anteprima ul {
+  margin-top: 0.5rem;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+/* ---------- Tutto lo studio in un posto ---------- */
+
+.studio {
+  padding-block: var(--spacing-sezione);
+  background: var(--carta);
+}
+
+/* Titolo e, sotto, il sottotesto: lo stesso ordine delle altre sezioni a ogni larghezza */
+.studio-intro {
+  max-width: var(--misura);
+  margin-top: var(--spazio-titolo, 1.75rem);
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: var(--testo-2);
+}
+
+/* Il giro guidato: una funzione alla volta. Senza JavaScript le sei funzioni restano aperte una sotto l'altra. */
+.giro {
+  --durata: 3s;
+  display: grid;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+/* Il palco: un campo crema con il frammento al centro. Le sei scene stanno nella stessa cella: l'altezza è quella
+   della più alta e non cambia passando da una funzione all'altra. */
+.giro-palco {
+  display: grid;
+  min-height: clamp(15rem, 10rem + 18vw, 27rem);
+  padding: clamp(1.25rem, 0.5rem + 3vw, 3.5rem);
+  border: 1px solid var(--linea);
+  border-radius: var(--raggio-riquadro);
+  background: var(--crema);
+  touch-action: pan-y;
+}
+
+.giro-scena {
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+  container-type: inline-size;
+}
+
+.js .giro-scena:not([data-attivo]) {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Il palco ha già il suo margine: le lastre non aggiungono il proprio */
+.giro-scena .lastra-libera {
+  margin: 0;
+}
+
+.giro-scena .blocco-lastra {
+  width: min(100%, 30rem);
+}
+
+.giro-scena .blocco-pipeline,
+.giro-scena .bn-pipeline {
+  width: 100%;
+}
+
+/* Le funzioni: titolo (pulsante) e testo; aperta solo quella attiva */
+.giro-voci {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.giro-voce {
+  position: relative;
+  padding-block: 1.1rem 1.25rem;
+  border-top: 1px solid var(--linea);
+}
+
+.giro-titolo {
+  font-family: var(--font-serif);
+  font-size: var(--text-voce);
+  color: var(--inchiostro);
+}
+
+.giro-scegli {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.giro-scegli:focus-visible {
+  outline: 2px solid var(--inchiostro);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.giro-testo > div {
+  overflow: hidden;
+}
+
+.blocco-testo {
+  max-width: var(--misura);
+  padding-top: 0.5rem;
+  line-height: 1.6;
+  color: var(--testo-2);
+}
+
+/* La linea del tempo: sul bordo alto della funzione attiva, oro, piena. Mentre il giro va da solo si riempie
+   nel tempo della funzione; in pausa si ferma dov'è. 2 px: a 1 px sulla linea grigia non si leggerebbe. */
+.giro-tempo {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--oro);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.giro-voce[data-attivo] .giro-tempo {
+  transform: scaleX(1);
+}
+
+.giro[data-auto] .giro-voce[data-attivo] .giro-tempo {
+  animation: giro-tempo var(--durata) linear both;
+}
+
+.giro[data-pausa] .giro-voce[data-attivo] .giro-tempo {
+  animation-play-state: paused;
+}
+
+@keyframes giro-tempo {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Comandi: indietro, tacche (solo sotto i 1024 px), avanti, pausa. Bersagli di 44 px. */
+.giro-comandi {
+  display: none;
+}
+
+.js .giro-comandi {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.giro-tasto {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--linea);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--inchiostro);
+  cursor: pointer;
+}
+
+.giro-tasto:hover {
+  border-color: var(--inchiostro);
+}
+
+.giro-tasto:focus-visible,
+.giro-tacca:focus-visible {
+  outline: 2px solid var(--inchiostro);
+  outline-offset: 2px;
+}
+
+.giro-pausa {
+  margin-left: auto;
+}
+
+.giro-pausa[hidden] {
+  display: none;
+}
+
+.giro-pausa .gp-ferma,
+.giro-pausa[data-ferma] .gp-avvia {
+  display: none;
+}
+
+.giro-pausa[data-ferma] .gp-ferma {
+  display: block;
+}
+
+.giro-tacche {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+}
+
+/* Bersaglio di 24 x 44 px, la tacca visibile è una linea di 2 px */
+.giro-tacca {
+  display: grid;
+  width: 1.5rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.giro-tacca::before {
+  content: '';
+  width: 1rem;
+  height: 2px;
+  background: #858aa3; /* 3,2:1 sul fondo, soglia 3:1 per i componenti */
+}
+
+.giro-tacca[aria-current]::before {
+  background: var(--inchiostro);
+}
+
+/* Con JavaScript, sotto i 1024 px: il palco, la funzione attiva, i comandi */
+@media (max-width: 1023px) {
+  .js .giro-voce:not([data-attivo]) {
+    display: none;
+  }
+
+  .js .giro-voce {
+    border-top: 0;
+    padding-bottom: 0.5rem;
+  }
+
+  .js .giro-voci {
+    margin-top: 1.5rem;
+  }
+
+  .js .giro-tempo {
+    top: auto;
+    bottom: 0;
+  }
+
+  .js .giro-comandi {
+    margin-top: 0.75rem;
+  }
+
+  .giro-titolo {
+    font-size: var(--text-sottotitolo);
+  }
+
+  .giro-palco {
+    padding: clamp(0.75rem, 3vw, 1.5rem);
+  }
+
+}
+
+/* Sul telefono la pipeline (due fasi) mostra solo la pratica che cambia fase: le altre schede allungherebbero il
+   palco per tutte le funzioni. Il conteggio di ogni fase resta. */
+@media (max-width: 639px) {
+  .giro-scena .pp-colonna .pp-carta:not(.pp-mobile) {
+    display: none;
+  }
+}
+
+/* Da 1024 px: l'elenco a sinistra, il palco a destra */
+@media (min-width: 1024px) {
+  /* Le colonne sono quelle della griglia comune (griglia.css): elenco sulle colonne 1-5, palco sulle colonne 6-12 */
+  .giro-voci {
+    grid-row: 1;
+  }
+
+  .giro-palco {
+    grid-row: 1 / span 2;
+  }
+
+  .giro-comandi {
+    grid-row: 2;
+  }
+
+  .js .giro-comandi {
+    margin-top: 1.5rem;
+  }
+
+  .giro-tacche {
+    display: none;
+  }
+
+  .giro-pausa {
+    margin-left: 0.5rem;
+  }
+
+  /* Si apre solo la funzione attiva; le altre restano titolo e linea */
+  .js .giro-testo {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.35s ease,
+      visibility 0s linear 0.35s;
+  }
+
+  .js .giro-voce[data-attivo] .giro-testo {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows 0.35s ease;
+  }
+
+  .js .giro-voce:not([data-attivo]) .giro-titolo {
+    color: var(--testo-2);
+  }
+
+  .giro-voce:last-child {
+    border-bottom: 1px solid var(--linea);
+  }
+
+  /* I frammenti più grandi nel palco */
+  .giro-scena .blocco-lastra {
+    width: min(100%, 32rem);
+  }
+}
+
+/* Il passaggio tra due funzioni: dissolvenza breve. Niente con movimento ridotto. */
+@media (prefers-reduced-motion: no-preference) {
+  .giro-scena {
+    transition:
+      opacity 0.4s ease,
+      visibility 0s linear 0.4s;
+  }
+
+  .giro-scena[data-attivo] {
+    transition: opacity 0.4s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .giro-testo {
+    transition: none !important;
+  }
+}
+
+/* La lastra: stesso materiale delle lastre della scena e dei benefici (.lastra, .vetro, .carta in filo.css),
+   piatta: fondo pieno, bordo di 1 px, ombra corta. Nel palco del giro il frammento è grande: il corpo cresce
+   con lo spazio e tutto il frammento, misurato in em, con lui. */
+.blocco-lastra {
+  font-size: 1rem;
+}
+
+.blocco-lastra > .carta.mini {
+  padding: 1.25em 1.35em;
+  color: var(--inchiostro);
+  font-family: var(--font-sans);
+  font-size: clamp(0.8125rem, 0.7rem + 0.35vw, 1rem);
+  line-height: 1.4;
+}
+
+
+/* Pratiche: colonne di fase (quattro, tre sul telefono) */
+.mini-pipeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55em;
+}
+
+.mp-col b {
+  display: block;
+  font-weight: 650;
+}
+
+.mp-col i {
+  white-space: nowrap;
+  margin-left: 0.2em;
+  color: var(--ui-2);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.mp-carta {
+  display: block;
+  margin-top: 0.45em;
+  overflow: hidden;
+  padding: 0.5em 0.55em 0.9em;
+  border: 1px solid var(--ui-linea);
+  border-radius: 0.35em;
+  background: var(--carta);
+  font-weight: 550;
+}
+
+.mp-viva {
+  border-color: rgb(158 122 53 / 0.55);
+  background: #fbf6ec;
+}
+
+/* Avviso al cliente (dal 28/11): la finestra del prodotto che avvisa il cliente del cambio di fase, con la mail
+   già scritta e i documenti da chiedere. Corpo d'interfaccia fisso, come Team e Contatti. */
+.giro-scena.scena-cliente .blocco-lastra {
+  width: min(100%, 30rem);
+}
+
+.blocco-lastra > .carta.mini:has(> .mini-avviso) {
+  padding: 0;
+}
+
+.mini-avviso {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.mini-avviso :is(b, small) {
+  display: block;
+  font-weight: inherit;
+}
+
+.av-testa {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 1em 1.15em 0.85em;
+  border-bottom: 1px solid var(--ui-linea);
+}
+
+.av-titolo b {
+  font-family: var(--font-serif);
+  font-size: 1.45em;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.av-titolo span {
+  display: block;
+  margin-top: 0.2em;
+  color: var(--ui-2);
+}
+
+.av-chiudi {
+  display: inline-grid;
+  flex: none;
+  width: 2em;
+  height: 2em;
+  place-items: center;
+  border: 1px solid var(--ui-linea);
+  border-radius: 0.35em;
+  color: var(--ui-2);
+}
+
+.av-corpo {
+  display: grid;
+  gap: 0.7em;
+  padding: 0.85em 1.15em;
+}
+
+.av-campo small {
+  margin-bottom: 0.3em;
+  color: var(--ui-2);
+  font-size: 0.92em;
+  font-weight: 600;
+}
+
+.av-a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.5em;
+  color: var(--ui-2);
+}
+
+.av-a b {
+  color: var(--inchiostro);
+  font-weight: 600;
+}
+
+.av-riquadro {
+  display: block;
+  padding: 0.5em 0.65em;
+  border: 1px solid var(--ui-linea);
+  border-radius: 0.35em;
+  background: #fff;
+}
+
+.av-messaggio {
+  display: grid;
+  gap: 0.55em;
+}
+
+.av-spunta {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  font-weight: 550;
+}
+
+.av-casella {
+  position: relative;
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  border-radius: 0.25em;
+  background: var(--inchiostro);
+}
+
+.av-casella::after {
+  content: '';
+  position: absolute;
+  top: 0.18em;
+  left: 0.38em;
+  width: 0.3em;
+  height: 0.55em;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.av-piede {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.55em;
+  padding: 0.75em 1.15em;
+  border-top: 1px solid var(--ui-linea);
+}
+
+.av-annulla,
+.av-invia {
+  padding: 0.45em 0.85em;
+  border-radius: var(--raggio);
+  font-weight: 600;
+}
+
+.av-annulla {
+  border: 1px solid var(--ui-linea);
+}
+
+.av-invia {
+  background: var(--inchiostro);
+  color: #fff;
+}
+
+/* Palco stretto (telefono): destinatario, oggetto, l'inizio della mail e il pulsante */
+@container (max-width: 27rem) {
+  .av-saluti,
+  .av-documenti {
+    display: none;
+  }
+
+  .av-corpo {
+    gap: 0.55em;
+  }
+}
+
+/* Scadenze (dal 28/11): la scheda "Scadenza rilevata" del pannello, come nel prodotto, con il suo bordo oro.
+   La scheda è la carta stessa: niente cornice in più dentro la lastra. */
+.blocco-lastra > .carta.mini:has(> .mini-scadenza) {
+  overflow: hidden;
+  padding: 0;
+  border-radius: inherit;
+}
+
+.mini-scadenza {
+  display: grid;
+  gap: 0.15em;
+  padding: 1.05em 1.2em 1.15em 1.35em;
+  border-left: 3px solid var(--oro);
+  background: #fff;
+  font-size: 1.05em;
+}
+
+.mini-scadenza p {
+  margin: 0;
+}
+
+.ms-testa {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-weight: 600;
+}
+
+.ms-testa svg {
+  flex: none;
+  width: 1.15em;
+  height: auto;
+  color: var(--ui-2);
+}
+
+.ms-quando {
+  margin-top: 0.45em !important;
+  color: var(--ui-2);
+  font-family: var(--font-serif);
+  font-size: 1.05em;
+}
+
+.ms-quando b {
+  margin-right: 0.2em;
+  color: var(--inchiostro);
+  font-size: 1.75em;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+.ms-ora {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ms-cosa {
+  margin-top: 0.35em !important;
+  font-weight: 550;
+}
+
+.ms-pratica {
+  color: var(--ui-2);
+  font-size: 0.92em;
+}
+
+.ms-azioni {
+  display: flex;
+  gap: 0.6em;
+  margin-top: 0.8em;
+}
+
+.ms-si,
+.ms-no {
+  padding: 0.5em 1.1em;
+  border: 1px solid var(--ui-linea);
+  border-radius: 0.35em;
+  font-weight: 600;
+}
+
+.ms-si {
+  border-color: var(--inchiostro);
+  background: var(--inchiostro);
+  color: #fff;
+}
+
+/* Team e Contatti (dal 28/11, sessione 6): due pagine vere del prodotto, la pagina Pratiche e il CRM.
+   Occupano tutto il palco e hanno il corpo di un'interfaccia, 13 px, fisso: così ci stanno una tabella e una
+   pipeline, e il testo più piccolo resta sopra gli 11 px. Il ritaglio segue la larghezza del palco (.giro-scena
+   è il contenitore): intero da 38rem, poi una colonna in meno per volta, e sul telefono solo l'essenziale. */
+.giro-scena:is(.scena-team, .scena-crm) .blocco-lastra {
+  width: 100%;
+}
+
+.mini-team,
+.mini-crm {
+  display: grid;
+  gap: 1em;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.mini-team :is(b, small, i),
+.mini-crm :is(b, small, i) {
+  display: block;
+  font-style: normal;
+  font-weight: inherit;
+}
+
+/* Team: titolo, conteggio e pulsante; a sinistra i collaboratori, a destra la tabella delle pratiche */
+.tm-testa {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.tm-titolo b {
+  font-family: var(--font-serif);
+  font-size: 1.55em;
+  line-height: 1.15;
+}
+
+.tm-titolo span {
+  color: var(--ui-2);
+  font-size: 0.9em;
+}
+
+.tm-nuova {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.5em 0.85em;
+  border-radius: var(--raggio);
+  background: var(--inchiostro);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tm-corpo {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.9em;
+  align-items: start;
+}
+
+.tm-elenco,
+.tm-tabella {
+  border: 1px solid var(--ui-linea);
+  border-radius: 0.5em;
+  background: #fff;
+}
+
+.tm-elenco {
+  display: grid;
+  padding: 0.5em;
+}
+
+.tm-tutte,
+.tm-persona {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  padding: 0.4em 0.5em;
+}
+
+.tm-tutte {
+  white-space: nowrap;
+  border-radius: 0.35em;
+  background: #e8eaf2;
+  font-weight: 650;
+}
+
+.tm-quanti {
+  padding: 0.75em 0.5em 0.15em;
+  color: var(--ui-2);
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.tm-chi {
+  min-width: 0;
+}
+
+.tm-chi b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tm-chi small {
+  color: var(--ui-2);
+  font-size: 0.88em;
+}
+
+.tm-conto,
+.tm-tutte span {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.tm-tabella {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) repeat(3, max-content);
+  column-gap: 0.75em;
+  padding: 0 0.8em;
+}
+
+.tm-capo,
+.tm-pratica {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: start;
+}
+
+.tm-capo {
+  padding: 0.65em 0;
+  color: var(--ui-2);
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.tm-pratica {
+  row-gap: 0.3em;
+  padding: 0.7em 0;
+  border-top: 1px solid var(--ui-linea);
+}
+
+.tm-nome {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #b9bdd0;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.tm-capo .tm-ore,
+.tm-pratica .tm-ore {
+  text-align: right;
+}
+
+.tm-pratica .tm-ore {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+/* Stato e urgenza: una pastiglia con il suo punto */
+.tm-stato,
+.tm-urg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.1em 0.55em;
+  border-radius: 0.35em;
+  font-size: 0.88em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tm-stato::before,
+.tm-urg::before {
+  content: '';
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.tm-stato {
+  background: #eceef5;
+}
+
+.tm-in-corso {
+  color: #33408c;
+}
+
+.tm-chiusa {
+  background: #f1f2f4;
+  color: var(--ui-2);
+}
+
+.tm-urg {
+  border: 1px solid var(--ui-linea);
+}
+
+.tm-cartelle {
+  display: grid;
+  grid-column: 2 / -1;
+  gap: 0.25em;
+}
+
+.tm-cartella {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  color: var(--ui-2);
+  font-size: 0.9em;
+}
+
+.tm-cartella svg {
+  flex: none;
+  width: 1.15em;
+  height: auto;
+}
+
+/* Contatti: i quattro indicatori e, sotto, le colonne della pipeline con le schede dei lead */
+.cm-indicatori {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--ui-linea);
+  border-radius: 0.5em;
+  background: #fff;
+}
+
+/* Etichetta, valore e riga sotto sulle stesse righe in tutte le celle: i valori restano allineati
+   anche quando un'etichetta va su due righe */
+.cm-ind {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: 0.8em 0.9em;
+}
+
+.cm-ind + .cm-ind {
+  border-left: 1px solid var(--ui-linea);
+}
+
+.cm-ind small {
+  text-wrap: balance;
+  color: var(--ui-2);
+  font-size: 0.88em;
+  font-weight: 600;
+}
+
+.cm-ind b {
+  margin-top: 0.15em;
+  font-family: var(--font-serif);
+  font-size: 1.7em;
+  font-weight: 600;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cm-ind i {
+  color: var(--ui-2);
+  font-size: 0.88em;
+}
+
+.cm-pipeline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5em;
+  align-items: start;
+}
+
+.cm-colonna {
+  display: grid;
+  gap: 0.45em;
+  padding: 0.5em;
+  border: 1px solid var(--ui-linea);
+  border-radius: 0.5em;
+  background: var(--carta);
+}
+
+.cm-fase {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.4em;
+  min-height: 2.85em;
+  padding: 0.1em 0.15em 0;
+  font-size: 0.92em;
+}
+
+.cm-fase b {
+  font-weight: 650;
+}
+
+.cm-fase span {
+  color: var(--ui-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.cm-lead {
+  display: grid;
+  gap: 0.1em;
+  padding: 0.5em 0.55em;
+  border: 1px solid var(--ui-linea);
+  border-radius: 0.35em;
+  background: #fff;
+}
+
+.cm-lead b {
+  font-weight: 600;
+}
+
+.cm-lead small {
+  color: var(--ui-2);
+  font-size: 0.88em;
+}
+
+.cm-valore {
+  margin-top: 0.25em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+/* Vinto: il lead è diventato una pratica */
+.cm-vinto .cm-lead {
+  border-color: rgb(158 122 53 / 0.55);
+  background: #fbf6ec;
+}
+
+.cm-aperta {
+  margin-top: 0.3em;
+  color: #6f5422;
+  font-size: 0.88em;
+  font-weight: 600;
+}
+
+/* Sotto i 38rem (portatili da 1280): la tabella perde il cliente, che è già nel nome della pratica;
+   la pipeline la prima colonna */
+@container (max-width: 38rem) {
+  .tm-tabella {
+    grid-template-columns: minmax(0, 1fr) repeat(3, max-content);
+  }
+
+  .tm-cliente {
+    display: none;
+  }
+
+  .tm-cartelle {
+    grid-column: 1 / -1;
+  }
+
+  .cm-pipeline {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cm-colonna:first-child {
+    display: none;
+  }
+}
+
+/* Palco medio: la tabella tiene pratica e stato; la pipeline le ultime tre colonne; gli indicatori due per due */
+@container (max-width: 34rem) {
+  .cm-indicatori {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cm-ind:nth-child(3) {
+    border-left: 0;
+  }
+
+  .cm-ind:nth-child(n + 3) {
+    border-top: 1px solid var(--ui-linea);
+  }
+
+  .tm-tabella {
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+
+  .tm-urgenza,
+  .tm-ore {
+    display: none;
+  }
+
+  .cm-pipeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cm-colonna:nth-child(2) {
+    display: none;
+  }
+}
+
+/* Palco stretto (telefono): per il team i collaboratori con ruolo e pratiche; per i contatti gli indicatori
+   due per due e la fine della pipeline, dove il lead diventa pratica */
+@container (max-width: 27rem) {
+  .tm-corpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tm-tabella {
+    display: none;
+  }
+
+  .cm-pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cm-colonna:nth-child(3) {
+    display: none;
+  }
+}
+
+.mp-carta small {
+  display: block;
+  margin-top: 0.25em;
+  color: var(--ui-2);
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+.mp-viva small {
+  color: #6f5422;
+}
+
+/* Valore per socio e collaboratore: sei persone dello studio a novembre, pratiche originate e gestite, ore e valore
+   generato in euro, il totale sotto. Il valore è la colonna che conta: più scura e più larga. */
+.mini-soci {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.4em 3.6em 3.4em 5.4em;
+  column-gap: 0.75em;
+  align-content: start;
+}
+
+.vs-titolo {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+  margin-bottom: 0.85em;
+}
+
+.vs-titolo b {
+  font-size: 1.15em;
+  font-weight: 650;
+}
+
+.vs-titolo span {
+  color: var(--ui-2);
+}
+
+.vs-testa,
+.vs-riga {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+.vs-testa {
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid var(--ui-linea);
+  color: var(--ui-2);
+  font-weight: 550;
+}
+
+.vs-testa span:not(:first-child),
+.vs-num {
+  text-align: right;
+}
+
+.vs-riga {
+  padding: 0.5em 0;
+  border-bottom: 1px solid #eef0f4;
+}
+
+.vs-chi {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.vs-nome {
+  display: grid;
+  min-width: 0;
+}
+
+.vs-nome b,
+.vs-nome small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.vs-nome b {
+  font-weight: 600;
+}
+
+.vs-nome small {
+  color: var(--ui-2);
+  font-size: 0.9em;
+}
+
+.vs-sigla {
+  display: inline-grid;
+  flex: none;
+  width: 2.2em;
+  height: 2.2em;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8eaf2;
+  font-size: 0.9em;
+  font-weight: 650;
+}
+
+.vs-primo .vs-sigla {
+  background: #f1e6cf;
+  color: #6f5422;
+}
+
+.vs-num {
+  color: var(--ui-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vs-valore {
+  color: var(--inchiostro);
+  font-weight: 650;
+}
+
+.vs-totale {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  padding-top: 0.65em;
+  font-weight: 550;
+}
+
+.vs-totale b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Palco stretto (telefono): persona, pratiche gestite e valore. Originate e ore restano nel palco largo. */
+@container (max-width: 27rem) {
+  .mini-soci {
+    grid-template-columns: minmax(0, 1fr) 3.6em 5.4em;
+  }
+
+  .mini-soci .vs-pratiche:nth-child(2),
+  .mini-soci .vs-ore {
+    display: none;
+  }
+
+  .vs-titolo {
+    flex-direction: column;
+    gap: 0.1em;
+  }
+}
+
+/* ---------- Chi siamo, e il riquadro del caso SCLN usato in Risultati reali ---------- */
+
+.chi {
+  padding-block: var(--spacing-sezione);
+  background: var(--crema);
+}
+
+.chi-interno {
+  display: grid;
+  gap: 3rem;
+}
+
+/* Persona: ritratto, nome e ruolo accanto, testo sotto (telefono) o accanto (da 560 px) */
+.persona {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  grid-template-areas:
+    'foto testa'
+    'testo testo';
+  gap: 1.25rem;
+  align-items: center;
+}
+
+/* Cornice del ritratto 4:5: width e height del markup riservano lo spazio, niente CLS */
+.ritratto {
+  grid-area: foto;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--raggio);
+  background: #ece4d4;
+}
+
+.ritratto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.persona-testa {
+  grid-area: testa;
+}
+
+.persona-nome {
+  font-family: var(--font-serif);
+  font-size: var(--text-voce);
+  color: var(--inchiostro);
+}
+
+.persona-ruolo {
+  margin-top: 0.2rem;
+  font-weight: 600;
+  color: var(--inchiostro);
+}
+
+.persona-testo {
+  grid-area: testo;
+  max-width: var(--misura);
+  line-height: 1.6;
+  color: var(--testo-2);
+}
+
+.persona-testo p + p {
+  margin-top: 0.85em;
+}
+
+.caso {
+  align-self: start;
+  padding: var(--spazio-titolo) 0 0;
+  border-top: 1px solid var(--linea-oro);
+}
+
+.caso-titolo {
+  font-family: var(--font-serif);
+  font-size: var(--text-sottotitolo);
+  color: var(--inchiostro);
+}
+
+.caso-numeri {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+  margin-top: 1.75rem;
+}
+
+.caso-numeri > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.caso-numeri dt {
+  order: 2;
+  margin-top: 0.3rem;
+  font-size: var(--text-piccolo);
+  line-height: 1.35;
+  color: var(--testo-2);
+}
+
+.caso-numeri dd:not(.avviso-anteprima) {
+  order: 1;
+  font-family: var(--font-serif);
+  font-size: var(--text-numero-piccolo);
+  font-weight: var(--peso-cifre);
+  line-height: 1;
+  letter-spacing: var(--spaziatura-titoli);
+  color: var(--inchiostro);
+  font-variant-numeric: tabular-nums;
+}
+
+.caso-numeri .avviso-anteprima {
+  order: 3;
+  width: fit-content;
+}
+
+@media (min-width: 560px) {
+  .persona {
+    grid-template-areas:
+      'foto testa'
+      'foto testo';
+    grid-template-rows: auto 1fr;
+    column-gap: 2rem;
+    row-gap: 1rem;
+    align-items: start;
+  }
+
+  /* Stessa cornice per i due ritratti: 240 x 300 */
+  .persona {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+
+  .caso-numeri {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .chi-interno {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .chi-testa {
+    position: sticky;
+    top: calc(var(--spacing-barra) + 3rem);
+  }
+}
+
+/* ---------- Diagnosi e FAQ ---------- */
+
+.diagnosi-interno {
+  display: grid;
+  gap: 2.5rem;
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.diagnosi .chiusura-testo {
+  margin-bottom: 0;
+}
+
+/* ---------- Form della diagnosi ----------
+   Su un foglio crema dentro la sezione bianca. Etichette sempre visibili, campi bianchi da 48 px,
+   bordi a 3:1, errori accanto al campo in rosso scuro (6:1). Sul telefono il foglio va da bordo a bordo
+   e i campi restano allineati al testo. */
+
+.modulo-area {
+  margin-inline: calc(-1 * var(--spacing-margine));
+  padding: 2rem var(--spacing-margine);
+  background: var(--crema);
+}
+
+@media (min-width: 640px) {
+  .modulo-area {
+    margin-inline: 0;
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
+    border-radius: var(--raggio-riquadro);
+  }
+}
+
+.mo-griglia {
+  display: grid;
+  gap: 1.35rem 1.25rem;
+}
+
+.mo-campo {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.mo-campo > label,
+.mo-scelte legend {
+  color: var(--inchiostro);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.mo-scelte legend {
+  padding: 0;
+}
+
+.mo-facoltativo {
+  color: var(--testo-2);
+  font-weight: 450;
+}
+
+.modulo :is(input[type='text'], input[type='email'], input[type='tel'], select, textarea) {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #8a8ea6;
+  border-radius: var(--raggio);
+  background: #fff;
+  color: var(--inchiostro);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: border-color 140ms ease-out;
+}
+
+.modulo textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.modulo select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%231e2656' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 0.9rem center / 0.75rem no-repeat;
+}
+
+.modulo ::placeholder {
+  color: #6b7090;
+  opacity: 1;
+}
+
+.modulo :is(input, select, textarea):hover {
+  border-color: var(--inchiostro);
+}
+
+.modulo :is(input, select, textarea):focus-visible {
+  outline: 3px solid var(--oro);
+  outline-offset: 1px;
+  border-color: var(--inchiostro);
+}
+
+.modulo [aria-invalid='true']:is(input, select, textarea) {
+  border-color: #b42318;
+}
+
+.mo-aiuto {
+  margin-top: -0.15rem;
+  color: var(--testo-2);
+  font-size: var(--text-piccolo);
+}
+
+.mo-opzioni {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+/* Casella e testo: tutta la riga è cliccabile, almeno 44 px */
+.mo-opzione {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--raggio);
+  background: #fff;
+  color: var(--inchiostro);
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.mo-opzione input {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  accent-color: var(--inchiostro);
+}
+
+.mo-opzione:has(input:checked) {
+  box-shadow: inset 0 0 0 1px var(--inchiostro);
+}
+
+.mo-scelte[aria-invalid='true'] .mo-opzione {
+  box-shadow: inset 0 0 0 1px #b42318;
+}
+
+.mo-consenso .mo-opzione {
+  align-items: start;
+  background: none;
+  padding-inline: 0;
+  color: var(--testo-2);
+}
+
+.mo-consenso .mo-opzione input {
+  margin-top: 0.12rem;
+}
+
+.mo-consenso[aria-invalid='true'] .mo-opzione,
+.mo-consenso:has([aria-invalid='true']) .mo-opzione {
+  color: var(--inchiostro);
+}
+
+.mo-consenso a {
+  color: var(--inchiostro);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--oro);
+  text-underline-offset: 0.2em;
+}
+
+.mo-errore {
+  color: #b42318;
+  font-size: var(--text-piccolo);
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.mo-invio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.mo-invio .btn:disabled {
+  background: var(--inchiostro);
+  border-color: var(--inchiostro);
+  color: #fff;
+  opacity: 0.75;
+  cursor: progress;
+}
+
+.mo-sotto {
+  color: var(--testo-2);
+}
+
+.mo-esito-errore {
+  margin-top: 1.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.4rem;
+  background: #fdecea;
+  color: #8f1d12;
+  font-weight: 600;
+}
+
+/* Conferma dopo l'invio, al posto del form */
+.mo-fatto {
+  padding-block: clamp(0.5rem, 3vw, 2rem);
+}
+
+.mo-fatto-titolo {
+  font-family: var(--font-serif);
+  font-size: var(--text-sottotitolo);
+  color: var(--inchiostro);
+}
+
+.mo-fatto-titolo:focus {
+  outline: none;
+}
+
+.mo-fatto-passi {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-left: 1.25rem;
+  color: var(--testo-2);
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+@media (max-width: 479px) {
+  .mo-invio .btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 640px) {
+  .mo-griglia {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mo-largo {
+    grid-column: 1 / -1;
+  }
+
+  .mo-opzioni {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.faq {
+  display: grid;
+  gap: 1.5rem;
+  padding-bottom: var(--spacing-sezione);
+}
+
+.faq-titolo {
+  font-family: var(--font-serif);
+  font-size: var(--text-titolo);
+  color: var(--inchiostro);
+}
+
+.faq-sottotitolo {
+  max-width: 26rem;
+  margin-top: 0.75rem;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  color: var(--testo-2);
+}
+
+.faq-elenco {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Scalino di tono invece dei filetti */
+.faq-voce {
+  padding-inline: 0;
+  border-top: 1px solid var(--linea-oro);
+}
+
+.faq-voce summary {
+  display: flex;
+  min-height: 3.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.75rem 0;
+  color: var(--inchiostro);
+  font-size: 1.0625rem;
+  font-weight: 550;
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-voce summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Più che diventa per: due tratti, il verticale ruota */
+.faq-voce summary::after {
+  content: '';
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: linear-gradient(var(--oro), var(--oro)) center / 100% 1px no-repeat,
+    linear-gradient(var(--oro), var(--oro)) center / 1px 100% no-repeat;
+  transition: transform 180ms ease-out;
+}
+
+.faq-voce[open] summary::after {
+  background: linear-gradient(var(--oro), var(--oro)) center / 100% 1px no-repeat;
+}
+
+.faq-voce summary:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--oro);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.faq-voce p {
+  max-width: var(--misura);
+  padding-bottom: 1.25rem;
+  line-height: 1.6;
+  color: var(--testo-2);
+}
+
+@media (min-width: 1024px) {
+  /* Il testo resta accanto al form mentre si compila */
+  .diagnosi-testo {
+    position: sticky;
+    top: calc(var(--spacing-barra) + 2.5rem);
+  }
+}
+
+/* ---------- Piè di pagina ---------- */
+
+.piede {
+  padding: 3.5rem 0 3rem;
+  background: #fff;
+  color: var(--testo-2);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.piede-interno {
+  display: grid;
+  gap: 2rem;
+}
+
+.piede-logo img {
+  display: block;
+  width: 164px;
+  height: 50px;
+}
+
+.piede-titolo {
+  margin-bottom: 0.5rem;
+  font-weight: 650;
+  color: var(--inchiostro);
+}
+
+.piede-spazio {
+  margin-top: 0.75rem;
+}
+
+.piede a {
+  color: var(--inchiostro);
+  text-decoration: underline;
+  text-decoration-color: rgb(158 122 53 / 0.6);
+  text-underline-offset: 0.2em;
+}
+
+.piede a:hover {
+  text-decoration-color: var(--inchiostro);
+}
+
+.piede-logo {
+  width: fit-content;
+}
+
+.piede-link {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.5rem;
+}
+
+.piede-link a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font-weight: 550;
+}
+
+@media (min-width: 768px) {
+  .piede-interno {
+    grid-template-columns: 1fr 1.2fr 0.8fr;
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-voce summary::after,
+  .al-decidi button {
+    transition: none;
+  }
+}

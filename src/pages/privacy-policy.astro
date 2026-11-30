@@ -1,0 +1,82 @@
+---
+// Privacy policy, /privacy-policy.html. Testo da far rileggere all'Avv. Cocola prima della pubblicazione.
+// I campi sono quelli inviati da src/scripts/diagnosi.ts e src/scripts/calcolatore.ts: se cambiano lì, cambiano qui.
+import Pagina from '../layouts/Pagina.astro';
+const email = 'federico.garau@innovalexai.it';
+---
+<Pagina
+  title="Privacy Policy | INNOVALEX"
+  description="Come INNOVALEX tratta i dati inviati con i due form del sito: quali dati, perché, per quanto tempo e con quali fornitori."
+  percorso="/privacy-policy.html"
+>
+  <h1 class="pag-titolo">Informativa sul trattamento dei dati personali</h1>
+  <p class="pag-lead">Questa informativa spiega come trattiamo i dati personali raccolti con il sito www.innovalexai.it, ai sensi dell’art. 13 del Regolamento (UE) 2016/679 (GDPR).</p>
+  <p class="pag-data">Ultimo aggiornamento: <time datetime="2026-11-30">30 novembre 2026</time>.</p>
+
+  <section class="pag-sezione">
+    <h2>1. Titolare del trattamento</h2>
+    <p>INNOVALEX, progetto e servizio gestito da Federico Garau. P. IVA 01283740957, sede fiscale in Via San Giovanni 6, Ales, OR. Email: <a href={`mailto:${email}`}>{email}</a>.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>2. Quali dati raccogliamo</h2>
+    <p><b>Form dell’analisi gratuita.</b></p>
+    <ul>
+      <li>Dati che scrivi tu: nome e cognome, nome dello studio, email, telefono (facoltativo), ruolo, quante persone lavorano nello studio, priorità più urgenti, quante email e PEC gestite al giorno, strumenti che usate oggi.</li>
+      <li>Se prima hai usato il calcolatore, anche i suoi valori: ore al giorno perse sulla posta, numero di avvocati, tariffa oraria media, sistemi scelti, valore annuale e ore al mese stimati.</li>
+      <li>Il pulsante del sito da cui sei arrivato al form, la data e l’ora dell’invio.</li>
+    </ul>
+    <p><b>Richiesta del calcolo dettagliato.</b></p>
+    <ul>
+      <li>L’email che scrivi tu.</li>
+      <li>I valori del calcolatore: ore al giorno, tariffa oraria, numero di avvocati, sistemi scelti, valore annuale, ore al mese recuperate e risparmio mensile.</li>
+      <li>L’origine della richiesta (il calcolatore del sito), la data e l’ora dell’invio.</li>
+    </ul>
+    <p><b>Dati tecnici.</b> Come ogni sito, il fornitore dell’hosting riceve i dati necessari a consegnare le pagine e a proteggerle, come l’indirizzo IP, il tipo di browser e l’ora della richiesta.</p>
+    <p><b>Statistiche delle visite.</b> Usiamo Vercel Web Analytics, che non usa cookie. Registra in forma aggregata le pagine viste, la provenienza, la zona geografica approssimativa, il tipo di dispositivo e di browser, i clic sui pulsanti che portano al form e il fatto che un form sia stato inviato. Non riceve quello che scrivi nei form. Distingue le visite con un codice ricavato dalla richiesta, che non viene conservato oltre 24 ore.</p>
+    <p>Ti chiediamo di non inserire nei form dati dei tuoi clienti o informazioni coperte dal segreto professionale.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>3. Perché li trattiamo e su quale base giuridica</h2>
+    <ul>
+      <li><b>Ricontattarti per l’analisi gratuita e prepararla.</b> Base giuridica: il consenso che dai con la casella del form (art. 6, par. 1, lett. a, GDPR) e le misure precontrattuali che chiedi (lett. b).</li>
+      <li><b>Inviarti il calcolo dettagliato e ricontattarti su questo calcolo.</b> Base giuridica: le misure precontrattuali che chiedi (lett. b).</li>
+      <li><b>Far funzionare e proteggere il sito.</b> Base giuridica: il legittimo interesse alla sicurezza e alla continuità del servizio (lett. f).</li>
+      <li><b>Misurare le visite in forma aggregata.</b> Base giuridica: il legittimo interesse a capire quali parti del sito sono utili (lett. f).</li>
+      <li><b>Rispettare obblighi di legge o difendere un diritto,</b> se necessario (lett. c e f).</li>
+    </ul>
+    <p>Puoi revocare il consenso in ogni momento scrivendo a <a href={`mailto:${email}`}>{email}</a>. La revoca non tocca i trattamenti già avvenuti. I campi obbligatori dei form servono a rispondere alla richiesta: senza, non possiamo darle seguito. Non prendiamo decisioni automatizzate e non facciamo profilazione.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>4. Chi riceve i dati</h2>
+    <p>I dati sono trattati dal titolare e da fornitori che li trattano per suo conto come responsabili del trattamento. Non li vendiamo e non li diffondiamo.</p>
+    <ul>
+      <li><b>Vercel:</b> hosting del sito, funzioni che ricevono i form, statistiche delle visite.</li>
+      <li><b>ClickUp:</b> gestione dei contatti e delle richieste.</li>
+    </ul>
+    <p>Questi fornitori hanno sede negli Stati Uniti e possono trattare dati fuori dallo Spazio economico europeo. Il trasferimento avviene con le garanzie degli artt. 44 e seguenti del GDPR: decisioni di adeguatezza o clausole contrattuali tipo.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>5. Per quanto tempo li conserviamo</h2>
+    <p>I dati dei due form: 24 mesi dall’ultimo contatto, poi li cancelliamo. Li conserviamo più a lungo solo se lo impone la legge, se nasce un rapporto contrattuale o se servono a difendere un diritto. Se revochi il consenso o chiedi la cancellazione, li cancelliamo prima.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>6. I tuoi diritti</h2>
+    <p>Puoi chiedere l’accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione, la portabilità e opporti al trattamento basato sul legittimo interesse (artt. 15-22 GDPR). Scrivi a <a href={`mailto:${email}`}>{email}</a>: rispondiamo entro un mese.</p>
+    <p>Puoi anche presentare un reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="noopener">www.garanteprivacy.it</a>).</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>7. Cookie</h2>
+    <p>Il sito non usa cookie di profilazione. I dettagli sono nella <a href="/cookie-policy.html">Cookie Policy</a>.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>8. Altri servizi e aggiornamenti</h2>
+    <p>La sezione Contratti del dominio ha una <a href="/contratti/privacy">informativa propria</a>. Se cambiano i dati, le finalità o i fornitori, aggiorniamo questa pagina e la data in alto.</p>
+  </section>
+</Pagina>

@@ -1,0 +1,13 @@
+---
+// Pagina non trovata: Vercel la serve da dist/404.html con stato 404. Mai indicizzata.
+import Pagina from '../layouts/Pagina.astro';
+import { prenota } from '../content/storia';
+---
+<Pagina title="Pagina non trovata | INNOVALEX" description="La pagina che cerchi non esiste o ha cambiato indirizzo." errore>
+  <h1 class="pag-titolo">Questa pagina non esiste.</h1>
+  <p class="pag-lead">Il link è sbagliato oppure la pagina ha cambiato indirizzo.</p>
+  <p class="pag-azioni">
+    <a class="btn btn-primario" href="/">Torna alla home</a>
+    <a class="btn btn-secondario" href="/#contatti" data-cta="pagina-404">{prenota}</a>
+  </p>
+</Pagina>

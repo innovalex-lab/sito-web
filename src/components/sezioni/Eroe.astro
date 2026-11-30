@@ -1,0 +1,50 @@
+---
+// 1. Prima schermata: come il sito attuale (foto dello studio a tutto schermo, velatura blu, testo bianco a sinistra),
+// con la tipografia e i colori del sistema nuovo. La foto è quella di main (public/hero), non rigenerata.
+// È l'elemento LCP: precaricata in index.astro, fetchpriority alta, width e height espliciti, srcset come su main.
+// Movimento allo scorrimento solo con transform (src/scripts/filo.ts), spento con movimento ridotto.
+// Dal 29/11 (sessione 10) titolo, sottotitolo, numeri e nota nuovi, e due pulsanti: "Prenota l'analisi gratuita"
+// al form, pieno oro come ogni pulsante principale sui fondi scuri; "Scopri il problema" accanto, a filo sottile.
+import { eroe as c } from '../../content/storia';
+import { fotoEroe } from '../../content/foto-eroe';
+
+---
+<section id="home" class="eroe" aria-labelledby="titolo">
+  <div class="eroe-foto">
+    <picture>
+      <source type="image/avif" srcset={fotoEroe.avif} sizes={fotoEroe.sizes} />
+      <source type="image/webp" srcset={fotoEroe.webp} sizes={fotoEroe.sizes} />
+      <img
+        src="/hero/hero-studio.png"
+        alt={c.foto}
+        width="1672"
+        height="941"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+        data-parallasse
+      />
+    </picture>
+  </div>
+  <div class="eroe-velo" aria-hidden="true"></div>
+
+  <div class="contenitore eroe-interno">
+    <h1 id="titolo" class="eroe-titolo" data-modificato="29/11">{c.titolo}</h1>
+    <p class="eroe-lead" data-modificato="29/11">{c.sottotitolo.testo}</p>
+    <p class="eroe-pulsanti">
+      <a class="btn btn-oro" href={c.pulsanti.principale.href} data-cta={c.pulsanti.principale.cta}>{c.pulsanti.principale.testo}</a>
+      <a class="btn btn-filo-chiaro" href={c.pulsanti.secondario.href} data-cta={c.pulsanti.secondario.cta} data-uguale>{c.pulsanti.secondario.testo}</a>
+    </p>
+
+    <dl class="eroe-numeri">
+      {c.numeri.map((n) => (
+        <div>
+          {n.uguale ? <dt class="eroe-cifra" data-uguale>{n.cifra}</dt> : <dt class="eroe-cifra" data-aggiunto="29/11">{n.cifra}</dt>}
+          <dd class="eroe-etichetta" data-aggiunto="29/11">{n.etichetta}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="eroe-nota" data-modificato="29/11">{c.nota.prima} <a href="#calcolatore">{c.nota.link}</a>{c.nota.dopo}</p>
+  </div>
+
+</section>

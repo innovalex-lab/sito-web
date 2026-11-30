@@ -1,0 +1,2472 @@
+/* Home, fase 4: storyline del sito attuale con la grafica nuova (docs/PIANO-STORYLINE.md).
+   Usa le variabili di .pagina-filo (filo.css). Qui: prima schermata, problema, calcolatore, come funziona,
+   tre sistemi, compliance, risultati reali, e gli adattamenti di studio, diagnosi, chi siamo e piè di pagina.
+   Proporzioni: nei blocchi affiancati la grafica occupa al massimo 5 colonne su 12. */
+
+.pagina-filo {
+  /* Oro leggibile come testo piccolo: 4,75:1 sul fondo più scuro della pagina (#ece4d4), 5,43:1 sulla crema */
+  --oro-testo: #7d5e26;
+  --fondo-ritratti: #ece4d4;
+  --velo: 16 21 50;
+
+  /* Fase 4, sessione 3: token della passata di eleganza. Ogni sezione li usa, nessun valore a mano. */
+  /* Titoli: semi-grassetto dal 29/11 (sessione 9), dal file variabile del serif, mai sintetizzato.
+     Un token per peso: titoli, titoletti e citazioni brevi 600; numeri grandi 500; il testo resta 400. */
+  --peso-titoli: 600;
+  --peso-cifre: 500;
+  /* Il titolo della prima schermata, il più grande: lettere un po' più strette */
+  --spaziatura-eroe: -0.01em;
+  --interlinea-titoli: 1.18;
+  --spaziatura-titoli: -0.005em;
+  /* Titoli di terzo livello (sistemi, giornata tipo, caso, FAQ): 28 px a 1440, 22 px a 390 */
+  --text-sottotitolo: clamp(1.375rem, 1.2rem + 0.55vw, 1.75rem);
+  /* Titoli delle voci (blocchi dello studio, persone, compliance): 20 px */
+  --text-voce: 1.25rem;
+  /* I due numeri del problema (37% e 750 €): 96 px a 1440, 64 px a 390 */
+  --text-cifra: clamp(4rem, 3.257rem + 3.05vw, 6rem);
+  /* Numeri in evidenza (750 €, valore annuale del calcolatore): 56 px a 1440, 40 px a 390 */
+  --text-numero: clamp(2.5rem, 2.1rem + 1.6vw, 3.5rem);
+  /* Numeri piccoli (prima schermata, risultati reali) */
+  --text-numero-piccolo: clamp(1.375rem, 1.2rem + 0.6vw, 2rem);
+  /* Etichette sopra i titoli: maiuscolo spaziato, 12 px */
+  --text-etichetta: 0.75rem;
+  --spaziatura-etichetta: 0.13em;
+  /* Misura del testo corrente: 65 caratteri per riga al massimo, misurati sul testo vero */
+  --misura: 28em;
+  /* Spazi tra etichetta, titolo e testo */
+  --spazio-etichetta: 1.25rem;
+  --spazio-titolo: 1.75rem;
+  /* Linee sottili oro al posto dei blocchi pieni */
+  --linea-oro: #cbb183;
+  --linea-oro-scura: #6f5a33;
+  /* Lastre: fondo pieno, bordo di 1 px, ombra corta */
+  --lastra-bordo: rgb(30 38 86 / 0.14);
+  --ombra-corta: 0 1px 2px rgb(20 26 61 / 0.06), 0 4px 12px -6px rgb(20 26 61 / 0.16);
+  /* Angoli: pulsanti e riquadri con un'interfaccia */
+  --raggio: 3px;
+  --raggio-riquadro: 4px;
+}
+
+/* Titoli e numeri in serif: un'unica regola per peso, interlinea e spaziatura */
+.sezione-titolo,
+.scena-titolo,
+.eroe-titolo,
+.riepilogo-titolo,
+.compliance-titolo,
+.sistema-titolo,
+.gt-titolo,
+.spreco-titolo,
+.cp-titolo,
+.ca-titolo,
+.caso-titolo,
+.cv-nome,
+.rb-chiave,
+.rb-resto,
+.blocco-titolo,
+.persona-nome,
+.faq-titolo,
+.mo-fatto-titolo,
+.voce-citazione p,
+.come-frase,
+.sp-leva-titolo,
+.giro-titolo,
+.ciclo-titolo,
+.ciclo-passo-titolo,
+.meccanismo-titolo,
+.meccanismo-passo-titolo,
+.persona-citazione p {
+  font-weight: var(--peso-titoli);
+  line-height: var(--interlinea-titoli);
+  letter-spacing: var(--spaziatura-titoli);
+}
+
+/* Nessun grassetto finto: titoli e numeri in serif usano solo i pesi del file (asse wght 380-650) */
+.sezione-titolo,
+.scena-titolo,
+.eroe-titolo,
+.riepilogo-titolo,
+.compliance-titolo,
+.sistema-titolo,
+.gt-titolo,
+.spreco-titolo,
+.cp-titolo,
+.ca-titolo,
+.caso-titolo,
+.cv-nome,
+.rb-titolo,
+.blocco-titolo,
+.persona-nome,
+.faq-titolo,
+.mo-fatto-titolo,
+.voce-citazione p,
+.come-frase,
+.sp-leva-titolo,
+.giro-titolo,
+.ciclo-titolo,
+.ciclo-passo-titolo,
+.meccanismo-titolo,
+.meccanismo-passo-titolo,
+.ft-importo,
+.sv-nome,
+.df-passo-titolo,
+.df-chiusura,
+.persona-citazione p,
+.eroe-cifra,
+.dato-cifra,
+.cr-annuale,
+.cr-cifra,
+.caso-numeri dd,
+.bc-cifra {
+  font-synthesis: none;
+}
+
+/* Cifre allineate nei numeri */
+.dato-cifra,
+.eroe-cifra,
+.caso-numeri dd,
+.calcolatore :is(output, input, .cc-scala, .cs-quota, .cr-cifra, .cr-formula),
+.carta {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Nei nomi dei file le cifre restano proporzionali: sono testo, non colonne */
+.carta :is(.ui-file, .ct-nome, .rn-nuovo, .rn-vecchio, .a-scrivi, .dc-nome) {
+  font-variant-numeric: normal;
+}
+
+/* Le ancore del sito attuale (#roi, #metodo, #founder) portano ancora alla sezione giusta */
+.ancora-vecchia {
+  display: block;
+  height: 0;
+}
+
+/* ---------- Elementi comuni ---------- */
+
+/* Etichette: piccole, maiuscolo spaziato, oro. Dal 28/11 (sessione 7) restano solo sopra i tre sistemi, sul caso
+   SCLN e sul risultato del calcolatore, senza linea. Oro scuro sui fondi chiari (5,4:1 sulla crema), oro chiaro sul blu notte. */
+.etichetta,
+.cr-etichetta,
+.caso-cliente {
+  color: var(--oro-testo);
+  font-size: var(--text-etichetta);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: var(--spaziatura-etichetta);
+  text-transform: uppercase;
+}
+
+.etichetta-scura,
+.cr-etichetta {
+  color: var(--oro-chiaro);
+}
+
+.etichetta + :is(h2, h3) {
+  margin-top: var(--spazio-etichetta);
+}
+
+.lead {
+  max-width: var(--misura);
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: var(--testo-2);
+}
+
+.sezione-titolo + .lead {
+  margin-top: var(--spazio-titolo);
+}
+
+/* Pulsante sui fondi scuri (dalla sessione 5): pieno oro chiaro con il testo blu notte, 8,4:1.
+   Stessa altezza e stesso raggio del pulsante blu dei fondi chiari. */
+.btn-oro {
+  background: var(--oro-chiaro);
+  border-color: var(--oro-chiaro);
+  color: var(--profondo);
+}
+
+.btn-oro:hover {
+  background: #e0c794;
+  border-color: #e0c794;
+  color: var(--profondo);
+}
+
+.btn-oro:active {
+  background: #c5a362;
+  border-color: #c5a362;
+  color: var(--profondo);
+}
+
+/* Pulsante secondario sui fondi scuri (dal 29/11, prima schermata): a filo sottile, come .btn-secondario sui fondi
+   chiari. Stessa altezza e stesso raggio; testo bianco sul blu notte velato. */
+.btn-filo-chiaro {
+  background: transparent;
+  border-color: rgb(255 255 255 / 0.72);
+  color: #fff;
+}
+
+.btn-filo-chiaro:hover {
+  background: rgb(255 255 255 / 0.1);
+  border-color: #fff;
+  color: #fff;
+}
+
+/* ---------- 1. Prima schermata ---------- */
+
+.eroe {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: calc(100svh - var(--spacing-barra));
+  align-items: center;
+  overflow: clip;
+  background: var(--profondo);
+  color: #fff;
+}
+
+.eroe-foto {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.eroe-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Velatura blu: come su main, più fitta a sinistra dove sta il testo. Dal 29/11 (sessione 11) il titolo nuovo
+   va su tre righe e i tre numeri scendono sulla scrivania illuminata: la velatura resta fitta (0,84) fino al 60%,
+   dove finiscono i numeri, così il loro testo resta sopra 4,5:1; la parte destra della foto resta chiara. */
+.eroe-velo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, rgb(var(--velo) / 0.9) 0%, rgb(var(--velo) / 0.84) 60%, rgb(var(--velo) / 0.3) 100%);
+}
+
+.eroe-interno {
+  width: 100%;
+  padding-block: clamp(2.5rem, 7vh, 5rem) clamp(3.5rem, 9vh, 6.5rem);
+}
+
+.eroe-titolo {
+  /* Dal 29/11 il titolo è una frase sola: la misura lo tiene su due righe nella colonna del testo, come prima,
+     invece di attraversare la foto */
+  max-width: 11em;
+  font-family: var(--font-serif);
+  font-size: var(--text-display);
+  letter-spacing: var(--spaziatura-eroe);
+  text-wrap: balance;
+}
+
+.eroe-lead {
+  max-width: var(--misura);
+  margin-top: 1.5rem;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.9);
+}
+
+/* Dal 29/11 due pulsanti affiancati (uno sotto l'altro se non c'è posto): principale pieno oro, secondario a filo */
+.eroe-pulsanti {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+}
+
+.eroe-numeri {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 62rem;
+  margin-top: 2.75rem;
+}
+
+/* I tre numeri con la linea oro, come su main */
+.eroe-numeri > div {
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--oro-chiaro);
+}
+
+.eroe-cifra {
+  font-family: var(--font-serif);
+  font-size: var(--text-numero-piccolo);
+  font-weight: var(--peso-cifre);
+  line-height: 1.15;
+  letter-spacing: var(--spaziatura-titoli);
+}
+
+.eroe-etichetta {
+  margin-top: 0.45rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: rgb(255 255 255 / 0.84);
+}
+
+.eroe-nota {
+  max-width: var(--misura);
+  margin-top: 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.84);
+}
+
+.eroe-nota a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--oro-chiaro);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.eroe :focus-visible {
+  outline-color: var(--oro-chiaro);
+}
+
+/* Sotto i 768 px (sessione 2): la foto sta in alto, dove non c'è testo, con una velatura leggera,
+   così lo studio e la bilancia si riconoscono. Il testo comincia dove la velatura è già fitta
+   e prosegue sul blu pieno. I tre numeri vanno su due righe, le cifre non vanno mai a capo. */
+@media (max-width: 767px) {
+  .eroe {
+    --foto-alta: clamp(15rem, 36svh, 22rem);
+    align-items: flex-start;
+  }
+
+  .eroe-foto {
+    bottom: auto;
+    height: var(--foto-alta);
+  }
+
+  .eroe-foto img {
+    object-position: 88% 45%;
+  }
+
+  .eroe-velo {
+    bottom: auto;
+    height: var(--foto-alta);
+    background: linear-gradient(
+      180deg,
+      rgb(var(--velo) / 0.3) 0%,
+      rgb(var(--velo) / 0.22) 38%,
+      rgb(var(--velo) / 0.72) 62%,
+      rgb(var(--velo) / 0.93) 80%,
+      var(--profondo) 100%
+    );
+  }
+
+  .eroe-interno {
+    padding-top: calc(var(--foto-alta) - 4.25rem);
+  }
+
+  .eroe-numeri {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.5rem;
+  }
+
+  .eroe-numeri > div:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .eroe-cifra {
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 640px) {
+  .eroe-numeri {
+    gap: 1.5rem;
+  }
+
+  .eroe-numeri > div {
+    padding-left: 1rem;
+  }
+
+  .eroe-etichetta {
+    font-size: 0.9375rem;
+  }
+}
+
+/* Tra 768 e 1439 px il testo arriva sopra la bilancia illuminata: velatura più fitta fino a destra.
+   (Fino alla sessione 5 il limite era 1279 px: a 1280 la terza cifra stava sulla parte chiara, contrasto 3,6:1.) */
+@media (min-width: 768px) and (max-width: 1439px) {
+  .eroe-velo {
+    background: linear-gradient(105deg, rgb(var(--velo) / 0.92) 0%, rgb(var(--velo) / 0.84) 55%, rgb(var(--velo) / 0.74) 85%, rgb(var(--velo) / 0.5) 100%);
+  }
+}
+
+/* ---------- 2. Il problema ---------- */
+
+/* Una sezione sola su fondo blu notte (dal 28/11, sessione 6): il fondo e il colore vengono da .notte (filo.css) */
+.problema .sezione-titolo {
+  color: #fff;
+}
+
+.problema .lead {
+  color: rgb(255 255 255 / 0.84);
+}
+
+/* I due numeri alla pari: stesso corpo, in oro, ognuno con la sua frase sotto e una riga più piccola */
+.dato {
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+
+.dato-cifra,
+.dato-frase {
+  display: block;
+  font-family: var(--font-serif);
+  letter-spacing: var(--spaziatura-titoli);
+}
+
+/* La frase accanto al numero è testo: resta al peso regolare */
+.dato-frase {
+  font-weight: 400;
+}
+
+.dato-cifra {
+  font-size: var(--text-cifra);
+  font-weight: var(--peso-cifre);
+  line-height: 1;
+  color: var(--oro-chiaro);
+}
+
+.dato-frase {
+  margin-top: clamp(1rem, 2.4vw, 1.5rem);
+  font-size: var(--text-sottotitolo);
+  line-height: var(--interlinea-titoli);
+  text-wrap: pretty;
+}
+
+.dato-resto {
+  max-width: var(--misura);
+  margin-top: 0.75rem;
+  font-size: var(--text-corrente, var(--text-corpo));
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.84);
+}
+
+@media (max-width: 1023px) {
+  .dato + .dato {
+    margin-top: 2.75rem;
+  }
+}
+
+.giornata-tipo,
+.spreco {
+  margin-top: clamp(3.5rem, 8vw, 6rem);
+}
+
+.gt-titolo,
+.spreco-titolo {
+  font-family: var(--font-serif);
+  color: #fff;
+}
+
+.gt-titolo,
+.spreco-titolo {
+  font-size: var(--text-sottotitolo);
+}
+
+.gt-testo {
+  max-width: var(--misura);
+  margin-top: var(--spazio-titolo);
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.84);
+}
+
+/* La timeline dello spreco: un binario con cinque fermate */
+@property --luce {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+/* Dal 26/11 sei orari, l'ultimo è "Venerdì, 18:30": la colonna degli orari è larga quanto il più lungo,
+   uguale in ogni riga (subgrid), così i testi restano allineati. Sotto i 640 px l'orario sta sopra il testo. */
+.spreco-ore {
+  position: relative;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 1.25rem;
+  margin-top: 1.75rem;
+  padding: 0 0 0 2rem;
+  list-style: none;
+}
+
+.spreco-ore::before {
+  content: '';
+  position: absolute;
+  top: 1.1rem;
+  bottom: 1.1rem;
+  left: 0.5rem;
+  width: 1px;
+  background: rgb(255 255 255 / 0.18);
+}
+
+.spreco-ora {
+  --luce: 1;
+  position: relative;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  padding-block: 0.7rem;
+}
+
+@media (max-width: 639px) {
+  .spreco-ore {
+    display: block;
+  }
+
+  .spreco-ora {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.1rem;
+  }
+}
+
+.spreco-ora::before {
+  content: '';
+  position: absolute;
+  top: 1.05rem;
+  left: -2rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--oro-chiaro) calc(var(--luce) * 100%), var(--profondo));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--oro-chiaro) calc(var(--luce) * 100%), rgb(255 255 255 / 0.4));
+}
+
+.so-ora {
+  padding-top: 0.15rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--oro-chiaro) calc(var(--luce) * 100%), rgb(255 255 255 / 0.62));
+}
+
+/* Spenta resta leggibile: bianco al 62% sul blu notte, oltre 7:1 */
+.so-testo {
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgb(255 255 255 / calc(0.62 + var(--luce) * 0.38));
+}
+
+/* Unica animazione della sezione: un orario si accende quando arriva a metà schermo.
+   Solo CSS. Senza timeline di scorrimento o con movimento ridotto la timeline è tutta accesa. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Proprietà separate: il minificatore unirebbe animation e animation-timeline in una forma che Chromium scarta */
+    .spreco-ora {
+      animation-name: accendi;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: view();
+      animation-range: cover 0% cover 50%;
+    }
+  }
+}
+
+@keyframes accendi {
+  0%,
+  82% {
+    --luce: 0;
+  }
+  100% {
+    --luce: 1;
+  }
+}
+
+/* ---------- 3. Calcolatore ---------- */
+
+.calcolatore {
+  padding-block: var(--spacing-sezione);
+  background: #fff;
+}
+
+.calc-testa {
+  max-width: 48rem;
+}
+
+.calc-griglia {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.calc-campi {
+  display: grid;
+  gap: 1.75rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-radius: var(--raggio-riquadro);
+  background: var(--carta);
+}
+
+.calc-nota {
+  max-width: var(--misura);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--testo-2);
+}
+
+/* L'ipotesi prudente (dal 29/11) segue la nota, come seconda riga dello stesso blocco:
+   toglie lo spazio della griglia dei campi (1.75rem) e ne lascia mezzo rem */
+.calc-ipotesi {
+  margin-top: calc(0.5rem - 1.75rem);
+}
+
+.cc-riga {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cc-riga label {
+  font-weight: 650;
+  color: var(--inchiostro);
+}
+
+.cc-numero {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--testo-2);
+}
+
+.calcolatore input[type='number'],
+.ca-riga input {
+  min-height: 2.75rem;
+  border: 1.5px solid #c9c4b8;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: var(--inchiostro);
+  font: inherit;
+  transition: border-color 140ms ease-out;
+}
+
+.calcolatore input[type='number'] {
+  width: 5.5rem;
+  padding: 0.4rem 0.6rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.calcolatore input[type='number']:hover,
+.ca-riga input:hover {
+  border-color: var(--inchiostro);
+}
+
+.calcolatore input[type='range'] {
+  display: block;
+  width: 100%;
+  height: 1.75rem;
+  margin-top: 0.6rem;
+  accent-color: var(--inchiostro);
+  cursor: pointer;
+}
+
+.cc-scala {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: var(--ui-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-sistemi {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.calc-sistemi legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font-weight: 650;
+  color: var(--inchiostro);
+}
+
+.cs-voce {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.85rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--raggio-riquadro);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px transparent;
+  cursor: pointer;
+  transition: box-shadow 140ms ease-out;
+}
+
+.cs-voce:hover {
+  box-shadow: inset 0 0 0 1px #c9c4b8;
+}
+
+.cs-voce:has(input:checked) {
+  box-shadow: inset 0 0 0 1px var(--oro);
+}
+
+.cs-voce input {
+  grid-row: 1 / span 2;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.2rem;
+  accent-color: var(--inchiostro);
+}
+
+.cs-testa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+}
+
+.cs-nome {
+  font-weight: 650;
+  color: var(--inchiostro);
+}
+
+.cs-quota {
+  color: var(--oro-testo);
+  font-size: 0.875rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-testo {
+  grid-column: 2;
+  margin-top: 0.3rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--testo-2);
+}
+
+.cs-massimo {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--testo-2);
+}
+
+.calc-risultato {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--raggio-riquadro);
+  background: var(--profondo);
+  color: #fff;
+}
+
+.calc-risultato :focus-visible {
+  outline-color: var(--oro-chiaro);
+}
+
+.cr-etichetta {
+}
+
+.cr-voce {
+  margin-top: 1.25rem;
+  color: rgb(255 255 255 / 0.84);
+}
+
+.cr-annuale {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-numero);
+  font-weight: var(--peso-cifre);
+  line-height: 1.05;
+  letter-spacing: var(--spaziatura-titoli);
+  color: var(--oro-chiaro);
+}
+
+.cr-formula {
+  margin-top: 0.85rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: rgb(255 255 255 / 0.88);
+  font-variant-numeric: tabular-nums;
+}
+
+.cr-stima {
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.cr-dettagli {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.cr-dettagli > div {
+  padding: 1rem 0 0;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+}
+
+.cr-dettagli dt {
+  font-size: 0.875rem;
+  color: rgb(255 255 255 / 0.76);
+}
+
+.cr-cifra {
+  margin-top: 0.3rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: var(--peso-cifre);
+  line-height: 1.1;
+}
+
+.cr-sotto {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: rgb(255 255 255 / 0.74);
+}
+
+.cr-pulsante {
+  width: 100%;
+  margin-top: 1.75rem;
+}
+
+/* La richiesta dell'analisi compare dopo il primo calcolo: l'animazione della sezione */
+.calc-analisi {
+  margin-top: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--raggio-riquadro);
+  background: var(--crema);
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition:
+    opacity 0.45s var(--ease),
+    transform 0.6s var(--ease);
+}
+
+.calc-analisi.aperta {
+  opacity: 1;
+  transform: none;
+}
+
+.ca-titolo {
+  font-family: var(--font-serif);
+  font-size: var(--text-sottotitolo);
+  color: var(--inchiostro);
+}
+
+.ca-testo {
+  margin-top: 0.75rem;
+  line-height: 1.6;
+  color: var(--testo-2);
+}
+
+.ca-modulo {
+  margin-top: 1.25rem;
+}
+
+.ca-modulo label {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  color: var(--inchiostro);
+}
+
+.ca-riga {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.45rem;
+}
+
+.ca-riga input {
+  flex: 1 1 14rem;
+  min-height: 3rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #8a8ea6;
+  border-radius: var(--raggio);
+}
+
+.ca-riga input[aria-invalid='true'] {
+  border-color: #b42318;
+}
+
+.ca-riga .btn {
+  flex: 1 1 auto;
+}
+
+.ca-errore {
+  margin-top: 0.6rem;
+  color: #b42318;
+  font-size: 0.9375rem;
+  font-weight: 550;
+}
+
+.ca-privacy {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--testo-2);
+}
+
+.ca-privacy a {
+  color: var(--inchiostro);
+  text-decoration: underline;
+  text-decoration-color: var(--oro);
+  text-underline-offset: 0.2em;
+}
+
+.ca-fatto .ca-testo {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 1024px) {
+  .calc-colonna {
+    position: sticky;
+    top: calc(var(--spacing-barra) + 1.5rem);
+  }
+}
+
+/* ---------- 4. Come funziona ---------- */
+
+.come-intro {
+  display: grid;
+  gap: 2rem;
+  padding-top: var(--spacing-sezione);
+}
+
+.come-testo .lead + .lead {
+  margin-top: 0.75rem;
+}
+
+.sezione-titolo + .come-destra {
+  margin-top: var(--spazio-titolo);
+}
+
+/* Il pannello: la sua prima frase apre il paragrafo. Sotto i 1024 px sta su una riga sua, come un titolo;
+   da 1024 px (griglia.css) è l'inizio del testo, in serif, sulla stessa riga. */
+.come-pannello {
+  margin-top: 2rem;
+  padding: var(--spazio-titolo) 0 0;
+  border-top: 1px solid var(--linea-oro);
+}
+
+.cp-titolo {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--text-sottotitolo);
+  color: var(--inchiostro);
+  text-wrap: balance;
+}
+
+.cp-testo {
+  line-height: 1.6;
+  color: var(--testo-2);
+}
+
+.cp-resto {
+  display: block;
+  max-width: var(--misura);
+  margin-top: 0.85rem;
+}
+
+/* Frase in evidenza (dal 26/11): un paragrafo solo, isolato tra l'apertura e la scena, con molto spazio intorno.
+   La prima frase grande, il resto sotto più piccolo e in grigio inchiostro. Nessuna linea, nessun fondo.
+   Gerarchia: la prima frase resta sotto l'H2 della sezione e sopra l'H3 della scena che segue, a ogni larghezza. */
+.come-frase {
+  margin-top: clamp(4.5rem, 2rem + 8vw, 9rem);
+  margin-bottom: clamp(1rem, 4vw, 4rem);
+  font-family: var(--font-serif);
+  color: var(--inchiostro);
+}
+
+.cf-prima {
+  display: block;
+  font-size: clamp(1.5rem, 1.15rem + 1.05vw, 2.125rem);
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.cf-resto {
+  display: block;
+  /* Il seguito della frase è testo: peso regolare */
+  font-weight: 400;
+  max-width: 32em;
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-size: clamp(1.125rem, 1.05rem + 0.2vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--testo-2);
+}
+
+/* In sequenza (telefono, schermo basso, movimento ridotto) la scena segue il testo senza un secondo spazio di sezione */
+@media (max-width: 1023px), (max-height: 599px), (prefers-reduced-motion: reduce) {
+  .come-intro + .scena-pista .scena-fissa {
+    padding-top: clamp(3.5rem, 8vw, 5rem);
+  }
+}
+
+/* ---------- 5. Tre sistemi ---------- */
+
+.sistemi {
+  padding-block: var(--spacing-sezione);
+  background: var(--crema);
+}
+
+/* Dal 29/11 (sessione 12) la sezione comincia con la fascia Documenti, che ne porta l'apertura: niente spazio crema
+   sopra, la fascia parte subito dopo la Visibilità Economica con lo spazio normale di una sezione al suo interno */
+.sistemi {
+  padding-top: 0;
+}
+
+.sistemi > .df-fascia {
+  margin-top: 0;
+}
+
+/* Tra l'apertura e l'etichetta "Ordine Operativo" lo stacco di un blocco nuovo, come tra i sistemi */
+.df-fascia .sistemi-testa + .df {
+  margin-top: clamp(5rem, 10vw, 8rem);
+}
+
+/* Sotto i 1024 px il testo resta alla distanza di prima dal titolo */
+@media (max-width: 1023px) {
+  .sistemi-testa .lead {
+    margin-top: calc(2 * var(--spazio-titolo));
+  }
+
+}
+
+.sp-azione {
+  margin-top: clamp(4rem, 8vw, 6rem);
+}
+
+.sistema {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: clamp(5rem, 11vw, 9.5rem);
+  padding-top: clamp(2.5rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--linea-oro);
+}
+
+.sistema-titolo {
+  font-family: var(--font-serif);
+  font-size: var(--text-sottotitolo);
+  color: var(--inchiostro);
+}
+
+.sistema-intro {
+  max-width: var(--misura);
+  margin-top: 1.25rem;
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: var(--testo-2);
+}
+
+.sistema-voci {
+  display: grid;
+  gap: 1.5rem 2.25rem;
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.sv-nome {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--inchiostro);
+}
+
+.sv-testo {
+  margin-top: 0.35rem;
+  line-height: 1.6;
+  color: var(--testo-2);
+}
+
+/* La lastra del nuovo contatto (Ordine Operativo): stessa misura delle altre due scene,
+   stessi mattoni del pannello (src/components/filo/LastraContatto.astro) */
+.bn-contatto {
+  font-size: calc((100cqw - 2em) / 26);
+}
+
+.nc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15.5em;
+}
+
+.nc-mail {
+  min-width: 0;
+  padding: 1.2em 1.3em;
+  border-right: 1px solid var(--ui-linea);
+  background: #fbfbfc;
+}
+
+.nc-mail .ol-oggetto {
+  font-size: 1.15em;
+}
+
+.nc-testo {
+  margin: 1em 0 1.1em;
+  color: #2c3358;
+  line-height: 1.5;
+}
+
+.nc-pannello {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  padding: 0.9em 1em 1em;
+  background: #fff;
+  box-shadow: -0.6em 0 1.2em -0.8em rgb(20 26 61 / 0.25); /* taste-skill-ignore: frammento d'interfaccia, come il pannello */
+}
+
+/* Il segnale del pannello: mittente sconosciuto, possibile nuovo cliente */
+.nc-avviso {
+  display: grid;
+  gap: 0.15em;
+  padding: 0.6em 0.75em;
+  border-radius: 0.4em;
+  background: #f6ecd8;
+  color: #5c4519;
+}
+
+.nc-avviso b {
+  font-weight: 650;
+}
+
+/* Il pulsante e, al suo posto dopo il click, l'esito */
+.nc-azione {
+  display: grid;
+  margin-top: 0.2em;
+}
+
+.nc-azione > * {
+  grid-area: 1 / 1;
+}
+
+.nc-azione .pn-conferma {
+  align-self: start;
+}
+
+.nc-esito {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.4em;
+  margin: 0;
+  padding: 0.65em 0.75em;
+  border-radius: 0.4em;
+  background: #edf0f7;
+  list-style: none;
+  font-weight: 580;
+}
+
+.nc-esito li {
+  display: flex;
+  align-items: center;
+}
+
+.nc-esito .ct-icona {
+  width: 1.15em;
+  height: 0.92em;
+  margin-right: 0.5em;
+}
+
+@media (min-width: 640px) {
+  .sistema-voci {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .bn-valore,
+  .bn-contatto,
+  .bn-fattura {
+    transform: perspective(110em) rotateY(-9deg) rotateX(5deg);
+  }
+
+  .bn-passaggio {
+    transform: perspective(110em) rotateY(8deg) rotateX(4deg);
+  }
+}
+
+/* ---------- 5. Visibilità Economica: la sezione principale della pagina (dal 26/11) ----------
+   Una fascia blu notte a tutta larghezza tra Ordine Operativo e Governance Operativa. Dall'alto: etichetta,
+   titolo su due righe, testo con la scena del valore che sale accanto, quattro leve in una griglia 2 x 2.
+   Linee oro di 1 px sopra le leve, come il resto della pagina; nessuna luce, nessun gradiente.
+   Gerarchia: il titolo è un H3 come gli altri due sistemi, le leve sono H4 più piccoli. Il peso viene dalla fascia. */
+
+.sistema-fascia {
+  margin-top: clamp(5rem, 11vw, 9.5rem);
+  padding-block: var(--spacing-sezione);
+  background: var(--profondo);
+  color: #fff;
+}
+
+.sistema-fascia :focus-visible {
+  outline-color: var(--oro-chiaro);
+}
+
+.sistema-fascia .sistema-principale {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Dal 29/11 (sessione 11) è l'H2 della sua sezione: a ogni larghezza ha il corpo dei titoli di sezione */
+.sp-titolo {
+  font-size: var(--text-titolo);
+  color: #fff;
+}
+
+.sp-titolo span {
+  display: block;
+}
+
+.sp-intro {
+  margin-top: 1.25rem;
+  color: rgb(255 255 255 / 0.86);
+}
+
+.sp-leve {
+  display: grid;
+  gap: 2.75rem;
+  margin: clamp(1rem, 4vw, 2.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-leva {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--oro);
+}
+
+.sp-leva-titolo {
+  font-family: var(--font-serif);
+  font-size: var(--text-voce);
+  color: #fff;
+}
+
+.sp-leva-testo {
+  max-width: var(--misura);
+  margin-top: 0.9rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.84);
+}
+
+/* Il meccanismo (sessione 12): dall'attività al report, senza timesheet. Titolo (H3) e tre passaggi numerati con
+   una cifra piccola, come il ciclo e la fascia Documenti: è una sequenza vera. Sotto i 1024 px viene dopo il testo
+   e prima della scena; da 1024 sta sotto il testo, sulle colonne 1-6, con la scena accanto (griglia.css). */
+.meccanismo-titolo {
+  font-family: var(--font-serif);
+  font-size: var(--text-sottotitolo);
+  color: #fff;
+}
+
+.meccanismo-passi {
+  display: grid;
+  gap: 1.75rem;
+  margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meccanismo-passo {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-content: start;
+  align-items: baseline;
+}
+
+.meccanismo-numero {
+  grid-row: 1;
+  color: var(--oro-chiaro);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.meccanismo-passo-titolo {
+  grid-column: 2;
+  font-family: var(--font-serif);
+  font-size: var(--text-voce);
+  color: #fff;
+}
+
+.meccanismo-passo-testo {
+  grid-column: 2;
+  max-width: var(--misura);
+  margin-top: 0.45rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.84);
+}
+
+/* Governance Operativa dopo "Ogni email al posto giusto." (sessione 11): nessuna linea tra i due, lo stacco lo fanno
+   lo spazio e l'etichetta, come nel resto della sezione */
+.sistema-governance {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Dal 29/11 (sessione 11) la Visibilità Economica è una sezione sua, subito dopo Come funziona: lo stacco
+   lo fa il cambio di fondo. Il pulsante verso il form chiude la sezione a ogni larghezza. */
+.sezione-visibilita {
+  margin-top: 0;
+}
+
+/* ---------- 5. Visibilità Economica: il ciclo economico, dal report all'incasso (dal 29/11, sessione 11) ----------
+   Sotto le leve, nella stessa fascia. Titolo e testo, la lastra della fattura che avanza nei cinque stati e i
+   cinque passaggi, numerati con una cifra piccola come quelli della fascia Documenti: è una sequenza vera.
+   Sotto i 1024 px in colonna: titolo, testo, lastra, passaggi. Tra 1024 e 1279 i passaggi in colonna sulle
+   colonne 1-6 accanto alla lastra; da 1280 la lastra accanto al titolo e i passaggi in fila sotto (griglia.css). */
+
+.ciclo {
+  display: grid;
+  margin-top: clamp(6rem, 12vw, 10rem);
+}
+
+.ciclo-titolo {
+  font-family: var(--font-serif);
+  font-size: var(--text-sottotitolo);
+  color: #fff;
+}
+
+.ciclo-testo {
+  max-width: var(--misura);
+  margin-top: 1.1rem;
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.86);
+}
+
+.ciclo-scena {
+  margin-top: clamp(2rem, 5vw, 3rem);
+}
+
+.ciclo-passi {
+  display: grid;
+  gap: 1.75rem;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ciclo-passo {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-content: start;
+  align-items: baseline;
+}
+
+.ciclo-numero {
+  grid-row: 1;
+  color: var(--oro-chiaro);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ciclo-passo-titolo {
+  grid-column: 2;
+  font-family: var(--font-serif);
+  font-size: var(--text-voce);
+  color: #fff;
+}
+
+.ciclo-passo-testo {
+  grid-column: 2;
+  max-width: var(--misura);
+  margin-top: 0.45rem;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.84);
+}
+
+/* ---- La lastra: la fattura di Rossi Srl che avanza da Proforma a Riconciliata ----
+   Stato di base: quello finale. Gli stati di partenza sono in fondo a questo foglio, solo con script e movimento. */
+
+.bn-fattura {
+  /* Mai più piccola di così: il testo minimo della lastra resta leggibile anche nelle colonne strette */
+  font-size: max(21px, min(calc((100cqw - 2em) / 26), 1.5rem));
+}
+
+.bn-fattura > .carta {
+  padding: 1.4em 1.6em 1.5em;
+}
+
+.ft-testa {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1em;
+  padding-bottom: 1.1em;
+  border-bottom: 1px solid var(--ui-linea);
+}
+
+.ft-chi b {
+  display: block;
+  font-size: 1.25em;
+  font-weight: 650;
+}
+
+.ft-chi small,
+.ft-quanto small {
+  display: block;
+  font-size: 0.85em;
+  color: var(--ui-2);
+}
+
+.ft-quanto {
+  text-align: right;
+}
+
+.ft-importo {
+  display: block;
+  margin-top: 0.15em;
+  font-family: var(--font-serif);
+  font-size: 2.4em;
+  font-weight: 560;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* Lo stato attuale: cinque pastiglie nello stesso posto, ognuna copre la precedente quando arriva */
+.ft-ora {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  margin-top: 1em;
+  color: var(--ui-2);
+}
+
+.ft-pastiglie {
+  display: grid;
+  justify-items: end;
+}
+
+.ft-pastiglia {
+  grid-area: 1 / 1;
+  min-width: 9.5em;
+  padding: 0.35em 0.75em;
+  border-radius: 0.4em;
+  background: #edf0f7;
+  color: var(--inchiostro);
+  font-weight: 600;
+  text-align: center;
+  transition: opacity 0.35s calc(var(--n) * 0.45s) var(--ease), transform 0.35s calc(var(--n) * 0.45s) var(--ease);
+}
+
+.ft-attesa {
+  background: #f6ecd8;
+  color: #5c4519;
+}
+
+.ft-chiusa {
+  background: #e3efe7;
+  color: #24553c;
+}
+
+/* I cinque stati: il binario si riempie dall'alto, ogni stato si segna quando il riempimento lo raggiunge */
+.ft-corso {
+  position: relative;
+  margin-top: 1.1em;
+}
+
+.ft-binario {
+  position: absolute;
+  top: 1.05em;
+  bottom: 1.05em;
+  left: 0.6em;
+  width: 1px;
+  background: var(--ui-linea);
+}
+
+.ft-binario-pieno {
+  position: absolute;
+  inset: 0;
+  background: var(--oro);
+  transform-origin: top;
+  transition: transform 1.8s 0.1s var(--ease);
+}
+
+.ft-stati {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ft-riga {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2em minmax(0, 1fr) auto;
+  gap: 0.85em;
+  align-items: center;
+  padding: 0.55em 0;
+  transition: opacity 0.35s calc(var(--n) * 0.45s) var(--ease);
+}
+
+.ft-segno {
+  display: grid;
+  width: 1.2em;
+  height: 1.2em;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--oro);
+  color: #fff;
+  transition: opacity 0.3s calc(var(--n) * 0.45s) var(--ease), transform 0.3s calc(var(--n) * 0.45s) var(--ease);
+}
+
+.ft-segno svg {
+  width: 0.8em;
+  height: 0.8em;
+}
+
+.ft-nome {
+  font-weight: 600;
+}
+
+.ft-nota {
+  color: var(--ui-2);
+  text-align: right;
+}
+
+/* Sul telefono la nota va sotto il nome: la riga resta leggibile a 14 px */
+@media (max-width: 479px) {
+  .ft-riga {
+    grid-template-columns: 1.2em minmax(0, 1fr);
+    row-gap: 0.1em;
+    align-items: start;
+  }
+
+  .ft-nota {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .ft-binario {
+    top: 1.2em;
+    bottom: 2.2em;
+  }
+
+  .ft-testa {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-fattura]:not(.visto) .ft-pastiglia:not(:first-child) {
+    opacity: 0;
+    transform: translate3d(0, 0.35em, 0);
+  }
+
+  .js [data-fattura]:not(.visto) .ft-binario-pieno {
+    transform: scaleY(0);
+  }
+
+  .js [data-fattura]:not(.visto) .ft-riga:not(:first-child) {
+    opacity: 0.45;
+  }
+
+  .js [data-fattura]:not(.visto) .ft-riga:not(:first-child) .ft-segno {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* ---------- 5. Ordine Operativo: la fascia Documenti (dal 29/11, sessione 8) ----------
+   Apre Ordine Operativo: la fascia a tutta larghezza su --carta, un grigio freddo che si stacca dalla crema
+   calda e su cui le lastre bianche restano nette, con l'etichetta dentro, sopra il titolo (sessione 9: come la
+   Visibilità Economica, stesso spazio dalla sezione prima); poi "Ogni email al posto giusto." sulla crema.
+   Titolo al corpo di quello della Visibilità Economica: le due fasce sono i due punti forti della pagina. */
+
+.df-fascia {
+  margin-top: clamp(5rem, 11vw, 9.5rem);
+  padding-block: var(--spacing-sezione);
+  background: var(--carta);
+}
+
+.df {
+  row-gap: 0;
+}
+
+.df-titolo span {
+  display: block;
+}
+
+.df-intro {
+  margin-top: 1.25rem;
+}
+
+.df-passi {
+  display: grid;
+  gap: 2rem;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* La cifra sta in una colonna sua, piccola, allineata alla prima riga del titolo */
+.df-passo {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-content: start;
+  align-items: baseline;
+}
+
+.df-numero {
+  grid-row: 1;
+  color: var(--oro-testo);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.df-passo-titolo {
+  grid-column: 2;
+  font-family: var(--font-serif);
+  font-size: var(--text-voce);
+  font-weight: var(--peso-titoli);
+  line-height: var(--interlinea-titoli);
+  letter-spacing: var(--spaziatura-titoli);
+  color: var(--inchiostro);
+}
+
+.df-passo-testo {
+  grid-column: 2;
+  max-width: var(--misura);
+  margin-top: 0.45rem;
+  line-height: 1.6;
+  color: var(--testo-2);
+  /* I nomi dei file vanno a capo solo se non c'è altro modo */
+  overflow-wrap: anywhere;
+}
+
+.df-scena {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.df-chiusura {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  font-family: var(--font-serif);
+  font-size: var(--text-sottotitolo);
+  font-weight: var(--peso-titoli);
+  line-height: var(--interlinea-titoli);
+  letter-spacing: var(--spaziatura-titoli);
+  color: var(--inchiostro);
+}
+
+/* Ordine Operativo dopo la fascia: lo stacco lo fa il cambio di fondo, non una linea */
+.sistema-dopo-documenti {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* ---- La lastra: Download a sinistra, la cartella della pratica a destra (sotto, sul telefono) ---- */
+
+.bn-documenti {
+  font-size: min(calc((100cqw - 2em) / 26), 1.5rem);
+}
+
+.dc-lati {
+  display: grid;
+  /* La cartella della pratica prende più spazio: i nomi nuovi si leggono per intero */
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+}
+
+.dc-prima {
+  border-right: 1px solid var(--ui-linea);
+  background: #fbfbfc;
+}
+
+.dc-testa {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 3.2em;
+  margin: 0;
+  padding: 0 1.1em;
+  border-bottom: 1px solid var(--ui-linea);
+  color: var(--ui-2);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dc-icona-scarica {
+  flex: none;
+  width: 1.15em;
+  height: auto;
+}
+
+.dc-percorso {
+  overflow: hidden;
+  font-weight: 400;
+}
+
+.dc-percorso > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dc-percorso i {
+  margin: 0 0.25em;
+  font-style: normal;
+  color: #8a8ea6;
+}
+
+.dc-percorso b {
+  color: var(--inchiostro);
+  font-weight: 650;
+}
+
+.dc-percorso .ct-icona {
+  flex: none;
+}
+
+.dc-elenco {
+  margin: 0;
+  padding: 0.35em 0 0.6em;
+  list-style: none;
+}
+
+.dc-riga {
+  display: grid;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 2.45em;
+  padding: 0 1.1em;
+}
+
+.dc-prima .dc-riga {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  color: var(--ui-2);
+}
+
+.dc-dopo .dc-riga {
+  grid-template-columns: 1.9em minmax(0, 1fr);
+  padding-block: 0.4em;
+  border-top: 1px solid #f0eee9;
+}
+
+.dc-dopo .dc-riga.dc-mail {
+  background: #fbf6ea;
+}
+
+/* Sessione 9: ogni nome sta su una riga. Nella pratica un po' più piccolo (mai sotto 11 px: prova in
+   scripts/prove-home.mjs); se non entra, i puntini vanno a metà: si accorcia l'inizio, la fine resta.
+   In Download i nomi lunghi si accorciano in fondo, come prima */
+.dc-dopo .dc-nuovo {
+  display: flex;
+  min-width: 0;
+  font-size: 0.88em;
+}
+
+.dc-prima .dc-nome {
+  font-size: 0.94em;
+}
+
+/* Da 1280 px la lastra sta in sei colonne: la cartella della pratica prende la larghezza del suo nome più lungo,
+   Download il resto */
+@media (min-width: 1280px) {
+  .dc-lati {
+    grid-template-columns: minmax(7em, 1fr) minmax(0, max-content);
+  }
+
+  /* Un po' meno margine ai lati delle righe di Download: "documento (3).pdf" resta intero */
+  .dc-prima .dc-riga {
+    padding-inline: 0.9em;
+  }
+}
+
+.dc-inizio {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.dc-fine {
+  flex: none;
+}
+
+.dc-dopo .dc-riga:first-child {
+  border-top: 0;
+}
+
+.dc-doc {
+  width: 0.85em;
+  height: auto;
+}
+
+.dc-nome {
+  overflow: hidden;
+  font-weight: 560;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dc-prima .dc-nome {
+  color: var(--inchiostro);
+  font-weight: 500;
+}
+
+.dc-quando {
+  font-size: 0.88em;
+  white-space: nowrap;
+}
+
+.dc-numero {
+  color: var(--ui-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Il vecchio nome sta sotto il nuovo, nello stesso posto: durante l'animazione uno lascia il posto all'altro */
+.dc-nomi {
+  display: grid;
+  min-width: 0;
+}
+
+.dc-nomi > * {
+  grid-area: 1 / 1;
+}
+
+.dc-vecchio {
+  opacity: 0;
+}
+
+/* Stato finale: il disordine resta, attenuato; i file spostati sono solo un'ombra di quello che erano */
+.dc-prima .dc-riga {
+  opacity: 0.55;
+}
+
+.dc-prima .dc-via {
+  opacity: 0.3;
+}
+
+.dc-piede {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0;
+  padding: 0.8em 1.1em;
+  border-top: 1px solid var(--ui-linea);
+  color: var(--ui-2);
+}
+
+.dc-piede .ct-icona {
+  flex: none;
+  width: 1.25em;
+  height: 1em;
+}
+
+/* Prima dell'animazione (solo con lo script e con movimento): Download pieno, cartella della pratica vuota */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-documenti]:not([data-fatto]) .dc-prima .dc-riga {
+    opacity: 1;
+  }
+
+  .js [data-documenti]:not([data-fatto]) .dc-dopo .dc-riga,
+  .js [data-documenti]:not([data-fatto]) .dc-piede {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .bn-documenti {
+    font-size: 16px;
+  }
+
+  /* Sul telefono: prima sopra, dopo sotto */
+  .dc-lati {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dc-prima {
+    border-right: 0;
+    border-bottom: 1px solid var(--ui-linea);
+  }
+
+  .dc-percorso {
+    padding-block: 0.6em;
+    white-space: normal;
+  }
+}
+
+/* Dal 29/11 (sessione 12) tre leve: in colonna sotto i 1024 px, su tre colonne da 1024 (fila-3, griglia.css) */
+
+/* ---------- 6. Tutto lo studio: la pipeline nel palco del giro, funzione Pratiche ---------- */
+
+.blocco-pipeline .bn-pipeline {
+  font-size: min(calc((100cqw - 2em) / 22), 1.15rem);
+}
+
+/* Sul telefono due fasi: il corpo segue la larghezza del palco, così le schede restano su due o tre righe */
+@media (max-width: 639px) {
+  .blocco-pipeline .bn-pipeline {
+    font-size: calc(100cqw / 24);
+  }
+}
+
+/* ---------- 7. Riepilogo (al posto della sezione AI) ----------
+   Dall'alto in basso, a ogni larghezza: il titolo grande, il testo, tre blocchi (icona, parola chiave in oro,
+   resto del titolo in bianco, testo), un solo pulsante in oro che porta al form.
+   Stessa fascia scura e stessa luce calda della vecchia sezione AI; la compliance continua sotto. */
+
+.riepilogo {
+  position: relative;
+  overflow: clip;
+  padding-block: var(--spacing-sezione);
+  background: var(--profondo);
+  color: #fff;
+}
+
+.riepilogo :focus-visible,
+.compliance :focus-visible {
+  outline-color: var(--oro-chiaro);
+}
+
+.riepilogo-interno {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Due frasi, due righe da 640 px in su */
+.riepilogo-titolo {
+  font-family: var(--font-serif);
+  font-size: var(--text-titolo);
+}
+
+.riepilogo-titolo span {
+  display: block;
+}
+
+/* Sempre sotto il titolo. Riga di 65 caratteri al massimo, misurata sul testo vero a 1440 e a 1024 */
+.riepilogo-testo {
+  max-width: var(--misura);
+  margin-top: var(--spazio-titolo);
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.88);
+}
+
+/* Spazio per un video futuro: esiste solo se la sezione riceve lo slot "video" */
+.riepilogo-video {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.riepilogo-video > * {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--raggio-riquadro);
+}
+
+.riepilogo-blocchi {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  padding: 0;
+  list-style: none;
+}
+
+.riepilogo-blocco {
+  min-width: 0;
+}
+
+/* Icona a tratto, a filo sinistro sopra la parola chiave. Il tratto resta di 1,5 px anche a 32 px */
+.rb-icona {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  overflow: visible;
+  stroke: var(--oro-chiaro);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rb-icona path {
+  vector-effect: non-scaling-stroke;
+}
+
+.rb-titolo {
+  margin-top: 1.1rem;
+  font-family: var(--font-serif);
+  font-weight: var(--peso-titoli);
+}
+
+/* La parola chiave: una riga sua, in oro chiaro, più grande del resto */
+.rb-chiave {
+  display: block;
+  font-size: max(1.5rem, var(--text-sottotitolo));
+  color: var(--oro-chiaro);
+}
+
+/* I due punti servono a chi ascolta la pagina, dove l'a capo non c'è: a schermo non si vedono */
+.rb-due-punti {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.rb-resto {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.rb-testo {
+  max-width: var(--misura);
+  margin-top: 0.9rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.86);
+}
+
+/* La sezione finisce con il pulsante: sopra lo stacco dai tre blocchi, sotto lo spazio di fine sezione */
+.riepilogo-azione {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+@media (max-width: 479px) {
+  .riepilogo-azione .btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .rb-icona {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .rb-titolo {
+    margin-top: 1.4rem;
+  }
+}
+
+/* Tre blocchi in fila: icona, titolo e testo stanno sulle stesse righe in tutte e tre le colonne */
+@media (min-width: 1024px) {
+  .riepilogo-blocco {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    justify-items: start;
+  }
+}
+
+/* ---------- 7. Compliance ---------- */
+
+.compliance {
+  padding-bottom: var(--spacing-sezione);
+  background: var(--profondo);
+  color: #fff;
+}
+
+.compliance-interno {
+  display: grid;
+  gap: 2rem;
+}
+
+.compliance-titolo {
+  font-family: var(--font-serif);
+  font-size: var(--text-titolo);
+}
+
+.compliance-voci {
+  display: grid;
+  gap: 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.compliance-voci li {
+  padding: 1.5rem 0 0;
+  border-top: 1px solid var(--oro);
+}
+
+.cv-nome {
+  font-family: var(--font-serif);
+  font-size: var(--text-voce);
+}
+
+.cv-testo {
+  margin-top: 0.6rem;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.84);
+}
+
+.compliance-dpa {
+  color: rgb(255 255 255 / 0.84);
+}
+
+@media (min-width: 768px) {
+  .compliance-voci {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 8. Risultati reali ---------- */
+
+.risultati {
+  padding-block: var(--spacing-sezione);
+  background: var(--crema);
+}
+
+.risultati-testa {
+  max-width: 48rem;
+}
+
+.risultati-griglia {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.risultati .caso {
+  padding: var(--spazio-titolo) 0 0;
+  outline: 0;
+}
+
+.caso-cliente {
+}
+
+.risultati .caso-titolo {
+  margin-top: var(--spazio-etichetta);
+  font-size: var(--text-sottotitolo);
+}
+
+.caso-testo {
+  max-width: var(--misura);
+  margin-top: 1.25rem;
+  line-height: 1.6;
+  color: var(--testo-2);
+}
+
+.risultati .caso-numeri {
+  margin-top: 2rem;
+}
+
+/* La citazione su carta bianca, lo stesso fondo del logo di SCLN: il logo non sembra un riquadro incollato */
+.voce {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  grid-template-areas:
+    'citazione citazione'
+    'foto firma';
+  gap: 1.75rem 1.25rem;
+  align-content: space-between;
+  align-items: end;
+  margin: 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--raggio-riquadro);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--lastra-bordo);
+}
+
+.voce-logo {
+  grid-area: foto;
+  display: block;
+  width: 7.5rem;
+  height: auto;
+}
+
+.voce-citazione {
+  grid-area: citazione;
+  margin: 0;
+}
+
+.voce-citazione p {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  line-height: 1.45;
+  color: var(--inchiostro);
+}
+
+.voce-firma {
+  grid-area: firma;
+  padding-bottom: 0.25rem;
+}
+
+.voce-firma b {
+  display: block;
+  font-weight: 650;
+  color: var(--inchiostro);
+}
+
+.voce-firma span {
+  color: var(--testo-2);
+}
+
+.voce .avviso-anteprima {
+  grid-column: 1 / -1;
+}
+
+.risultati-azione {
+  margin-top: 2.5rem;
+}
+
+/* ---------- 9. Diagnosi e 10. FAQ: fondo bianco tra due sezioni crema ---------- */
+
+.diagnosi {
+  background: #fff;
+  border-top: 0;
+}
+
+.diagnosi .chiusura-testo {
+  margin: 1.1rem 0 0;
+}
+
+.diagnosi .faq-voce {
+}
+
+/* ---------- 11. Chi siamo (impaginazione in sezioni.css) ---------- */
+
+.chi-pulsante {
+  margin-top: 2.25rem;
+}
+
+/* Citazione dell'Avv. Cocola (dal 26/11): in serif, accanto al ritratto, con la virgoletta d'apertura appesa al margine */
+.persona-citazione {
+  grid-area: testo;
+  max-width: 30em;
+  margin: 0;
+}
+
+.persona-citazione blockquote {
+  margin: 0;
+}
+
+.persona-citazione p {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+  line-height: 1.5;
+  text-indent: -0.42em;
+  color: var(--inchiostro);
+}
+
+.chi-persone {
+  display: grid;
+  gap: 3.5rem;
+}
+
+/* ---------- 12. Piè di pagina ---------- */
+
+.piede-motto {
+  max-width: 24rem;
+  margin-top: 1rem;
+}
+
+.piede-compliance .piede-link {
+  margin-top: 0.5rem;
+}
+
+/* ---------- Movimento ridotto ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .calc-analisi,
+  .cs-voce,
+  .calcolatore input {
+    transition: none;
+  }
+}
+
+/* ---------- Lastre su telefono (sotto i 768 px, sessione 2) ----------
+   Rimpicciolita per intero, una lastra diventava illeggibile (testo dell'interfaccia sotto 8 px).
+   Sotto i 768 px ogni lastra mostra solo il dettaglio che conta per quel passo, a grandezza piena:
+   il testo dell'interfaccia parte da 14 px e non scende mai sotto 11 px reali.
+   Il ritaglio è per parti intere dell'interfaccia, non per pixel: nessuna parola tagliata al bordo.
+   Da 768 px in su non cambia nulla. */
+@media (max-width: 767px) {
+  .passo > .lastra,
+  .bn-valore,
+  .bn-passaggio,
+  .bn-contatto,
+  .bn-conferma {
+    height: auto;
+    aspect-ratio: auto;
+    font-size: 16px;
+  }
+
+  .passo > .lastra > .carta {
+    position: relative;
+    inset: auto;
+  }
+
+  .passo > .lastra > .carta,
+  .lastra-libera > .carta {
+    font-size: 14px;
+  }
+
+  /* I testi più piccoli dell'interfaccia restano a 11 px o più */
+  .lastra .ui-file i,
+  .lastra .ui-file-icona {
+    font-size: 0.8em;
+  }
+
+  /* Passo 1, la mail: la mail che arriva, aperta */
+  .ol-lista {
+    display: none;
+  }
+
+  .ol-corpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Passo 2, il pannello: i campi e Conferma */
+  .pn {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pn-mail {
+    display: none;
+  }
+
+  .pn-pannello {
+    box-shadow: none;
+  }
+
+  /* Passo 3, la cartella: i PDF numerati, con il nome intero */
+  .ct-colonne {
+    display: none;
+  }
+
+  .ct-nome {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* Passo 4: il nome nuovo dell'allegato e la scadenza da confermare */
+  .rn-titolo,
+  .rn-dati {
+    display: none;
+  }
+
+  .rn-nuovo {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .rn-nuovo > span {
+    display: inline;
+  }
+
+  .pn-valore .ui-avatar {
+    font-size: 0.8em;
+  }
+
+  .rn-proposta {
+    margin-top: 1.1em;
+  }
+
+  /* Passo 5: il totale della pratica e le ore stimate */
+  .or-tabella {
+    display: none;
+  }
+
+  .or-stimate {
+    grid-template-columns: minmax(0, 1fr) auto;
+    margin-top: 0.4em;
+  }
+
+  .or-stimate .ui-btn {
+    grid-column: 1 / -1;
+  }
+
+  /* Visibilità Economica: il totale e le pratiche, nome sopra la barra */
+  .bv-testa {
+    flex-wrap: wrap;
+  }
+
+  .bv-riga {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.35em;
+  }
+
+  .bv-nome {
+    grid-column: 1 / -1;
+  }
+
+  .bv-legenda {
+    flex-wrap: wrap;
+    gap: 0.4em 1.2em;
+  }
+
+  .bn-conferma .carta {
+    font-size: 14px;
+  }
+
+  /* La lastra piccola si posa sotto la grande, senza coprirne la legenda */
+  .bn-conferma {
+    margin-top: 0.4em;
+  }
+
+  /* La richiesta di conferma: il nome dell'attività può andare a capo */
+  .bc-cosa b {
+    white-space: normal;
+  }
+
+  .bv-totale {
+    text-align: left;
+  }
+
+  .bv-totale .bv-cifre {
+    justify-items: start;
+  }
+
+  /* Governance Operativa: chi passa la pratica a chi, la cartella e l'esito */
+  .bp-riepilogo,
+  .bp-file {
+    display: none;
+  }
+
+  .bp-persone {
+    grid-template-columns: minmax(0, 1fr) 2.5em minmax(0, 1fr);
+    gap: 0.6em;
+  }
+
+  /* Avatar sopra il nome: il nome resta su una riga */
+  .bp-persona {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4em;
+  }
+
+  .bp-a {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .bp-cartella {
+    width: 82cqw;
+  }
+
+  /* Ordine Operativo: chi scrive, poi il pannello con la segnalazione e l'esito */
+  .nc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nc-mail {
+    border-right: 0;
+    border-bottom: 1px solid var(--ui-linea);
+  }
+
+  .nc-testo,
+  .nc-mail .ui-file {
+    display: none;
+  }
+}

@@ -1,0 +1,1974 @@
+/* Home: prima schermata, scena, sezione scura e benefici (ex prototipo "Il filo d'oro"). */
+
+/* Font ridotti solo per questa pagina (src/fonts/filo):
+   serif e sans limitati ai pesi usati e al latino dell'italiano,
+   corsivo ridotto alle lettere della seconda riga del titolo. */
+@font-face {
+  font-family: 'Filo Serif';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 380 650;
+  src: url('../fonts/filo/serif-latino.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Filo Serif';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 420;
+  src: url('../fonts/filo/serif-corsivo-titolo.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Filo Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('../fonts/filo/sans-latino.woff2') format('woff2');
+}
+
+:root {
+  --font-serif: 'Filo Serif', Georgia, serif;
+  --font-sans: 'Filo Sans', system-ui, sans-serif;
+}
+
+.pagina-filo {
+  --inchiostro: #1e2656;
+  --profondo: #141a3d;
+  --oro: #9e7a35;
+  --oro-chiaro: #d2b072;
+  --crema: #f8f3ea;
+  --carta: #f6f7f9;
+  --testo-2: #454b6b;
+  --linea: #d8d3c7;
+  --ui-linea: #e7e5e0;
+  --ui-2: #5a5f7c;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* Margine invariato dal prototipo (lasciava spazio al filo, ora tolto) */
+  --spacing-margine: clamp(1.75rem, 0.6rem + 3.4vw, 3rem);
+  --rientro-binario: 18px;
+  /* clip, non hidden: non crea un contenitore di scorrimento e la scena fissata resta sticky */
+  overflow-x: clip;
+  background: var(--crema);
+}
+
+/* ---------- Materiale: carta su un fondo pieno ----------
+   Fase 4, sessione 3: niente vetro spesso, spigoli e ombra portata. Fondo bianco, bordo di 1 px, ombra corta. */
+
+.lastra {
+  position: relative;
+  width: 26em;
+  height: 17em;
+  transform-style: preserve-3d;
+  font-family: var(--font-sans);
+  color: var(--inchiostro);
+  -webkit-font-smoothing: antialiased;
+}
+
+.vetro {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.5em;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--lastra-bordo), var(--ombra-corta);
+  transform: translateZ(-0.4em);
+}
+
+.carta {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 0.5em;
+  background: #fff;
+  outline: 1px solid rgb(30 38 86 / 0.09);
+  outline-offset: -1px;
+  font-size: 0.62em;
+  line-height: 1.35;
+}
+
+/* Velo che scurisce le lastre posate in basso nella pila */
+.carta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: rgb(20 26 61 / 1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s var(--ease);
+}
+
+/* ---------- Mattoni comuni delle interfacce ---------- */
+
+.ui-avatar {
+  display: inline-grid;
+  flex: none;
+  width: 2.2em;
+  height: 2.2em;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8eaf2;
+  color: var(--inchiostro);
+  font-size: 0.85em;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+.ui-avatar-oro {
+  background: #f1e6cf;
+  color: #6f5422;
+}
+
+.ui-file {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.5em 0.8em 0.5em 0.5em;
+  border: 1px solid var(--ui-linea);
+  border-radius: 0.45em;
+  background: #fff;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.ui-file > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ui-file i,
+.ui-file-icona {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.2em;
+  height: 2.6em;
+  border-radius: 0.25em;
+  background: #f6e9e6;
+  color: #9a3b2c;
+  font-size: 0.7em;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.ui-file-icona-grande {
+  width: 3.4em;
+  height: 4.2em;
+  font-size: 0.85em;
+}
+
+.ui-file small {
+  color: var(--ui-2);
+  font-weight: 450;
+}
+
+.ui-spunta {
+  display: inline-block;
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.5em;
+  border-radius: 0.25em;
+  background: var(--inchiostro)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 80% no-repeat;
+  vertical-align: -0.2em;
+}
+
+.ui-spunta-chiara {
+  background-color: var(--oro-chiaro);
+}
+
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55em 1.1em;
+  border: 1px solid var(--inchiostro);
+  border-radius: 0.4em;
+  background: var(--inchiostro);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ui-btn-vuoto {
+  background: #fff;
+  color: var(--inchiostro);
+}
+
+.ui-btn-piccolo {
+  padding: 0.4em 0.8em;
+  font-size: 0.9em;
+}
+
+/* ---------- Lastra 1: Outlook ---------- */
+
+.ol {
+  display: flex;
+  flex-direction: column;
+}
+
+.ol-testa {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 0.7em 1em;
+  background: #f3f4f7;
+  border-bottom: 1px solid var(--ui-linea);
+}
+
+.ol-app {
+  font-weight: 650;
+  color: #1f4e8c;
+}
+
+.ol-cerca {
+  flex: 1;
+  max-width: 16em;
+  padding: 0.35em 0.8em;
+  border-radius: 0.35em;
+  background: #fff;
+  color: #6e7391;
+  box-shadow: 0 0 0 1px var(--ui-linea);
+}
+
+.ol-utente {
+  margin-left: auto;
+  display: grid;
+  width: 2em;
+  height: 2em;
+  place-items: center;
+  border-radius: 50%;
+  background: #f1e6cf;
+  color: #6f5422;
+  font-size: 0.8em;
+  font-weight: 650;
+}
+
+.ol-corpo {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: 15.5em 1fr;
+}
+
+.ol-lista {
+  border-right: 1px solid var(--ui-linea);
+  overflow: hidden;
+}
+
+.ol-cartella {
+  padding: 0.8em 1em 0.5em;
+  font-weight: 650;
+}
+
+.ol-mail {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.1em 0.5em;
+  padding: 0.6em 1em 0.65em 1.1em;
+  border-bottom: 1px solid #f0eee9;
+}
+
+.ol-mail b {
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ol-mail time {
+  color: var(--ui-2);
+  font-size: 0.9em;
+}
+
+.ol-mail span {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  color: var(--ui-2);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ol-nuova {
+  position: relative;
+  background: #eef2fa;
+}
+
+.ol-nuova::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0.25em;
+  background: #2b63b8;
+}
+
+.ol-nuova b,
+.ol-nuova span {
+  color: var(--inchiostro);
+}
+
+.ol-lettura {
+  padding: 1.1em 1.3em;
+  min-width: 0;
+}
+
+.ol-oggetto {
+  font-size: 1.3em;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.ol-da {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  margin-top: 0.9em;
+}
+
+.ol-da small {
+  display: block;
+  color: var(--ui-2);
+}
+
+.ol-testo {
+  margin: 1em 0 1.1em;
+  color: #2c3358;
+  line-height: 1.5;
+}
+
+/* ---------- Lastra 2: pannello ---------- */
+
+.pn {
+  display: grid;
+  grid-template-columns: 1fr 14.5em;
+}
+
+.pn-mail {
+  padding: 1.1em 1.2em;
+  min-width: 0;
+  background: #fbfbfc;
+  border-right: 1px solid var(--ui-linea);
+}
+
+.pn-mail .ol-oggetto {
+  font-size: 1.15em;
+}
+
+.pn-righe {
+  display: grid;
+  gap: 0.55em;
+  margin: 1.1em 0 1.2em;
+}
+
+.pn-righe i {
+  display: block;
+  height: 0.5em;
+  border-radius: 0.25em;
+  background: #eceef3;
+}
+
+.pn-righe i:nth-child(2) {
+  width: 88%;
+}
+
+.pn-righe i:nth-child(4) {
+  width: 55%;
+}
+
+.pn-pannello {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  padding: 0.9em 1em 1em;
+  background: #fff;
+  box-shadow: -0.6em 0 1.2em -0.8em rgb(20 26 61 / 0.25);
+  position: relative;
+  z-index: 1;
+}
+
+.pn-testa {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  padding-bottom: 0.6em;
+  border-bottom: 1px solid var(--ui-linea);
+  font-weight: 650;
+}
+
+.pn-testa {
+  justify-content: space-between;
+}
+
+.pn-testa img {
+  width: 5.2em;
+  height: auto;
+}
+
+/* Come nel pannello vero: nome di chi è collegato e pallino verde */
+.pn-utente {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--ui-2);
+  font-size: 0.88em;
+  font-weight: 500;
+}
+
+.pn-utente::after {
+  content: '';
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: #067647;
+}
+
+.pn-valore .a-compila {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pn-freccia {
+  flex: none;
+  margin-left: auto;
+  border: 0.28em solid transparent;
+  border-top: 0.34em solid var(--ui-2);
+  border-bottom: 0;
+}
+
+.pn-campo {
+  display: grid;
+  gap: 0.2em;
+  min-width: 0;
+}
+
+.pn-etichetta {
+  color: var(--ui-2);
+  font-size: 0.88em;
+}
+
+.pn-valore {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.35em;
+  padding: 0.3em 0.65em;
+  min-width: 0;
+  border: 1px solid #d9dbe4;
+  border-radius: 0.35em;
+  font-weight: 560;
+}
+
+.pn-valore .ui-avatar {
+  width: 1.8em;
+  height: 1.8em;
+  font-size: 0.75em;
+}
+
+.pn-report {
+  display: flex;
+  align-items: center;
+  margin-top: 0.15em;
+  font-weight: 520;
+}
+
+.pn-azione {
+  position: relative;
+  display: grid;
+  margin-top: auto;
+}
+
+.pn-conferma,
+.pn-fatto {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5em;
+  border-radius: 0.4em;
+  font-weight: 620;
+}
+
+.pn-conferma {
+  background: var(--inchiostro);
+  color: #fff;
+}
+
+.pn-fatto {
+  background: var(--profondo);
+  color: #fff;
+  font-size: 0.92em;
+}
+
+/* ---------- Lastra 3: cartella ---------- */
+
+.ct {
+  display: flex;
+  flex-direction: column;
+}
+
+.ct-testa {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.95em 1.2em;
+  border-bottom: 1px solid var(--ui-linea);
+}
+
+.ct-icona {
+  width: 1.6em;
+  height: 1.25em;
+  border-radius: 0.2em;
+  background: var(--oro-chiaro);
+}
+
+.ct-percorso {
+  color: var(--ui-2);
+  white-space: nowrap;
+}
+
+.ct-percorso i {
+  margin: 0 0.3em;
+  font-style: normal;
+  color: #b0b3c4;
+}
+
+.ct-percorso b {
+  color: var(--inchiostro);
+  font-weight: 650;
+}
+
+.ct-colonne,
+.ct-riga {
+  display: grid;
+  grid-template-columns: 1fr 6.5em;
+  align-items: center;
+  padding: 0 1.2em;
+}
+
+.ct-colonne {
+  padding-top: 0.7em;
+  padding-bottom: 0.45em;
+  color: var(--ui-2);
+  font-size: 0.88em;
+}
+
+.ct-riga {
+  grid-template-columns: 2.2em 1fr;
+  gap: 0.8em;
+  padding-top: 0.45em;
+  padding-bottom: 0.45em;
+  border-top: 1px solid #f0eee9;
+}
+
+.ct-colonne {
+  grid-template-columns: auto 1fr;
+  gap: 0.8em;
+}
+
+.ct-colonne span:first-child {
+  color: var(--inchiostro);
+  font-family: var(--font-serif);
+  font-size: 1.3em;
+  font-weight: 560;
+}
+
+.ct-numero {
+  color: var(--ui-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.ct-nome {
+  overflow: hidden;
+  font-weight: 560;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ct-nome small {
+  display: block;
+  overflow: hidden;
+  color: var(--ui-2);
+  font-size: 0.88em;
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+
+.ct-data {
+  color: var(--ui-2);
+}
+
+.ct-nuova {
+  background: #fbf6ea;
+}
+
+.ct-piede {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+  padding: 0.8em 1.2em;
+  border-top: 1px solid var(--ui-linea);
+  color: var(--ui-2);
+}
+
+/* ---------- Lastra 4: rinomina e scadenza ---------- */
+
+.rn {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1em 1.3em;
+}
+
+.rn-titolo {
+  color: var(--ui-2);
+}
+
+.rn-file {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  margin-top: 0.7em;
+}
+
+.rn-nomi {
+  display: grid;
+  min-width: 0;
+}
+
+.rn-vecchio,
+.rn-nuovo {
+  grid-area: 1 / 1;
+}
+
+.rn-vecchio {
+  align-self: start;
+  color: #9a3b2c;
+  font-size: 1.05em;
+  text-decoration: line-through;
+  text-decoration-color: rgb(154 59 44 / 0.6);
+  transform: translateY(-1.25em);
+  opacity: 0.55;
+}
+
+.rn-nuovo {
+  position: relative;
+  overflow: hidden;
+  font-size: 1.15em;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.rn-nuovo > span {
+  display: inline-block;
+}
+
+/* La tenda che scopre il nuovo nome, solo transform */
+.rn-nuovo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform-origin: right;
+  transform: scaleX(0);
+}
+
+.rn-dati {
+  display: flex;
+  gap: 1.6em;
+  margin-top: 1em;
+  padding-top: 0.9em;
+  border-top: 1px solid var(--ui-linea);
+  font-weight: 560;
+}
+
+.rn-dati small {
+  display: block;
+  color: var(--ui-2);
+  font-weight: 450;
+}
+
+.rn-proposta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  margin-top: auto;
+  padding: 0.9em 1em 0.9em 1.25em;
+  border: 1px solid #e2e4ea;
+  border-radius: 0.5em;
+  background: #fff;
+  /* Il bordo oro a sinistra è il modo in cui il prodotto segna una scadenza da confermare */
+  box-shadow: inset 0.28em 0 0 var(--oro);
+}
+
+.rn-etichetta {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  color: var(--inchiostro);
+  font-weight: 620;
+}
+
+.rn-pratica {
+  font-size: 0.88em;
+}
+
+.rn-data {
+  margin-top: 0.15em;
+  font-family: var(--font-serif);
+  font-size: 1.6em;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+}
+
+.rn-nota {
+  color: var(--ui-2);
+}
+
+.rn-pulsanti {
+  display: grid;
+  gap: 0.4em;
+}
+
+/* ---------- Lastra 5: ore e valore ---------- */
+
+.or {
+  display: flex;
+  flex-direction: column;
+}
+
+.or-testa {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: 1em 1.2em 0.8em;
+}
+
+.or-testa small {
+  display: block;
+  color: var(--ui-2);
+}
+
+.or-testa > span:first-child b {
+  font-size: 1.2em;
+  font-weight: 650;
+}
+
+.or-totale {
+  text-align: right;
+}
+
+.or-cifre {
+  display: grid;
+  justify-items: end;
+}
+
+.or-prima,
+.or-dopo {
+  grid-area: 1 / 1;
+  color: var(--ui-2);
+  white-space: nowrap;
+}
+
+.or-cifre b {
+  margin-left: 0.3em;
+  font-family: var(--font-serif);
+  font-size: 1.9em;
+  font-weight: 560;
+  color: var(--inchiostro);
+  letter-spacing: -0.015em;
+}
+
+.or-prima {
+  opacity: 0;
+}
+
+.or-tabella {
+  border-top: 1px solid var(--ui-linea);
+}
+
+.or-riga {
+  display: grid;
+  grid-template-columns: 3.4em 1fr 2.4em 3.4em 3.6em;
+  gap: 0.5em;
+  align-items: center;
+  padding: 0.62em 1.2em;
+  border-bottom: 1px solid #f0eee9;
+}
+
+.or-riga > span:nth-child(2) {
+  overflow: hidden;
+  font-weight: 540;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.or-riga > span:nth-child(1),
+.or-riga > span:nth-child(3) {
+  color: var(--ui-2);
+}
+
+.or-riga > span:nth-child(4),
+.or-riga > span:nth-child(5) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.or-riga > span:nth-child(5) {
+  font-weight: 600;
+}
+
+.or-nuova {
+  background: #fbf6ea;
+}
+
+.or-stimate {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.9em;
+  align-items: center;
+  margin: auto 1.2em 1em;
+  padding: 0.65em 0.9em;
+  border: 1px dashed #b8bccd;
+  border-radius: 0.45em;
+  color: var(--ui-2);
+}
+
+.or-stimate small {
+  display: block;
+  color: #6f5422;
+  font-weight: 600;
+}
+
+.or-stimate-ore {
+  font-weight: 600;
+  color: var(--inchiostro);
+}
+
+/* ---------- Animazioni interne delle lastre ----------
+   Stato di base = finale. Lo stato iniziale vale solo con JavaScript,
+   movimento consentito e lastra non ancora arrivata. */
+
+.lastra [class*='a-'] {
+  transition:
+    transform 0.6s var(--ease),
+    opacity 0.5s var(--ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .lastra[data-stato='futura'] .a-scende {
+    opacity: 0;
+    transform: translateY(-1.2em);
+  }
+
+  .js .lastra[data-stato='futura'] .a-scivola {
+    transform: translateY(-2.45em);
+  }
+
+  .js .lastra[data-stato='futura'] .a-appare,
+  .js .lastra[data-stato='futura'] .a-sale {
+    opacity: 0;
+  }
+
+  .js .lastra[data-stato='futura'] .a-sale {
+    transform: translateY(1em);
+  }
+
+  .js .lastra[data-stato='futura'] .a-compila {
+    opacity: 0;
+    transform: translateX(-0.6em);
+  }
+
+  .js .lastra[data-stato='futura'] .a-fatto {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  .js .lastra[data-stato='futura'] .a-sparisce {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js .lastra[data-stato='futura'] .or-prima {
+    opacity: 1;
+  }
+
+  .js .lastra[data-stato='futura'] .or-dopo {
+    opacity: 0;
+  }
+
+  .js .lastra[data-stato='futura'] .rn-nuovo::after {
+    transform: scaleX(1);
+  }
+
+  /* Sequenze con ritardi: valgono all'arrivo della lastra */
+  .lastra[data-stato='attiva'] .a-scende {
+    transition-delay: 0.55s;
+  }
+
+  .lastra[data-stato='attiva'] .a-scivola {
+    transition-delay: 0.5s;
+  }
+
+  .lastra[data-stato='attiva'] .a-appare {
+    transition-delay: 0.95s;
+  }
+
+  .lastra[data-stato='attiva'] .a-compila {
+    transition-delay: calc(0.6s + var(--n, 0) * 0.28s);
+  }
+
+  .lastra[data-stato='attiva'] .a-premi {
+    animation: premi 0.32s 1.95s var(--ease) both;
+  }
+
+  .lastra[data-stato='attiva'] .a-fatto {
+    transition-delay: 2.25s;
+  }
+
+  .lastra[data-stato='attiva'] .a-sparisce {
+    transition-delay: 0.6s;
+  }
+
+  .lastra[data-stato='attiva'] .rn-nuovo::after {
+    transition: transform 0.9s 0.75s cubic-bezier(0.6, 0, 0.3, 1);
+  }
+
+  .lastra[data-stato='attiva'] .a-sale {
+    transition-delay: 1.75s;
+  }
+
+  .lastra[data-stato='attiva'] .or-dopo {
+    transition-delay: 1.1s;
+  }
+
+  .lastra[data-stato='attiva'] .or-prima {
+    transition: opacity 0.4s 1s;
+  }
+}
+
+.rn-vecchio.a-sparisce {
+  opacity: 0;
+  transform: translateY(-1.25em);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .lastra[data-stato='futura'] .rn-vecchio.a-sparisce {
+    opacity: 0.55;
+    transform: none;
+  }
+}
+
+.rn-nuovo::after {
+  transition: transform 0.6s cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+@keyframes premi {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(0.94);
+  }
+}
+
+/* ---------- Titoli di sezione ---------- */
+
+.sezione-titolo,
+.scena-titolo {
+  font-family: var(--font-serif);
+  font-size: var(--text-titolo);
+  color: var(--inchiostro);
+}
+
+/* Il titolo della scena è un H3 dentro Come funziona: misura degli H3, sotto l'H2 della sezione */
+.scena-titolo {
+  font-size: var(--text-sottotitolo);
+}
+
+/* ---------- 2. Scena: segui una mail ---------- */
+
+.scena {
+  position: relative;
+  background: var(--carta);
+}
+
+/* Sequenza: mobile, schermi bassi e movimento ridotto */
+.scena-fissa {
+  position: relative;
+  padding-top: var(--spacing-sezione);
+  padding-bottom: var(--spacing-sezione);
+}
+
+.scena-titolo {
+  max-width: 22ch;
+}
+
+.passi {
+  display: grid;
+  gap: clamp(3.5rem, 10vw, 5.5rem);
+  margin-top: 3rem;
+  list-style: none;
+  padding: 0;
+}
+
+.passo {
+  container-type: inline-size;
+}
+
+.passo-testa {
+  position: relative;
+}
+
+.passo-titolo {
+  margin: 0;
+}
+
+.pastiglia {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--raggio);
+  background: var(--inchiostro);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+.passo-frase {
+  max-width: var(--misura);
+  margin-top: 0.85rem;
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: var(--testo-2);
+}
+
+.passo > .lastra {
+  width: calc(100cqw - 1.2em);
+  height: auto;
+  aspect-ratio: 26 / 17;
+  margin: 2.25rem 0.6em 0.6em;
+  font-size: calc((100cqw - 1.2em) / 26);
+}
+
+@media (min-width: 640px) {
+  .passo > .lastra {
+    width: min(100cqw - 1.2em, 40rem);
+    font-size: calc(min(100cqw - 1.2em, 40rem) / 26);
+  }
+}
+
+/* Sequenza con movimento consentito (mobile, schermi bassi): ogni lastra cala inclinata
+   e si posa piatta quando entra nello schermo. Nessun blocco dello scorrimento. */
+@media (prefers-reduced-motion: no-preference) and ((max-width: 1023px) or (max-height: 599px)) {
+  .passo > .lastra {
+    transition: transform 0.55s var(--ease),
+      opacity 0.5s var(--ease);
+  }
+
+  .js .passo > .lastra[data-stato='futura'] {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Sequenza su schermo largo (movimento ridotto o schermo basso): testo a sinistra, lastra a destra */
+/* Versione fissata, a schermo largo e con movimento consentito.
+   L'intestazione è fissa: la scena si ferma sotto di lei e misura tutto sull'altezza
+   che resta (--alto) invece che su quella dello schermo. La composizione è la stessa. */
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .scena {
+    --alto: calc(100svh - var(--spacing-barra));
+  }
+
+  .scena-pista {
+    height: calc(var(--alto) + 5 * 0.85 * var(--alto));
+  }
+
+  .scena-fissa {
+    position: sticky;
+    top: var(--spacing-barra);
+    height: var(--alto);
+    padding-top: clamp(2.5rem, 0.07 * var(--alto), 4.5rem);
+    padding-bottom: 0;
+  }
+
+  .passi {
+    position: absolute;
+    inset: 0 var(--spacing-margine);
+    margin: 0;
+    display: block;
+    container-type: inline-size;
+  }
+
+  .passo {
+    container-type: normal;
+  }
+
+  .scena-titolo {
+    position: relative;
+    z-index: 13;
+    font-size: var(--text-sottotitolo);
+  }
+
+  .passo-testa {
+    position: absolute;
+    left: 0;
+    top: calc(clamp(2.5rem, 0.07 * var(--alto), 4.5rem) + 10rem);
+    transform: translateY(calc(var(--i) * 3.6rem));
+    transition: transform 0.6s var(--ease);
+  }
+
+  .passo[data-dopo] .passo-testa {
+    transform: translateY(calc(var(--i) * 3.6rem + 7.5rem));
+  }
+
+  .pastiglia {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+    color: var(--inchiostro);
+    transition: color 0.35s;
+  }
+
+  .pastiglia::before,
+  .pastiglia::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    transition: opacity 0.35s var(--ease);
+  }
+
+  .pastiglia::before {
+    background: rgb(255 255 255 / 0.8);
+    box-shadow: inset 0 0 0 1px var(--linea);
+  }
+
+  .pastiglia::after {
+    background: var(--inchiostro);
+    opacity: 0;
+  }
+
+  .passo[data-attivo] .pastiglia {
+    color: #fff;
+  }
+
+  .passo[data-attivo] .pastiglia::after {
+    opacity: 1;
+  }
+
+  .passo-frase {
+    position: absolute;
+    top: 3.4rem;
+    left: 0.25rem;
+    margin: 0;
+    font-size: 1.0625rem;
+    opacity: 0;
+    transform: translateY(-0.4rem);
+    transition:
+      opacity 0.35s var(--ease),
+      transform 0.5s var(--ease);
+  }
+
+  .passo[data-attivo] .passo-frase {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.2s;
+  }
+
+  /* Il palco delle lastre: 1em = 1/64 della larghezza della scena */
+  .passo > .lastra {
+    position: absolute;
+    top: calc(clamp(2.5rem, 0.07 * var(--alto), 4.5rem) + 1rem);
+    width: 26em;
+    height: 17em;
+    margin: 0;
+    pointer-events: none;
+    transition: transform 0.6s var(--ease),
+      opacity 0.5s var(--ease);
+  }
+
+  .passo > .lastra[data-stato='attiva'] {
+    z-index: 10;
+    transform: perspective(90em) rotateX(9deg) rotateY(-15deg) rotateZ(0.5deg);
+  }
+
+  .passo > .lastra[data-stato='futura'] {
+    z-index: 11;
+    opacity: 0;
+    transform: perspective(90em) translate3d(3em, -14em, 6em) rotateX(-4deg) rotateY(-15deg);
+  }
+
+  .passo > .lastra[data-stato='posata'] {
+    z-index: calc(9 - var(--d, 1));
+    transform: perspective(90em) translate3d(-0.5em, calc(13.6em + var(--d, 1) * 1.1em), calc(var(--d, 1) * -1em))
+      rotateX(60deg) rotateZ(-26deg) scale(0.8);
+  }
+
+  .passo > .lastra[data-stato='posata'] .carta::before {
+    opacity: calc(var(--d, 1) * 0.06);
+  }
+
+}
+
+/* ---------- 3. Sezione scura ---------- */
+
+.notte {
+  position: relative;
+  overflow: clip;
+  background: var(--profondo);
+  color: #fff;
+}
+
+.notte-interno {
+  position: relative;
+  padding-top: var(--spacing-sezione);
+  padding-bottom: var(--spacing-sezione);
+}
+
+.giornata {
+  margin-top: clamp(2.75rem, 6vw, 4.5rem);
+  max-width: 62rem;
+}
+
+.giornata-lastra {
+  position: relative;
+  height: clamp(2.25rem, 4vw, 3rem);
+  border-radius: var(--raggio-riquadro);
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+}
+
+.giornata-ore {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+}
+
+.giornata-ore span + span {
+  border-left: 1px solid rgb(255 255 255 / 0.09);
+}
+
+.giornata-pieno {
+  position: absolute;
+  inset: 0;
+  background: var(--oro-chiaro);
+  transform-origin: left;
+  transform: scaleX(0.37);
+}
+
+.giornata-scala {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr) 0;
+  margin-top: 0.7rem;
+  color: rgb(255 255 255 / 0.66);
+  font-size: var(--text-piccolo);
+  font-variant-numeric: tabular-nums;
+}
+
+.giornata-scala span {
+  transform: translateX(-0.25em);
+}
+
+.giornata-legenda {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+  color: rgb(255 255 255 / 0.82);
+  font-size: var(--text-corpo);
+}
+
+.giornata-legenda span {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+}
+
+.giornata-legenda i {
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 0.2rem;
+  transform: translateY(0.1rem);
+}
+
+.gl-oro {
+  background: var(--oro-chiaro);
+}
+
+.gl-resto {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4);
+}
+
+.fonte {
+  margin-top: 2.5rem;
+  color: rgb(255 255 255 / 0.72);
+  font-size: var(--text-piccolo);
+}
+
+.fonte a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--oro-chiaro);
+  text-underline-offset: 0.2em;
+}
+
+.notte :focus-visible {
+  outline-color: var(--oro-chiaro);
+}
+
+/* ---------- 4. Benefici ---------- */
+
+/* Le tre scene dei benefici (fase 3), ora dentro Sistemi e Studio: qui solo il loro interno.
+   Lo stato di base è quello finale: con movimento ridotto o senza script si vede la scena compiuta. */
+
+.bn-palco {
+  position: relative;
+  container-type: inline-size;
+}
+
+.lastra-libera {
+  width: calc(100% - 2em);
+  height: auto;
+  margin: 1em;
+}
+
+.lastra-libera > .carta {
+  position: relative;
+  font-size: 0.62em;
+}
+
+.bn-valore,
+.bn-passaggio {
+  font-size: calc((100cqw - 2em) / 26);
+}
+
+.bn-pipeline {
+  font-size: calc((100cqw - 2em) / 22);
+}
+
+/* ---- Scena 1: valore del mese ---- */
+
+.bn-valore .carta {
+  padding: 1.4em 1.6em 1.3em;
+}
+
+.bv-testa {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.bv-testa small {
+  display: block;
+  color: var(--ui-2);
+}
+
+.bv-testa b {
+  font-size: 1.25em;
+}
+
+.bv-totale {
+  font-family: var(--font-serif);
+  font-size: 2.4em;
+  font-weight: 560;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: right;
+}
+
+.bv-totale small {
+  margin-bottom: 0.3em;
+  font-family: var(--font-sans);
+  font-size: 0.4em;
+  letter-spacing: 0;
+}
+
+/* Due cifre nello stesso posto: prima e dopo la conferma delle ore stimate */
+.bv-cifre,
+.bv-euro {
+  display: grid;
+  justify-items: end;
+}
+
+.bv-prima,
+.bv-dopo {
+  grid-area: 1 / 1;
+  transition: opacity 0.5s var(--ease);
+}
+
+.bv-prima {
+  opacity: 0;
+}
+
+.bv-righe {
+  display: grid;
+  margin-top: 1.2em;
+  border-top: 1px solid var(--ui-linea);
+}
+
+.bv-riga {
+  display: grid;
+  grid-template-columns: 11em 1fr 4.6em;
+  gap: 0.9em;
+  align-items: center;
+  padding: 0.8em 0;
+  border-bottom: 1px solid #f0eee9;
+}
+
+.bv-nome {
+  overflow: hidden;
+  font-weight: 560;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.bv-barra {
+  display: flex;
+  gap: 0.2em;
+  height: 0.95em;
+}
+
+.bv-conf,
+.bv-stim {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0.2em;
+  transform-origin: left;
+  transition: transform 0.9s calc(0.2s + var(--n) * 0.12s) var(--ease);
+}
+
+.bv-conf,
+.bv-stim-oro {
+  background: var(--oro);
+}
+
+.bv-stim {
+  background: repeating-linear-gradient(135deg, rgb(30 38 86 / 0.35) 0 0.18em, transparent 0.18em 0.45em);
+  box-shadow: inset 0 0 0 1px rgb(30 38 86 / 0.35);
+}
+
+/* Le ore stimate tratteggiate diventano confermate: l'oro le riempie da sinistra, dopo la conferma (sessione 12) */
+.bv-stim-oro {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  transition: transform 0.7s calc(2.05s + var(--n) * 0.14s) var(--ease);
+}
+
+.bv-euro {
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+}
+
+.bv-euro > span {
+  transition-delay: calc(2.35s + var(--n) * 0.14s);
+}
+
+.bv-cifre > span {
+  transition-delay: 2.85s;
+}
+
+/* Il pulsante "Conferma" si preme una volta: solo transform, senza rimbalzo */
+@keyframes premi {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: scale(0.94);
+  }
+}
+
+.bv-legenda {
+  display: flex;
+  gap: 1.6em;
+  margin-top: 1em;
+  color: var(--ui-2);
+}
+
+.bv-legenda span {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.bv-legenda i {
+  width: 1em;
+  height: 0.7em;
+  border-radius: 0.15em;
+}
+
+.bv-l-conf {
+  background: var(--oro);
+}
+
+.bv-l-stim {
+  background: repeating-linear-gradient(135deg, rgb(30 38 86 / 0.35) 0 0.18em, transparent 0.18em 0.45em);
+  box-shadow: inset 0 0 0 1px rgb(30 38 86 / 0.35);
+}
+
+/* La lastra piccola (dal 29/11, sessione 12): la richiesta di conferma del prodotto, "Prima di generare il report".
+   Si posa sotto la grande, a destra, sovrapposta solo al bordo. Stato di base: confermato (attività segnate). */
+.bn-conferma {
+  position: relative;
+  width: min(21em, 100%);
+  margin: -1.1em 0 0 auto;
+  font-size: calc((100cqw - 2em) / 26);
+  transition: transform 0.55s 0.7s var(--ease),
+    opacity 0.4s 0.7s;
+}
+
+.bn-conferma .carta {
+  padding: 1.2em 1.35em 1.25em;
+  font-size: 0.62em;
+}
+
+.bc-titolo {
+  font-size: 1.15em;
+  font-weight: 650;
+  color: var(--inchiostro);
+}
+
+.bc-riga {
+  margin-top: 0.15em;
+  color: var(--ui-2);
+}
+
+.bc-elenco {
+  display: grid;
+  margin: 0.8em 0 0;
+  padding: 0;
+  border-top: 1px solid var(--ui-linea);
+  list-style: none;
+}
+
+.bc-voce {
+  display: grid;
+  grid-template-columns: 1.35em minmax(0, 1fr) auto;
+  column-gap: 0.7em;
+  align-items: center;
+  padding: 0.55em 0;
+  border-bottom: 1px solid #f0eee9;
+}
+
+/* Il segno: un cerchio vuoto che si riempie d'oro con la spunta quando confermi */
+.bc-segno {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.35em;
+  height: 1.35em;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(30 38 86 / 0.3);
+  color: #fff;
+}
+
+.bc-segno::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--oro);
+  transition: transform 0.3s calc(1.85s + var(--n) * 0.1s) var(--ease), opacity 0.3s calc(1.85s + var(--n) * 0.1s);
+}
+
+.bc-segno svg {
+  position: relative;
+  width: 0.85em;
+  height: 0.85em;
+  transition: opacity 0.3s calc(1.85s + var(--n) * 0.1s);
+}
+
+.bc-cosa b {
+  display: block;
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.bc-cosa small {
+  display: block;
+  font-size: 0.85em;
+  color: var(--ui-2);
+}
+
+.bc-ore {
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+}
+
+.bc-piede {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  margin-top: 0.8em;
+}
+
+.bc-cifra {
+  font-family: var(--font-serif);
+  font-size: 2.2em;
+  font-weight: var(--peso-cifre);
+  line-height: 1.05;
+  /* L'oro scuro dei testi su fondo chiaro: a 1024 px la cifra è più piccola di un testo grande, serve 4,5:1 */
+  color: var(--oro-testo, #7d5e26);
+}
+
+/* Il pulsante del prodotto, non un comando della pagina */
+.bc-pulsante {
+  padding: 0.55em 1.3em;
+  border-radius: 0.4em;
+  background: var(--inchiostro);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ---- Scena 2: passaggio di pratica ---- */
+
+.bn-passaggio .carta {
+  padding: 1.4em 1.6em 1.4em;
+}
+
+.bp-persone {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1em;
+}
+
+.bp-persona {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.bp-persona b {
+  display: block;
+  font-weight: 620;
+}
+
+.bp-persona small {
+  color: var(--ui-2);
+}
+
+.bp-persona .ui-avatar {
+  width: 2.6em;
+  height: 2.6em;
+}
+
+.bp-filo {
+  position: relative;
+  height: 2px;
+  border-radius: 1px;
+  background: rgb(158 122 53 / 0.2);
+}
+
+.bp-arriva {
+  background: #f3ead6;
+  color: #6f5422;
+  transition: transform 0.5s 1.6s var(--ease),
+    opacity 0.5s 1.6s;
+}
+
+.bp-pista {
+  container-type: inline-size;
+  margin-top: 1.3em;
+}
+
+.bp-cartella {
+  width: 64cqw;
+  margin-left: auto;
+  padding: 1em 1.1em;
+  border-radius: 0.6em;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--ui-linea), var(--ombra-corta);
+  /* Fase 4, sessione 3: il passaggio da Sara a Paolo senza molla, una curva morbida di 600 ms.
+     Con movimento ridotto la cartella è già da Paolo (nessuno stato di partenza). */
+  transition: transform 0.6s 0.4s var(--ease);
+}
+
+.bp-cartella-testa {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  font-weight: 650;
+}
+
+.bp-riepilogo {
+  margin-top: 0.8em;
+  padding: 0.8em 0.9em;
+  border-radius: 0.45em;
+  background: #f7f4ec;
+  line-height: 1.5;
+  color: #2c3358;
+}
+
+.bp-etichetta {
+  margin-bottom: 0.3em;
+  color: #6f5422;
+  font-weight: 620;
+}
+
+.bp-file {
+  display: grid;
+  gap: 0.4em;
+  margin-top: 0.8em;
+}
+
+.bp-file .ui-file {
+  min-width: 0;
+}
+
+.bp-file .ui-file > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.bp-esito {
+  display: flex;
+  align-items: center;
+  margin-top: 1.2em;
+  color: var(--ui-2);
+  transition: opacity 0.5s 1.9s;
+}
+
+/* ---- Scena 3: pipeline ---- */
+
+.bn-pipeline .carta {
+  padding: 1.1em 1.2em 1.3em;
+  background: #fbfbfc;
+}
+
+.pp-schede {
+  display: flex;
+  gap: 1.6em;
+  margin-bottom: 1em;
+  padding-bottom: 0.6em;
+  border-bottom: 1px solid var(--ui-linea);
+  color: var(--ui-2);
+}
+
+.pp-schede b {
+  color: var(--inchiostro);
+  font-weight: 620;
+}
+
+.pp-colonne {
+  --colonne: 4;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(var(--colonne), minmax(0, 1fr));
+  gap: 0.9em;
+}
+
+.pp-colonna {
+  display: grid;
+  align-content: start;
+  gap: 0.6em;
+  min-height: 15em;
+  padding: 0.8em;
+  border-radius: 0.5em;
+  background: #f1f2f6;
+}
+
+.pp-fase {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0.2em 0.3em;
+  font-weight: 620;
+}
+
+.pp-conta {
+  display: grid;
+  color: var(--ui-2);
+  font-size: 1em;
+  font-weight: 500;
+}
+
+.pp-conta span {
+  grid-area: 1 / 1;
+  transition: opacity 0.3s 1.4s;
+}
+
+.pp-prima {
+  opacity: 0;
+}
+
+.pp-carta {
+  display: grid;
+  justify-items: start;
+  gap: 0.35em;
+  padding: 0.8em 0.85em;
+  border-radius: 0.45em;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--ui-linea), 0 0.15em 0.3em rgb(20 26 61 / 0.05);
+}
+
+.pp-titolo {
+  font-weight: 620;
+  line-height: 1.3;
+}
+
+.pp-meta {
+  color: var(--ui-2);
+}
+
+.pp-urgenza {
+  padding: 0.1em 0.55em;
+  border-radius: 0.3em;
+  box-shadow: inset 0 0 0 1px var(--ui-linea);
+  color: var(--ui-2);
+  font-size: 0.9em;
+}
+
+.pp-alta {
+  background: #fdf1f0;
+  box-shadow: inset 0 0 0 1px #f4cfcb;
+  color: #b42318;
+}
+
+/* La pratica che cambia fase: alla fine sta in "Diffida inviata", una colonna più in là */
+.pp-mobile {
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 0 0 1.5px var(--oro), var(--ombra-corta);
+  transform: translateX(calc((100cqw - (var(--colonne) - 1) * 0.9em) / var(--colonne) + 0.9em));
+  transition: transform 0.6s 0.5s var(--ease);
+}
+
+/* Le pratiche sotto salgono a chiudere il vuoto */
+.pp-mobile ~ .pp-carta {
+  transform: translateY(calc(-100% - 0.6em));
+  transition: transform 0.6s 1.5s var(--ease);
+}
+
+@media (max-width: 639px) {
+  .pp-colonne {
+    --colonne: 2;
+  }
+
+  .pp-colonna:nth-child(n + 3) {
+    display: none;
+  }
+
+  .pp-schede span {
+    display: none;
+  }
+
+  .bn-pipeline {
+    font-size: calc((100cqw - 2em) / 14);
+  }
+
+  /* Su telefono la lastra piccola si posa sotto, sovrapposta solo al bordo, larga quanto serve all'elenco */
+  .bn-conferma {
+    width: calc(100% - 1em);
+    margin: -1.2em 0 0 auto;
+  }
+}
+
+/* Stati di partenza, solo con script e movimento consentito */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-entra]:not(.visto) :is(.bv-conf, .bv-stim, .bv-stim-oro) {
+    transform: scaleX(0);
+  }
+
+  .js [data-entra]:not(.visto) .bv-prima,
+  .js [data-entra]:not(.visto) .pp-prima {
+    opacity: 1;
+  }
+
+  .js [data-entra]:not(.visto) .bv-dopo,
+  .js [data-entra]:not(.visto) .pp-dopo,
+  .js [data-entra]:not(.visto) .bp-esito {
+    opacity: 0;
+  }
+
+  .js [data-entra]:not(.visto) .bn-conferma {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+
+  /* La conferma: le attività ancora da segnare; il pulsante si preme una volta, poi si segnano */
+  .js [data-entra]:not(.visto) .bc-segno::before {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  .js [data-entra]:not(.visto) .bc-segno svg {
+    opacity: 0;
+  }
+
+  .js [data-entra].visto .bc-pulsante {
+    animation: premi 0.3s 1.55s var(--ease) both;
+  }
+
+  .js [data-entra]:not(.visto) .bp-cartella {
+    transform: translateX(-36cqw);
+  }
+
+  .js [data-entra]:not(.visto) .bp-arriva {
+    opacity: 0.35;
+  }
+
+  .js [data-entra]:not(.visto) .pp-mobile,
+  .js [data-entra]:not(.visto) .pp-mobile ~ .pp-carta {
+    transform: none;
+  }
+}
+
+/* ---------- 5. Chiusura ---------- */
+
+.chiusura {
+  position: relative;
+  background: var(--crema);
+  border-top: 1px solid rgb(158 122 53 / 0.18);
+}
+
+.chiusura-interno {
+  position: relative;
+  padding-top: var(--spacing-sezione);
+  padding-bottom: var(--spacing-sezione);
+}
+
+.chiusura-testo {
+  max-width: var(--misura);
+  margin: 1.1rem 0 2rem;
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: var(--testo-2);
+}
+
+/* ---------- Movimento ridotto ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .lastra [class*='a-'],
+  .bn-palco * {
+    transition: none;
+  }
+}

@@ -1,0 +1,32 @@
+---
+// Piè di pagina: testi e dati societari identici al sito attuale (scripts/legacy/index.html, righe 2101-2122),
+// tranne il ruolo di Federico Garau: "Fondatore e amministratore" dal 24/11/2026, solo "Fondatore" dal 26/11/2026.
+import { piede } from '../../content/storia';
+---
+<footer class="piede">
+  <div class="contenitore piede-interno griglia-12">
+    <div class="piede-marchio col-1-4">
+      <a href="/" class="piede-logo" aria-label="INNOVALEX, torna all’inizio">
+        <img src="/brand/innovalex-logo.svg" width="164" height="50" alt="" loading="lazy" />
+      </a>
+      <p class="piede-motto" data-uguale>{piede.testo[0]}<br />{piede.testo[1]}</p>
+    </div>
+    <div class="piede-dati col-5-9">
+      <p class="piede-titolo">Contatti</p>
+      <p>Federico Garau, Fondatore</p>
+      <p>Email: <a href="mailto:federico.garau@innovalexai.it">federico.garau@innovalexai.it</a></p>
+      <p>LinkedIn: <a href="https://linkedin.com/in/federicogarau" rel="noopener">linkedin.com/in/federicogarau</a></p>
+      <p class="piede-spazio">P. IVA: 01283740957</p>
+      <p>Sede fiscale: Via San Giovanni 6, Ales, OR</p>
+    </div>
+    <div class="piede-compliance col-10-12">
+      <p class="piede-titolo">Compliance</p>
+      <p data-uguale>{piede.compliance}</p>
+      <nav class="piede-link" aria-label="Documenti">
+        <a href="/privacy-policy.html">Privacy Policy</a>
+        <a href="/cookie-policy.html">Cookie Policy</a>
+        <a href="/contratti">Contratti</a>
+      </nav>
+    </div>
+  </div>
+</footer>

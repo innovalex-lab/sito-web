@@ -1,0 +1,77 @@
+---
+// Scena del beneficio 1 (fase 3): il valore del mese passa da 2.775 a 3.750 € quando confermi le ore stimate.
+// Si anima entrando nello schermo (data-entra). Dati fittizi.
+// Dal 29/11 (sessione 12) la lastra piccola è la richiesta di conferma del prodotto, "Prima di generare il report":
+// quattro attività con le ore stimate (Rossi 2,0, Bianchi 2,5 + 1,0, Ferraro 1,0: le ore tratteggiate delle barre),
+// totale 6,5 h e "Conferma". Nell'animazione la conferma è il momento in cui il valore sale: la scheda arriva, il
+// pulsante si preme, le attività si segnano, poi l'oro riempie le ore stimate e le cifre passano a 3.750 €.
+// Stato di base (e con movimento ridotto): quello confermato. Testi in src/content/storia.ts (visibilita.meccanismo).
+import { visibilita } from '../../content/storia';
+const c = visibilita.meccanismo.conferma;
+interface Props {
+  class?: string;
+}
+const { class: classi = '' } = Astro.props;
+const pratiche = [
+  { nome: 'Rossi Srl c. Edilvetta', conf: 5, stim: 2, prima: '750 €', dopo: '1.050 €' },
+  { nome: 'Successione Galli', conf: 8.5, stim: 0, prima: '1.275 €', dopo: '1.275 €' },
+  { nome: 'Appalto Bianchi', conf: 3, stim: 3.5, prima: '450 €', dopo: '975 €' },
+  { nome: 'Locazione Ferraro', conf: 2, stim: 1, prima: '300 €', dopo: '450 €' },
+];
+const massimo = 9;
+const ore = (n: number) => String(n).replace('.', ',');
+---
+<div class:list={["bn-palco bn-palco-valore", classi]} data-entra>
+  <div class="lastra lastra-libera bn-valore" data-ui>
+    <div class="vetro" aria-hidden="true"></div>
+    <div class="carta" role="img" aria-label="Novembre, Avv. Sara Lombrici: per quattro pratiche le ore stimate vengono confermate e il valore del mese passa da 2.775 a 3.750 euro.">
+      <div class="bv-testa">
+        <span><b>Novembre</b><small>Avv. Sara Lombrici, ore per pratica</small></span>
+        <span class="bv-totale">
+          <small>Valore confermato</small>
+          <span class="bv-cifre"><span class="bv-prima">2.775 €</span><span class="bv-dopo">3.750 €</span></span>
+        </span>
+      </div>
+      <div class="bv-righe">
+        {pratiche.map((p, i) => (
+          <div class="bv-riga" style={`--n:${i}`}>
+            <span class="bv-nome">{p.nome}</span>
+            <span class="bv-barra">
+              <span class="bv-conf" style={`width:${(p.conf / massimo) * 100}%`}></span>
+              {p.stim > 0 && (
+                <span class="bv-stim" style={`width:${(p.stim / massimo) * 100}%`}><span class="bv-stim-oro"></span></span>
+              )}
+            </span>
+            <span class="bv-euro"><span class="bv-prima">{p.prima}</span><span class="bv-dopo">{p.dopo}</span></span>
+          </div>
+        ))}
+      </div>
+      <div class="bv-legenda">
+        <span><i class="bv-l-conf"></i>Confermate</span>
+        <span><i class="bv-l-stim"></i>Stimate, da confermare</span>
+      </div>
+    </div>
+  </div>
+  <div class="lastra lastra-libera bn-conferma" data-ui>
+    <div class="vetro" aria-hidden="true"></div>
+    <div class="carta">
+      <p class="bc-titolo">{c.titolo}</p>
+      <p class="bc-riga">{c.riga}</p>
+      <ul class="bc-elenco">
+        {c.attivita.map((a, i) => (
+          <li class="bc-voce" style={`--n:${i}`}>
+            <span class="bc-segno" aria-hidden="true">
+              <svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 6.2 5.1 8.2 9 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+            <span class="bc-cosa"><b>{a.nome}</b><small>{a.pratica}</small></span>
+            <span class="bc-ore">{a.ore}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="bc-piede">
+        <span class="bc-cifra">{c.totale}</span>
+        <span class="bc-pulsante">{c.pulsante}</span>
+      </div>
+    </div>
+  </div>
+</div>

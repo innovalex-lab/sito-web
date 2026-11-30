@@ -1,0 +1,58 @@
+---
+// Fascia Documenti (sessione 8): la cartella Download in disordine e la cartella della pratica in ordine.
+// Stato di base: quello finale (file nella pratica, Download attenuato). Con movimento, quando la lastra entra
+// nello schermo, src/scripts/filo.ts fa passare ogni file da sinistra a destra e il vecchio nome diventa il nuovo.
+// Dati fittizi in src/content/storia.ts (documenti), gli stessi della cartella della scena.
+import { documenti } from '../../content/storia';
+
+const { download, pratica } = documenti;
+const nomeDi = Object.fromEntries(download.map((f) => [f.id, f.nome]));
+const [radice, cliente, nomePratica] = pratica.percorso;
+// I nomi nuovi stanno su una riga (sessione 9). Se non entrano, i puntini vanno a metà nome: l'inizio si accorcia,
+// la fine (dall'ultimo trattino basso: cliente ed estensione) resta sempre intera.
+const parti = (nome: string) => {
+  const i = nome.lastIndexOf('_');
+  return i > 0 ? [nome.slice(0, i), nome.slice(i)] : [nome, ''];
+};
+const descrizione = `Prima: nella cartella Download ${download.map((f) => f.nome).join(', ')}. Dopo: nella cartella ${pratica.percorso.join(', ')}, gli stessi file rinominati e numerati, più la mail in PDF: ${pratica.file.map((f) => f.nome).join(', ')}. ${pratica.lavoro}.`;
+---
+<div class="lastra lastra-libera bn-documenti" data-ui data-documenti>
+  <div class="vetro" aria-hidden="true"></div>
+  <div class="carta dc" role="img" aria-label={descrizione}>
+    <div class="dc-lati">
+      <div class="dc-prima">
+        <p class="dc-testa">
+          <svg class="dc-icona-scarica" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 13.25h10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          Download
+        </p>
+        <ul class="dc-elenco">
+          {download.map((f) => (
+            <li class:list={['dc-riga', pratica.file.some((p) => p.da === f.id) && 'dc-via']} data-file={f.id}>
+              <svg class="dc-doc" viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M1.5 1.5h6l3 3v8h-9z M7.5 1.5v3h3" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" /></svg>
+              <span class="dc-nome">{f.nome}</span>
+              <span class="dc-quando">{f.quando}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="dc-dopo">
+        <p class="dc-testa dc-percorso">
+          <span class="ct-icona" aria-hidden="true"></span>
+          <span>{radice} <i>›</i> {cliente} <i>›</i> <b>{nomePratica}</b></span>
+        </p>
+        <ul class="dc-elenco">
+          {pratica.file.map((f) => (
+            <li class:list={['dc-riga', !f.da && 'dc-mail']} data-da={f.da || undefined}>
+              <span class="dc-numero">{f.n}</span>
+              <span class="dc-nomi">
+                <span class="dc-nome dc-nuovo"><span class="dc-inizio">{parti(f.nome)[0]}</span><span class="dc-fine">{parti(f.nome)[1]}</span></span>
+                {f.da && <span class="dc-nome dc-vecchio">{nomeDi[f.da]}</span>}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <p class="dc-piede"><span class="ct-icona" aria-hidden="true"></span>{pratica.lavoro}</p>
+  </div>
+</div>
