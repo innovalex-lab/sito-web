@@ -194,7 +194,7 @@ export const calcolatore = {
     campo: 'La tua email professionale',
     pulsante: 'Ricevi il calcolo dettagliato',
     invio: 'Invio in corso',
-    privacy: 'Usiamo la tua email solo per inviarti il calcolo richiesto.',
+    privacy: 'Usiamo la tua email per inviarti il calcolo dettagliato e per ricontattarti su questo calcolo.',
     privacyLink: 'Privacy Policy',
     errore: 'Invio non riuscito. Riprova tra pochi minuti.',
     emailNonValida: 'Inserisci un indirizzo email valido.',

@@ -2085,9 +2085,9 @@ for (const ridotto of [false, true]) {
           uguali.modifiche.filter((m) => m.data === '26/11').length === 1 &&
           uguali.modifiche.filter((m) => m.data === '28/11').length === 1 &&
           // sessione 12: in più il titolo della timeline
-          uguali.modifiche.filter((m) => m.data === '29/11').length === 13 &&
-          // fase 7: il titolo H3 di Risultati reali
-          uguali.modifiche.filter((m) => m.data === '30/11').length === 1 &&
+          uguali.modifiche.filter((m) => m.data === '29/11').length === 12 &&
+          // fase 7: il titolo H3 di Risultati reali; fase 8: la frase sotto l'email del calcolo
+          uguali.modifiche.filter((m) => m.data === '30/11').length === 2 &&
           uguali.modifiche.length === 20 &&
           uguali.elementiModificati === (CHI_SIAMO ? 7 : 6) + 9 &&
           uguali.modifiche.every((m) => m.era) &&
@@ -2250,6 +2250,13 @@ for (const ridotto of [false, true]) {
     ok(`${tag} pagine della fase 7: console pulita`, console_.length === 0, console_.join(' | '));
     await pagina.close();
   }
+}
+// Fase 8: frase sotto l'email del calcolo e privacy allineate; Resend non è tra i destinatari
+{
+  const testo = (f) => testoVisibile(leggi(f)).replace(/<[^>]+>/g, '');
+  ok('calcolo dettagliato: frase del 30/11, senza "solo per inviarti"; la privacy ha la stessa finalità e non cita Resend',
+    testo('index.html').includes('Usiamo la tua email per inviarti il calcolo dettagliato e per ricontattarti su questo calcolo. Privacy Policy') && !testo('index.html').includes('solo per inviarti') &&
+      testo('privacy-policy.html').includes('Inviarti il calcolo dettagliato e ricontattarti su questo calcolo.') && !/resend|solo per questo/i.test(testo('privacy-policy.html')));
 }
 // Gli eventi delle statistiche, nella build di produzione: lo script di Vercel è intercettato, gli eventi restano in coda
 if (PRODUZIONE) {

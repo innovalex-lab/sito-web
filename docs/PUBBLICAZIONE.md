@@ -8,7 +8,7 @@ Procedura per la sessione di pubblicazione. Si esegue solo con l'ok di Federico.
 - [ ] Privacy e cookie policy rilette dall'Avv. Cocola (elenco in docs/audit/fase7/REPORT-FASE-7.md, punto 8), compresi i 24 mesi di conservazione.
 - [ ] Vercel Web Analytics attivata da Federico (stesso report, punto 7). Se manca, il sito funziona lo stesso ma non conta le visite e la console segnala lo script mancante.
 - [ ] Nel pannello Vercel, trovare la regola che manda /contratti, /robots.txt e /sitemap.xml all'altro progetto e annotare percorsi e destinazione. Non si modifica (docs/PIANO-RIFACIMENTO-SITO.md, B.6). Non è provato che la regola sopravviva al primo deploy con Astro: è il controllo più importante dopo il deploy.
-- [ ] Nelle variabili del progetto, ambiente Production: CLICKUP_TOKEN, CLICKUP_LIST_ID, CLICKUP_ROI_LIST_ID, RESEND_API_KEY presenti (si guarda che ci siano, non si leggono i valori).
+- [ ] Nelle variabili del progetto, ambiente Production: CLICKUP_TOKEN, CLICKUP_LIST_ID, CLICKUP_ROI_LIST_ID presenti (niente Resend: Federico non ha un account) (si guarda che ci siano, non si leggono i valori).
 
 ## 1. Fotografia di com'è adesso
 
@@ -75,7 +75,7 @@ Rifare il giro del punto 1 in /tmp/dopo e confrontare.
 Poi, a mano:
 
 - [ ] Home a 1440 e 390 nel browser, console pulita.
-- [ ] Form dell'analisi: un invio vero, di Federico. Arriva su ClickUp e arriva l'email di avviso.
+- [ ] Form dell'analisi: un invio vero, di Federico. Arriva su ClickUp.
 - [ ] Richiesta del calcolo: un invio vero, di Federico. Arriva su ClickUp.
 - [ ] Vercel, Analytics: compare la visita. Se il piano è Pro, anche i tre eventi.
 - [ ] Google Search Console: inviare https://www.innovalexai.it/sitemap-index.xml e chiedere l'indicizzazione della home.

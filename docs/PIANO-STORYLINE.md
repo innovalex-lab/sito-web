@@ -129,7 +129,7 @@ Sezione per sezione, da 1024 px:
   - [29/11] "Vuoi il calcolo dettagliato per il tuo studio?" (era "Vuoi l'analisi completa per il tuo studio?")
   - [≈] "Ti inviamo un report personalizzato con il dettaglio del costo nascosto e la configurazione INNOVALEX più adatta alla dimensione del tuo studio." (tolto "confronto con studi simili": non esiste)
   - [+29/11] Pulsante: "Ricevi il calcolo dettagliato" (prima Ricevi l'analisi personalizzata)
-  - [29/11] "Usiamo la tua email solo per inviarti il calcolo richiesto." (era [≈] "Usiamo la tua email solo per inviarti l'analisi richiesta.") Poi il link "Privacy Policy". Il brief non lo citava: è cambiato perché conteneva "analisi".
+  - [30/11] "Usiamo la tua email per inviarti il calcolo dettagliato e per ricontattarti su questo calcolo." (era [≈] "Usiamo la tua email solo per inviarti l'analisi richiesta.") Poi il link "Privacy Policy". Dal 29/11 al 30/11 era: Usiamo la tua email solo per inviarti il calcolo richiesto.
   - [=] "Perfetto."
   - [29/11] "Riceverai il calcolo dettagliato entro 24 ore." (era "Riceverai l'analisi personalizzata entro 24 ore.")
 - Invio: stessa chiamata a /api/roi-lead di oggi, stessi campi e stesso formato (le ore al mese restano un intero seguito da "h"). Cambiano solo i valori calcolati. Funziona già e arriva su ClickUp. Dal 29/11 i sistemi scelti si inviano nell'ordine della pagina (Visibilità Economica per prima) e con le loro percentuali nuove.
