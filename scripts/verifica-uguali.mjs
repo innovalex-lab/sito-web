@@ -34,7 +34,7 @@ const entita = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rs
 
 // Testo di main: via script, stili e svg, poi i tag diventano spazi.
 export function testoMain() {
-  const html = execFileSync('git', ['show', 'origin/main:index.html'], { cwd: radice, encoding: 'utf8', maxBuffer: 2e7 });
+  const html = execFileSync('git', ['show', 'sito-pre-rifacimento:index.html'], { cwd: radice, encoding: 'utf8', maxBuffer: 2e7 });
   return html
     .replace(/<(script|style|svg|noscript)[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')

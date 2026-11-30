@@ -53,7 +53,7 @@ const ok = (nome, vero, dettaglio = '') => esiti.push({ nome, vero: Boolean(vero
 const CHI_SIAMO = false; // come chiSiamoInPagina in src/content/storia.ts
 
 // Il form di main (index.html sul ramo main, letto con git show): chiavi inviate a /api/lead e valori delle tendine.
-const htmlMain = execFileSync('git', ['show', 'origin/main:index.html'], { cwd: new URL('..', import.meta.url), encoding: 'utf8', maxBuffer: 2e7 });
+const htmlMain = execFileSync('git', ['show', 'sito-pre-rifacimento:index.html'], { cwd: new URL('..', import.meta.url), encoding: 'utf8', maxBuffer: 2e7 });
 const formMain = (() => {
   const corpo = htmlMain.match(/const payload = \{([\s\S]*?)\};\s*const response = await fetch\('\/api\/lead'/)[1];
   const chiavi = [...corpo.matchAll(/^\s*(\w+):/gm)].map((m) => m[1]);
