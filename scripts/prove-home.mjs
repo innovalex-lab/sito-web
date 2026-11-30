@@ -280,8 +280,8 @@ for (const ridotto of [false, true]) {
     // Sessione 10: numeri, nota e pulsanti nuovi. Sessione 11: H1, sottotitolo, title, meta description e Open Graph nuovi.
     // Sessione 12 (il filo del fatturato): H1, sottotitolo, meta description e Open Graph di nuovo nuovi; title invariato
     ok(
-      `${tag} prima schermata (29/11, sessione 12): sottotitolo nuovo; tre numeri del costo in ordine, nota con il link al calcolatore invariati`,
-      eroe.sottotitolo === 'INNOVALEX trasforma le email e le attività che oggi non segni in ore fatturate, e toglie allo studio il lavoro manuale. Più fatturato, meno carico di lavoro: il controllo di gestione dei grandi studi, senza timesheet.' &&
+      `${tag} prima schermata (30/11, fase 8 bis): sottotitolo nuovo; tre numeri del costo in ordine, nota con il link al calcolatore invariati`,
+      eroe.sottotitolo === 'INNOVALEX trasforma le email e le attività che oggi non segni in ore fatturate, e toglie allo studio il lavoro manuale. Più fatturato, meno carico di lavoro. Senza timesheet.' &&
         JSON.stringify(eroe.coppie) === JSON.stringify([['440 h', 'l’anno perse sulla posta, per avvocato'], ['66.000 €', 'di lavoro che ogni anno non diventa fattura, per avvocato'], ['Dentro Outlook', 'lavori dalla posta che usi già, PEC comprese']]) &&
         eroe.nota === 'Esempio per un avvocato che perde 2 ore al giorno sulla posta, a 150 € l’ora, per 220 giorni lavorativi. Quanto puoi recuperare lo calcoli qui sotto.' &&
         eroe.link[0] === 'lo calcoli qui sotto' && eroe.link[1] === '#calcolatore',
@@ -297,11 +297,11 @@ for (const ridotto of [false, true]) {
     }
     const [pp, ps] = eroe.pulsanti;
     ok(
-      `${tag} prima schermata (29/11): principale "Prenota l’analisi gratuita" al form, pieno oro; accanto "Scopri il problema", a filo; title della sessione 11, descrizione e Open Graph della sessione 12`,
+      `${tag} prima schermata (29/11): principale "Prenota l’analisi gratuita" al form, pieno oro; accanto "Scopri il problema", a filo; title, descrizione e Open Graph della fase 8 bis (30/11)`,
       eroe.pulsanti.length === 2 && pp.t === 'Prenota l’analisi gratuita' && pp.href === '#contatti' && pp.fondo === 'rgb(210, 176, 114)' &&
         ps.t === 'Scopri il problema' && ps.href === '#problema' && ps.cta === 'hero-demo' && ps.fondo === 'rgba(0, 0, 0, 0)' && (ps.y === pp.y ? ps.x > pp.x : ps.y > pp.y) &&
-        eroe.title === 'INNOVALEX | Controllo di gestione per studi legali, senza timesheet' &&
-        eroe.descrizione === 'INNOVALEX trasforma email e attività che non segni in ore fatturate e toglie allo studio il lavoro manuale. Il controllo di gestione dei grandi studi, senza timesheet.' &&
+        eroe.title === 'INNOVALEX: Più Fatturato e Meno Lavoro per Studi Legali.' &&
+        eroe.descrizione === 'INNOVALEX trasforma le email e le attività che oggi non segni in ore fatturate, e toglie allo studio il lavoro manuale. Più fatturato, meno carico di lavoro.' &&
         eroe.og.join(' | ') === [eroe.title, eroe.descrizione, eroe.title, eroe.descrizione].join(' | '),
       JSON.stringify({ pulsanti: eroe.pulsanti, title: eroe.title, descrizione: eroe.descrizione, og: eroe.og }),
     );
@@ -2085,9 +2085,9 @@ for (const ridotto of [false, true]) {
           uguali.modifiche.filter((m) => m.data === '26/11').length === 1 &&
           uguali.modifiche.filter((m) => m.data === '28/11').length === 1 &&
           // sessione 12: in più il titolo della timeline
-          uguali.modifiche.filter((m) => m.data === '29/11').length === 12 &&
-          // fase 7: il titolo H3 di Risultati reali; fase 8: la frase sotto l'email del calcolo
-          uguali.modifiche.filter((m) => m.data === '30/11').length === 2 &&
+          uguali.modifiche.filter((m) => m.data === '29/11').length === 11 &&
+          // fase 7: il titolo H3 di Risultati reali; fase 8: la frase sotto l'email del calcolo; fase 8 bis: il sottotitolo
+          uguali.modifiche.filter((m) => m.data === '30/11').length === 3 &&
           uguali.modifiche.length === 20 &&
           uguali.elementiModificati === (CHI_SIAMO ? 7 : 6) + 9 &&
           uguali.modifiche.every((m) => m.era) &&
@@ -2146,10 +2146,10 @@ for (const ridotto of [false, true]) {
 // ogni testo e ogni elemento grafico ha la stessa posizione orizzontale, la stessa misura e le stesse righe.
 // Dalla fase 7 il riferimento è 8a3a66a (prima aff8a19, 85fb87f, 070c15e e 4add0b1: la catena è nei report).
 // Cambiate apposta nella fase 7: Visibilità Economica (tre passaggi e richiesta di conferma), riepilogo, FAQ e la
-// scheda di Risultati reali (titolo, via gli avvisi); fuori anche interruttore dei font e avvisi di 8a3a66a, e il piè
+// scheda di Risultati reali (titolo, via gli avvisi); nella fase 8 bis il sottotitolo (.eroe-lead). Fuori anche interruttore dei font e avvisi di 8a3a66a, e il piè
 // di pagina, che si sposta dopo di loro. La pagina può solo scendere o salire tutta insieme, dopo una parte esclusa.
 // Il riferimento si rigenera sulla build di 8a3a66a con:
-//   node scripts/griglia.mjs impaginazione <url> 390 '#visibilita-economica, #riepilogo, #faq, .caso, .interruttore-titoli, .avvisi-anteprima, .piede'
+//   node scripts/griglia.mjs impaginazione <url> 390 '.eroe-lead, #visibilita-economica, #riepilogo, #faq, .caso, .interruttore-titoli, .avvisi-anteprima, .piede'
 {
   const pagina = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   await pagina.goto(url, { waitUntil: 'networkidle' });
@@ -2160,7 +2160,7 @@ for (const ridotto of [false, true]) {
   const ammessi = new Set(fondi.map((b) => dopo.voci.find((v) => v.y >= b - 8)?.t).filter(Boolean));
   const c = confrontaImpaginazione(prima, dopo);
   ok(
-    `390 impaginazione identica alla sessione 12 (${prima.voci.length} elementi) fuori da Visibilità Economica, riepilogo, FAQ e scheda di Risultati reali; si sposta solo dopo una parte esclusa`,
+    `390 impaginazione identica alla sessione 12 (${prima.voci.length} elementi) fuori da sottotitolo, Visibilità Economica, riepilogo, FAQ e scheda di Risultati reali; si sposta solo dopo una parte esclusa`,
     !c.diversi.length && c.scalini.every((x) => ammessi.has(x.prima)),
     JSON.stringify({ diversi: c.diversi.slice(0, 5), scalini: c.scalini.filter((x) => !ammessi.has(x.prima)), alto: c.alto }),
   );
@@ -2198,7 +2198,7 @@ const SITO = 'https://www.innovalexai.it';
   ok(`statistiche: ${PRODUZIONE ? 'nella build di produzione' : 'assenti dalle anteprime'}`, testi.some((f) => /_vercel\/insights/.test(leggi(f))) === PRODUZIONE);
   const ico = readFileSync(new URL('favicon.ico', dist));
   const og = readFileSync(new URL('og-innovalex.jpg', dist));
-  ok('favicon ico (16, 32, 48), apple-touch-icon, nessun link al vecchio SVG; immagine Open Graph sotto 200 KB', ico.readUInt16LE(4) === 3 && file.filter((f) => f.endsWith('.html')).every((f) => !leggi(f).includes('favicon.svg')) && file.includes('apple-touch-icon.png') && og.length < 200 * 1024, `${Math.round(og.length / 1024)} KB`);
+  ok('favicon ico (16, 32, 48), apple-touch-icon, nessun link al vecchio SVG; immagine Open Graph sotto 200 KB', ico.readUInt16LE(4) === 3 && !/controllo di gestione/i.test(leggi('index.html').split('</head>')[0]) && file.filter((f) => f.endsWith('.html')).every((f) => !leggi(f).includes('favicon.svg')) && file.includes('apple-touch-icon.png') && og.length < 200 * 1024, `${Math.round(og.length / 1024)} KB`);
 }
 for (const ridotto of [false, true]) {
   for (const [w, h] of [[1440, 900], [1280, 800], [1024, 768], [390, 844]]) {
@@ -2242,7 +2242,7 @@ for (const ridotto of [false, true]) {
         }));
         const per = Object.fromEntries(j.ld['@graph'].map((x) => [x['@type'], x]));
         ok(`${tag} JSON-LD: Organization, WebSite, SoftwareApplication senza prezzo, FAQPage con testo identico alle FAQ visibili`,
-          Object.keys(per).join() === 'Organization,WebSite,SoftwareApplication,FAQPage' && per.Organization.vatID === 'IT01283740957' && per.SoftwareApplication.applicationCategory === 'BusinessApplication' &&
+          Object.keys(per).join() === 'Organization,WebSite,SoftwareApplication,FAQPage' && per.Organization.vatID === 'IT01283740957' && per.SoftwareApplication.applicationCategory === 'BusinessApplication' && per.SoftwareApplication.description === 'INNOVALEX trasforma le email e le attività che oggi non segni in ore fatturate, e toglie allo studio il lavoro manuale. Più fatturato, meno carico di lavoro.' &&
           per.SoftwareApplication.operatingSystem === 'Web, Microsoft Outlook' && !/price|offers/i.test(JSON.stringify(j.ld)) &&
           JSON.stringify(per.FAQPage.mainEntity.map((q) => [q.name, q.acceptedAnswer.text])) === JSON.stringify(j.faq), JSON.stringify(per.FAQPage.mainEntity.length));
       }
