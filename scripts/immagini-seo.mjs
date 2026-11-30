@@ -3,8 +3,9 @@
 //   public/og-innovalex.jpg        1200 × 630: foto della prima schermata, titolo, logo su riquadro chiaro
 //                                  (non esiste una versione del logo per fondo scuro)
 //   public/brand/innovalex-logo.png 1200 px, fondo bianco, per i dati strutturati
-//   public/apple-touch-icon.png    180 × 180, dal favicon
-//   public/favicon.ico             16, 32 e 48 px, dal favicon
+//   public/apple-touch-icon.png    180 × 180, fondo bianco, da scripts/sorgenti/favicon-1024.png
+//   public/favicon.ico             16, 32 e 48 px, fondo bianco, dalla stessa sorgente (il file di Federico, 1023 × 1024
+//                                  portato a 1024 × 1024 con una colonna trasparente)
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, statSync } from 'node:fs';
 
@@ -12,7 +13,7 @@ const radice = new URL('..', import.meta.url);
 const dati = (file, tipo) => `data:${tipo};base64,${readFileSync(new URL(file, radice)).toString('base64')}`;
 const foto = dati('public/hero/hero-studio.png', 'image/png');
 const logo = dati('public/brand/innovalex-logo.svg', 'image/svg+xml');
-const favicon = dati('public/brand/favicon.svg', 'image/svg+xml');
+const favicon = dati('scripts/sorgenti/favicon-1024.png', 'image/png');
 const serif = dati('src/fonts/filo/serif-latino.woff2', 'font/woff2');
 
 const browser = await chromium.launch();
@@ -53,7 +54,7 @@ salva('public/og-innovalex.jpg', og);
 
 salva('public/brand/innovalex-logo.png', await scatta(`<body style="background:#fff"><img src="${logo}" style="display:block;width:1200px;height:366px">`, 1200, 366, { type: 'png' }));
 
-const icona = (lato) => scatta(`<img src="${favicon}" style="display:block;width:${lato}px;height:${lato}px">`, lato, lato, { type: 'png' });
+const icona = (lato) => scatta(`<body style="background:#fff"><img src="${favicon}" style="display:block;width:${lato}px;height:${lato}px">`, lato, lato, { type: 'png' });
 salva('public/apple-touch-icon.png', await icona(180));
 
 // ICO con le immagini PNG dentro (formato accettato da tutti i browser)

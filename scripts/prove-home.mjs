@@ -2198,7 +2198,7 @@ const SITO = 'https://www.innovalexai.it';
   ok(`statistiche: ${PRODUZIONE ? 'nella build di produzione' : 'assenti dalle anteprime'}`, testi.some((f) => /_vercel\/insights/.test(leggi(f))) === PRODUZIONE);
   const ico = readFileSync(new URL('favicon.ico', dist));
   const og = readFileSync(new URL('og-innovalex.jpg', dist));
-  ok('favicon ico (16, 32, 48), svg, apple-touch-icon; immagine Open Graph sotto 200 KB', ico.readUInt16LE(4) === 3 && file.includes('brand/favicon.svg') && file.includes('apple-touch-icon.png') && og.length < 200 * 1024, `${Math.round(og.length / 1024)} KB`);
+  ok('favicon ico (16, 32, 48), apple-touch-icon, nessun link al vecchio SVG; immagine Open Graph sotto 200 KB', ico.readUInt16LE(4) === 3 && file.filter((f) => f.endsWith('.html')).every((f) => !leggi(f).includes('favicon.svg')) && file.includes('apple-touch-icon.png') && og.length < 200 * 1024, `${Math.round(og.length / 1024)} KB`);
 }
 for (const ridotto of [false, true]) {
   for (const [w, h] of [[1440, 900], [1280, 800], [1024, 768], [390, 844]]) {
@@ -2232,7 +2232,7 @@ for (const ridotto of [false, true]) {
       ok(`${tag} ${percorso}: canonical, robots ${PRODUZIONE && !errore ? 'index' : 'noindex'}, Open Graph 1200 × 630 e icone`,
         d.robots === (PRODUZIONE && !errore ? 'index, follow' : 'noindex, nofollow') && d.canonical === (errore ? undefined : SITO + percorso) &&
         (errore || d.og.join() === [`${SITO}/og-innovalex.jpg`, '1200', '630', 'summary_large_image', `${SITO}/og-innovalex.jpg`, SITO + percorso].join()) &&
-        d.icone.join() === '/favicon.ico,/brand/favicon.svg,/apple-touch-icon.png', JSON.stringify(d));
+        d.icone.join() === '/favicon.ico,/apple-touch-icon.png', JSON.stringify(d));
       const contrasti = await pagina.evaluate(misuraContrasti);
       if (percorso !== '/') ok(`${tag} ${percorso}: contrasti sopra soglia (${contrasti.misurati} testi)`, contrasti.sotto.length === 0, JSON.stringify(contrasti.sotto));
       if (percorso === '/') {
