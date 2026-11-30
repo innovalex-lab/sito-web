@@ -3,8 +3,8 @@
 //   public/og-innovalex.jpg        1200 × 630: foto della prima schermata, titolo, logo su riquadro chiaro
 //                                  (non esiste una versione del logo per fondo scuro)
 //   public/brand/innovalex-logo.png 1200 px, fondo bianco, per i dati strutturati
-//   public/apple-touch-icon.png    180 × 180, fondo bianco, da scripts/sorgenti/favicon-1024.png
-//   public/favicon.ico             16, 32 e 48 px, angoli trasparenti, dalla stessa sorgente (il file di Federico, 2045 × 2048,
+//   public/apple-touch-icon.png    180 × 180, fondo trasparente, da scripts/sorgenti/favicon-1024.png
+//   public/favicon.ico             16, 32 e 48 px, fondo trasparente, dalla stessa sorgente (il file di Federico, 2045 × 2048,
 //                                  portato a 1024 × 1024 con una colonna trasparente)
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, statSync } from 'node:fs';
@@ -55,7 +55,7 @@ salva('public/og-innovalex.jpg', og);
 salva('public/brand/innovalex-logo.png', await scatta(`<body style="background:#fff"><img src="${logo}" style="display:block;width:1200px;height:366px">`, 1200, 366, { type: 'png' }));
 
 const icona = (lato, fondo) => scatta(`<body style="background:${fondo}"><img src="${favicon}" style="display:block;width:${lato}px;height:${lato}px">`, lato, lato, { type: 'png', omitBackground: true });
-salva('public/apple-touch-icon.png', await icona(180, '#fff'));
+salva('public/apple-touch-icon.png', await icona(180, 'transparent'));
 
 // ICO con le immagini PNG dentro (formato accettato da tutti i browser)
 const lati = [16, 32, 48];
