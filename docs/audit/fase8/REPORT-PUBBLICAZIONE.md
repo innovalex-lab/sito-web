@@ -95,14 +95,16 @@ x-matched-path senza /contratti (per esempio /privacy) e il proseguire dell'età
 
 ## 8. Stato di Instant Rollback
 
-Da verificare con Federico: deve comparire nel menu dei tre punti del deploy FBKzVjGXq.
+**In attesa.** Da verificare con Federico: deve comparire nel menu dei tre punti del deploy FBKzVjGXq.
 
-## 9. Controlli a mano di Federico
+## 9. Controlli a mano di Federico: in attesa
 
-- [ ] Instant Rollback compare su FBKzVjGXq (guardare, non premere).
-- [ ] Home sul computer e sul telefono.
-- [ ] Un invio vero dell'analisi, con TEST nel nome: arriva su ClickUp.
-- [ ] Un invio vero del calcolo, con test nell'email: arriva su ClickUp.
-- [ ] Vercel, Analytics: la visita e i tre eventi.
-- [ ] Anteprima del link in una chat: immagine nuova.
-- [ ] Cancellare le due attività TEST su ClickUp.
+Nessun esito ricevuto al 30/11/2026. Favicon, title, descrizione e sottotitolo sono poi cambiati nella fase 8 bis (docs/audit/fase8bis).
+
+- [ ] In attesa: Instant Rollback compare su FBKzVjGXq (guardare, non premere).
+- [ ] In attesa: Home sul computer e sul telefono.
+- [ ] In attesa: Un invio vero dell'analisi, con TEST nel nome: arriva su ClickUp.
+- [ ] In attesa: Un invio vero del calcolo, con test nell'email: arriva su ClickUp.
+- [ ] In attesa: Vercel, Analytics: la visita e i tre eventi.
+- [ ] In attesa: Anteprima del link in una chat: immagine nuova.
+- [ ] In attesa: Cancellare le due attività TEST su ClickUp.

@@ -33,14 +33,15 @@ export const prenota = 'Prenota l’analisi gratuita';
 
 // ---------- Title, meta description e Open Graph (dal 29/11, sessione 11: il controllo economico al centro) ----------
 // La descrizione è collegata alle sue funzioni come le frasi della pagina. Sessione 12 (29/11): descrizione nuova,
-// sul filo del fatturato (le ore che non segni e il lavoro manuale); title invariato.
+// sul filo del fatturato. Fase 8 bis (30/11): title e descrizione nuovi di Federico, senza il controllo di gestione, e
+// fra le funzioni proforma e fatturazione (le ore fatturate) al posto del report.
 
 export const pagina = {
-  title: 'INNOVALEX | Controllo di gestione per studi legali, senza timesheet',
+  title: 'INNOVALEX: Più Fatturato e Meno Lavoro per Studi Legali.',
   descrizione: {
     testo:
-      'INNOVALEX trasforma email e attività che non segni in ore fatturate e toglie allo studio il lavoro manuale. Il controllo di gestione dei grandi studi, senza timesheet.',
-    funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'stima-ore', 'conferma-ore', 'report', 'archiviazione', 'cartella-lavoro'] as IdFunzione[],
+      'INNOVALEX trasforma le email e le attività che oggi non segni in ore fatturate, e toglie allo studio il lavoro manuale. Più fatturato, meno carico di lavoro.',
+    funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'stima-ore', 'conferma-ore', 'proforma', 'fatturazione', 'archiviazione', 'cartella-lavoro'] as IdFunzione[],
   },
 };
 
@@ -48,15 +49,16 @@ export const pagina = {
 // Dal 29/11 (sessione 10, decisione di Federico) titolo, sottotitolo, pulsanti, numeri e nota sono nuovi.
 // Sessione 11 (29/11): titolo e sottotitolo di nuovo nuovi, sul controllo economico. Il resto invariato.
 // Sessione 12 (29/11): il filo del fatturato. Titolo con "studio legale", sottotitolo sui due modi di recuperarlo:
-// le attività che non segni diventano ore fatturate, il lavoro manuale lo fa INNOVALEX.
+// le attività che non segni diventano ore fatturate, il lavoro manuale lo fa INNOVALEX. Fase 8 bis (30/11): via dal
+// sottotitolo il controllo di gestione, chiude con "Senza timesheet.".
 // I tre numeri sono il costo del problema, coerenti con la nota: 2 h × 220 giorni = 440 h; 440 h × 150 € = 66.000 €.
 
 export const eroe = {
   titolo: 'Recupera il fatturato che il tuo studio legale oggi non vede.',
   sottotitolo: {
     testo:
-      'INNOVALEX trasforma le email e le attività che oggi non segni in ore fatturate, e toglie allo studio il lavoro manuale. Più fatturato, meno carico di lavoro: il controllo di gestione dei grandi studi, senza timesheet.',
-    funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'stima-ore', 'conferma-ore', 'report', 'archiviazione', 'cartella-lavoro'] as IdFunzione[],
+      'INNOVALEX trasforma le email e le attività che oggi non segni in ore fatturate, e toglie allo studio il lavoro manuale. Più fatturato, meno carico di lavoro. Senza timesheet.',
+    funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'stima-ore', 'conferma-ore', 'proforma', 'fatturazione', 'archiviazione', 'cartella-lavoro'] as IdFunzione[],
   },
   // Principale: al form, pieno oro (lo stile dei pulsanti sui fondi scuri). Secondario: al problema, a filo sottile.
   pulsanti: {
