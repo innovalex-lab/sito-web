@@ -27,9 +27,10 @@ export const menu = [
   ...(chiSiamoInPagina ? [{ nome: 'Chi Siamo', href: '#chi-siamo' }] : []),
 ];
 // Dal 25/11/2026 la "Diagnosi Operativa" si chiama "analisi gratuita" in tutto il testo visibile (decisione di Federico).
-// I valori inviati a /api/lead (data-cta, nomi dei campi) non cambiano.
-export const menuPulsante = { nome: 'Analisi gratuita', href: '#contatti' };
-export const prenota = 'Prenota l’analisi gratuita';
+// Dall'1/12/2026 (fase 9, tono sul target) i pulsanti dicono "Prenota l'analisi del tuo studio"; che è gratuita lo dice
+// la riga sotto il titolo del form. I valori inviati a /api/lead (data-cta, nomi dei campi) non cambiano.
+export const menuPulsante = { nome: 'Prenota l’analisi', href: '#contatti' };
+export const prenota = 'Prenota l’analisi del tuo studio';
 
 // ---------- Title, meta description e Open Graph (dal 29/11, sessione 11: il controllo economico al centro) ----------
 // La descrizione è collegata alle sue funzioni come le frasi della pagina. Sessione 12 (29/11): descrizione nuova,
@@ -67,12 +68,12 @@ export const eroe = {
   },
   numeri: [
     // `uguale`: la cifra è quella di main ("440h"), solo con lo spazio prima dell'unità
-    { cifra: '440 h', uguale: true, etichetta: 'l’anno perse sulla posta, per avvocato', funzioni: [] as IdFunzione[] },
-    { cifra: '66.000 €', uguale: false, etichetta: 'di lavoro che ogni anno non diventa fattura, per avvocato', funzioni: [] as IdFunzione[] },
-    { cifra: 'Dentro Outlook', uguale: false, etichetta: 'lavori dalla posta che usi già, PEC comprese', funzioni: ['pannello-outlook'] as IdFunzione[] },
+    { cifra: '440 h', uguale: true, etichetta: 'l’anno assorbite dalla posta, per avvocato', aggiunto: '1/12', funzioni: [] as IdFunzione[] },
+    { cifra: '66.000 €', uguale: false, etichetta: 'di lavoro svolto che ogni anno non arriva in fattura, per avvocato', aggiunto: '1/12', funzioni: [] as IdFunzione[] },
+    { cifra: 'Dentro Outlook', uguale: false, etichetta: 'lavori dalla posta che usi già, PEC comprese', aggiunto: '29/11', funzioni: ['pannello-outlook'] as IdFunzione[] },
   ],
   nota: {
-    prima: 'Esempio per un avvocato che perde 2 ore al giorno sulla posta, a 150 € l’ora, per 220 giorni lavorativi. Quanto puoi recuperare',
+    prima: 'Esempio per un avvocato che passa 2 ore al giorno sulla posta, a 150 € l’ora, per 220 giorni lavorativi. Quanto puoi recuperare',
     link: 'lo calcoli qui sotto',
     dopo: '.',
   },
@@ -89,15 +90,17 @@ export const problema = {
   numeri: [
     {
       cifra: '37%',
-      frase: 'della giornata diventa lavoro fatturabile.',
+      frase: 'della giornata, in media, diventa lavoro fatturato negli studi legali.',
       resto: 'Il resto si disperde in coordinamento, ricerca materiale e gestione manuale.',
-      modificato: '28/11',
+      modificato: '1/12',
+      restoAggiunto: '',
     },
     {
       cifra: '750 €',
-      frase: 'al giorno di valore bruciato per avvocato.',
-      resto: 'A 150 € l’ora, con 5 ore su 8 che non diventano fattura.',
-      modificato: '',
+      frase: 'al giorno di lavoro che resta fuori dalla fattura, per avvocato.',
+      resto: 'Cinque ore a 150 €: lavoro che lo studio fa già, ma non vede.',
+      modificato: '1/12',
+      restoAggiunto: '1/12',
     },
   ],
   fonte: { testo: 'Clio, Legal Trends Report 2024', href: 'https://www.clio.com/resources/legal-trends/' },
@@ -133,13 +136,13 @@ export const problema = {
 
 export const calcolatore = {
   titolo: 'Quanto vi sta costando il “facciamo come sempre”?',
-  lead: 'La domanda vera non è quanto costa INNOVALEX. È quanto ti sta già costando non averlo. Inserisci i dati del tuo studio, il calcolo confronta il costo reale del tuo metodo attuale, non quello di altri software.',
+  lead: 'Anche uno studio che funziona lascia sul tavolo tempo e fatturato. Inserisci i dati del tuo studio: il calcolo parte dai tuoi numeri e mostra quanto lavoro già svolto può arrivare in fattura.',
   nota: 'Il calcolo usa i tuoi numeri. L’unica ipotesi è quanto tempo recupera ogni sistema, ed è scritta accanto a ognuno.',
-  ipotesi: 'Ipotesi prudente: metà delle ore che oggi perdi sulla posta torna nel report e diventa fattura.',
+  ipotesi: 'Ipotesi prudente: metà delle ore che oggi passi sulla posta arriva in fattura.',
   campi: [
-    { id: 'ore', etichetta: 'Ore/giorno perse su email', min: 0.5, max: 6, passo: 0.5, valore: 2, unita: 'h' },
-    { id: 'tariffa', etichetta: 'Tariffa oraria media', min: 100, max: 300, passo: 10, valore: 150, unita: '€' },
-    { id: 'avvocati', etichetta: 'Numero avvocati', min: 3, max: 20, passo: 1, valore: 5, unita: '' },
+    { id: 'ore', etichetta: 'Ore/giorno sulla posta', min: 0.5, max: 6, passo: 0.5, valore: 2, unita: 'h', modificato: '1/12' },
+    { id: 'tariffa', etichetta: 'Tariffa oraria media', min: 100, max: 300, passo: 10, valore: 150, unita: '€', modificato: '' },
+    { id: 'avvocati', etichetta: 'Numero avvocati', min: 3, max: 20, passo: 1, valore: 5, unita: '', modificato: '' },
   ],
   legenda: 'Modulo INNOVALEX da simulare',
   // Ordine dal 29/11 (sessione 11): Visibilità Economica, Ordine Operativo, Governance Operativa (su main era Ordine primo).
@@ -184,8 +187,8 @@ export const calcolatore = {
     annuale: 'Valore annuale recuperabile',
     stima: 'Stima da validare sui vostri flussi reali.',
     nessuno: 'Seleziona almeno un modulo.',
-    oreMese: 'Ore/mese recuperate',
-    risparmio: 'Risparmio mensile',
+    oreMese: 'Ore/mese restituite allo studio',
+    risparmio: 'Valore recuperabile al mese',
     soluzione: 'Scopri la Soluzione',
   },
   // Richiesta via email dopo il risultato. Dal 29/11 niente "analisi" in questo blocco: non si confonde con
@@ -487,8 +490,8 @@ export const riepilogo = {
   titolo: ['Meno lavoro manuale.', 'Più lavoro fatturato.'],
   testo: {
     testo:
-      'Oggi solo il 37% della giornata diventa fattura. Il resto se ne va tra archiviazione, ricerche, recap e rincorse. INNOVALEX toglie il lavoro manuale e porta nel report il valore che oggi si perde. Un’azione sola: qualifichi la mail dal pannello, il sistema fa il resto.',
-    funzioni: ['pannello-outlook', 'archiviazione', 'report', 'cartella-lavoro'] as IdFunzione[],
+      'Il lavoro il tuo studio lo fa già. INNOVALEX ti restituisce il tempo che se ne va tra archiviazione, ricerche, recap e rincorse, e porta in fattura il lavoro che oggi non vedi. Un’azione sola: qualifichi la mail dal pannello, il sistema fa il resto.',
+    funzioni: ['pannello-outlook', 'archiviazione', 'cartella-lavoro', 'attivita-valore', 'proforma', 'fatturazione'] as IdFunzione[],
   },
   // Ordine dei blocchi dal 29/11 (sessione 11): Fatturato, Tempo, Organizzazione.
   // Titolo di ogni blocco in due parti: la parola chiave su una riga sua, in oro, e il resto sotto in bianco.
@@ -564,10 +567,11 @@ export const risultati = {
 // gli errori accanto ai campi e la conferma dopo l'invio senza mail, caso studio e whitepaper (piano, sezione 9).
 
 export const diagnosi = {
-  titolo: ['Analisi gratuita del tuo studio,', 'in 30 minuti'],
+  titolo: ['Analisi del tuo studio,', 'in 30 minuti'],
+  gratuita: 'L’analisi è gratuita e riservata.',
   testo: [
     'In 30 minuti analizziamo insieme i flussi reali del tuo studio: come gestisci le email oggi, quanto tempo va in operatività non fatturabile, come monitori il lavoro dei collaboratori, se sai esattamente quanto vale ogni pratica aperta.',
-    'Alla fine dei 30 minuti sai esattamente quanto ti sta costando il tuo metodo attuale.',
+    'Alla fine dei 30 minuti sai quanto tempo puoi restituire allo studio e quanto lavoro già svolto può arrivare in fattura.',
   ],
   form: {
     nome: { etichetta: 'Nome', segnaposto: 'Nome e cognome', errore: 'Scrivi nome e cognome.' },
@@ -610,7 +614,7 @@ export const diagnosi = {
       dopo: 'e accetto di essere ricontattato per l’analisi gratuita.',
       errore: 'Serve il consenso per ricontattarti.',
     },
-    pulsante: 'Prenota l’analisi gratuita',
+    pulsante: 'Prenota l’analisi del tuo studio',
     invio: 'Invio in corso',
     sotto: 'Partiamo dai tuoi numeri reali.',
     riuscito: 'Grazie. Ti contatteremo entro 24h.',
