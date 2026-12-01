@@ -123,7 +123,7 @@ export const persone: Persona[] = [
     testo: [
       'Ho costruito INNOVALEX perché il problema che risolve non ha una soluzione sul mercato italiano.',
       'Gli studi professionali hanno gestionali per le pratiche, banche dati per la giurisprudenza, software per la fatturazione. Non hanno mai avuto qualcosa che trasformi il flusso email quotidiano in dati strutturati, visibilità economica e governance operativa.',
-      'Ho iniziato da un cliente reale, con flussi reali, e ho costruito il sistema su quello. Non su una demo. Su 600 email al mese, pratiche aperte, collaboratori da coordinare e report che prima non esistevano.',
+      'Ho iniziato da un cliente reale, con flussi reali, e ho costruito il sistema su quello. Non su una demo. Su 600 email al mese, pratiche aperte, collaboratori da coordinare e numeri che prima non esistevano.',
       'Ogni studio che usa INNOVALEX lo seguo direttamente. Ci sono io, il mio team, i tuoi flussi reali e trenta minuti per capire se INNOVALEX ha senso per il tuo studio.',
     ],
   },
@@ -176,12 +176,12 @@ export const faqSottotitolo = 'Le domande reali che ogni studio fa, con risposte
 // Sessione 12 (29/11): la risposta sulla parcella cambia di nuovo (conferma delle ore, proforma che parte da sola);
 // il 30/11 ancora: le ore stimate sono eventuali.
 // Ogni risposta che cita funzioni le collega in `funzioni`: src/content/verifica.ts le controlla come le frasi della storia.
-export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: string; modificato?: string; nuova?: boolean }[] = [
+export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: string; modificato?: string; domandaModificata?: string; nuova?: boolean }[] = [
   {
     d: 'Abbiamo già una segretaria che gestisce email e PEC. Serve comunque?',
-    r: 'Dipende da cosa fa la segretaria. Se gestisce le relazioni con i clienti, coordina le agende e supporta i soci, INNOVALEX non tocca nulla di questo. Se passa ore ad archiviare email, costruire report a mano e mandare recap ai collaboratori via WhatsApp, allora stai pagando una risorsa qualificata per fare lavoro che un sistema automatizzato fa meglio, più velocemente e senza errori. INNOVALEX libera quella persona per fare il lavoro che vale davvero.',
+    r: 'Dipende da cosa fa la segretaria. Se gestisce le relazioni con i clienti, coordina le agende e supporta i soci, INNOVALEX non tocca nulla di questo. Se passa ore ad archiviare email, costruire riepiloghi a mano e mandare recap ai collaboratori via WhatsApp, allora stai pagando una risorsa qualificata per fare lavoro che un sistema automatizzato fa meglio, più velocemente e senza errori. INNOVALEX libera quella persona per fare il lavoro che vale davvero.',
     funzioni: [],
-    modificato: '1/12',
+    modificato: '1/12-b',
   },
   {
     d: 'Dobbiamo cambiare gestionale?',
@@ -191,14 +191,16 @@ export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: str
   },
   {
     d: 'Cosa succede se INNOVALEX non soddisfa le aspettative?',
-    r: 'Gli obiettivi vengono definiti prima della firma, non dopo. In discovery stabiliamo insieme cosa significa successo per il tuo studio: quante ore recuperate, che tipo di report ricevi, come funziona l’assegnazione ai collaboratori. Se INNOVALEX non raggiunge quegli obiettivi nei primi 30 giorni, interveniamo direttamente sui flussi fino a che non funziona come concordato.',
+    r: 'Gli obiettivi vengono definiti prima della firma, non dopo. In discovery stabiliamo insieme cosa significa successo per il tuo studio: quante ore recuperate, quali numeri ricevi, come funziona l’assegnazione ai collaboratori. Se INNOVALEX non raggiunge quegli obiettivi nei primi 30 giorni, interveniamo direttamente sui flussi fino a che non funziona come concordato.',
     funzioni: [],
+    modificato: '1/12-b',
   },
   {
-    d: 'Posso preparare la parcella direttamente dal report?',
-    r: 'Sì. Prima di generare il report rivedi le eventuali ore stimate; poi la proforma parte da sola verso il cliente, e da lì fattura, solleciti e incasso riconciliato.',
-    funzioni: ['report', 'stima-ore', 'conferma-ore', 'proforma', 'invio-proforma', 'fatturazione', 'solleciti', 'riconciliazione'],
-    aggiunto: '30/11',
+    d: 'Posso preparare la parcella direttamente da INNOVALEX?',
+    r: 'Sì. Prima rivedi le eventuali ore stimate; poi la proforma parte da sola verso il cliente, e da lì fattura, solleciti e incasso riconciliato.',
+    funzioni: ['stima-ore', 'conferma-ore', 'proforma', 'invio-proforma', 'fatturazione', 'solleciti', 'riconciliazione'],
+    aggiunto: '1/12-b',
+    domandaModificata: '1/12-b',
   },
   { d: 'L’AI decide al posto dell’avvocato?', r: 'No. L’AI propone, l’avvocato conferma.', funzioni: [] },
   {

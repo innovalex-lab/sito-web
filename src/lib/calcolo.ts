@@ -3,7 +3,7 @@
 //   ore recuperate all'anno = ore perse al giorno × 220 giorni × avvocati × quota
 //   valore annuale = ore recuperate all'anno × tariffa
 //   ore al mese = ore all'anno / 12; risparmio mensile = valore annuale / 12 (12 mesi fanno sempre l'anno)
-//   ore al giorno recuperate per avvocato = ore perse al giorno × quota
+//   ore al giorno restituite a ogni avvocato = ore perse al giorno × quota
 // Prima il mensile usava 22 giorni al mese (264 l'anno) e l'annuale 220: 12 mensilità non davano l'annuale.
 // Usata dal rendering della pagina (valori iniziali) e da src/scripts/calcolatore.ts.
 
@@ -64,7 +64,7 @@ export function testiEsito(e: Esito) {
   return {
     annuale: euro(e.annuale),
     oreMese: ore1(e.oreMese),
-    oreGiorno: `${ore1(e.oreGiorno)} al giorno recuperate per avvocato`,
+    oreGiorno: `${ore1(e.oreGiorno)} al giorno restituite a ogni avvocato`,
     mensile: euro(e.mensile),
     // Il mensile è un dodicesimo dell'annuale: lo dice la riga sotto, rifacibile a mano
     mensileDettaglio: `${euro(e.annuale)} ÷ ${MESI} mesi`,

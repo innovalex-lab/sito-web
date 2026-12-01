@@ -25,13 +25,13 @@ const m = v.meccanismo;
         <p class="sistema-intro sp-intro">{v.testo}</p>
       </div>
       <div class="meccanismo col-1-6">
-        <h3 id="t-meccanismo" class="meccanismo-titolo" data-aggiunto="29/11">{m.titolo.testo}</h3>
+        <h3 id="t-meccanismo" class="meccanismo-titolo" data-aggiunto="1/12-b">{m.titolo.testo}</h3>
         <ol class="meccanismo-passi">
           {m.passi.map((p, i) => (
             <li class="meccanismo-passo">
               <span class="meccanismo-numero" aria-hidden="true">{i + 1}</span>
               <p class="meccanismo-passo-titolo">{p.nome}</p>
-              <p class="meccanismo-passo-testo" data-aggiunto="30/11">{p.testo}</p>
+              <p class="meccanismo-passo-testo" data-aggiunto="1/12-b">{p.testo}</p>
             </li>
           ))}
         </ol>
@@ -46,7 +46,7 @@ const m = v.meccanismo;
             {l.modificato ? (
               <p class="sp-leva-testo" data-modificato={l.modificato}>{l.testo}</p>
             ) : (
-              <p class="sp-leva-testo" data-aggiunto="29/11">{l.testo}</p>
+              <p class="sp-leva-testo" data-aggiunto={l.aggiunto ?? '29/11'}>{l.testo}</p>
             )}
           </li>
         ))}
@@ -55,7 +55,7 @@ const m = v.meccanismo;
 
     <div class="ciclo griglia-12">
       <div class="ciclo-testa">
-        <h3 id="t-ciclo" class="ciclo-titolo" data-aggiunto="29/11">{ciclo.titolo.testo}</h3>
+        <h3 id="t-ciclo" class="ciclo-titolo" data-aggiunto="1/12-b">{ciclo.titolo.testo}</h3>
         <p class="ciclo-testo" data-aggiunto="29/11">{ciclo.testo.testo}</p>
       </div>
       <div class="ciclo-scena">
@@ -66,7 +66,7 @@ const m = v.meccanismo;
           <li class="ciclo-passo">
             <span class="ciclo-numero" aria-hidden="true">{i + 1}</span>
             <p class="ciclo-passo-titolo">{p.nome}</p>
-            <p class="ciclo-passo-testo" data-aggiunto="29/11">{p.testo}</p>
+            <p class="ciclo-passo-testo" data-aggiunto={p.aggiunto}>{p.testo}</p>
           </li>
         ))}
       </ol>

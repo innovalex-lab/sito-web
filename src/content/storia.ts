@@ -10,6 +10,8 @@ export interface Voce {
   funzioni: IdFunzione[];
   /** Data della decisione di Federico quando il testo sostituisce un testo [=] di main (docs/PIANO-STORYLINE.md) */
   modificato?: string;
+  /** Data della decisione quando il testo è nuovo (docs/PIANO-STORYLINE.md) */
+  aggiunto?: string;
 }
 
 // ---------- Menu ----------
@@ -134,6 +136,8 @@ export const problema = {
 // Massimo e risultato di partenza invariati (165.000 € l'anno).
 // Mensile = annuale / 12 (prima il mensile usava 22 giorni al mese e l'annuale 220: 12 mesi non davano l'anno).
 
+// Dall'1/12/2026 (fase 10) nei testi della pagina non si dice più "report" ma riepilogo, proforma, parcella. Resta solo
+// nella fonte Clio e nelle schermate del prodotto ("Includi nel report" nel pannello).
 export const calcolatore = {
   titolo: 'Quanto vi sta costando il “facciamo come sempre”?',
   lead: 'Anche uno studio che funziona lascia sul tavolo tempo e fatturato. Inserisci i dati del tuo studio: il calcolo parte dai tuoi numeri e mostra quanto lavoro già svolto può arrivare in fattura.',
@@ -195,7 +199,7 @@ export const calcolatore = {
   // l'analisi gratuita in call. Le chiavi interne (analisi, data-analisi) non sono testo visibile.
   analisi: {
     titolo: 'Vuoi il calcolo dettagliato per il tuo studio?',
-    testo: 'Ti inviamo un report personalizzato con il dettaglio del costo nascosto e la configurazione INNOVALEX più adatta alla dimensione del tuo studio.',
+    testo: 'Ti inviamo il calcolo personalizzato, con il dettaglio del valore che oggi non vedi e la configurazione INNOVALEX più adatta alla dimensione del tuo studio.',
     campo: 'La tua email professionale',
     pulsante: 'Ricevi il calcolo dettagliato',
     invio: 'Invio in corso',
@@ -212,7 +216,7 @@ export const calcolatore = {
 
 const fraseCome = [
   'Gli altri software aspettano che tu inserisca i dati.',
-  'INNOVALEX lavora in background mentre gestisci la posta. Un click dal pannello e parte tutto: archivio, cartella al collaboratore con il riepilogo, scadenza in calendario, ore nel report, fino alla proforma.',
+  'INNOVALEX lavora in background mentre gestisci la posta. Un click dal pannello e parte tutto: archivio, cartella al collaboratore con il riepilogo, scadenza in calendario, ore nel riepilogo della pratica, fino alla proforma.',
 ] as const;
 
 export const comeFunziona = {
@@ -344,17 +348,17 @@ export const visibilita = {
   // Sessione 12 (29/11): il meccanismo, al posto della leva "Niente timesheet." Tre passaggi a sinistra, la scena
   // del valore a destra; la scheda piccola della scena è la richiesta di conferma del prodotto.
   meccanismo: {
-    titolo: { testo: 'Dall’attività al report, senza timesheet.', funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'stima-ore', 'conferma-ore', 'report'] as IdFunzione[] },
+    titolo: { testo: 'Dall’attività alla parcella, senza timesheet.', funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'stima-ore', 'conferma-ore', 'proforma'] as IdFunzione[] },
     passi: [
-      { nome: 'Includi.', testo: 'Dalla mail o dal calendario includi l’attività nel report, con un click. Se sai quanto tempo ti ha preso, scrivi le ore: la videocall di due ore entra con le sue due ore.', funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'report'] },
-      { nome: 'Stima, se serve.', testo: 'Se ancora non lo sai, lascia il campo vuoto: l’AI legge l’attività e stima il tempo. Il contratto da analizzare entra subito nel report.', funzioni: ['stima-ore', 'attivita-valore'] },
-      { nome: 'Conferma.', testo: 'Prima di generare il report o la proforma rivedi le ore stimate e le correggi se serve. L’ultima parola è tua.', funzioni: ['conferma-ore', 'report', 'proforma'] },
+      { nome: 'Includi.', testo: 'Dalla mail o dal calendario includi l’attività nel riepilogo del cliente, con un click. Se sai quanto tempo ti ha preso, scrivi le ore: la videocall di due ore entra con le sue due ore.', funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'report'] },
+      { nome: 'Stima, se serve.', testo: 'Se ancora non lo sai, lascia il campo vuoto: l’AI legge l’attività e stima il tempo. Il contratto da analizzare entra subito nel riepilogo.', funzioni: ['stima-ore', 'attivita-valore', 'report'] },
+      { nome: 'Conferma.', testo: 'Prima del riepilogo o della proforma rivedi le ore stimate e le correggi se serve. L’ultima parola è tua.', funzioni: ['conferma-ore', 'report', 'proforma'] },
     ] satisfies Voce[],
     // La richiesta di conferma nella scena: lavori di cui non si conosceva la durata (30/11: le call si inseriscono a mano).
     // Ore per pratica coerenti con la scena del valore
     // (Rossi 2,0, Bianchi 2,5 + 1,0 = 3,5, Ferraro 1,0: 6,5 h; il valore passa da 2.775 a 3.750 €).
     conferma: {
-      titolo: 'Prima di generare il report',
+      titolo: 'Prima della proforma',
       riga: '4 attività con ore stimate da confermare',
       attivita: [
         { nome: 'Bozza di risposta alla diffida', pratica: 'Rossi Srl c. Edilvetta', ore: '2,0 h' },
@@ -364,7 +368,7 @@ export const visibilita = {
       ],
       totale: '6,5 h',
       pulsante: 'Conferma',
-      funzioni: ['attivita-valore', 'stima-ore', 'conferma-ore', 'report'] as IdFunzione[],
+      funzioni: ['attivita-valore', 'stima-ore', 'conferma-ore', 'proforma'] as IdFunzione[],
     },
   },
   // Le tre leve che restano, invariate (sessione 12): da 1280 px su tre colonne.
@@ -383,20 +387,21 @@ export const visibilita = {
     },
     {
       nome: 'Numeri che puoi mostrare al cliente.',
-      testo: 'Ogni euro del report è collegato alle mail e agli appuntamenti da cui nasce.',
+      testo: 'Ogni euro del riepilogo è collegato alle mail e agli appuntamenti da cui nasce.',
       funzioni: ['report', 'calendario-valore'],
+      aggiunto: '1/12-b',
     },
   ] satisfies Voce[],
   ciclo: {
-    titolo: { testo: 'Dal report all’incasso, in automatico.', funzioni: funzioniCiclo },
+    titolo: { testo: 'Dal lavoro svolto all’incasso, in automatico.', funzioni: funzioniCiclo },
     testo: { testo: 'Il ciclo che oggi richiede segreteria, commercialista e telefonate, dentro un solo sistema.', funzioni: funzioniCiclo },
     passi: [
       // Sessione 12 (29/11): testi nuovi di Report e Proforma; gli altri tre invariati
-      { nome: 'Report', testo: 'Comprende tutto: mail, appuntamenti, ore confermate.', funzioni: ['report', 'calendario-valore', 'conferma-ore'] },
-      { nome: 'Proforma', testo: 'Parte da sola verso il cliente, appena confermi il report.', funzioni: ['proforma', 'invio-proforma', 'conferma-ore'] },
-      { nome: 'Fattura', testo: 'Emessa dalla proforma, senza ricopiare nulla.', funzioni: ['fatturazione'] },
-      { nome: 'Solleciti', testo: 'Se il cliente non paga, gli avvisi partono da soli, con i tempi che decidi tu.', funzioni: ['solleciti', 'avvisi-insoluto'] },
-      { nome: 'Incasso', testo: 'Il pagamento si riconcilia con l’estratto conto e la pratica si chiude.', funzioni: ['riconciliazione'] },
+      { nome: 'Riepilogo', testo: 'Comprende tutto: mail, appuntamenti, ore confermate.', aggiunto: '29/11', funzioni: ['report', 'calendario-valore', 'conferma-ore'] },
+      { nome: 'Proforma', testo: 'Parte da sola verso il cliente, appena confermi il riepilogo.', aggiunto: '1/12-b', funzioni: ['proforma', 'invio-proforma', 'conferma-ore'] },
+      { nome: 'Fattura', testo: 'Emessa dalla proforma, senza ricopiare nulla.', aggiunto: '29/11', funzioni: ['fatturazione'] },
+      { nome: 'Solleciti', testo: 'Se il cliente non paga, gli avvisi partono da soli, con i tempi che decidi tu.', aggiunto: '29/11', funzioni: ['solleciti', 'avvisi-insoluto'] },
+      { nome: 'Incasso', testo: 'Il pagamento si riconcilia con l’estratto conto e la pratica si chiude.', aggiunto: '29/11', funzioni: ['riconciliazione'] },
     ] satisfies Voce[],
     // La grafica: una fattura fittizia che avanza nei cinque stati. Dati coerenti con la scena del valore e con la
     // pratica della scena (Rossi Srl c. Edilvetta). `nota` è la riga sotto ogni stato, nella lastra.
@@ -406,7 +411,7 @@ export const visibilita = {
       numero: 'Fattura 2026/118',
       importo: '3.750 €',
       stati: [
-        { nome: 'Proforma', nota: 'Dal report di novembre' },
+        { nome: 'Proforma', nota: 'Dal riepilogo di novembre' },
         { nome: 'Emessa', nota: 'Inviata a Rossi Srl' },
         { nome: 'Sollecito inviato', nota: 'Scadenza superata da 7 giorni' },
         { nome: 'Pagata', nota: 'Bonifico di 3.750 € ricevuto' },
@@ -501,9 +506,9 @@ export const riepilogo = {
       // [+29/11] (sessione 11): primo blocco, con fattura e solleciti; sessione 12: proforma che parte da sola; 30/11: ore scritte a mano o stimate
       id: 'fatturato',
       chiave: 'Fatturato',
-      resto: 'il valore nascosto entra nel report.',
-      testo: 'Niente timesheet. Ogni email e ogni appuntamento che conta diventano ore e valore: le ore le scrivi tu, oppure le stima INNOVALEX e tu le rivedi prima del report. Poi la proforma parte da sola, e se il cliente non paga partono i solleciti.',
-      funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'stima-ore', 'conferma-ore', 'report', 'proforma', 'invio-proforma', 'solleciti'] as IdFunzione[],
+      resto: 'il lavoro che non vedevi arriva in fattura.',
+      testo: 'Niente timesheet. Ogni email e ogni appuntamento che conta diventano ore e valore: le ore le scrivi tu, oppure le stima INNOVALEX e tu le rivedi prima della proforma. Poi la proforma parte da sola, e se il cliente non paga partono i solleciti.',
+      funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'stima-ore', 'conferma-ore', 'proforma', 'invio-proforma', 'fatturazione', 'solleciti'] as IdFunzione[],
     },
     {
       id: 'tempo',
@@ -556,7 +561,7 @@ export const risultati = {
   casoTitolo: 'Il controllo economico che usiamo ogni giorno, prima di proporlo a te.',
   casoTesto: {
     testo:
-      'SCLN Legal Network è lo studio del nostro co-fondatore, l’Avv. Francesco Cocola: qui INNOVALEX è nato e qui lavora ogni giorno. Il progetto ha lavorato su archiviazione automatica di tutte le comunicazioni, report economici per pratica e cliente, dashboard collaboratori in tempo reale.',
+      'SCLN Legal Network è lo studio del nostro co-fondatore, l’Avv. Francesco Cocola: qui INNOVALEX è nato e qui lavora ogni giorno. Il progetto ha lavorato su archiviazione automatica di tutte le comunicazioni, riepiloghi economici per pratica e cliente, dashboard collaboratori in tempo reale.',
     funzioni: ['archiviazione', 'report', 'carichi-team'] as IdFunzione[],
   },
 };
