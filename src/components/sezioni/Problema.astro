@@ -21,7 +21,7 @@ import { problema as c } from '../../content/storia';
           <span class="dato-cifra">{n.cifra}</span>
           <span class="dato-frase">{n.frase}</span>
         </p>
-        <p class="dato-resto">{n.resto}</p>
+        <p class="dato-resto" data-aggiunto={n.restoAggiunto || undefined}>{n.resto}</p>
       </div>
     ))}
 

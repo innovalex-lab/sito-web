@@ -176,11 +176,12 @@ export const faqSottotitolo = 'Le domande reali che ogni studio fa, con risposte
 // Sessione 12 (29/11): la risposta sulla parcella cambia di nuovo (conferma delle ore, proforma che parte da sola);
 // il 30/11 ancora: le ore stimate sono eventuali.
 // Ogni risposta che cita funzioni le collega in `funzioni`: src/content/verifica.ts le controlla come le frasi della storia.
-export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: string; nuova?: boolean }[] = [
+export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: string; modificato?: string; nuova?: boolean }[] = [
   {
     d: 'Abbiamo già una segretaria che gestisce email e PEC. Serve comunque?',
-    r: 'Dipende da cosa fa la segretaria. Se gestisce le relazioni con i clienti, coordina le agende e supporta i soci, INNOVALEX non tocca nulla di questo. Se passa ore ad archiviare email, costruire report a mano e mandare recap ai collaboratori via WhatsApp, allora stai pagando una risorsa qualificata per fare lavoro che un sistema automatizzato fa meglio, più velocemente e senza errori. INNOVALEX libera quella persona per fare il lavoro che vale davvero. Oppure, se non hai ancora quella risorsa, ti dice se ti serve davvero assumerla.',
+    r: 'Dipende da cosa fa la segretaria. Se gestisce le relazioni con i clienti, coordina le agende e supporta i soci, INNOVALEX non tocca nulla di questo. Se passa ore ad archiviare email, costruire report a mano e mandare recap ai collaboratori via WhatsApp, allora stai pagando una risorsa qualificata per fare lavoro che un sistema automatizzato fa meglio, più velocemente e senza errori. INNOVALEX libera quella persona per fare il lavoro che vale davvero.',
     funzioni: [],
+    modificato: '1/12',
   },
   {
     d: 'Dobbiamo cambiare gestionale?',

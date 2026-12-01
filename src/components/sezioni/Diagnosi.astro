@@ -13,8 +13,10 @@ const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
 <section id="contatti" class="chiusura diagnosi" aria-labelledby="t-chiusura">
   <div class="contenitore chiusura-interno diagnosi-interno griglia-12">
     <div class="diagnosi-testo col-1-5">
-      <h2 id="t-chiusura" class="sezione-titolo" data-modificato="25/11">{d.titolo[0]}<br />{d.titolo[1]}</h2>
-      {d.testo.map((t) => <p class="chiusura-testo" data-uguale>{t}</p>)}
+      <h2 id="t-chiusura" class="sezione-titolo" data-modificato="1/12">{d.titolo[0]}<br />{d.titolo[1]}</h2>
+      <p class="chiusura-testo" data-aggiunto="1/12">{d.gratuita}</p>
+      <p class="chiusura-testo" data-uguale>{d.testo[0]}</p>
+      <p class="chiusura-testo" data-modificato="1/12">{d.testo[1]}</p>
     </div>
 
     <div class="modulo-area col-7-12" data-diagnosi>
@@ -91,7 +93,7 @@ const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
         </div>
 
         <div class="mo-invio">
-          <button type="submit" class="btn btn-primario" data-testo={f.pulsante} data-invio={f.invio} data-modificato="25/11">{f.pulsante}</button>
+          <button type="submit" class="btn btn-primario" data-testo={f.pulsante} data-invio={f.invio} data-modificato="1/12">{f.pulsante}</button>
           <p class="mo-sotto" data-uguale>{f.sotto}</p>
         </div>
         <p class="mo-esito mo-esito-errore" role="alert" hidden data-diagnosi-errore data-uguale>{f.errore}</p>
@@ -116,7 +118,7 @@ const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
         <details class="faq-voce">
           {/* Dal 29/11 (sessione 11): le risposte nuove e la domanda nuova sono marcate per il confronto dei testi */}
           <summary data-aggiunto={f.nuova ? f.aggiunto : undefined}>{f.d}</summary>
-          <p data-aggiunto={f.aggiunto}>{f.r}</p>
+          <p data-aggiunto={f.aggiunto} data-modificato={f.modificato}>{f.r}</p>
         </details>
       ))}
     </div>

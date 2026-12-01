@@ -24,17 +24,17 @@ const t = testiEsito(iniziale);
   <div class="contenitore">
     <div class="calc-testa testa-sezione">
       <h2 id="t-calcolatore" class="sezione-titolo" data-uguale>{c.titolo}</h2>
-      <p class="lead testa-intro" data-uguale>{c.lead}</p>
+      <p class="lead testa-intro" data-modificato="1/12">{c.lead}</p>
     </div>
 
     <div class="calc-griglia griglia-12" data-calcolatore>
       <div class="calc-campi col-1-6">
         <p class="calc-nota">{c.nota}</p>
-        <p class="calc-nota calc-ipotesi" data-aggiunto="29/11">{c.ipotesi}</p>
+        <p class="calc-nota calc-ipotesi" data-aggiunto="1/12">{c.ipotesi}</p>
         {c.campi.map((f) => (
           <div class="calc-campo">
             <div class="cc-riga">
-              <label for={`calc-${f.id}`} id={`calc-${f.id}-etichetta`} data-uguale>{f.etichetta}</label>
+              <label for={`calc-${f.id}`} id={`calc-${f.id}-etichetta`} data-uguale={f.modificato ? undefined : ''} data-modificato={f.modificato || undefined}>{f.etichetta}</label>
               <span class="cc-numero">
                 <input
                   type="number"
@@ -80,12 +80,12 @@ const t = testiEsito(iniziale);
           <p class="cr-stima" data-esito="stima">{c.risultato.stima}</p>
           <dl class="cr-dettagli">
             <div>
-              <dt data-uguale>{c.risultato.oreMese}</dt>
+              <dt data-modificato="1/12">{c.risultato.oreMese}</dt>
               <dd class="cr-cifra" data-esito="oreMese">{t.oreMese}</dd>
               <dd class="cr-sotto" data-esito="oreGiorno">{t.oreGiorno}</dd>
             </div>
             <div>
-              <dt data-uguale>{c.risultato.risparmio}</dt>
+              <dt data-modificato="1/12">{c.risultato.risparmio}</dt>
               <dd class="cr-cifra" data-esito="mensile">{t.mensile}</dd>
               <dd class="cr-sotto" data-esito="mensileDettaglio">{t.mensileDettaglio}</dd>
             </div>

@@ -40,11 +40,11 @@ import { fotoEroe } from '../../content/foto-eroe';
       {c.numeri.map((n) => (
         <div>
           {n.uguale ? <dt class="eroe-cifra" data-uguale>{n.cifra}</dt> : <dt class="eroe-cifra" data-aggiunto="29/11">{n.cifra}</dt>}
-          <dd class="eroe-etichetta" data-aggiunto="29/11">{n.etichetta}</dd>
+          <dd class="eroe-etichetta" data-aggiunto={n.aggiunto}>{n.etichetta}</dd>
         </div>
       ))}
     </dl>
-    <p class="eroe-nota" data-modificato="29/11">{c.nota.prima} <a href="#calcolatore">{c.nota.link}</a>{c.nota.dopo}</p>
+    <p class="eroe-nota" data-modificato="1/12">{c.nota.prima} <a href="#calcolatore">{c.nota.link}</a>{c.nota.dopo}</p>
   </div>
 
 </section>

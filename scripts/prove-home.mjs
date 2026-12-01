@@ -282,8 +282,8 @@ for (const ridotto of [false, true]) {
     ok(
       `${tag} prima schermata (30/11, fase 8 bis): sottotitolo nuovo; tre numeri del costo in ordine, nota con il link al calcolatore invariati`,
       eroe.sottotitolo === 'INNOVALEX trasforma le email e le attività che oggi non segni in ore fatturate, e toglie allo studio il lavoro manuale. Più fatturato, meno carico di lavoro. Senza timesheet.' &&
-        JSON.stringify(eroe.coppie) === JSON.stringify([['440 h', 'l’anno perse sulla posta, per avvocato'], ['66.000 €', 'di lavoro che ogni anno non diventa fattura, per avvocato'], ['Dentro Outlook', 'lavori dalla posta che usi già, PEC comprese']]) &&
-        eroe.nota === 'Esempio per un avvocato che perde 2 ore al giorno sulla posta, a 150 € l’ora, per 220 giorni lavorativi. Quanto puoi recuperare lo calcoli qui sotto.' &&
+        JSON.stringify(eroe.coppie) === JSON.stringify([['440 h', 'l’anno assorbite dalla posta, per avvocato'], ['66.000 €', 'di lavoro svolto che ogni anno non arriva in fattura, per avvocato'], ['Dentro Outlook', 'lavori dalla posta che usi già, PEC comprese']]) &&
+        eroe.nota === 'Esempio per un avvocato che passa 2 ore al giorno sulla posta, a 150 € l’ora, per 220 giorni lavorativi. Quanto puoi recuperare lo calcoli qui sotto.' &&
         eroe.link[0] === 'lo calcoli qui sotto' && eroe.link[1] === '#calcolatore',
       JSON.stringify({ sottotitolo: eroe.sottotitolo, coppie: eroe.coppie, nota: eroe.nota, link: eroe.link }),
     );
@@ -297,8 +297,8 @@ for (const ridotto of [false, true]) {
     }
     const [pp, ps] = eroe.pulsanti;
     ok(
-      `${tag} prima schermata (29/11): principale "Prenota l’analisi gratuita" al form, pieno oro; accanto "Scopri il problema", a filo; title, descrizione e Open Graph della fase 8 bis (30/11)`,
-      eroe.pulsanti.length === 2 && pp.t === 'Prenota l’analisi gratuita' && pp.href === '#contatti' && pp.fondo === 'rgb(210, 176, 114)' &&
+      `${tag} prima schermata (29/11): principale "Prenota l’analisi del tuo studio" al form, pieno oro; accanto "Scopri il problema", a filo; title, descrizione e Open Graph della fase 8 bis (30/11)`,
+      eroe.pulsanti.length === 2 && pp.t === 'Prenota l’analisi del tuo studio' && pp.href === '#contatti' && pp.fondo === 'rgb(210, 176, 114)' &&
         ps.t === 'Scopri il problema' && ps.href === '#problema' && ps.cta === 'hero-demo' && ps.fondo === 'rgba(0, 0, 0, 0)' && (ps.y === pp.y ? ps.x > pp.x : ps.y > pp.y) &&
         eroe.title === 'INNOVALEX: Più Fatturato e Meno Lavoro per Studi Legali.' &&
         eroe.descrizione === 'INNOVALEX trasforma le email e le attività che oggi non segni in ore fatturate, e toglie allo studio il lavoro manuale. Più fatturato, meno carico di lavoro.' &&
@@ -470,7 +470,7 @@ for (const ridotto of [false, true]) {
         }, href);
         ok(`${tag} clic su ${href}`, pos.hash === href && pos.t >= pos.barra - 2 && pos.t < pos.barra + 60, `top ${Math.round(pos.t)}, barra ${Math.round(pos.barra)}`);
         const pulsante = await pagina.locator('header a[href="#contatti"]').isVisible();
-        ok(`${tag} pulsante "Analisi gratuita" del menu visibile dopo ${href}`, pulsante);
+        ok(`${tag} pulsante "Prenota l’analisi" del menu visibile dopo ${href}`, pulsante);
       }
     }
 
@@ -506,13 +506,13 @@ for (const ridotto of [false, true]) {
         cta: [...document.querySelectorAll('a[data-cta][href$="#contatti"]')].filter((a) => a.getClientRects().length).map((a) => a.dataset.cta).join(','),
       };
     }, CHI_SIAMO);
-    ok(`${tag} menu: pulsante "Analisi gratuita"`, nome.menu === 'Analisi gratuita', nome.menu);
-    ok(`${tag} pulsante "Prenota l’analisi gratuita" alla fine della Visibilità Economica (nessuno dopo Governance), in fondo al riepilogo, in Risultati${CHI_SIAMO ? ' e in Chi siamo' : ''}`, nome.prenota.every((x, i) => x === (i === 1 ? '' : 'Prenota l’analisi gratuita')), nome.prenota.join(' | '));
+    ok(`${tag} menu: pulsante "Prenota l’analisi" (1/12)`, nome.menu === 'Prenota l’analisi', nome.menu);
+    ok(`${tag} pulsante "Prenota l’analisi del tuo studio" alla fine della Visibilità Economica (nessuno dopo Governance), in fondo al riepilogo, in Risultati${CHI_SIAMO ? ' e in Chi siamo' : ''}`, nome.prenota.every((x, i) => x === (i === 1 ? '' : 'Prenota l’analisi del tuo studio')), nome.prenota.join(' | '));
     ok(
-      `${tag} form: titolo "Analisi gratuita del tuo studio, in 30 minuti", consenso e pulsante con il nome nuovo`,
-      nome.titolo === 'Analisi gratuita del tuo studio, in 30 minuti' &&
+      `${tag} form: titolo "Analisi del tuo studio, in 30 minuti", consenso e pulsante con il nome nuovo`,
+      nome.titolo === 'Analisi del tuo studio, in 30 minuti' &&
         nome.consenso === 'Ho letto la Privacy Policy e accetto di essere ricontattato per l’analisi gratuita.' &&
-        nome.pulsante === 'Prenota l’analisi gratuita' &&
+        nome.pulsante === 'Prenota l’analisi del tuo studio' &&
         nome.dopoInvio === nome.pulsante &&
         nome.sotto === 'Partiamo dai tuoi numeri reali.',
       JSON.stringify(nome),
@@ -664,7 +664,7 @@ for (const ridotto of [false, true]) {
         compliance: sez.nextElementSibling?.id,
       };
     });
-    ok(`${tag} riepilogo: titolo e testo come il brief`, riep.titolo === 'Meno lavoro manuale. Più lavoro fatturato.' && riep.testo.startsWith('Oggi solo il 37% della giornata diventa fattura.') && riep.testo.endsWith('il sistema fa il resto.'), JSON.stringify({ t: riep.titolo }));
+    ok(`${tag} riepilogo: titolo e testo come il brief`, riep.titolo === 'Meno lavoro manuale. Più lavoro fatturato.' && riep.testo === 'Il lavoro il tuo studio lo fa già. INNOVALEX ti restituisce il tempo che se ne va tra archiviazione, ricerche, recap e rincorse, e porta in fattura il lavoro che oggi non vedi. Un’azione sola: qualifichi la mail dal pannello, il sistema fa il resto.', JSON.stringify({ t: riep.titolo }));
     ok(`${tag} riepilogo: tolti il conto in oro e il pulsante "Calcola il tuo studio"`, riep.tolti === 0 && !/Fai il conto|440 ore|66\.000|Calcola il tuo studio/.test(riep.tutto), `${riep.tolti} elementi`);
     ok(`${tag} riepilogo: tre blocchi ${w >= 1024 ? 'in fila' : 'in colonna'}`, riep.blocchi.join(',') === 'Fatturato,Tempo,Organizzazione' && (w >= 1024 ? new Set(riep.cime).size === 1 : riep.cime[0] < riep.cime[1] && riep.cime[1] < riep.cime[2]), JSON.stringify(riep.cime));
     {
@@ -672,7 +672,8 @@ for (const ridotto of [false, true]) {
       if (false) ok(`${tag} riepilogo: testo accanto al titolo, allineato in alto; sotto i blocchi, poi il pulsante`, o[1].sinistra > o[0].sinistra && Math.abs(o[1].cima - o[0].cima) <= 12 && o[2].cima >= Math.max(o[0].fondo, o[1].fondo) && o[3].cima >= o[2].fondo, JSON.stringify(o));
       else ok(`${tag} riepilogo: titolo, testo, blocchi e pulsante uno sotto l'altro, testo sotto il titolo`, o.every((e, i) => i === 0 || e.cima >= o[i - 1].fondo) && o[1].sinistra === o[0].sinistra, JSON.stringify(o));
       // Dal 28/11 (sessione 6) da 1024 px la riga dei paragrafi è 42rem: circa 70 caratteri al corpo del testo introduttivo
-      const massimo = w >= 1024 ? 75 : 65;
+      // Fase 9 (1/12): stesso riquadro di 42rem, ma il testo di Federico ha lettere più strette e arriva a 78
+      const massimo = w >= 1024 ? 80 : 65;
       ok(`${tag} riepilogo: riga del testo di ${massimo} caratteri al massimo`, Math.max(...riep.righe) <= massimo + 1, riep.righe.join(', '));
       const ti = riep.titoli;
       ok(
@@ -696,7 +697,7 @@ for (const ridotto of [false, true]) {
       );
       ok(`${tag} riepilogo: icone senza fondo, cerchio o riquadro dietro, senza riempimenti e senza animazioni`, ic.every((x) => !x.dietro && x.pieni === 0 && !x.mossa), JSON.stringify(ic.map((x) => ({ dietro: x.dietro, pieni: x.pieni, mossa: x.mossa }))));
     }
-    ok(`${tag} riepilogo: un solo pulsante, al form, nessun segnaposto video, sezione AI tolta, compliance subito dopo`, riep.link.join(' | ') === 'Prenota l’analisi gratuita > #contatti' && !riep.video && !riep.ai && riep.compliance === 'compliance', JSON.stringify(riep.link));
+    ok(`${tag} riepilogo: un solo pulsante, al form, nessun segnaposto video, sezione AI tolta, compliance subito dopo`, riep.link.join(' | ') === 'Prenota l’analisi del tuo studio > #contatti' && !riep.video && !riep.ai && riep.compliance === 'compliance', JSON.stringify(riep.link));
     {
       // Il pulsante chiude la sezione: oro come quello della prima schermata (filo e testo oro chiaro dalla sessione 3), a filo sinistro con il titolo,
       // staccato dai tre blocchi (almeno 48 px) e con sotto lo spazio di fine sezione, più largo di quello sopra
@@ -1042,8 +1043,8 @@ for (const ridotto of [false, true]) {
       JSON.stringify(ciclo && { passi: ciclo.passi.map((p) => p[1]), x: ciclo.x, y: ciclo.y, serif: ciclo.serif, cifra: ciclo.cifra }),
     );
     ok(
-      `${tag} visibilità economica: il pulsante "Prenota l’analisi gratuita" chiude la sezione, dopo il ciclo, visibile`,
-      ciclo && ciclo.pulsante === 'Prenota l’analisi gratuita' && ciclo.cta === 'visibilita-diagnosi' && ciclo.dopoCiclo && ciclo.visibile,
+      `${tag} visibilità economica: il pulsante "Prenota l’analisi del tuo studio" chiude la sezione, dopo il ciclo, visibile`,
+      ciclo && ciclo.pulsante === 'Prenota l’analisi del tuo studio' && ciclo.cta === 'visibilita-diagnosi' && ciclo.dopoCiclo && ciclo.visibile,
       JSON.stringify(ciclo && { pulsante: ciclo.pulsante, dopo: ciclo.dopoCiclo, visibile: ciclo.visibile }),
     );
 
@@ -1349,7 +1350,7 @@ for (const ridotto of [false, true]) {
     ok(
       `${tag} calcolatore: 2 h, 150 €, 5 avvocati di partenza; ipotesi prudente sotto la nota; massimo 65%`,
       partenza.ore === '2' && partenza.tariffa === '150' && partenza.avvocati === '5' &&
-        partenza.ipotesi === 'Ipotesi prudente: metà delle ore che oggi perdi sulla posta torna nel report e diventa fattura.' && partenza.massimo === 'Con tutti e tre: 65%, il massimo del calcolo.',
+        partenza.ipotesi === 'Ipotesi prudente: metà delle ore che oggi passi sulla posta arriva in fattura.' && partenza.massimo === 'Con tutti e tre: 65%, il massimo del calcolo.',
       JSON.stringify(partenza),
     );
     ok(`${tag} calcolatore: mensile × 12 = annuale con i valori di partenza (13.750 € × 12 = 165.000 €; 91,7 h ≈ 1.100 h / 12)`, cifra(iniziale.mensile) * 12 === cifra(iniziale.annuale) && Math.abs(cifra(iniziale.oreMese) * 12 - 1100) < 0.6, JSON.stringify(iniziale));
@@ -1740,7 +1741,7 @@ for (const ridotto of [false, true]) {
         });
         ok(
           `${tag} visibilità economica: titolo al corpo di un titolo di sezione, richiesta di conferma dentro la scena, pulsante dopo le leve`,
-          vp.titolo === vp.h2 && vp.schedaDentro && vp.scenaSopraLeve && vp.testoASinistra && vp.pulsante === 'Prenota l’analisi gratuita' && vp.dopoLeve && vp.cta === 'visibilita-diagnosi',
+          vp.titolo === vp.h2 && vp.schedaDentro && vp.scenaSopraLeve && vp.testoASinistra && vp.pulsante === 'Prenota l’analisi del tuo studio' && vp.dopoLeve && vp.cta === 'visibilita-diagnosi',
           JSON.stringify(vp),
         );
 
@@ -1814,8 +1815,8 @@ for (const ridotto of [false, true]) {
         `${tag} problema: una sezione sola su fondo blu notte, due numeri alla pari in oro${corpo ? ` (${corpo} px)` : ''}, ${w >= 1024 ? 'affiancati' : 'uno sopra l’altro'}`,
         pr.fondo === 'rgb(20, 26, 61)' && !pr.altriFondi.length && pr.titolo === 'rgb(255, 255, 255)' && !pr.vecchio &&
           pr.numeri.join() === '37%,750 €' &&
-          pr.frasi.join(' | ') === 'della giornata diventa lavoro fatturabile. | al giorno di valore bruciato per avvocato.' &&
-          pr.resti.join(' | ') === 'Il resto si disperde in coordinamento, ricerca materiale e gestione manuale. | A 150 € l’ora, con 5 ore su 8 che non diventano fattura.' &&
+          pr.frasi.join(' | ') === 'della giornata, in media, diventa lavoro fatturato negli studi legali. | al giorno di lavoro che resta fuori dalla fattura, per avvocato.' &&
+          pr.resti.join(' | ') === 'Il resto si disperde in coordinamento, ricerca materiale e gestione manuale. | Cinque ore a 150 €: lavoro che lo studio fa già, ma non vede.' &&
           pr.corpi[0] === pr.corpi[1] && (!corpo || Math.abs(pr.corpi[0] - corpo) <= 0.5) && pr.colori.every((c) => c === 'rgb(210, 176, 114)') &&
           (w >= 1024 ? pr.affiancati : pr.impilati) && pr.ordine.every((y, i) => i === 0 || y > pr.ordine[i - 1]),
         JSON.stringify(pr),
@@ -2079,17 +2080,19 @@ for (const ridotto of [false, true]) {
       ok(`testi [=] uguali a main (${uguali.frasi} frasi del piano, ${uguali.elementi} elementi)`, uguali.differenze.length === 0, uguali.differenze.join(' | '));
       // Non errori: testi che erano [=] e che Federico ha deciso di cambiare. Il confronto li elenca a parte.
       ok(
-        `testi modificati per decisione di Federico del 25/11, del 26/11, del 28/11, del 29/11 (sessioni 10, 11 e 12) e del 30/11 (fase 7), non errori (${uguali.modifiche.length} testi del piano, ${uguali.elementiModificati} elementi)`,
-        uguali.modifiche.filter((m) => m.data === '25/11').length === 4 &&
+        `testi modificati per decisione di Federico del 26/11, del 29/11, del 30/11 e dell'1/12 (fase 9), non errori (${uguali.modifiche.length} testi del piano, ${uguali.elementiModificati} elementi)`,
+        // fase 9 (1/12): pulsanti, titolo del form e 37% passano a [1/12]
+          uguali.modifiche.filter((m) => m.data === '25/11').length === 0 &&
           // dal 29/11 (sessione 11) la leva "Quanto vale ogni persona" passa da [26/11] a [29/11]
           uguali.modifiche.filter((m) => m.data === '26/11').length === 1 &&
-          uguali.modifiche.filter((m) => m.data === '28/11').length === 1 &&
+          uguali.modifiche.filter((m) => m.data === '28/11').length === 0 &&
           // sessione 12: in più il titolo della timeline
-          uguali.modifiche.filter((m) => m.data === '29/11').length === 11 &&
+          uguali.modifiche.filter((m) => m.data === '29/11').length === 10 &&
           // fase 7: il titolo H3 di Risultati reali; fase 8: la frase sotto l'email del calcolo; fase 8 bis: il sottotitolo
           uguali.modifiche.filter((m) => m.data === '30/11').length === 3 &&
-          uguali.modifiche.length === 20 &&
-          uguali.elementiModificati === (CHI_SIAMO ? 7 : 6) + 9 &&
+          uguali.modifiche.filter((m) => m.data === '1/12').length === 13 &&
+          uguali.modifiche.length === 27 &&
+          uguali.elementiModificati === (CHI_SIAMO ? 7 : 6) + 16 &&
           uguali.modifiche.every((m) => m.era) &&
           uguali.differenze.length === 0,
         uguali.modifiche.map((m) => `"${m.era}" > "${m.ora}"`).join(' | '),
@@ -2104,8 +2107,8 @@ for (const ridotto of [false, true]) {
         uguali.tolte.map((t) => t.testo).join(' | '),
       );
       ok(
-        `testi nuovi del 29/11 e del 30/11 (fase 7: tre passaggi, due attività, Fatturato, parcella) (fascia Documenti; sessione 10 prima schermata, calcolatore e firma; sessione 11 leve, ciclo, riepilogo, Tutto lo studio e FAQ; sessione 12 timeline, meccanismo, apertura della parte organizzativa) elencati a parte, non errori (${uguali.nuovi.length} testi del piano, ${uguali.elementiNuovi} elementi)`,
-        uguali.nuovi.length === 49 && uguali.nuovi.filter((t) => t.data === '29/11').length === 42 && uguali.nuovi.filter((t) => t.data === '30/11').length === 7 && uguali.elementiNuovi === 45 && uguali.differenze.length === 0,
+        `testi nuovi del 29/11, dell'1/12 (fase 9) e del 30/11 (fase 7: tre passaggi, due attività, Fatturato, parcella) (fascia Documenti; sessione 10 prima schermata, calcolatore e firma; sessione 11 leve, ciclo, riepilogo, Tutto lo studio e FAQ; sessione 12 timeline, meccanismo, apertura della parte organizzativa) elencati a parte, non errori (${uguali.nuovi.length} testi del piano, ${uguali.elementiNuovi} elementi)`,
+        uguali.nuovi.length === 52 && uguali.nuovi.filter((t) => t.data === '1/12').length === 6 && uguali.nuovi.filter((t) => t.data === '29/11').length === 39 && uguali.nuovi.filter((t) => t.data === '30/11').length === 7 && uguali.elementiNuovi === 48 && uguali.differenze.length === 0,
         uguali.nuovi.map((t) => t.testo.slice(0, 30)).join(' | '),
       );
       // Dal 30/11 (fase 7) ogni funzione citata è attiva e ogni dato è confermato: nessun avviso
@@ -2146,10 +2149,10 @@ for (const ridotto of [false, true]) {
 // ogni testo e ogni elemento grafico ha la stessa posizione orizzontale, la stessa misura e le stesse righe.
 // Dalla fase 7 il riferimento è 8a3a66a (prima aff8a19, 85fb87f, 070c15e e 4add0b1: la catena è nei report).
 // Cambiate apposta nella fase 7: Visibilità Economica (tre passaggi e richiesta di conferma), riepilogo, FAQ e la
-// scheda di Risultati reali (titolo, via gli avvisi); nella fase 8 bis il sottotitolo (.eroe-lead). Fuori anche interruttore dei font e avvisi di 8a3a66a, e il piè
+// scheda di Risultati reali (titolo, via gli avvisi); nella fase 8 bis il sottotitolo (.eroe-lead); nella fase 9 pulsanti, numeri, nota, testi del calcolatore e del form. Fuori anche interruttore dei font e avvisi di 8a3a66a, e il piè
 // di pagina, che si sposta dopo di loro. La pagina può solo scendere o salire tutta insieme, dopo una parte esclusa.
 // Il riferimento si rigenera sulla build di 8a3a66a con:
-//   node scripts/griglia.mjs impaginazione <url> 390 '.eroe-lead, #visibilita-economica, #riepilogo, #faq, .caso, .interruttore-titoli, .avvisi-anteprima, .piede'
+//   node scripts/griglia.mjs impaginazione <url> 390 ".eroe-lead, #visibilita-economica, #riepilogo, #faq, .caso, .interruttore-titoli, .avvisi-anteprima, .piede, .barra-fissa .btn, .eroe-pulsanti, .eroe-numeri, .eroe-nota, .dato, .calc-testa, .calc-ipotesi, label[for='calc-ore'], .cr-dettagli, .risultati-azione, .diagnosi-testo, .modulo button"
 {
   const pagina = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   await pagina.goto(url, { waitUntil: 'networkidle' });
@@ -2160,7 +2163,7 @@ for (const ridotto of [false, true]) {
   const ammessi = new Set(fondi.map((b) => dopo.voci.find((v) => v.y >= b - 8)?.t).filter(Boolean));
   const c = confrontaImpaginazione(prima, dopo);
   ok(
-    `390 impaginazione identica alla sessione 12 (${prima.voci.length} elementi) fuori da sottotitolo, Visibilità Economica, riepilogo, FAQ e scheda di Risultati reali; si sposta solo dopo una parte esclusa`,
+    `390 impaginazione identica alla sessione 12 (${prima.voci.length} elementi) fuori dalle parti cambiate apposta (fasi 7, 8 bis e 9); si sposta solo dopo una parte esclusa`,
     !c.diversi.length && c.scalini.every((x) => ammessi.has(x.prima)),
     JSON.stringify({ diversi: c.diversi.slice(0, 5), scalini: c.scalini.filter((x) => !ammessi.has(x.prima)), alto: c.alto }),
   );
@@ -2257,6 +2260,40 @@ for (const ridotto of [false, true]) {
   ok('calcolo dettagliato: frase del 30/11, senza "solo per inviarti"; la privacy ha la stessa finalità e non cita Resend',
     testo('index.html').includes('Usiamo la tua email per inviarti il calcolo dettagliato e per ricontattarti su questo calcolo. Privacy Policy') && !testo('index.html').includes('solo per inviarti') &&
       testo('privacy-policy.html').includes('Inviarti il calcolo dettagliato e ricontattarti su questo calcolo.') && !/resend|solo per questo/i.test(testo('privacy-policy.html')));
+}
+// Fase 9 (1/12): tono sul target. Frasi vecchie sparite, frasi nuove esatte, pulsanti su una riga a ogni larghezza
+for (const w of [1440, 1280, 1024, 768, 390, 360]) {
+  const pagina = await browser.newPage({ viewport: { width: w, height: 844 }, reducedMotion: 'reduce' });
+  await pagina.goto(url, { waitUntil: 'networkidle' });
+  const d = await pagina.evaluate(() => {
+    const t = (q) => [...document.querySelectorAll(q)].map((e) => e.textContent.trim());
+    const righe = (e) => {
+      const g = document.createRange();
+      g.selectNodeContents(e);
+      return new Set([...g.getClientRects()].map((r) => Math.round(r.top))).size;
+    };
+    const visibili = [...document.querySelectorAll('a[href="#contatti"].btn, [data-diagnosi-form] button[type="submit"]')].filter((e) => e.getClientRects().length);
+    const barra = [...document.querySelectorAll('header .btn, header summary, header img')].filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect()).sort((a, b) => a.left - b.left);
+    return {
+      pulsanti: visibili.map((e) => e.textContent.trim()).filter((x) => x !== 'Prenota l’analisi'),
+      unaRiga: visibili.every((e) => righe(e) === 1),
+      barra: barra.every((r, i) => r.right <= innerWidth && (i === 0 || r.left >= barra[i - 1].right)),
+      largo: document.documentElement.scrollWidth - innerWidth,
+      calcolo: [...t('.calc-testa .testa-intro'), ...t('label[for="calc-ore"]'), ...t('.cr-dettagli dt')],
+      righeCalcolo: [...document.querySelectorAll('.cr-dettagli dt')].map(righe),
+      form: t('.diagnosi-testo .chiusura-testo'),
+      segretaria: t('.faq-voce p')[0],
+      tutto: document.body.innerText,
+    };
+  });
+  ok(`${w} fase 9: pulsanti su una riga, menu senza sovrapposizioni, etichette del calcolo al massimo su due righe da 390 px`,
+    d.pulsanti.length === 5 && d.pulsanti.every((x) => x === 'Prenota l’analisi del tuo studio') && d.unaRiga && d.barra && d.largo <= 0 && (w < 390 || d.righeCalcolo.every((n) => n <= 2)), JSON.stringify({ ...d, tutto: undefined }));
+  ok(`${w} fase 9: calcolatore, form e FAQ con i testi dell'1/12, nessuna frase vecchia`,
+    d.calcolo.join(' | ') === 'Anche uno studio che funziona lascia sul tavolo tempo e fatturato. Inserisci i dati del tuo studio: il calcolo parte dai tuoi numeri e mostra quanto lavoro già svolto può arrivare in fattura. | Ore/giorno sulla posta | Ore/mese restituite allo studio | Valore recuperabile al mese' &&
+      d.form[0] === 'L’analisi è gratuita e riservata.' && d.form.length === 3 && d.form[2] === 'Alla fine dei 30 minuti sai quanto tempo puoi restituire allo studio e quanto lavoro già svolto può arrivare in fattura.' &&
+      d.segretaria.endsWith('INNOVALEX libera quella persona per fare il lavoro che vale davvero.') &&
+      !/valore bruciato|quanto ti sta già costando|sta costando il tuo metodo|Prenota l’analisi gratuita|Risparmio mensile|perse su email|diventa lavoro fatturabile|serve davvero assumerla/.test(d.tutto), JSON.stringify({ ...d, tutto: undefined }));
+  await pagina.close();
 }
 // Gli eventi delle statistiche, nella build di produzione: lo script di Vercel è intercettato, gli eventi restano in coda
 if (PRODUZIONE) {
