@@ -62,7 +62,7 @@ const t = testiEsito(iniziale);
               <input type="checkbox" checked={s.iniziale} data-sistema={s.id} data-quota={s.quota} data-invio={s.invio} data-etichetta-lead={s.etichettaLead} />
               <span class="cs-testa">
                 <span class="cs-nome">{s.nome}</span>
-                <span class="cs-quota">recupera {conArticolo(s.quota)} delle ore perse</span>
+                <span class="cs-quota">recupera {conArticolo(s.quota)} delle ore sulla posta</span>
               </span>
               <span class="cs-testo" data-uguale>{s.testo}</span>
             </label>
@@ -96,7 +96,7 @@ const t = testiEsito(iniziale);
         <div class="calc-analisi" id="calc-analisi" hidden data-analisi>
           <div data-analisi-modulo>
             <h3 class="ca-titolo" data-modificato="29/11">{c.analisi.titolo}</h3>
-            <p class="ca-testo">{c.analisi.testo}</p>
+            <p class="ca-testo" data-modificato="1/12-b">{c.analisi.testo}</p>
             <form class="ca-modulo" novalidate data-analisi-form>
               <label for="ca-email" data-uguale>{c.analisi.campo}</label>
               <div class="ca-riga">

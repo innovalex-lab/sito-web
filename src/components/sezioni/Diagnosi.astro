@@ -117,7 +117,7 @@ const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
       {faq.map((f) => (
         <details class="faq-voce">
           {/* Dal 29/11 (sessione 11): le risposte nuove e la domanda nuova sono marcate per il confronto dei testi */}
-          <summary data-aggiunto={f.nuova ? f.aggiunto : undefined}>{f.d}</summary>
+          <summary data-aggiunto={f.nuova ? f.aggiunto : undefined} data-modificato={f.domandaModificata}>{f.d}</summary>
           <p data-aggiunto={f.aggiunto} data-modificato={f.modificato}>{f.r}</p>
         </details>
       ))}

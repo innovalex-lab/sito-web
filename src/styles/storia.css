@@ -737,6 +737,7 @@
 }
 
 .cs-quota {
+  text-wrap: balance; /* a 390 px "posta" non resta da sola */
   color: var(--oro-testo);
   font-size: 0.875rem;
   font-weight: 650;

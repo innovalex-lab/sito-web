@@ -32,6 +32,16 @@ const verificaContenuti = {
   },
 };
 
+// Pagina di lavoro dei colori: solo nelle anteprime. Dall'1/12/2026 (fase 10) in produzione non esiste.
+const paginaDiLavoro = {
+  name: 'pagina-di-lavoro',
+  hooks: {
+    'astro:config:setup': ({ injectRoute }) => {
+      if (!produzione) injectRoute({ pattern: '/anteprima/sistema/index', entrypoint: './src/pagine-lavoro/anteprima/sistema/index.astro' });
+    },
+  },
+};
+
 // Sitemap: solo home, privacy e cookie, con i loro indirizzi pubblici. Le pagine di lavoro e la 404 restano fuori.
 const inSitemap = { '/': '/', '/privacy-policy': '/privacy-policy.html', '/cookie-policy': '/cookie-policy.html' };
 const percorso = (url) => new URL(url).pathname.replace(/(\.html|\/)$/, '') || '/';
@@ -47,6 +57,7 @@ export default defineConfig({
       serialize: (voce) => ({ ...voce, url: new URL(inSitemap[percorso(voce.url)], voce.url).href }),
     }),
     verificaContenuti,
+    paginaDiLavoro,
   ],
   vite: {
     plugins: [tailwindcss()],

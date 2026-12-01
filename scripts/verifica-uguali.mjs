@@ -73,7 +73,7 @@ export function modifichePiano() {
   let sezione = '';
   for (const [n, riga] of righe.entries()) {
     if (riga.startsWith('#')) sezione = riga.replace(/^#+\s*/, '');
-    const data = riga.split('"')[0].match(/\[(\d{1,2}\/\d{1,2})\]/)?.[1];
+    const data = riga.split('"')[0].match(/\[(\d{1,2}\/\d{1,2}(?:-b)?)\]/)?.[1];
     const ora = riga.match(/"([^"]+)"/)?.[1];
     if (!data || !ora) continue;
     // (era [≈] "...") vuol dire che il testo di prima era già una correzione del piano, non il testo di main
@@ -90,7 +90,7 @@ export function aggiuntePiano() {
   const righe = readFileSync(new URL('docs/PIANO-STORYLINE.md', radice), 'utf8').split('\n');
   const aggiunte = [];
   for (const [n, riga] of righe.entries()) {
-    const m = riga.match(/\[\+\] Etichetta sopra il titolo \(dal (\d{1,2}\/\d{1,2})\)[^"]*"([^"]+)"/);
+    const m = riga.match(/\[\+\] Etichetta sopra il titolo \(dal (\d{1,2}\/\d{1,2}(?:-b)?)\)[^"]*"([^"]+)"/);
     if (m) aggiunte.push({ riga: n + 1, data: m[1], testo: m[2] });
   }
   return aggiunte;
@@ -104,7 +104,7 @@ export function toltePiano() {
   const righe = readFileSync(new URL('docs/PIANO-STORYLINE.md', radice), 'utf8').split('\n');
   const tolte = [];
   for (const [n, riga] of righe.entries()) {
-    const m = riga.match(/\[-(\d{1,2}\/\d{1,2})\] (Etichetta|Voce|Testo) tolt[ao][^"]*"([^"]+)"(.*)$/);
+    const m = riga.match(/\[-(\d{1,2}\/\d{1,2}(?:-b)?)\] (Etichetta|Voce|Testo) tolt[ao][^"]*"([^"]+)"(.*)$/);
     if (m) tolte.push({ riga: n + 1, data: m[1], tipo: m[2] === 'Etichetta' ? 'etichetta' : 'voce', testo: m[3], altri: [...m[4].matchAll(/"([^"]+)"/g)].map((x) => x[1]), daMain: /\(era \[=\]\)/.test(m[4]) });
   }
   return tolte;
@@ -116,7 +116,7 @@ export function nuoviPiano() {
   const righe = readFileSync(new URL('docs/PIANO-STORYLINE.md', radice), 'utf8').split('\n');
   const nuovi = [];
   for (const [n, riga] of righe.entries()) {
-    const data = riga.split('"')[0].match(/\[\+(\d{1,2}\/\d{1,2})\]/)?.[1];
+    const data = riga.split('"')[0].match(/\[\+(\d{1,2}\/\d{1,2}(?:-b)?)\]/)?.[1];
     if (data) for (const m of riga.matchAll(/"([^"]+)"/g)) nuovi.push({ riga: n + 1, data, testo: m[1] });
   }
   return nuovi;
