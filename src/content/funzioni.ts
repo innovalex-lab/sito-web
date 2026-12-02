@@ -127,13 +127,12 @@ export const persone: Persona[] = [
     ruolo: 'Fondatore',
     foto: 'federico-garau',
     testo: [
-      'Ho costruito INNOVALEX perché il problema che risolve non ha una soluzione sul mercato italiano.',
+      'Ho deciso di costruire INNOVALEX perché, dopo due anni a fianco degli studi legali, ho visto che il problema che risolve non aveva una soluzione sul mercato.',
       'Gli studi professionali hanno gestionali per le pratiche, banche dati per la giurisprudenza, software per la fatturazione. Non hanno mai avuto qualcosa che trasformi il flusso email quotidiano in dati strutturati, visibilità economica e governance operativa.',
-      'Ho iniziato da un cliente reale, con flussi reali, e ho costruito il sistema su quello. Non su una demo. Su 600 email al mese, pratiche aperte, collaboratori da coordinare e numeri che prima non esistevano.',
       'Ogni studio che usa INNOVALEX lo seguo direttamente. Ci sono io, il mio team, i tuoi flussi reali e trenta minuti per capire se INNOVALEX ha senso per il tuo studio.',
     ],
-    // Fase 10 (1/12): "report" diventa "numeri"; si vede dal 02/12, quando Chi siamo torna nella pagina
-    modificati: { 2: '1/12-b' },
+    // 02/12 (fase 11, testo di Federico): primo paragrafo nuovo, via il paragrafo sul primo cliente; gli altri due restano
+    modificati: { 0: '2/12' },
   },
   {
     nome: 'Avv. Francesco Cocola',

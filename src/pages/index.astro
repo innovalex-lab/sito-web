@@ -56,11 +56,11 @@ const jsonLd = JSON.stringify(datiStrutturati(Astro.site!)).replace(/</g, '\\u00
       <Visibilita />
       <Calcolatore />
       <Risultati />
-      {chiSiamoInPagina && <ChiSiamo />}
       <Compliance />
+      <Diagnosi />
+      {chiSiamoInPagina && <ChiSiamo />}
       <Faq />
       <FasciaFinale />
-      <Diagnosi />
     </main>
     <PiePagina />
 

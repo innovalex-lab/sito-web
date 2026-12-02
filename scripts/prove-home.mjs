@@ -386,12 +386,13 @@ for (const ridotto of [false, true]) {
     // La sezione Collaboratori non ha id (l'ancora #collaboratori è sul suo blocco): si riconosce dal titolo
     const ordine = await pagina.evaluate(() => [...document.querySelectorAll('main > section, main > div > section')].map((s) => s.id || s.getAttribute('aria-labelledby')).filter(Boolean).join(' '));
     // Fase 11 (02/12): l'ordine del brief. Via riepilogo e Tutto lo studio; Chi siamo di nuovo, prima della Compliance
-    ok(`${tag} ordine delle sezioni come il piano (fase 11)`, ordine === `home pilastri problema come-funziona t-collaboratori sistemi redditivita calcolatore risultati${CHI_SIAMO ? ' chi-siamo' : ''} compliance faq fascia-finale contatti`, ordine);
+    ok(`${tag} ordine delle sezioni come il piano (fase 11)`, // ordine aggiornato da Federico il 02/12 dopo l'anteprima: Compliance dopo Risultati, poi il form, Chi siamo, FAQ e fascia finale
+    ordine === `home pilastri problema come-funziona t-collaboratori sistemi redditivita calcolatore risultati compliance contatti${CHI_SIAMO ? ' chi-siamo' : ''} faq fascia-finale`, ordine);
     const fine = await pagina.evaluate(() => {
       const f = document.querySelector('section#faq');
-      return { faqPrimaDellaFascia: f?.nextElementSibling?.id === 'fascia-finale' && f.previousElementSibling?.id === 'compliance', vecchie: ['#riepilogo', 'section#studio', '.riepilogo-blocchi'].filter((q) => document.querySelector(q)), infrastruttura: /Una sola infrastruttura|Meno lavoro manuale\. Più lavoro fatturato\./.test(document.body.innerText) };
+      return { faqPrimaDellaFascia: f?.nextElementSibling?.id === 'fascia-finale' && f.previousElementSibling?.id === (document.querySelector('#chi-siamo') ? 'chi-siamo' : 'contatti'), vecchie: ['#riepilogo', 'section#studio', '.riepilogo-blocchi'].filter((q) => document.querySelector(q)), infrastruttura: /Una sola infrastruttura|Meno lavoro manuale\. Più lavoro fatturato\./.test(document.body.innerText) };
     });
-    ok(`${tag} FAQ dopo la Compliance e prima della fascia finale; riepilogo e Tutto lo studio non ci sono più`, fine.faqPrimaDellaFascia && !fine.vecchie.length && !fine.infrastruttura, JSON.stringify(fine));
+    ok(`${tag} FAQ dopo Chi siamo e prima della fascia finale; riepilogo e Tutto lo studio non ci sono più`, fine.faqPrimaDellaFascia && !fine.vecchie.length && !fine.infrastruttura, JSON.stringify(fine));
 
     // Collaboratori e Documenti (fase 11): due sezioni loro, dopo Come funziona. Etichette nuove, testi e voci invariati,
     // nessun pulsante; l'apertura "E le ore che oggi spendi..." non c'è più. Documenti comincia con la sua fascia.
@@ -573,7 +574,8 @@ for (const ridotto of [false, true]) {
       const a = [...sez.querySelectorAll('a')];
       const s = getComputedStyle(a[0]);
       return {
-        dopo: sez.previousElementSibling?.id === 'faq' && sez.nextElementSibling?.id === 'contatti',
+        // dal 02/12 l'ultima sezione, subito prima del piè di pagina
+        dopo: sez.previousElementSibling?.id === 'faq' && !sez.nextElementSibling && Boolean(sez.closest('main')?.nextElementSibling?.matches('.piede, footer')),
         fondo: getComputedStyle(sez).backgroundColor,
         titolo: t(sez.querySelector('h2')),
         riga: t(sez.querySelector('.riepilogo-testo')),
@@ -582,7 +584,7 @@ for (const ridotto of [false, true]) {
       };
     });
     ok(
-      `${tag} fascia finale: dopo le FAQ e prima del form, blu notte, titolo e riga del brief, un solo pulsante oro al form (origine riepilogo-diagnosi, come prima)`,
+      `${tag} fascia finale: dopo le FAQ e prima del piè di pagina, blu notte, titolo e riga del brief, un solo pulsante oro al form (origine riepilogo-diagnosi, come prima)`,
       fin.dopo && fin.fondo === 'rgb(20, 26, 61)' && fin.titolo === 'Tutto lo studio legale sotto il tuo controllo.' && fin.riga === 'Da un clic sulla mail al pagamento.' &&
         fin.link.join(' | ') === 'Prenota l’analisi del tuo studio > #contatti > riepilogo-diagnosi' && fin.oro === 'rgb(210, 176, 114) / rgb(20, 26, 61)',
       JSON.stringify(fin),
@@ -1003,6 +1005,8 @@ for (const ridotto of [false, true]) {
         nome: c.querySelector('.persona-nome').textContent.trim(),
         ruolo: c.querySelector('.persona-ruolo').textContent.trim(),
         federico: document.querySelectorAll('.persona-fondatore .persona-testo p').length,
+        // dal 02/12 il testo di Federico: tre paragrafi, il primo nuovo
+        federicoPrimo: document.querySelector('.persona-fondatore .persona-testo p')?.textContent.trim(),
       };
     });
     ok(
@@ -1015,7 +1019,7 @@ for (const ridotto of [false, true]) {
       `${tag} chi siamo: citazione di Cocola in serif, in blockquote, al posto della riga di prima; approvata il 02/12, nessun avviso`,
       norm(chiNuovo.citazione) === norm('“In quasi trent’anni di professione ho comprato, usato e lasciato quasi tutti i software per studi legali. Ognuno risolveva un pezzo e mi costringeva a reinserire i dati a mano. Nessuno partiva dalla posta. INNOVALEX l’abbiamo costruito su questo.”') &&
         serif(chiNuovo.font) && chiNuovo.dentroFigura && !chiNuovo.rigaVecchia && !chiNuovo.avviso &&
-        chiNuovo.nome === 'Avv. Francesco Cocola' && chiNuovo.ruolo === 'Co-fondatore' && chiNuovo.federico === 4,
+        chiNuovo.nome === 'Avv. Francesco Cocola' && chiNuovo.ruolo === 'Co-fondatore' && chiNuovo.federico === 3 && chiNuovo.federicoPrimo === 'Ho deciso di costruire INNOVALEX perché, dopo due anni a fianco degli studi legali, ho visto che il problema che risolve non aveva una soluzione sul mercato.',
       JSON.stringify({ font: chiNuovo.font, avviso: chiNuovo.avviso, vecchia: chiNuovo.rigaVecchia, federico: chiNuovo.federico }),
     );
     }
@@ -1826,14 +1830,14 @@ for (const ridotto of [false, true]) {
       const perData = (a) => a.reduce((o, x) => ((o[x.data] = (o[x.data] || 0) + 1), o), {});
       ok(
         `testi modificati per decisione di Federico (dal 26/11 al 2/12), non errori (${uguali.modifiche.length} testi del piano, ${uguali.elementiModificati} elementi)`,
-        JSON.stringify(perData(uguali.modifiche)) === JSON.stringify({ '2/12': 11, '1/12': 9, '29/11': 8, '1/12-b': 4, '30/11': 1, '26/11': 1 }) &&
+        JSON.stringify(perData(uguali.modifiche)) === JSON.stringify({ '2/12': 12, '1/12': 9, '29/11': 8, '1/12-b': 3, '30/11': 1, '26/11': 1 }) &&
           uguali.modifiche.length === 34 && uguali.elementiModificati === 30 && uguali.modifiche.every((m) => m.era) && uguali.differenze.length === 0,
         uguali.modifiche.map((m) => `"${m.era}" > "${m.ora}"`).join(' | '),
       );
       ok(
         `etichette e voci tolte (28/11, 29/11, 30/11 e, con la nuova struttura, 2/12) elencate a parte, non errori (${uguali.tolte.length})`,
         uguali.tolte.filter((t) => t.tipo === 'etichetta').length === 13 && uguali.tolte.filter((t) => t.tipo === 'etichetta').every((t) => t.data === '28/11') && uguali.tolte.filter((t) => t.daMain).length === 8 &&
-          JSON.stringify(perData(uguali.tolte.filter((t) => t.tipo === 'voce'))) === JSON.stringify({ '2/12': 9, '29/11': 7, '30/11': 3 }) && uguali.aggiunte.length === 0,
+          JSON.stringify(perData(uguali.tolte.filter((t) => t.tipo === 'voce'))) === JSON.stringify({ '2/12': 10, '29/11': 7, '30/11': 3 }) && uguali.aggiunte.length === 0,
         uguali.tolte.map((t) => t.testo).join(' | '),
       );
       ok(
