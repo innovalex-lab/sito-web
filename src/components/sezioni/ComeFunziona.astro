@@ -1,7 +1,8 @@
 ---
 // 4. Come funziona. Testi del sito attuale sopra, la scena a 5 passi della fase 3 sotto, a tutta larghezza.
 // Tra le due, dal 26/11, la frase in evidenza: un paragrafo solo, in serif, la prima frase più grande del resto.
-// La scena non cambia: stesse lastre, stessi testi, stessa animazione (src/scripts/filo.ts).
+// La scena: stesse lastre e stessa animazione (src/scripts/filo.ts). Dal 02/12/2026 (fase 11) titolo e testi dei
+// cinque passaggi nuovi, dalla mail al pagamento.
 import LastraMail from '../filo/LastraMail.astro';
 import LastraPannello from '../filo/LastraPannello.astro';
 import LastraCartella from '../filo/LastraCartella.astro';
@@ -32,13 +33,13 @@ const passi = c.scena.passi.map((p, i) => ({ ...p, Lastra: lastre[i] }));
 
   <div class="scena-pista">
     <div class="scena-fissa contenitore">
-      <h3 class="scena-titolo">{c.scena.titolo}</h3>
+      <h3 class="scena-titolo" data-aggiunto="2/12">{c.scena.titolo}</h3>
       <ol class="passi">
         {passi.map((p, i) => (
           <li class="passo" data-passo={i} data-attivo={i === 0 ? '' : undefined} data-dopo={i > 0 ? '' : undefined} style={`--i:${i}`}>
             <div class="passo-testa">
-              <h4 class="passo-titolo"><button type="button" class="pastiglia" data-vai={i}>{p.titolo}</button></h4>
-              <p class="passo-frase">{p.frase}</p>
+              <h4 class="passo-titolo"><button type="button" class="pastiglia" data-vai={i} data-uguale={p.uguale ? '' : undefined} data-aggiunto={p.uguale ? undefined : '2/12'}>{p.titolo}</button></h4>
+              <p class="passo-frase" data-aggiunto="2/12">{p.frase}</p>
             </div>
             <p.Lastra class="lastra-scena" stato={i === 0 ? 'attiva' : 'futura'} />
           </li>

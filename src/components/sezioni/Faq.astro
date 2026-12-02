@@ -1,0 +1,22 @@
+---
+// 10. FAQ. Fino all'1/12 sotto il form; dal 02/12/2026 (fase 11) una sezione sua, dopo la Compliance e prima della
+// fascia finale. Domande e risposte in src/content/funzioni.ts; il JSON-LD le ripete identiche (src/lib/dati-strutturati.ts).
+import { faq, faqSottotitolo } from '../../content/funzioni';
+---
+<section id="faq" class="faq-sezione" aria-labelledby="t-faq">
+  <div class="contenitore faq griglia-12">
+    <div class="faq-testa col-1-5">
+      <h2 id="t-faq" class="faq-titolo">Domande frequenti</h2>
+      <p class="faq-sottotitolo">{faqSottotitolo}</p>
+    </div>
+    <div class="faq-elenco col-7-12">
+      {faq.map((f) => (
+        <details class="faq-voce">
+          {/* Dal 29/11 (sessione 11): le risposte nuove e la domanda nuova sono marcate per il confronto dei testi */}
+          <summary data-aggiunto={f.nuova ? f.aggiunto : undefined} data-modificato={f.domandaModificata}>{f.d}</summary>
+          <p data-aggiunto={f.aggiunto} data-modificato={f.modificato}>{f.r}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

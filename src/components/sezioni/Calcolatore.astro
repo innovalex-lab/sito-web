@@ -5,6 +5,8 @@
 // anche prima dello script.
 // L'unica animazione della sezione: la richiesta dell'analisi che compare dopo il primo calcolo.
 // Invio a /api/roi-lead con gli stessi campi di main: src/scripts/calcolatore.ts.
+// Fase 11 (02/12/2026): titolo nuovo, moduli con i nomi delle tre sezioni (valori inviati invariati), riga sotto il
+// risultato; il tocco sulla scheda di un modulo non sposta più la pagina (src/scripts/calcolatore.ts).
 import { calcolatore as c } from '../../content/storia';
 import { calcola, formula, testiEsito } from '../../lib/calcolo';
 
@@ -23,7 +25,7 @@ const t = testiEsito(iniziale);
   <span id="roi" class="ancora-vecchia" aria-hidden="true"></span>
   <div class="contenitore">
     <div class="calc-testa testa-sezione">
-      <h2 id="t-calcolatore" class="sezione-titolo" data-uguale>{c.titolo}</h2>
+      <h2 id="t-calcolatore" class="sezione-titolo" data-modificato="2/12">{c.titolo}</h2>
       <p class="lead testa-intro" data-modificato="1/12">{c.lead}</p>
     </div>
 
@@ -92,6 +94,7 @@ const t = testiEsito(iniziale);
           </dl>
           <a class="btn btn-oro cr-pulsante" href="#come-funziona" data-cta="roi-demo" data-uguale>{c.risultato.soluzione}</a>
         </div>
+        <p class="cr-base" data-aggiunto="2/12">{c.risultato.base}</p>
 
         <div class="calc-analisi" id="calc-analisi" hidden data-analisi>
           <div data-analisi-modulo>

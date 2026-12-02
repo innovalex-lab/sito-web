@@ -1,10 +1,10 @@
 ---
-// 9. Analisi gratuita (fino al 25/11/2026 "Diagnosi Operativa") e 10. FAQ. Testi e campi del form dal sito attuale
+// 9. Analisi gratuita (fino al 25/11/2026 "Diagnosi Operativa"). Dal 02/12/2026 (fase 11) le FAQ sono una sezione
+// loro, prima della fascia finale (Faq.astro); qui resta il form, in fondo alla pagina. Testi e campi del form dal sito attuale
 // (index.html su main, dopo 58e6b05). I nomi interni (file, classi, data-diagnosi, data-cta) restano quelli di prima.
 // Il form invia a /api/lead con lo stesso formato di main (src/scripts/diagnosi.ts; api/lead.js non cambia).
 // Etichette sempre visibili, errori accanto al campo, consenso privacy non preselezionato.
 // Dopo l'invio: la conferma del piano al posto del form. Con un errore il form resta compilato.
-import { faq, faqSottotitolo } from '../../content/funzioni';
 import { diagnosi as d } from '../../content/storia';
 
 const f = d.form;
@@ -108,21 +108,6 @@ const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
     </div>
   </div>
 
-  <div id="faq" class="contenitore faq griglia-12">
-    <div class="faq-testa col-1-5">
-      <h2 class="faq-titolo">Domande frequenti</h2>
-      <p class="faq-sottotitolo">{faqSottotitolo}</p>
-    </div>
-    <div class="faq-elenco col-7-12">
-      {faq.map((f) => (
-        <details class="faq-voce">
-          {/* Dal 29/11 (sessione 11): le risposte nuove e la domanda nuova sono marcate per il confronto dei testi */}
-          <summary data-aggiunto={f.nuova ? f.aggiunto : undefined} data-modificato={f.domandaModificata}>{f.d}</summary>
-          <p data-aggiunto={f.aggiunto} data-modificato={f.modificato}>{f.r}</p>
-        </details>
-      ))}
-    </div>
-  </div>
 </section>
 
 <script>

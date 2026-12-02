@@ -1,17 +1,22 @@
 ---
 // Home, fase 4: la storyline del sito attuale (index.html sul ramo main) illustrata dalla grafica nuova.
-// Ordine e testi: docs/PIANO-STORYLINE.md. Dal 29/11 (sessione 11) la Visibilità Economica viene subito dopo Come funziona. Testi in src/content/storia.ts, stato delle funzioni in src/content/funzioni.ts.
+// Ordine e testi: docs/PIANO-STORYLINE.md. Testi in src/content/storia.ts, stato delle funzioni in src/content/funzioni.ts.
+// Dal 02/12/2026 (fase 11) la struttura a tre pilastri: prima schermata, tre pilastri, problema, come funziona,
+// Collaboratori, Documenti, Redditività, calcolatore, risultati, chi siamo, compliance, FAQ, fascia finale, form.
 import Base from '../layouts/Base.astro';
 import Intestazione from '../components/Intestazione.astro';
 import Eroe from '../components/sezioni/Eroe.astro';
 import Problema from '../components/sezioni/Problema.astro';
 import Calcolatore from '../components/sezioni/Calcolatore.astro';
 import ComeFunziona from '../components/sezioni/ComeFunziona.astro';
+import Pilastri from '../components/sezioni/Pilastri.astro';
+import Collaboratori from '../components/sezioni/Collaboratori.astro';
 import Visibilita from '../components/sezioni/Visibilita.astro';
 import Sistemi from '../components/sezioni/Sistemi.astro';
-import Studio from '../components/sezioni/Studio.astro';
-import Riepilogo from '../components/sezioni/Riepilogo.astro';
 import Risultati from '../components/sezioni/Risultati.astro';
+import Compliance from '../components/sezioni/Compliance.astro';
+import Faq from '../components/sezioni/Faq.astro';
+import FasciaFinale from '../components/sezioni/FasciaFinale.astro';
 import Diagnosi from '../components/sezioni/Diagnosi.astro';
 import ChiSiamo from '../components/sezioni/ChiSiamo.astro';
 import { chiSiamoInPagina, pagina } from '../content/storia';
@@ -43,16 +48,19 @@ const jsonLd = JSON.stringify(datiStrutturati(Astro.site!)).replace(/</g, '\\u00
 
     <main id="contenuto">
       <Eroe />
+      <Pilastri />
       <Problema />
-      <Calcolatore />
       <ComeFunziona />
-      <Visibilita />
+      <Collaboratori />
       <Sistemi />
-      <Studio />
-      <Riepilogo />
+      <Visibilita />
+      <Calcolatore />
       <Risultati />
-      <Diagnosi />
       {chiSiamoInPagina && <ChiSiamo />}
+      <Compliance />
+      <Faq />
+      <FasciaFinale />
+      <Diagnosi />
     </main>
     <PiePagina />
 

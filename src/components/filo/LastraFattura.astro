@@ -1,8 +1,9 @@
 ---
-// Ciclo economico (fase 4, sessione 11): una fattura fittizia che avanza nei cinque stati, da Proforma a Riconciliata.
-// Stato di base: quello finale (cinque stati segnati, "Riconciliata"). Con movimento consentito e script, prima di
-// entrare nello schermo si vede solo la proforma; all'ingresso (data-entra, src/scripts/filo.ts) lo stato avanza
-// fino a "Riconciliata": solo transform e opacity, transizioni CSS in src/styles/storia.css. Nessuno script in più.
+// Ciclo economico (fase 4, sessione 11): una fattura fittizia che avanza negli stati. Dal 02/12/2026 (fase 11) tre:
+// Proforma, Fatturata, Pagata (prima cinque, fino a Riconciliata). Stato di base: quello finale (tre stati segnati,
+// "Pagata"). Con movimento consentito e script, prima di entrare nello schermo si vede solo la proforma; all'ingresso
+// (data-entra, src/scripts/filo.ts) lo stato avanza fino a "Pagata": solo transform e opacity, transizioni CSS in
+// src/styles/storia.css. Nessuno script in più.
 // Dati in src/content/storia.ts (visibilita.ciclo.fattura).
 import { visibilita } from '../../content/storia';
 
@@ -27,7 +28,7 @@ const descrizione = `${f.numero} a ${f.cliente}, pratica ${f.pratica}, ${f.impor
         <span>Stato</span>
         <span class="ft-pastiglie">
           {f.stati.map((s, i) => (
-            <span class:list={['ft-pastiglia', i === 2 && 'ft-attesa', i >= 3 && 'ft-chiusa']} style={`--n:${i}`}>{s.nome}</span>
+            <span class:list={['ft-pastiglia', i === 1 && 'ft-attesa', i === 2 && 'ft-chiusa']} style={`--n:${i}`}>{s.nome}</span>
           ))}
         </span>
       </p>

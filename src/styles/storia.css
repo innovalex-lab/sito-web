@@ -60,6 +60,8 @@
 .ca-titolo,
 .caso-titolo,
 .cv-nome,
+.pilastro-titolo,
+.eroe-riga,
 .rb-chiave,
 .rb-resto,
 .blocco-titolo,
@@ -93,6 +95,8 @@
 .ca-titolo,
 .caso-titolo,
 .cv-nome,
+.pilastro-titolo,
+.eroe-riga,
 .rb-titolo,
 .blocco-titolo,
 .persona-nome,
@@ -1392,7 +1396,7 @@
   color: rgb(255 255 255 / 0.84);
 }
 
-/* ---- La lastra: la fattura di Rossi Srl che avanza da Proforma a Riconciliata ----
+/* ---- La lastra: la fattura di Rossi Srl che avanza da Proforma a Pagata (dal 02/12; prima fino a Riconciliata) ----
    Stato di base: quello finale. Gli stati di partenza sono in fondo a questo foglio, solo con script e movimento. */
 
 .bn-fattura {
@@ -1440,7 +1444,7 @@
   letter-spacing: -0.02em;
 }
 
-/* Lo stato attuale: cinque pastiglie nello stesso posto, ognuna copre la precedente quando arriva */
+/* Lo stato attuale: tre pastiglie nello stesso posto, ognuna copre la precedente quando arriva */
 .ft-ora {
   display: flex;
   align-items: center;
@@ -1477,7 +1481,7 @@
   color: #24553c;
 }
 
-/* I cinque stati: il binario si riempie dall'alto, ogni stato si segna quando il riempimento lo raggiunge */
+/* I tre stati: il binario si riempie dall'alto, ogni stato si segna quando il riempimento lo raggiunge */
 .ft-corso {
   position: relative;
   margin-top: 1.1em;
@@ -2470,4 +2474,168 @@
   .nc-mail .ui-file {
     display: none;
   }
+}
+
+/* ---------- Fase 11 (02/12/2026): la struttura a tre pilastri ---------- */
+
+/* Prima schermata: la riga sotto il titolo, in serif, e la striscia di fiducia al posto dei tre numeri e della nota,
+   con la stessa linea oro a sinistra di ogni voce */
+.eroe-riga {
+  max-width: var(--misura);
+  margin-top: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-sottotitolo);
+  color: #fff;
+}
+
+.eroe-riga + .eroe-lead {
+  margin-top: 1rem;
+}
+
+.eroe-fiducia {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 62rem;
+  margin-top: 2.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.eroe-fiducia li {
+  padding-left: 1rem;
+  border-left: 1px solid var(--oro-chiaro);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: rgb(255 255 255 / 0.88);
+}
+
+@media (max-width: 767px) {
+  .eroe-fiducia {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+    margin-top: 2.25rem;
+  }
+
+  .eroe-fiducia li {
+    padding-left: 0.75rem;
+  }
+}
+
+/* Tre pilastri: tre schede bianche sul grigio chiaro, come le schede dei moduli del calcolatore. Affiancate da
+   1024 px, in colonna sotto. Le righe separate da una linea sottile, il link in fondo a ogni scheda. */
+.pilastri {
+  padding-block: var(--spacing-sezione);
+  background: var(--carta);
+}
+
+.pilastri-carte {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 1024px) {
+  .pilastri-carte {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.pilastro {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  border-radius: var(--raggio-riquadro);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--linea);
+}
+
+.pilastro-titolo {
+  font-family: var(--font-serif);
+  font-size: var(--text-sottotitolo);
+  color: var(--inchiostro);
+}
+
+.pilastro-frase {
+  margin-top: 0.75rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--inchiostro);
+}
+
+.pilastro-righe {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pilastro-righe li {
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--linea);
+  line-height: 1.55;
+  color: var(--testo-2);
+}
+
+.pilastro-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  align-self: flex-start;
+  margin-top: auto;
+  font-weight: 600;
+  color: var(--inchiostro);
+  text-decoration: underline;
+  text-decoration-color: var(--oro);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.pilastro-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.pilastri-chiusura {
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: var(--testo-2);
+}
+
+/* Collaboratori e Documenti: dal 02/12 il loro titolo è l'H2 di una sezione sua. Come Redditività dal 29/11, a ogni
+   larghezza ha il corpo dei titoli di sezione */
+.df-titolo,
+.sezione-collaboratori .sistema-titolo {
+  font-size: var(--text-titolo);
+}
+
+/* Collaboratori: una sezione sua, sulla crema, dopo Come funziona. Nessuna linea sopra: lo stacco lo fa il fondo */
+.sezione-collaboratori {
+  padding-top: var(--spacing-sezione);
+}
+
+.sezione-collaboratori .sistema-governance {
+  margin-top: 0;
+}
+
+/* Riga piccola sotto il risultato del calcolatore */
+.cr-base {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--testo-2);
+}
+
+/* Compliance da sola, dopo Chi siamo: lo spazio sopra che prima dava il riepilogo */
+.compliance-sola {
+  padding-top: var(--spacing-sezione);
+}
+
+/* FAQ: una sezione sua, sul bianco, prima della fascia finale */
+.faq-sezione {
+  padding-top: var(--spacing-sezione);
+  background: #fff;
 }

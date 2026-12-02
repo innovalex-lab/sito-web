@@ -1,0 +1,21 @@
+---
+// Compliance. Fino all'1/12 nella fascia scura del riepilogo, sotto i tre blocchi; dal 02/12/2026 (fase 11) il
+// riepilogo è tolto e la compliance è una sezione sua, tra Chi siamo e le FAQ, sullo stesso fondo blu notte.
+import { compliance } from '../../content/storia';
+---
+<section id="compliance" class="compliance compliance-sola" aria-labelledby="t-compliance">
+  <div class="contenitore compliance-interno">
+    <div class="compliance-testa testa-sezione">
+      <h2 id="t-compliance" class="compliance-titolo" data-uguale>{compliance.titolo[0]}<br />{compliance.titolo[1]}</h2>
+    </div>
+    <ul class="compliance-voci fila-3">
+      {compliance.voci.map((v) => (
+        <li>
+          <h3 class="cv-nome">{v.nome}</h3>
+          <p class="cv-testo">{v.testo}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="compliance-dpa" data-uguale>{compliance.dpa}</p>
+  </div>
+</section>

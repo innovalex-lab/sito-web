@@ -4,6 +4,8 @@
 // su almeno uno studio reale. Quando una funzione entra in produzione, cambia qui il suo stato.
 // La build di produzione fallisce se una funzione citata non è attiva o se un dato è "da confermare"
 // (src/content/verifica.ts). Le anteprime funzionano comunque e mostrano gli avvisi.
+// Dal 02/12/2026 (fase 11, Federico): fattura e pagamento li segna l'avvocato sulla proforma; solleciti, avvisi di
+// insoluto e riconciliazione non sono attivi; la proforma si invia al cliente, non parte da sola.
 
 export type StatoFunzione = 'attiva' | 'in rilascio';
 export type StatoDato = 'confermato' | 'da confermare';
@@ -32,17 +34,19 @@ export const funzioni = {
   // Dal 29/11/2026 (fase 4, sessione 11: il controllo economico al centro della pagina). Attive per Federico:
   'calendario-valore': { nome: 'Calendario con eventi valorizzati: appuntamenti in ore e valore', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   proforma: { nome: 'Proforma dal report', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
-  fatturazione: { nome: 'Fatturazione: fattura emessa dalla proforma', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  fatturazione: { nome: 'Stato fatturata segnato dall’avvocato sulla proforma', stato: 'attiva', fonte: 'Federico, 02/12/2026' },
+  'pagamento-registrato': { nome: 'Pagamento segnato dall’avvocato sulla proforma fatturata', stato: 'attiva', fonte: 'Federico, 02/12/2026' },
   'costo-interno': { nome: 'Costo orario interno di soci e collaboratori', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   'valore-persona': { nome: 'Valore e costo per persona', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   // Dal 29/11/2026 (fase 4, sessione 12: il filo del fatturato). Attive per Federico:
   'stima-ore': { nome: 'Stima AI delle ore delle attività incluse nel report senza ore scritte a mano', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   'conferma-ore': { nome: 'Revisione e conferma delle ore stimate prima di generare il report o la proforma', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
-  'invio-proforma': { nome: 'Invio automatico della proforma al cliente alla conferma del report', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
-  // In rilascio fino al 29/11, attive dal 30/11/2026 (fase 7):
-  solleciti: { nome: 'Solleciti automatici ai clienti che non pagano', stato: 'attiva', fonte: 'Federico, 30/11/2026' },
-  'avvisi-insoluto': { nome: 'Avvisi di insoluto', stato: 'attiva', fonte: 'Federico, 30/11/2026' },
-  riconciliazione: { nome: 'Riconciliazione bancaria degli incassi', stato: 'attiva', fonte: 'Federico, 30/11/2026' },
+  'invio-proforma': { nome: 'Invio della proforma al cliente', stato: 'attiva', fonte: 'Federico, 02/12/2026' },
+  // In rilascio fino al 29/11, attive dal 30/11/2026 (fase 7), di nuovo non attive dal 02/12/2026 (fase 11):
+  // nessuna frase della pagina può citarle.
+  solleciti: { nome: 'Solleciti automatici ai clienti che non pagano', stato: 'in rilascio', fonte: 'Federico, 02/12/2026' },
+  'avvisi-insoluto': { nome: 'Avvisi di insoluto', stato: 'in rilascio', fonte: 'Federico, 02/12/2026' },
+  riconciliazione: { nome: 'Riconciliazione bancaria degli incassi', stato: 'in rilascio', fonte: 'Federico, 02/12/2026' },
 } satisfies Record<string, { nome: string; stato: StatoFunzione; fonte: string }>;
 
 export type IdFunzione = keyof typeof funzioni;
@@ -112,6 +116,8 @@ export interface Persona {
   ruolo: string;
   foto: string;
   testo: string[];
+  // Paragrafi del testo cambiati per decisione, con la data (indice del paragrafo: data). Gli altri sono il testo di main.
+  modificati?: Record<number, string>;
   citazione?: { testo: string; stato: StatoDato; fonte: string; funzioni: IdFunzione[] };
 }
 
@@ -126,6 +132,8 @@ export const persone: Persona[] = [
       'Ho iniziato da un cliente reale, con flussi reali, e ho costruito il sistema su quello. Non su una demo. Su 600 email al mese, pratiche aperte, collaboratori da coordinare e numeri che prima non esistevano.',
       'Ogni studio che usa INNOVALEX lo seguo direttamente. Ci sono io, il mio team, i tuoi flussi reali e trenta minuti per capire se INNOVALEX ha senso per il tuo studio.',
     ],
+    // Fase 10 (1/12): "report" diventa "numeri"; si vede dal 02/12, quando Chi siamo torna nella pagina
+    modificati: { 2: '1/12-b' },
   },
   {
     nome: 'Avv. Francesco Cocola',
@@ -133,13 +141,12 @@ export const persone: Persona[] = [
     foto: 'francesco-cocola',
     testo: [],
     // Dal 26/11/2026 la sua citazione al posto della riga di prima ("Segue ogni fase dello sviluppo ed è il primo a usarlo nel suo studio.").
-    // Testo approvato da Federico; manca l'approvazione dell'Avv. Cocola: in anteprima si vede con l'avviso,
-    // in produzione ferma la build finché qui lo stato non diventa "confermato" (src/content/verifica.ts).
+    // Testo approvato da Federico il 26/11 e dall'Avv. Cocola il 02/12/2026 (fase 11): "confermato".
     citazione: {
       testo:
         'In quasi trent’anni di professione ho comprato, usato e lasciato quasi tutti i software per studi legali. Ognuno risolveva un pezzo e mi costringeva a reinserire i dati a mano. Nessuno partiva dalla posta. INNOVALEX l’abbiamo costruito su questo.',
-      stato: 'da confermare',
-      fonte: 'testo approvato da Federico il 26/11/2026, da far approvare all’Avv. Cocola',
+      stato: 'confermato',
+      fonte: 'Approvata dall’Avv. Cocola il 02/12/2026',
       funzioni: ['analisi-mail', 'pannello-outlook'],
     },
   },
@@ -179,15 +186,31 @@ export const faqSottotitolo = 'Le domande reali che ogni studio fa, con risposte
 export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: string; modificato?: string; domandaModificata?: string; nuova?: boolean }[] = [
   {
     d: 'Abbiamo già una segretaria che gestisce email e PEC. Serve comunque?',
-    r: 'Dipende da cosa fa la segretaria. Se gestisce le relazioni con i clienti, coordina le agende e supporta i soci, INNOVALEX non tocca nulla di questo. Se passa ore ad archiviare email, costruire riepiloghi a mano e mandare recap ai collaboratori via WhatsApp, allora stai pagando una risorsa qualificata per fare lavoro che un sistema automatizzato fa meglio, più velocemente e senza errori. INNOVALEX libera quella persona per fare il lavoro che vale davvero.',
+    r: 'Dipende da cosa fa la segretaria. Se gestisce le relazioni con i clienti, coordina le agende e supporta i soci, INNOVALEX non tocca nulla di questo. Se passa ore ad archiviare email, costruire riepiloghi a mano e mandare recap ai collaboratori via WhatsApp, allora stai pagando una risorsa qualificata per fare lavoro che un sistema fa meglio, più velocemente e senza errori. INNOVALEX libera quella persona per fare il lavoro che vale davvero.',
     funzioni: [],
-    modificato: '1/12-b',
+    // Fase 11 (02/12): tolta la parola "automatizzato", vietata nei testi visibili
+    modificato: '2/12',
   },
   {
     d: 'Dobbiamo cambiare gestionale?',
     r: 'No. INNOVALEX si affianca agli strumenti che usi e ti dà i numeri che mancano. Se vuoi, pratiche, clienti e scadenze li gestisci anche qui.',
     funzioni: ['report', 'pratiche', 'crm', 'scadenze-da-mail'],
     aggiunto: '29/11',
+  },
+  // Fase 11 (02/12): due domande nuove dopo la seconda
+  {
+    d: 'Funziona anche se non lavoriamo a ore?',
+    r: 'Sì. INNOVALEX non chiede di compilare timesheet: il valore del lavoro nasce da mail e appuntamenti. Sugli incarichi a forfait o per fasi vedi quanto lavoro ha richiesto davvero ogni pratica e quanto ti rende ogni cliente.',
+    funzioni: ['attivita-valore', 'calendario-valore', 'report', 'costo-interno'],
+    aggiunto: '2/12',
+    nuova: true,
+  },
+  {
+    d: 'Funziona con Gmail?',
+    r: 'Oggi INNOVALEX funziona con Outlook e Microsoft 365, comprese le PEC configurate in Outlook.',
+    funzioni: ['pannello-outlook'],
+    aggiunto: '2/12',
+    nuova: true,
   },
   {
     d: 'Cosa succede se INNOVALEX non soddisfa le aspettative?',
@@ -196,11 +219,12 @@ export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: str
     modificato: '1/12-b',
   },
   {
-    d: 'Posso preparare la parcella direttamente da INNOVALEX?',
-    r: 'Sì. Prima rivedi le eventuali ore stimate; poi la proforma parte da sola verso il cliente, e da lì fattura, solleciti e incasso riconciliato.',
-    funzioni: ['stima-ore', 'conferma-ore', 'proforma', 'invio-proforma', 'fatturazione', 'solleciti', 'riconciliazione'],
-    aggiunto: '1/12-b',
-    domandaModificata: '1/12-b',
+    // Fase 11 (02/12): domanda e risposta nuove. La proforma non parte da sola; fattura e pagamento li segna l'avvocato.
+    d: 'Posso preparare la parcella direttamente dal riepilogo?',
+    r: 'Sì. Rivedi le eventuali ore stimate, generi la proforma dal riepilogo e poi segni quando è fatturata e pagata.',
+    funzioni: ['stima-ore', 'conferma-ore', 'report', 'proforma', 'fatturazione', 'pagamento-registrato'],
+    aggiunto: '2/12',
+    domandaModificata: '2/12',
   },
   { d: 'L’AI decide al posto dell’avvocato?', r: 'No. L’AI propone, l’avvocato conferma.', funzioni: [] },
   {

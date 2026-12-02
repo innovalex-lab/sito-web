@@ -23,6 +23,22 @@ export const regole = [
   { nome: '"diagnosi" (dal 25/11/2026 si dice "analisi gratuita")', re: /\bdiagnos\w*/gi },
 ];
 
+// Parole vietate nei testi della home e della 404 (fase 11, decisione di Federico del 02/12/2026). Privacy e cookie
+// policy non passano da qui: sono testi legali che non cambiano ("decisioni automatizzate" è la formula del GDPR).
+// "report" resta solo nella grafica del pannello, che riproduce il prodotto.
+export const regoleHome = [
+  { nome: '"report" (si dice "riepilogo")', re: /\breport\b/gi, eccezioni: ['Includi nel report', 'inclusa nel report'] },
+  { nome: '"automazione"', re: /\bautomazion[ei]\b/gi },
+  { nome: '"automatizzato"', re: /\bautomatizzat\w*/gi },
+  { nome: '"recupera il fatturato"', re: /\brecuper\w* il fatturato\b/gi },
+  { nome: '"fatturato invisibile"', re: /\bfatturato invisibile\b/gi },
+  { nome: '"ore fatturate"', re: /\bore fatturate\b/gi },
+  { nome: '"più fatturato"', re: /\bpiù fatturato\b/gi },
+  // Solleciti e riconciliazione non sono attivi (src/content/funzioni.ts): nessuna frase li può promettere
+  { nome: '"solleciti" (funzione non attiva)', re: /\bsollecit\w*/gi },
+  { nome: '"riconciliazione" (funzione non attiva)', re: /\briconcili\w*/gi },
+];
+
 export function testoVisibile(html) {
   const attributi = [
     ...[...html.matchAll(/\s(?:aria-label|alt|title|placeholder|data-testo|data-invio|data-errore-[a-z]+)="([^"]*)"/g)].map((m) => m[1]),
@@ -50,10 +66,10 @@ function esattaIntorno(testo, i, lunghezza, e) {
   return false;
 }
 
-export function verificaTesti(html) {
+export function verificaTesti(html, { home = false } = {}) {
   const testo = testoVisibile(html);
   const trovati = [];
-  for (const r of regole) {
+  for (const r of home ? [...regole, ...regoleHome] : regole) {
     for (const m of testo.matchAll(r.re)) {
       const i = m.index ?? 0;
       if (r.eccezioni?.some((e) => esattaIntorno(testo, i, m[0].length, e))) continue;
@@ -65,7 +81,7 @@ export function verificaTesti(html) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const file = process.argv[2] ?? 'dist/index.html';
-  const trovati = verificaTesti(fs.readFileSync(file, 'utf8'));
+  const trovati = verificaTesti(fs.readFileSync(file, 'utf8'), { home: /(^|\/)(index|404)\.html$/.test(file) });
   for (const t of trovati) console.log(`- ${t.regola}: "...${t.contesto}..."`);
   console.log(trovati.length ? `${trovati.length} problemi nei testi di ${file}` : `Testi di ${file}: nessun problema`);
   process.exit(trovati.length ? 1 : 0);

@@ -1,0 +1,15 @@
+---
+// Fascia finale (fase 11, 02/12/2026): prima del form, al posto del riepilogo tolto. Stessa fascia blu notte e
+// stessa tipografia del riepilogo: titolo, una riga, il pulsante oro verso il form. Il pulsante tiene l'origine del
+// riepilogo (`riepilogo-diagnosi`): eventi delle statistiche e origine inviata dal form restano quelli di prima.
+import { fasciaFinale as f, prenota } from '../../content/storia';
+---
+<section id="fascia-finale" class="riepilogo finale" aria-labelledby="t-finale">
+  <div class="contenitore riepilogo-interno">
+    <div class="riepilogo-testa testa-sezione">
+      <h2 id="t-finale" class="riepilogo-titolo" data-aggiunto="2/12">{f.titolo}</h2>
+      <p class="riepilogo-testo testa-intro" data-aggiunto="2/12">{f.riga.testo}</p>
+    </div>
+    <p class="riepilogo-azione"><a class="btn btn-oro" href="#contatti" data-cta="riepilogo-diagnosi">{prenota}</a></p>
+  </div>
+</section>

@@ -1,7 +1,7 @@
 ---
 // 2. Il problema. Una sezione sola su fondo blu notte (dal 28/11/2026, sessione 6): intestazione in colonna,
-// poi i due numeri alla pari (37% e 750 €), ognuno con la sua frase sotto, la barra della giornata (statica),
-// la giornata tipo e la timeline dello spreco.
+// la barra della giornata (statica), la giornata tipo e la timeline dello spreco. Dal 02/12/2026 (fase 11) testo
+// introduttivo nuovo, senza i due numeri (37% con la fonte Clio, 750 €); nella timeline in più le 10:30.
 // Unica animazione della sezione: la timeline si accende un orario alla volta mentre scorri.
 // Dal 26/11 la timeline ha sei orari: dopo le 13:00, "Venerdì, 18:30" (stesso stile, stessa accensione).
 // Dal 29/11 (sessione 12) sette orari sulla giornata intera: 8:00, 9:30, 11:00, 13:00, 15:00, 18:00, "Venerdì, 18:30".
@@ -12,18 +12,8 @@ import { problema as c } from '../../content/storia';
   <div class="contenitore notte-interno griglia-12">
     <div class="problema-testa testa-sezione">
       <h2 id="t-problema" class="sezione-titolo" data-uguale>{c.titolo[0]}<br />{c.titolo[1]}</h2>
-      <p class="lead testa-intro" data-uguale>{c.lead}</p>
+      <p class="lead testa-intro" data-modificato="2/12">{c.lead}</p>
     </div>
-
-    {c.numeri.map((n, i) => (
-      <div class:list={['dato', i === 0 ? 'col-1-6' : 'col-7-12']}>
-        <p class="dato-testo" data-modificato={n.modificato || undefined}>
-          <span class="dato-cifra">{n.cifra}</span>
-          <span class="dato-frase">{n.frase}</span>
-        </p>
-        <p class="dato-resto" data-aggiunto={n.restoAggiunto || undefined}>{n.resto}</p>
-      </div>
-    ))}
 
     <figure class="giornata">
       <div class="giornata-lastra" aria-hidden="true">
@@ -40,9 +30,6 @@ import { problema as c } from '../../content/storia';
         <span><i class="gl-resto"></i>Il resto: posta, ricerca di documenti, passaggi di consegne, aggiornamenti ai clienti</span>
       </figcaption>
     </figure>
-    <p class="fonte">
-      Fonte: <a href={c.fonte.href} rel="noopener">{c.fonte.testo}</a>
-    </p>
 
     <div class="giornata-tipo col-1-5">
       <h3 class="gt-titolo" data-uguale>{c.giornata.titolo[0]}<br />{c.giornata.titolo[1]}</h3>

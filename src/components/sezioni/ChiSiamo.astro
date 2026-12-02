@@ -1,5 +1,6 @@
 ---
-// 11. Chi siamo. Statica. Il caso SCLN è passato in Risultati reali (fase 4).
+// 9 bis. Chi siamo. Statica. Il caso SCLN è passato in Risultati reali (fase 4). Tolta dalla pagina il 27/11, tornata il
+// 02/12/2026 (fase 11) tra Risultati e Compliance, con la citazione dell'Avv. Cocola approvata da lui.
 // Dal 26/11: testo sotto il titolo; per l'Avv. Cocola la sua citazione al posto della riga di prima.
 // La citazione è "da confermare" (src/content/funzioni.ts): in anteprima ha l'avviso, in produzione ferma la build.
 // Ritratti 4:5 in public/team/, rifatti dagli originali con scripts/ritratti.py: stesso fondo, occhi alla
@@ -18,7 +19,7 @@ const sizes = '(min-width: 560px) 240px, 104px';
   <div class="contenitore chi-interno">
     <div class="chi-testa">
       <h2 id="t-chi" class="sezione-titolo">{chiSiamo.titolo}</h2>
-      <p class="lead chi-testo">{chiSiamo.testo.testo}</p>
+      <p class="lead chi-testo" data-aggiunto="2/12">{chiSiamo.testo.testo}</p>
       <a class="btn btn-primario chi-pulsante" href="#contatti" data-cta="founder-demo" data-modificato="1/12">{prenota}</a>
     </div>
 
@@ -41,7 +42,7 @@ const sizes = '(min-width: 560px) 240px, 104px';
             </figure>
           ) : (
             <div class="persona-testo">
-              {p.testo.map((t) => <p data-uguale={i === 0 ? '' : undefined}>{t}</p>)}
+              {p.testo.map((t, j) => <p data-uguale={i === 0 && !p.modificati?.[j] ? '' : undefined} data-modificato={p.modificati?.[j]}>{t}</p>)}
             </div>
           )}
         </div>
