@@ -1,5 +1,6 @@
 // Immagini per Google e per la condivisione, dalle sorgenti del sito. Si rilancia a mano quando cambiano logo, foto o titolo.
-// uso: node scripts/immagini-seo.mjs
+// uso: node scripts/immagini-seo.mjs        (tutte)
+//      node scripts/immagini-seo.mjs og     (solo l'immagine di condivisione: icone e logo restano come sono)
 //   public/og-innovalex.jpg        1200 × 630: foto della prima schermata, titolo, logo su riquadro chiaro
 //                                  (non esiste una versione del logo per fondo scuro)
 //   public/brand/innovalex-logo.png 1200 px, fondo bianco, per i dati strutturati
@@ -45,12 +46,16 @@ const og = await scatta(
     h1 { position: absolute; left: 72px; bottom: 72px; width: 820px; font: 600 68px/1.14 'Filo Serif', Georgia, serif; letter-spacing: -0.005em; color: #fff; text-wrap: balance; }
   </style>
   <img class="foto" src="${foto}"><div class="velo"></div><div class="logo"><img src="${logo}"></div>
-  <h1>Recupera il fatturato che il tuo studio legale oggi non vede.</h1>`,
+  <h1>Tutto lo studio legale sotto il tuo controllo.</h1>`,
   1200,
   630,
   { type: 'jpeg', quality: 84 },
 );
 salva('public/og-innovalex.jpg', og);
+if (process.argv[2] === 'og') {
+  await browser.close();
+  process.exit(0);
+}
 
 salva('public/brand/innovalex-logo.png', await scatta(`<body style="background:#fff"><img src="${logo}" style="display:block;width:1200px;height:366px">`, 1200, 366, { type: 'png' }));
 

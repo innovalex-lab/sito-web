@@ -1,0 +1,26 @@
+---
+// Tre pilastri (fase 11, 02/12/2026), subito sotto la prima schermata. Tre card bianche come le schede del
+// calcolatore: affiancate da 1024 px, in colonna sotto. Ogni card: titolo, frase, tre righe e il link alla sua
+// sezione. Il link dice "Scopri di più"; per i lettori di schermo aggiunge il nome della sezione.
+import { pilastri as c } from '../../content/storia';
+---
+<section id="pilastri" class="pilastri" aria-labelledby="t-pilastri">
+  <div class="contenitore">
+    <div class="pilastri-testa testa-sezione">
+      <h2 id="t-pilastri" class="sezione-titolo" data-aggiunto="2/12">{c.titolo}</h2>
+    </div>
+    <ul class="pilastri-carte">
+      {c.carte.map((k) => (
+        <li class="pilastro">
+          <h3 class="pilastro-titolo" data-aggiunto="2/12">{k.titolo}</h3>
+          <p class="pilastro-frase" data-aggiunto={k.id === 'documenti' ? undefined : '2/12'}>{k.frase}</p>
+          <ul class="pilastro-righe">
+            {k.righe.map((r) => <li data-aggiunto="2/12">{r.testo}</li>)}
+          </ul>
+          <a class="pilastro-link" href={k.href}><span data-aggiunto="2/12">{c.link}</span><span class="sr-only">: {k.titolo}</span></a>
+        </li>
+      ))}
+    </ul>
+    <p class="pilastri-chiusura" data-aggiunto="2/12">{c.chiusura.testo}</p>
+  </div>
+</section>

@@ -3,6 +3,7 @@
 // quattro voci brevi e la scena affiancata, passata come contenuto. Usato da Sistemi.astro.
 // Dal 29/11 (sessione 8) Ordine Operativo ha tre voci e l'etichetta sopra la fascia Documenti, che lo apre:
 // `etichetta={false}` non la ripete, `fila="fila-3"` mette le tre voci su tre colonne.
+// Dal 02/12/2026 (fase 11) Collaboratori è una sezione sua: il titolo è un H2 (`livello={2}`), con le stesse classi.
 import type { Voce } from '../../content/storia';
 
 interface Props {
@@ -11,20 +12,25 @@ interface Props {
   class?: string;
   etichetta?: boolean;
   fila?: 'fila-3' | 'fila-4';
+  livello?: 2 | 3;
+  /** Data della decisione se l'etichetta è nuova (docs/PIANO-STORYLINE.md) */
+  etichettaAggiunta?: string;
 }
-const { s, lato, class: classi, etichetta = true, fila = 'fila-4' } = Astro.props;
+const { s, lato, class: classi, etichetta = true, fila = 'fila-4', livello = 3, etichettaAggiunta } = Astro.props;
+const Titolo = livello === 2 ? 'h2' : 'h3';
+const Voce = livello === 2 ? 'h3' : 'h4';
 ---
 <article id={s.id} class:list={['sistema griglia-12', `sistema-${lato}`, classi]} aria-labelledby={`t-${s.id}`}>
   <div class="sistema-testo">
     <div class="sistema-capo col-1-6">
-      {etichetta && <p class="etichetta">{s.etichetta}</p>}
-      <h3 id={`t-${s.id}`} class="sistema-titolo">{s.titolo}</h3>
+      {etichetta && <p class="etichetta" data-aggiunto={etichettaAggiunta}>{s.etichetta}</p>}
+      <Titolo id={`t-${s.id}`} class="sistema-titolo">{s.titolo}</Titolo>
       <p class="sistema-intro">{s.testo}</p>
     </div>
     <ul class:list={['sistema-voci', fila]}>
       {s.voci.map((v) => (
         <li>
-          <h4 class="sv-nome">{v.nome}</h4>
+          <Voce class="sv-nome">{v.nome}</Voce>
           <p class="sv-testo">{v.testo}</p>
         </li>
       ))}

@@ -94,6 +94,20 @@ function avvia(radice: HTMLElement) {
     }),
   );
 
+  // La scheda di un modulo è un'etichetta alta, con la casella nell'angolo in alto. Toccare la scheda dà il fuoco alla
+  // casella: se la casella era già sotto la barra fissa, il browser la riportava al centro dello schermo e la pagina
+  // saltava di circa 400 px, portando via risultato e campo email (fase 11, 02/12/2026). Il tocco sulla scheda ora
+  // cambia la casella e le dà il fuoco senza spostare la pagina. Il tocco sulla casella e la tastiera restano quelli
+  // del browser.
+  sistemi.forEach((s) =>
+    s.closest('label')?.addEventListener('click', (ev) => {
+      if (ev.target === s) return;
+      ev.preventDefault();
+      s.focus({ preventScroll: true });
+      s.click();
+    }),
+  );
+
   const mostraErrore = (testo: string) => {
     errore.textContent = testo;
     errore.hidden = false;

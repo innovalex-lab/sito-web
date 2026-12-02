@@ -181,7 +181,7 @@ export function confrontaImpaginazione(prima, dopo, tolleranza = 1) {
   return { diversi, scalini, aggiunti: dopo.aggiunti, alto: [prima.alto, dopo.alto] };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === `file://${process.argv[1]}` && process.argv[2] !== 'sezioni') {
   const { chromium } = await import('playwright');
   const [cosa, url = 'http://localhost:4329/', larghezza = '1440', escludi = ''] = process.argv.slice(2);
   const w = Number(larghezza);
@@ -189,5 +189,96 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const pagina = await browser.newPage({ viewport: { width: w, height: w < 768 ? 844 : 900 }, reducedMotion: 'reduce' });
   await pagina.goto(url, { waitUntil: 'networkidle' });
   console.log(JSON.stringify(cosa === 'impaginazione' ? await misuraImpaginazione(pagina, escludi) : await misuraGriglia(pagina), null, cosa === 'impaginazione' ? 0 : 1));
+  await browser.close();
+}
+
+// Fase 11 (02/12/2026): le sezioni cambiano ordine, quindi l'impaginazione non si confronta più in sequenza su tutta
+// la pagina ma sezione per sezione, con la build della fase 10 (d75fcd4). Per ogni sezione rimasta: stessi testi e
+// stessi elementi grafici nello stesso ordine, stessa x, larghezza, altezza e righe. La y non conta: le sezioni si
+// spostano apposta. `prima` e `dopo` sono i selettori nella build di prima e in quella di adesso; `escludi` le parti
+// cambiate apposta nella fase 11 (titoli ed etichette nuovi, numeri tolti, scena, ciclo, domande nuove).
+export const SEZIONI_FASE11 = [
+  { nome: 'problema', prima: '#problema', dopo: '#problema', escludi: '.problema-testa .testa-intro, .dato, .fonte, .spreco-ora:has([data-aggiunto="2/12"])' },
+  { nome: 'come funziona', prima: '#come-funziona', dopo: '#come-funziona', escludi: '.scena-pista, .scena-titolo' },
+  { nome: 'collaboratori', prima: '#governance-operativa', dopo: '#collaboratori', escludi: '.etichetta, .sistema-titolo' },
+  { nome: 'documenti', prima: '#documenti', dopo: '#documenti', escludi: '.etichetta, .df-titolo' },
+  { nome: 'ogni email al posto giusto', prima: '#ordine-operativo', dopo: '#ordine-operativo', escludi: '' },
+  { nome: 'redditività', prima: 'section#visibilita-economica', dopo: 'section#redditivita', escludi: '.etichetta, .ciclo' },
+  { nome: 'calcolatore', prima: '#calcolatore', dopo: '#calcolatore', escludi: '.calc-testa, .cs-nome, .cr-base' },
+  { nome: 'risultati', prima: '#risultati', dopo: '#risultati', escludi: '.caso-titolo' },
+  { nome: 'compliance', prima: '#compliance', dopo: '#compliance', escludi: '' },
+  { nome: 'faq, intestazione', prima: '.faq-testa', dopo: '.faq-testa', escludi: '' },
+  { nome: 'form', prima: '#contatti', dopo: '#contatti', escludi: '.faq' },
+  { nome: 'piè di pagina', prima: '.piede', dopo: '.piede', escludi: '' },
+];
+
+export const misuraSezioni = (pagina, lato) =>
+  pagina.evaluate(
+    async ({ sezioni, lato }) => {
+      await document.fonts.ready;
+      const arr = (v) => Math.round(v * 2) / 2;
+      const esito = {};
+      for (const s of sezioni) {
+        const radice = document.querySelector(s[lato]);
+        if (!radice) {
+          esito[s.nome] = null;
+          continue;
+        }
+        const voci = [];
+        const giro = document.createTreeWalker(radice, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+        while (giro.nextNode()) {
+          const n = giro.currentNode;
+          const el = n.nodeType === 3 ? n.parentElement : n;
+          if (s.escludi && el.closest(s.escludi)) continue;
+          if (n.nodeType === 3) {
+            if (!n.nodeValue.trim() || el.closest('script, style, [data-aggiunto], .sr-only')) continue;
+            const g = document.createRange();
+            g.selectNodeContents(n);
+            const righe = [...g.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
+            if (!righe.length) continue;
+            const r = g.getBoundingClientRect();
+            voci.push({ t: n.nodeValue.replace(/\s+/g, ' ').trim().slice(0, 40), x: arr(r.left), w: arr(r.width), h: arr(r.height), righe: new Set(righe.map((q) => Math.round(q.top))).size });
+          } else if (n.matches('img, svg, input, select, textarea, button, a.btn, .lastra, .calc-risultato, .modulo, figure')) {
+            if (!n.getClientRects().length || n.closest('[aria-hidden="true"] svg')) continue;
+            const r = n.getBoundingClientRect();
+            voci.push({ t: `<${n.tagName.toLowerCase()}${n.className && typeof n.className === 'string' ? '.' + n.className.split(' ')[0] : ''}>`, x: arr(r.left), w: arr(r.width), h: arr(r.height), righe: 0 });
+          }
+        }
+        esito[s.nome] = voci;
+      }
+      return { larghezza: innerWidth, sezioni: esito };
+    },
+    { sezioni: SEZIONI_FASE11, lato },
+  );
+
+export function confrontaSezioni(prima, dopo, tolleranza = 1) {
+  const diversi = [];
+  for (const [nome, a] of Object.entries(prima.sezioni)) {
+    const b = dopo.sezioni[nome];
+    if (!a || !b) {
+      diversi.push(`${nome}: sezione mancante (${a ? 'dopo' : 'prima'})`);
+      continue;
+    }
+    if (a.length !== b.length) diversi.push(`${nome}: ${a.length} elementi prima, ${b.length} dopo`);
+    for (let i = 0; i < Math.min(a.length, b.length); i++) {
+      if (a[i].t !== b[i].t) {
+        diversi.push(`${nome}, elemento ${i}: "${a[i].t}" prima, "${b[i].t}" dopo`);
+        break;
+      }
+      for (const k of ['x', 'w', 'h']) if (Math.abs(a[i][k] - b[i][k]) > tolleranza) diversi.push(`${nome}, "${a[i].t}": ${k} ${a[i][k]} prima, ${b[i][k]} dopo`);
+      if (a[i].righe !== b[i].righe) diversi.push(`${nome}, "${a[i].t}": ${a[i].righe} righe prima, ${b[i].righe} dopo`);
+    }
+  }
+  return diversi;
+}
+
+// uso: node scripts/griglia.mjs sezioni <url della build della fase 10> 390   (JSON del riferimento su stdout)
+if (import.meta.url === `file://${process.argv[1]}` && process.argv[2] === 'sezioni') {
+  const { chromium } = await import('playwright');
+  const [, , , url, larghezza = '390'] = process.argv;
+  const browser = await chromium.launch();
+  const pagina = await browser.newPage({ viewport: { width: Number(larghezza), height: 844 }, reducedMotion: 'reduce' });
+  await pagina.goto(url, { waitUntil: 'networkidle' });
+  console.log(JSON.stringify(await misuraSezioni(pagina, 'prima')));
   await browser.close();
 }

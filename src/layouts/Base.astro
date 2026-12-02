@@ -35,8 +35,9 @@ const {
 const isProduction = process.env.VERCEL_ENV === 'production';
 const canonical = new URL(percorso, Astro.site);
 const indicizzabile = isProduction && !anteprima && !errore;
-const immagineOg = new URL('/og-innovalex.jpg', Astro.site);
-const altOg = 'Recupera il fatturato che il tuo studio legale oggi non vede. INNOVALEX';
+// Dal 02/12/2026 (fase 11) l'immagine ha il titolo nuovo; il ?v cambia con l'immagine, per le anteprime già salvate.
+const immagineOg = new URL('/og-innovalex.jpg?v=20261202', Astro.site);
+const altOg = 'Tutto lo studio legale sotto il tuo controllo. INNOVALEX';
 const classiBody = anteprima || sito
   ? 'bg-bianco font-sans text-corpo text-inchiostro antialiased'
   : 'bg-white font-sans text-slate-900 antialiased';

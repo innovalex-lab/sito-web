@@ -1,0 +1,18 @@
+---
+// 5. Collaboratori (fase 11, 02/12/2026; fino all'1/12 Governance Operativa, in fondo al blocco del lavoro manuale).
+// Etichetta "Collaboratori e pratiche", titolo, testo e tre voci invariati, scena del passaggio della cartella.
+// L'ancora è #collaboratori; #governance-operativa resta per i link di prima.
+import SistemaAffiancato from './SistemaAffiancato.astro';
+import ScenaPassaggio from '../filo/ScenaPassaggio.astro';
+import { sistemi as c } from '../../content/storia';
+
+const collaboratori = c.elenco.find((s) => s.id === 'collaboratori')!;
+---
+<section class="sistemi sezione-collaboratori" aria-labelledby="t-collaboratori">
+  <span id="governance-operativa" class="ancora-vecchia" aria-hidden="true"></span>
+  <div class="contenitore">
+    <SistemaAffiancato s={collaboratori} lato="destra" fila="fila-3" livello={2} etichettaAggiunta="2/12" class="sistema-governance">
+      <ScenaPassaggio />
+    </SistemaAffiancato>
+  </div>
+</section>

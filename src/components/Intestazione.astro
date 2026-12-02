@@ -1,5 +1,5 @@
 ---
-// Voci del menu e pulsante come sul sito attuale (docs/PIANO-STORYLINE.md, Menu).
+// Voci del menu e pulsante (docs/PIANO-STORYLINE.md, Menu). Dal 02/12/2026 (fase 11) le voci delle tre sezioni e Chi siamo.
 import { menu, menuPulsante } from '../content/storia';
 
 interface Props {
@@ -24,7 +24,17 @@ const pulsante = { ...menuPulsante, href: base + menuPulsante.href };
 
     <nav aria-label="Principale" class="hidden xl:block">
       <ul class="flex items-center gap-6">
-        {voci.map((v) => <li><a class="voce-menu" href={v.href} data-uguale>{v.nome}</a></li>)}
+        {voci.map((v) => (
+          <li>
+            <a
+              class="voce-menu"
+              href={v.href}
+              data-uguale={'uguale' in v.segno ? '' : undefined}
+              data-modificato={'modificato' in v.segno ? v.segno.modificato : undefined}
+              data-aggiunto={'aggiunto' in v.segno ? v.segno.aggiunto : undefined}
+            >{v.nome}</a>
+          </li>
+        ))}
       </ul>
     </nav>
 
