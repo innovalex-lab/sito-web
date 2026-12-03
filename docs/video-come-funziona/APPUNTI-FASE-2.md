@@ -202,3 +202,27 @@ Da fare, in ordine:
 4. Scena 3: STUDIO se la cartella è nata, altrimenti ARCHIVIAZIONE (PDF numerato e cartella Allegati, nomi originali) e segnalarlo. Scena 4: "Scadenze rilevate" sul pannello vero finora mai comparsa; ripiego sulla sezione Scadenze della scheda pratica della demo.
 5. Montaggio con ffmpeg (versione da 65 s e da 30 s, quadrata 1080), testi, logo; controllo dei fotogrammi; consegna in `finale/`.
 6. A fine lavoro: ripristini del REGISTRO DELLE MODIFICHE SU DEV, riaprire i gruppi della lista di Outlook, cancellare `profilo-chrome/`, scrivere a Federico "registrazione finita".
+
+## Stato alle 19:15 del 3/12 (riprese in corso)
+
+Girato (in `riprese/`, 1920×1080, oltre 70 fotogrammi al secondo, cursore visibile):
+- `D5a-pratica.mp4` (scheda pratica, collaboratori) e `D5b-pipeline.mp4` (cambio di fase, avviso al cliente): scena 5, sulla demo.
+- `D6a-riepilogo.mp4` (riepilogo con ore e valore, proforma, invio) e `D6b-incasso.mp4` (Fattura inviata, Pagata, fascia che si aggiorna): scena 6, sulla demo. Di D6a si usa solo fino alla schermata "Inviati" (dopo compare la sezione Solleciti).
+- `A-arrivo.mp4` è da rifare (a scatti e tagliata: era la prova a risoluzione doppia).
+- Demo ripristinata con "Ripristina demo" dopo le riprese.
+
+Scoperte:
+- STUDIO: la cartella è nata. `STUDIO/Avv. Giulia Ferrandi/Rossi Srl/Rossi Srl c. Edilvetta/` con `Mail/` (due PDF, tutti e due numerati 001), `Allegati/` (CCF_000123.pdf, nome originale) e `Recap_2026-12-03_1604.docx`. Esiste anche `STUDIO/Avv. Sara Lombrici/`. Dalla conferma (15:25) alla cartella (16:04) sono passati circa 40 minuti.
+- Scadenza: aveva ragione Federico, nel testo della mail mancava la data. Con la mail delle 18:49 (testo: "il termine per rispondere scade il 17 dicembre 2026") il pannello mostra "Scadenze rilevate 1", comparsa tra 7 e 16 minuti dopo l'arrivo: 17/12/2026, "ora non rilevata, alle 09:00", "scadenza termine", frase d'origine, pulsanti Conferma, Modifica, Rifiuta. La mail prende anche la categoria "Scadenza Rilevata".
+- L'avviso di assegnazione ad Avv. Sara Lombrici (info@innovalexai.it) è tornato indietro alle 16:06: quella casella non esiste. Da dire a Federico; la riga del mancato recapito va tenuta fuori inquadratura.
+- La demo è stata aggiornata: "report" è diventato "riepilogo" ovunque. Ora però compaiono i solleciti (dashboard, elenco proforma, dettaglio proforma) e l'avviso "Esito simulato, nessun invio reale" dopo ogni invio: i solleciti restano fuori inquadratura, l'avviso si vede per qualche istante.
+- Lo zoom si fa in ripresa (pagina più stretta resa a 1920×1080), non in montaggio.
+
+Stato di Outlook lasciato così (da rimettere a fine lavoro): filtro della lista su "Da leggere", gruppi vecchi chiusi. Con il filtro restano in lista la mail delle 15:09 e una mail di ieri con "Report" nell'oggetto: prima di girare l'arrivo vanno aperte (così risultano lette) oppure si cambia inquadratura.
+Mail di prova in casella: 14:26 e 18:49 "Diffida ad adempiere Edilvetta" (non confermate), 15:02 e 15:09 (confermate).
+
+Da fare:
+1. Ripresa A: arrivo della mail (una mail nuova, lista filtrata), poi attesa di circa 15 minuti per l'analisi.
+2. Ripresa B sulla stessa mail: pannello, pratica, Assegna a Avv. Sara Lombrici, Scadenze rilevate con Conferma, Conferma finale. Poi calendario di Outlook.
+3. Ripresa C: cartella STUDIO su OneDrive (e un secondo su ARCHIVIAZIONE).
+4. Montaggio, controllo dei fotogrammi, consegna in `finale/`, ripristini, "registrazione finita".
