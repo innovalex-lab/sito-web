@@ -88,15 +88,57 @@ function fine({ W, H }) {
   <div class="b">Da un clic sulla mail al pagamento.</div></div>`;
 }
 
+// ---------- Verticale (reel, 1080×1920) ----------
+// Luogo e frase sopra l'inquadratura, allineati in basso al loro spazio, così restano attaccati all'inquadratura.
+function corniceV({ W, H, card, testo, dove }) {
+  const [x, y, w, h] = card; const r = 22;
+  const buco = `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
+  return `<!doctype html><meta charset="utf-8"><style>${FONT}
+  .c{position:relative;width:${W}px;height:${H}px;overflow:hidden}
+  svg{position:absolute;left:0;top:0}
+  .b{position:absolute;left:${x + 16}px;width:${w - 32}px;top:250px;height:${y - 250 - 34}px;display:flex;flex-direction:column;justify-content:flex-end}
+  .d{font:600 28px/1 'Sans',system-ui,sans-serif;color:${ORO};letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+  .t{margin-top:22px;font:600 64px/1.13 'Sans',system-ui,sans-serif;color:#fff;letter-spacing:-0.014em;text-wrap:balance}
+  </style><div class="c"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <path fill-rule="evenodd" fill="${PROFONDO}" d="M0 0H${W}V${H}H0Z ${buco}"/></svg>
+  <div class="b"><div class="d">${dove || ''}</div><div class="t">${testo}</div></div></div>`;
+}
+function titoloV({ W, H, testo }) {
+  return `<!doctype html><meta charset="utf-8"><style>${FONT}
+  .c{width:${W}px;height:${H}px;background:${PROFONDO};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding-bottom:120px;box-sizing:border-box}
+  .r{width:84px;height:4px;background:${ORO}}
+  .t{font:500 112px/1.08 'Serif',Georgia,serif;color:#fff;letter-spacing:-0.015em;text-align:center;max-width:920px;text-wrap:balance}
+  </style><div class="c"><div class="r"></div><div class="t">${testo}</div></div>`;
+}
+function logoV({ W, H }) {
+  return `<!doctype html><meta charset="utf-8"><style>
+  .c{width:${W}px;height:${H}px;background:${CREMA};display:flex;align-items:center;justify-content:center}
+  img{width:${Math.round(W * 0.56)}px;height:auto}
+  </style><div class="c"><img src="${u('public/brand/innovalex-logo.svg')}"></div>`;
+}
+function fineV({ W, H }) {
+  return `<!doctype html><meta charset="utf-8"><style>${FONT}
+  .c{position:relative;width:${W}px;height:${H}px;background:${CREMA};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:100px;box-sizing:border-box}
+  img{width:640px;height:auto;display:block}
+  .a{margin-top:84px;font:500 80px/1.12 'Serif',Georgia,serif;color:${INCHIOSTRO};letter-spacing:-0.014em;max-width:900px}
+  .riga{margin-top:52px;width:84px;height:4px;background:${ORO_SCURO}}
+  .b{margin-top:44px;font:500 40px/1.3 'Sans',system-ui,sans-serif;color:${TESTO2}}
+  </style><div class="c"><img src="${u('public/brand/innovalex-logo.svg')}">
+  <div class="a">Tutto lo studio legale<br>sotto il tuo controllo.</div><div class="riga"></div>
+  <div class="b">Da un clic sulla mail al pagamento.</div></div>`;
+}
+const VERTICALI = { corniceV, titoloV, logoV, fineV };
+
 const elenco = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const pagina = await browser.newPage({ deviceScaleFactor: 1 });
 const tmp = path.resolve(path.dirname(process.argv[2]), '_grafica.html');
 for (const g of elenco) {
   await pagina.setViewportSize({ width: g.W, height: g.H });
+  if (VERTICALI[g.tipo]) fs.writeFileSync(tmp, VERTICALI[g.tipo](g)); else
   fs.writeFileSync(tmp, g.tipo === 'fine' ? fine(g) : g.tipo === 'titolo' ? titolo(g) : g.tipo === 'logo' ? logo(g) : g.tipo === 'cornice3' ? cornice3(g) : cornice(g));
   await pagina.goto('file://' + encodeURI(tmp)); await pagina.evaluate(() => document.fonts.ready); await pagina.waitForTimeout(150);
-  await pagina.screenshot({ path: g.out, omitBackground: !['fine', 'titolo', 'logo'].includes(g.tipo) });
+  await pagina.screenshot({ path: g.out, omitBackground: !['fine', 'titolo', 'logo', 'fineV', 'titoloV', 'logoV'].includes(g.tipo) });
 }
 fs.rmSync(tmp, { force: true });
 await browser.close();
