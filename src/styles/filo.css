@@ -1263,24 +1263,24 @@
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template-columns: repeat(var(--ore, 8), 1fr);
 }
 
 .giornata-ore span + span {
   border-left: 1px solid rgb(255 255 255 / 0.09);
 }
 
-.giornata-pieno {
+/* Dal 04/12/2026: non più un blocco unico ma i ritagli della giornata in cui si fa l'avvocato, sparsi tra il resto */
+.giornata-pezzo {
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
   background: var(--oro-chiaro);
-  transform-origin: left;
-  transform: scaleX(0.37);
 }
 
 .giornata-scala {
   display: grid;
-  grid-template-columns: repeat(8, 1fr) 0;
+  grid-template-columns: repeat(var(--ore, 8), 1fr) 0;
   margin-top: 0.7rem;
   color: rgb(255 255 255 / 0.66);
   font-size: var(--text-piccolo);

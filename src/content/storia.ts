@@ -148,32 +148,41 @@ export const pilastri = {
 // Sito finale (04/12/2026): titolo e testo nuovi di Federico. Via il testo introduttivo, la barra della giornata
 // ("circa 3 ore su 8"), la giornata tipo e la timeline degli orari.
 export const problema = {
+  // Dal 04/12/2026 (sito finale, punto A4 della spec): titolo nuovo e contenuti nuovi. Federico li vuole resi con la
+  // grafica della sezione (barra della giornata, frase grande, timeline che si accende), non come blocco di testo:
+  // ogni frase del testo della spec è una fermata della timeline. Nessun numero: la barra non dichiara ore.
   titolo: 'Il lavoro che non è fare l’avvocato.',
-  testo: [
-    'Sono le 19. Hai risposto a decine di mail, alcune erano PEC. Gli allegati sono ancora nella posta con nomi come “scan_0042.pdf”. Un collaboratore ti chiede il ricorso arrivato stamattina. Un cliente vuole sapere a che punto è la sua pratica, e per rispondergli devi chiedere a chi la segue. A fine mese non sai quanto ti è costata davvero, e qualcuno non ha ancora pagato.',
-  ],
-  chiusura: 'Non è disorganizzazione. È lavoro che non è fare l’avvocato, e oggi lo fai tu.',
-  // Dal 04/12/2026 (sera): Federico rivuole la sezione com'era graficamente. Tornano la barra della giornata, la
-  // giornata tipo e la timeline degli orari; titolo e testo sono quelli nuovi, la chiusura sta sotto la giornata tipo.
-  giornata: {
-    titolo: ['Alle 13 hai lavorato quattro ore.', 'Ne fatturerai forse una e mezza.'],
+  lead: 'Sono le 19. Guarda dov’è finita la giornata.',
+  // La barra: la giornata dalle 9 alle 19. In oro i ritagli in cui fai l'avvocato, il resto è tutto il resto.
+  // È un disegno della giornata tipo, non un dato: per questo la legenda non riporta ore né percentuali.
+  barra: {
+    dalle: 9,
+    alle: 19,
+    avvocato: [
+      [9, 9.4],
+      [10.6, 11.1],
+      [12.2, 12.5],
+      [14.4, 14.9],
+      [16.2, 16.6],
+      [18.2, 18.6],
+    ] as [number, number][],
+    legenda: {
+      avvocato: 'Fare l’avvocato',
+      resto: 'Tutto il resto: mail e PEC, allegati da ritrovare, domande dei collaboratori, clienti da aggiornare',
+    },
   },
-  // Dal 29/11 (sessione 12, il filo del fatturato) la timeline racconta tutta la giornata: titolo nuovo [29/11],
-  // tre orari nuovi sul lavoro che non si segna (8:00, 15:00, 18:00) [+29/11]; escono 8:42 e 10:04 [-29/11].
+  // Tre righe: l'ultima è in oro
+  chiusura: ['Non è disorganizzazione.', 'È lavoro che non è fare l’avvocato,', 'e oggi lo fai tu.'],
   timeline: {
-    titolo: 'La giornata scorre. Il lavoro fatturabile sparisce.',
+    titolo: 'Una giornata qualunque in studio.',
     ore: [
-      { ora: '8:00', testo: 'Arriva un contratto da analizzare. Ci lavori due ore. Non le segni.', uguale: false, aggiunto: '29/11' },
-      { ora: '9:30', testo: 'Un cliente cerca un allegato di tre mesi fa.', uguale: true },
-      // [+2/12] Fase 11: il passaggio di una pratica a un collaboratore mancava
-      { ora: '10:30', testo: 'Rispieghi una pratica al collaboratore che la prende in mano.', uguale: false, aggiunto: '2/12' },
-      { ora: '11:00', testo: 'Cinque messaggi WhatsApp per sapere a che punto siete.', uguale: true },
-      { ora: '13:00', testo: 'Quattro ore lavorate. Una e mezza fatturabili.', uguale: true },
-      { ora: '15:00', testo: 'Videocall di due ore con il cliente. Non finirà in fattura.', uguale: false, aggiunto: '29/11' },
-      { ora: '18:00', testo: 'Telefonata di un’ora. Nessuno la segna.', uguale: false, aggiunto: '29/11' },
-      // [+] 26/11 (call con l'esperta di marketing legale): il venerdì sera, il timesheet da ricostruire.
-      { ora: 'Venerdì, 18:30', testo: 'Il timesheet della settimana, ricostruito a memoria.', uguale: false },
-    ] as { ora: string; testo: string; uguale: boolean; aggiunto?: string }[],
+      { ora: '9:00', testo: 'Decine di mail a cui rispondere. Alcune sono PEC.' },
+      { ora: '11:30', testo: 'Gli allegati restano nella posta, con nomi come “scan_0042.pdf”.' },
+      { ora: '15:00', testo: 'Un collaboratore ti chiede il ricorso arrivato stamattina.' },
+      { ora: '17:30', testo: 'Un cliente vuole sapere a che punto è la sua pratica. Per rispondergli devi chiedere a chi la segue.' },
+      { ora: '19:00', testo: 'La giornata è finita. Il lavoro da avvocato no.' },
+      { ora: 'Fine mese', testo: 'Non sai quanto ti è costata davvero quella pratica. E qualcuno non ha ancora pagato.' },
+    ],
   },
 };
 

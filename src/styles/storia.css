@@ -410,6 +410,10 @@
   font-size: var(--text-sottotitolo);
 }
 
+.gt-oro {
+  color: var(--oro-chiaro);
+}
+
 .gt-testo {
   max-width: var(--misura);
   margin-top: var(--spazio-titolo);
