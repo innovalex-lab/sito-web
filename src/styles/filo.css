@@ -345,9 +345,10 @@
 
 /* ---------- Lastra 2: pannello ---------- */
 
+/* Dal 04/12/2026 la colonna del pannello è più larga (era 14.5em): "Includi nel riepilogo attività" sta su una riga */
 .pn {
   display: grid;
-  grid-template-columns: 1fr 14.5em;
+  grid-template-columns: 1fr 17.5em;
 }
 
 .pn-mail {

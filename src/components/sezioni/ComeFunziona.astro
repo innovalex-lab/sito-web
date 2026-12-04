@@ -1,50 +1,67 @@
 ---
-// 4. Come funziona. Testi del sito attuale sopra, la scena a 5 passi della fase 3 sotto, a tutta larghezza.
-// Tra le due, dal 26/11, la frase in evidenza: un paragrafo solo, in serif, la prima frase più grande del resto.
-// La scena: stesse lastre e stessa animazione (src/scripts/filo.ts). Dal 02/12/2026 (fase 11) titolo e testi dei
-// cinque passaggi nuovi, dalla mail al pagamento.
-import LastraMail from '../filo/LastraMail.astro';
-import LastraPannello from '../filo/LastraPannello.astro';
-import LastraCartella from '../filo/LastraCartella.astro';
-import LastraRinomina from '../filo/LastraRinomina.astro';
-import LastraOre from '../filo/LastraOre.astro';
-import { comeFunziona as c } from '../../content/storia';
+// 4. Come funziona. Dal 04/12/2026 (sito finale): titolo della sezione, sottotitolo, il video demo (2 min 9 s, senza
+// audio, didascalie nel video) e quattro blocchi, su quattro colonne da 1024 px e in colonna sotto. I testi di
+// apertura di prima e la frase in evidenza (dal 26/11) sono fuori pagina: tornano con comeIntroInPagina
+// (src/content/storia.ts), e allora il sottotitolo diventa il titolo sopra il video. Le lastre della scena restano in
+// src/components/filo. Il video parte da solo una volta, senza audio, quando è visibile almeno per metà
+// (src/scripts/video.ts); con movimento ridotto non parte.
+import { comeFunziona as c, comeIntroInPagina } from '../../content/storia';
 
-const lastre = [LastraMail, LastraPannello, LastraCartella, LastraRinomina, LastraOre];
-const passi = c.scena.passi.map((p, i) => ({ ...p, Lastra: lastre[i] }));
+const v = c.video;
 ---
-<section id="come-funziona" class="scena" data-scena aria-labelledby="t-come">
+<section id="come-funziona" class="scena come" aria-labelledby="t-come">
   <span id="metodo" class="ancora-vecchia" aria-hidden="true"></span>
   <div class="contenitore come-intro">
     <div class="come-testa testa-sezione">
       <h2 id="t-come" class="sezione-titolo">{c.titolo[0]}<br />{c.titolo[1]}</h2>
-      <div class="come-destra testa-intro">
-        <div class="come-testo">
-          {c.testo.map((t, i) => <p class="lead" data-uguale={i === 0 ? '' : undefined}>{t}</p>)}
+      {comeIntroInPagina ? (
+        <div class="come-destra testa-intro">
+          <div class="come-testo">
+            {c.testo.map((t, i) => <p class="lead" data-uguale={i === 0 ? '' : undefined}>{t}</p>)}
+          </div>
+          {/* Il pannello non ha un titolo suo: la sua prima frase apre il paragrafo, in serif (dalla sessione 5) */}
+          <div class="come-pannello">
+            <p class="cp-testo"><strong class="cp-titolo" data-uguale>{c.pannello.titolo}</strong> <span class="cp-resto">{c.pannello.testo}</span></p>
+          </div>
         </div>
-        {/* Il pannello non ha un titolo suo: la sua prima frase apre il paragrafo, in serif (dalla sessione 5) */}
-        <div class="come-pannello">
-          <p class="cp-testo"><strong class="cp-titolo" data-uguale>{c.pannello.titolo}</strong> <span class="cp-resto">{c.pannello.testo}</span></p>
-        </div>
-      </div>
+      ) : (
+        <p class="lead testa-intro" data-modificato="4/12">{c.sottotitolo}</p>
+      )}
     </div>
-    <p class="come-frase"><span class="cf-prima">{c.frase.prima}</span> <span class="cf-resto">{c.frase.resto}</span></p>
+    {comeIntroInPagina && <p class="come-frase"><span class="cf-prima">{c.frase.prima}</span> <span class="cf-resto">{c.frase.resto}</span></p>}
   </div>
 
-  <div class="scena-pista">
-    <div class="scena-fissa contenitore">
-      <h3 class="scena-titolo" data-aggiunto="2/12">{c.scena.titolo}</h3>
-      <ol class="passi">
-        {passi.map((p, i) => (
-          <li class="passo" data-passo={i} data-attivo={i === 0 ? '' : undefined} data-dopo={i > 0 ? '' : undefined} style={`--i:${i}`}>
-            <div class="passo-testa">
-              <h4 class="passo-titolo"><button type="button" class="pastiglia" data-vai={i} data-uguale={p.uguale ? '' : undefined} data-aggiunto={p.uguale ? undefined : '2/12'}>{p.titolo}</button></h4>
-              <p class="passo-frase" data-aggiunto="2/12">{p.frase}</p>
-            </div>
-            <p.Lastra class="lastra-scena" stato={i === 0 ? 'attiva' : 'futura'} />
-          </li>
-        ))}
-      </ol>
+  <div class:list={['contenitore come-demo', !comeIntroInPagina && 'come-demo-vicina']}>
+    {comeIntroInPagina && <h3 class="scena-titolo come-sottotitolo" data-modificato="4/12">{c.sottotitolo}</h3>}
+    <div class="come-video">
+      <video
+        controls
+        muted
+        playsinline
+        preload="none"
+        poster={v.copertina}
+        width="1920"
+        height="1080"
+        aria-label={v.titolo}
+        data-video-demo
+      >
+        <source src={v.leggero} type="video/mp4" media="(max-width: 767px)" />
+        <source src={v.hd} type="video/mp4" />
+      </video>
     </div>
+
+    <ol class="come-blocchi">
+      {c.blocchi.map((b) => (
+        <li class="come-blocco">
+          <p class="etichetta come-luogo" data-aggiunto="4/12">{b.luogo}</p>
+          <h4 class="come-blocco-titolo" data-aggiunto="4/12">{b.titolo}</h4>
+          <p class="come-blocco-testo" data-aggiunto="4/12">{b.testo}</p>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
+
+<script>
+  import '../../scripts/video';
+</script>

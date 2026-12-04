@@ -3,6 +3,8 @@
 // Ordine e testi: docs/PIANO-STORYLINE.md. Testi in src/content/storia.ts, stato delle funzioni in src/content/funzioni.ts.
 // Dal 02/12/2026 (fase 11) la struttura a tre pilastri: prima schermata, tre pilastri, problema, come funziona,
 // Collaboratori, Documenti, Redditività, calcolatore, risultati, chi siamo, compliance, FAQ, fascia finale, form.
+// Dal 04/12/2026 (sito finale): prima schermata con il pannello al posto della foto, video demo in Come funziona,
+// calcolatore fuori pagina (calcolatoreInPagina).
 import Base from '../layouts/Base.astro';
 import Intestazione from '../components/Intestazione.astro';
 import Eroe from '../components/sezioni/Eroe.astro';
@@ -19,10 +21,9 @@ import Faq from '../components/sezioni/Faq.astro';
 import FasciaFinale from '../components/sezioni/FasciaFinale.astro';
 import Diagnosi from '../components/sezioni/Diagnosi.astro';
 import ChiSiamo from '../components/sezioni/ChiSiamo.astro';
-import { chiSiamoInPagina, pagina } from '../content/storia';
+import { calcolatoreInPagina, chiSiamoInPagina, pagina } from '../content/storia';
 import PiePagina from '../components/sezioni/PiePagina.astro';
 import { datiStrutturati } from '../lib/dati-strutturati';
-import { fotoEroe } from '../content/foto-eroe';
 import { verificaPerBuild, produzione } from '../content/verifica';
 import serifTitolo from '../fonts/filo/serif-latino.woff2?url';
 import '../styles/filo.css';
@@ -37,7 +38,6 @@ const jsonLd = JSON.stringify(datiStrutturati(Astro.site!)).replace(/</g, '\\u00
 ---
 <Base sito fontPropri title={pagina.title} description={pagina.descrizione.testo} og percorso="/">
   <Fragment slot="head">
-    <link rel="preload" as="image" type="image/avif" imagesrcset={fotoEroe.avif} imagesizes={fotoEroe.sizes} fetchpriority="high" />
     <link rel="preload" href={serifTitolo} as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js')</script>
     <script is:inline type="application/ld+json" set:html={jsonLd} />
@@ -54,7 +54,8 @@ const jsonLd = JSON.stringify(datiStrutturati(Astro.site!)).replace(/</g, '\\u00
       <Collaboratori />
       <Sistemi />
       <Visibilita />
-      <Calcolatore />
+      {/* Calcolatore: fuori pagina dal 04/12/2026 (src/content/storia.ts, calcolatoreInPagina); codice e formule invariati */}
+      {calcolatoreInPagina && <Calcolatore />}
       <Risultati />
       <Compliance />
       <Diagnosi />

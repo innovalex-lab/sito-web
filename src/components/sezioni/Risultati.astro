@@ -3,11 +3,14 @@
 // Dal 30/11 anche 8, 80 e 41 sono confermati. Un dato "da confermare" mostrerebbe l'avviso in anteprima e in produzione
 // fermerebbe la build.
 // Accanto alla citazione il logo di SCLN Legal Network, come nel sito precedente (public/clienti/, ritagliato dal file di Federico).
+// Dal 04/12/2026 (sito finale) il caso è in blocchi: "Il contesto" con i quattro numeri, "Cosa usano ogni giorno" e
+// "Risultati misurati", pronto ma fuori pagina finché risultatiMisuratiInPagina è false (nessun testo segnaposto).
 import { casoScln } from '../../content/funzioni';
-import { risultati as c, prenota } from '../../content/storia';
+import { risultati as c, prenota, risultatiMisuratiInPagina } from '../../content/storia';
 import { produzione } from '../../content/verifica';
 
 const q = casoScln.citazione;
+const b = c.blocchi;
 ---
 <section id="risultati" class="risultati" aria-labelledby="t-risultati">
   <div class="contenitore">
@@ -19,16 +22,40 @@ const q = casoScln.citazione;
       <article class="caso col-1-6" aria-labelledby="t-caso">
         <p class="caso-cliente" data-uguale>{c.cliente}</p>
         <h3 id="t-caso" class="caso-titolo" data-modificato="2/12">{c.casoTitolo}</h3>
-        <p class="caso-testo">{c.casoTesto.testo}</p>
-        <dl class="caso-numeri">
-          {casoScln.numeri.map((n) => (
-            <div>
-              <dt>{n.etichetta}</dt>
-              <dd>{n.valore}</dd>
-              {!produzione && n.stato !== 'confermato' && <dd class="avviso-anteprima">Da confermare</dd>}
-            </div>
-          ))}
-        </dl>
+        <div class="caso-blocchi">
+          <section class="caso-blocco" aria-labelledby="t-caso-contesto">
+            <h4 id="t-caso-contesto" class="caso-blocco-titolo" data-aggiunto="4/12">{b.contesto.titolo}</h4>
+            <p class="caso-testo" data-modificato="4/12">{b.contesto.testo}</p>
+            <dl class="caso-numeri">
+              {casoScln.numeri.map((n) => (
+                <div>
+                  <dt>{n.etichetta}</dt>
+                  <dd>{n.valore}</dd>
+                  {!produzione && n.stato !== 'confermato' && <dd class="avviso-anteprima">Da confermare</dd>}
+                </div>
+              ))}
+            </dl>
+          </section>
+          <section class="caso-blocco" aria-labelledby="t-caso-uso">
+            <h4 id="t-caso-uso" class="caso-blocco-titolo" data-aggiunto="4/12">{b.uso.titolo}</h4>
+            <ul class="caso-uso">
+              {b.uso.voci.map((v) => <li data-aggiunto="4/12">{v.testo}</li>)}
+            </ul>
+          </section>
+          {risultatiMisuratiInPagina && b.misurati.voci.length > 0 && (
+            <section class="caso-blocco" aria-labelledby="t-caso-misurati">
+              <h4 id="t-caso-misurati" class="caso-blocco-titolo">{b.misurati.titolo}</h4>
+              <dl class="caso-numeri">
+                {b.misurati.voci.map((n) => (
+                  <div>
+                    <dt>{n.etichetta}</dt>
+                    <dd>{n.valore}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+        </div>
       </article>
 
       <figure class="voce col-7-12">

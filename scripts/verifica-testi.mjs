@@ -25,17 +25,17 @@ export const regole = [
 
 // Parole vietate nei testi della home e della 404 (fase 11, decisione di Federico del 02/12/2026). Privacy e cookie
 // policy non passano da qui: sono testi legali che non cambiano ("decisioni automatizzate" è la formula del GDPR).
-// "report" resta solo nella grafica del pannello, che riproduce il prodotto.
+// Dal 04/12/2026 (sito finale): "report" non compare più da nessuna parte, nemmeno nella grafica del pannello
+// (il documento si chiama "Riepilogo attività"); i solleciti sono attivi e si possono citare.
 export const regoleHome = [
-  { nome: '"report" (si dice "riepilogo")', re: /\breport\b/gi, eccezioni: ['Includi nel report', 'inclusa nel report'] },
+  { nome: '"report" (si dice "Riepilogo attività")', re: /\breport\b/gi },
   { nome: '"automazione"', re: /\bautomazion[ei]\b/gi },
   { nome: '"automatizzato"', re: /\bautomatizzat\w*/gi },
   { nome: '"recupera il fatturato"', re: /\brecuper\w* il fatturato\b/gi },
   { nome: '"fatturato invisibile"', re: /\bfatturato invisibile\b/gi },
   { nome: '"ore fatturate"', re: /\bore fatturate\b/gi },
   { nome: '"più fatturato"', re: /\bpiù fatturato\b/gi },
-  // Solleciti e riconciliazione non sono attivi (src/content/funzioni.ts): nessuna frase li può promettere
-  { nome: '"solleciti" (funzione non attiva)', re: /\bsollecit\w*/gi },
+  // La riconciliazione non è attiva (src/content/funzioni.ts): nessuna frase la può promettere
   { nome: '"riconciliazione" (funzione non attiva)', re: /\briconcili\w*/gi },
 ];
 

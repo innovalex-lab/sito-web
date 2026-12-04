@@ -20,6 +20,16 @@ export interface Voce {
 // spariscono anche la voce del menu e il controllo sulla citazione.
 export const chiSiamoInPagina = true;
 
+// Sito finale (04/12/2026, spec di Federico). Il calcolatore resta nel codice ma non è in pagina; il terzo blocco del
+// caso SCLN ("Risultati misurati") è pronto ma nascosto finché non ci sono numeri misurati. Con true tornano in pagina.
+export const calcolatoreInPagina = false;
+export const risultatiMisuratiInPagina = false;
+// Come funziona: i testi di apertura di prima (due paragrafi, il paragrafo sul pannello e la frase in evidenza) non
+// sono nella spec, che chiede titolo, sottotitolo, video e quattro blocchi. Con loro in pagina il video finiva oltre
+// mille pixel sotto il titolo e il pulsante "Guarda come funziona (2 min)" non lo mostrava. Restano qui sotto
+// (comeFunziona.testo, .pannello, .frase): con true tornano in pagina, sopra il video.
+export const comeIntroInPagina = false;
+
 // Dal 02/12/2026 (fase 11, nuova struttura a tre pilastri): via "Il Problema" e "Calcola il Tuo Costo".
 // `segno` dice come si confronta la voce con il sito di prima (scripts/verifica-uguali.mjs).
 export const menu: { nome: string; href: string; segno: { uguale: true } | { modificato: string } | { aggiunto: string } }[] = [
@@ -62,27 +72,29 @@ export const pagina = {
 
 // Fase 11 (02/12/2026): titolo sul controllo dello studio, una riga sotto, il testo, il secondo pulsante verso Come
 // funziona e, al posto dei tre numeri e della nota, la striscia di fiducia. Foto invariata.
-const funzioniEroe: IdFunzione[] = ['pannello-outlook', 'cartella-lavoro', 'carichi-team', 'archiviazione', 'nomi-progressivi', 'analisi-documenti', 'scadenze-da-mail', 'attivita-valore', 'report', 'proforma', 'fatturazione', 'pagamento-registrato'];
+// Sito finale (04/12/2026): riga etichetta sopra il titolo, sottotitolo nuovo, secondo pulsante con la durata del
+// video, al posto della foto il pannello in Outlook (la lastra di Come funziona). Via la voce di fiducia sullo studio
+// di Roma: lo dice già la riga etichetta.
+const funzioniEroe: IdFunzione[] = ['pannello-outlook', 'archiviazione', 'scadenze-da-mail', 'cartella-lavoro', 'carichi-team', 'report', 'proforma', 'solleciti', 'pagamento-registrato'];
 
 export const eroe = {
+  etichetta: { testo: 'Nato dentro uno studio legale · Lavora dentro Outlook', funzioni: ['pannello-outlook'] as IdFunzione[] },
   titolo: 'Tutto lo studio legale sotto il tuo controllo.',
   riga: { testo: 'Da un clic sulla mail al pagamento.', funzioni: ['pannello-outlook', 'proforma', 'fatturazione', 'pagamento-registrato'] as IdFunzione[] },
   sottotitolo: {
     testo:
-      'Collaboratori, documenti, scadenze e redditività in un solo sistema, che parte dalla posta che usi già. Con un clic sulla mail la pratica passa al collaboratore, i documenti vanno nel fascicolo con un nome chiaro e ogni attività prende il suo valore, fino al pagamento. Senza timesheet.',
+      'Mail, PEC, allegati, scadenze e collaboratori si gestiscono con un clic dal pannello in Outlook, fino al pagamento. Il lavoro che non è fare l’avvocato smette di rubarti la giornata.',
     funzioni: funzioniEroe,
   },
   // Principale: al form, pieno oro (lo stile dei pulsanti sui fondi scuri). Secondario: a Come funziona, a filo sottile.
   pulsanti: {
     principale: { testo: prenota, href: '#contatti', cta: 'hero-diagnosi' },
-    secondario: { testo: 'Guarda come funziona', href: '#come-funziona', cta: 'hero-demo' },
+    secondario: { testo: 'Guarda come funziona (2 min)', href: '#come-funziona', cta: 'hero-demo' },
   },
   fiducia: [
     { testo: 'Dentro Outlook e Microsoft 365, PEC comprese', funzioni: ['pannello-outlook'] as IdFunzione[] },
-    { testo: 'Nato e usato ogni giorno in uno studio legale di Roma', funzioni: [] as IdFunzione[] },
     { testo: 'Dati su server in Europa, mai usati per addestrare l’AI', funzioni: ['server-ue'] as IdFunzione[] },
   ],
-  foto: 'Studio legale con professionista al lavoro',
 };
 
 // ---------- Tre pilastri (fase 11, 02/12/2026): subito sotto la prima schermata ----------
@@ -133,32 +145,14 @@ export const pilastri = {
 
 // ---------- 2. Il problema ----------
 
+// Sito finale (04/12/2026): titolo e testo nuovi di Federico. Via il testo introduttivo, la barra della giornata
+// ("circa 3 ore su 8"), la giornata tipo e la timeline degli orari.
 export const problema = {
-  titolo: ['Il tempo c’è.', 'Sta finendo nel posto sbagliato.'],
-  // Fase 11 (02/12): testo introduttivo nuovo; via i due numeri (37% con la fonte Clio, 750 €).
-  lead: 'Il diritto lo fai tu. Ma la settimana se la prendono altre cose: rispiegare una pratica al collaboratore, cercare l’allegato giusto, segnare un termine, capire quanto ti è costato un cliente.',
-  giornata: {
-    titolo: ['Alle 13 hai lavorato quattro ore.', 'Ne fatturerai forse una e mezza.'],
-    testo:
-      'Il problema non è l’organizzazione personale. È l’assenza di un’Infrastruttura Operativa costruita sul modo in cui lo studio lavora davvero.',
-  },
-  // Dal 29/11 (sessione 12, il filo del fatturato) la timeline racconta tutta la giornata: titolo nuovo [29/11],
-  // tre orari nuovi sul lavoro che non si segna (8:00, 15:00, 18:00) [+29/11]; escono 8:42 e 10:04 [-29/11].
-  timeline: {
-    titolo: 'La giornata scorre. Il lavoro fatturabile sparisce.',
-    ore: [
-      { ora: '8:00', testo: 'Arriva un contratto da analizzare. Ci lavori due ore. Non le segni.', uguale: false, aggiunto: '29/11' },
-      { ora: '9:30', testo: 'Un cliente cerca un allegato di tre mesi fa.', uguale: true },
-      // [+2/12] Fase 11: il passaggio di una pratica a un collaboratore mancava
-      { ora: '10:30', testo: 'Rispieghi una pratica al collaboratore che la prende in mano.', uguale: false, aggiunto: '2/12' },
-      { ora: '11:00', testo: 'Cinque messaggi WhatsApp per sapere a che punto siete.', uguale: true },
-      { ora: '13:00', testo: 'Quattro ore lavorate. Una e mezza fatturabili.', uguale: true },
-      { ora: '15:00', testo: 'Videocall di due ore con il cliente. Non finirà in fattura.', uguale: false, aggiunto: '29/11' },
-      { ora: '18:00', testo: 'Telefonata di un’ora. Nessuno la segna.', uguale: false, aggiunto: '29/11' },
-      // [+] 26/11 (call con l'esperta di marketing legale): il venerdì sera, il timesheet da ricostruire.
-      { ora: 'Venerdì, 18:30', testo: 'Il timesheet della settimana, ricostruito a memoria.', uguale: false },
-    ] as { ora: string; testo: string; uguale: boolean; aggiunto?: string }[],
-  },
+  titolo: 'Il lavoro che non è fare l’avvocato.',
+  testo: [
+    'Sono le 19. Hai risposto a decine di mail, alcune erano PEC. Gli allegati sono ancora nella posta con nomi come “scan_0042.pdf”. Un collaboratore ti chiede il ricorso arrivato stamattina. Un cliente vuole sapere a che punto è la sua pratica, e per rispondergli devi chiedere a chi la segue. A fine mese non sai quanto ti è costata davvero, e qualcuno non ha ancora pagato.',
+  ],
+  chiusura: 'Non è disorganizzazione. È lavoro che non è fare l’avvocato, e oggi lo fai tu.',
 };
 
 // ---------- 3. Calcolatore ----------
@@ -253,7 +247,7 @@ export const calcolatore = {
 
 const fraseCome = [
   'Gli altri software aspettano che tu inserisca i dati.',
-  'INNOVALEX lavora in background mentre gestisci la posta. Un click dal pannello e parte tutto: archivio, cartella al collaboratore con il riepilogo, scadenza in calendario, ore nel riepilogo della pratica, fino alla proforma.',
+  'INNOVALEX lavora in background mentre gestisci la posta. Un click dal pannello e parte tutto: archivio, cartella al collaboratore con il riepilogo, scadenza in calendario, ore nel Riepilogo attività, fino alla proforma.',
 ] as const;
 
 export const comeFunziona = {
@@ -275,33 +269,42 @@ export const comeFunziona = {
     testo: fraseCome.join(' '),
     funzioni: ['analisi-mail', 'pannello-outlook', 'archiviazione', 'cartella-lavoro', 'scadenze-da-mail', 'calendario', 'report', 'proforma'] as IdFunzione[],
   },
-  // La scena a 5 passi. Fase 11 (02/12): titolo e cinque passaggi nuovi, grafiche invariate.
-  // `uguale`: il titolo c'era già nel sito di prima ("Arriva la mail.").
-  scena: {
-    titolo: 'Segui una mail, dall’arrivo al pagamento.',
-    passi: [
-      { titolo: 'Arriva la mail.', frase: 'L’AI la legge e ti propone cliente e pratica.', uguale: true, funzioni: ['analisi-mail'] as IdFunzione[] },
-      { titolo: 'Un clic.', frase: 'Confermi cliente, pratica e collaboratore dal pannello in Outlook.', uguale: false, funzioni: ['pannello-outlook'] as IdFunzione[] },
-      {
-        titolo: 'Il fascicolo si ordina.',
-        frase: 'La mail diventa un PDF numerato e gli allegati prendono un nome chiaro.',
-        uguale: false,
-        funzioni: ['archiviazione', 'nomi-progressivi', 'analisi-documenti'] as IdFunzione[],
-      },
-      {
-        titolo: 'La pratica va avanti.',
-        frase: 'Le scadenze vanno in agenda e il collaboratore riceve cartella e riepilogo.',
-        uguale: false,
-        funzioni: ['scadenze-da-mail', 'calendario', 'cartella-lavoro'] as IdFunzione[],
-      },
-      {
-        titolo: 'Il lavoro prende valore.',
-        frase: 'L’attività entra nel riepilogo della pratica, fino alla parcella e al pagamento.',
-        uguale: false,
-        funzioni: ['report', 'attivita-valore', 'proforma', 'pagamento-registrato'] as IdFunzione[],
-      },
-    ],
+  // Sito finale (04/12/2026): al posto della scena a 5 passi, il video demo e quattro blocchi. Le lastre della scena
+  // restano nel repo (src/components/filo); quella del pannello è ora nella prima schermata.
+  sottotitolo: 'Due minuti, da una mail al pagamento.',
+  video: {
+    titolo: 'Video: come funziona INNOVALEX, da una mail al pagamento',
+    hd: '/video/innovalex-come-funziona.mp4',
+    leggero: '/video/innovalex-come-funziona-720.mp4',
+    copertina: '/video/innovalex-come-funziona-poster.jpg',
+    funzioni: ['pannello-outlook', 'scadenze-da-mail', 'cartella-lavoro', 'archiviazione', 'carichi-team', 'pratiche', 'avviso-cliente', 'link-documenti', 'report', 'proforma', 'invio-proforma', 'solleciti', 'pagamento-registrato'] as IdFunzione[],
   },
+  blocchi: [
+    {
+      luogo: 'Outlook',
+      titolo: 'Un clic sulla mail.',
+      testo: 'Arriva la mail: INNOVALEX riconosce il cliente, ti propone la pratica e legge la scadenza dal testo. Confermi, assegni a un collaboratore e includi il lavoro nel Riepilogo attività.',
+      funzioni: ['pannello-outlook', 'analisi-mail', 'scadenze-da-mail', 'cartella-lavoro', 'report'] as IdFunzione[],
+    },
+    {
+      luogo: 'OneDrive',
+      titolo: 'Il fascicolo si ordina.',
+      testo: 'Mail e allegati finiscono nella cartella della pratica, al loro posto, con il recap per chi la segue.',
+      funzioni: ['archiviazione', 'cartella-lavoro'] as IdFunzione[],
+    },
+    {
+      luogo: 'Dashboard',
+      titolo: 'Lo studio sotto controllo.',
+      testo: 'Vedi cosa sta facendo ogni collaboratore e a che punto è ogni pratica. Cambi fase e il cliente riceve l’aggiornamento; gli chiedi i documenti e li carica da un link.',
+      funzioni: ['carichi-team', 'pratiche', 'avviso-cliente', 'link-documenti'] as IdFunzione[],
+    },
+    {
+      luogo: 'Dashboard',
+      titolo: 'Il lavoro prende valore.',
+      testo: 'Confermi le ore, generi Riepilogo attività e proforma e li invii al cliente con un clic. Se non paga alla scadenza, il sollecito è già pronto. Arriva il pagamento: segni Pagata e i solleciti si fermano.',
+      funzioni: ['conferma-ore', 'report', 'proforma', 'invio-proforma', 'solleciti', 'pagamento-registrato'] as IdFunzione[],
+    },
+  ],
 };
 
 // ---------- 5. Tre sistemi, una sola infrastruttura ----------
@@ -386,9 +389,9 @@ export const visibilita = {
   meccanismo: {
     titolo: { testo: 'Dall’attività alla parcella, senza timesheet.', funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'stima-ore', 'conferma-ore', 'proforma'] as IdFunzione[] },
     passi: [
-      { nome: 'Includi.', testo: 'Dalla mail o dal calendario includi l’attività nel riepilogo del cliente, con un click. Se sai quanto tempo ti ha preso, scrivi le ore: la videocall di due ore entra con le sue due ore.', funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'report'] },
-      { nome: 'Stima, se serve.', testo: 'Se ancora non lo sai, lascia il campo vuoto: l’AI legge l’attività e stima il tempo. Il contratto da analizzare entra subito nel riepilogo.', funzioni: ['stima-ore', 'attivita-valore', 'report'] },
-      { nome: 'Conferma.', testo: 'Prima del riepilogo o della proforma rivedi le ore stimate e le correggi se serve. L’ultima parola è tua.', funzioni: ['conferma-ore', 'report', 'proforma'] },
+      { nome: 'Includi.', testo: 'Dalla mail o dal calendario includi il lavoro nel Riepilogo attività del cliente, con un click. Se sai quanto tempo ti ha preso, scrivi le ore: la videocall di due ore entra con le sue due ore.', funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'report'] },
+      { nome: 'Stima, se serve.', testo: 'Se ancora non lo sai, lascia il campo vuoto: l’AI legge l’attività e stima il tempo. Il contratto da analizzare entra subito nel Riepilogo attività.', funzioni: ['stima-ore', 'attivita-valore', 'report'] },
+      { nome: 'Conferma.', testo: 'Prima del Riepilogo attività o della proforma rivedi le ore stimate e le correggi se serve. L’ultima parola è tua.', funzioni: ['conferma-ore', 'report', 'proforma'] },
     ] satisfies Voce[],
     // La richiesta di conferma nella scena: lavori di cui non si conosceva la durata (30/11: le call si inseriscono a mano).
     // Ore per pratica coerenti con la scena del valore
@@ -423,7 +426,7 @@ export const visibilita = {
     },
     {
       nome: 'Numeri che puoi mostrare al cliente.',
-      testo: 'Ogni euro del riepilogo è collegato alle mail e agli appuntamenti da cui nasce.',
+      testo: 'Ogni euro del Riepilogo attività è collegato alle mail e agli appuntamenti da cui nasce.',
       funzioni: ['report', 'calendario-valore'],
       aggiunto: '1/12-b',
     },
@@ -432,7 +435,7 @@ export const visibilita = {
     titolo: { testo: 'Dal lavoro svolto al pagamento.', funzioni: funzioniCiclo },
     testo: { testo: 'Proforma, fattura e pagamento di ogni pratica, nello stesso posto.', funzioni: funzioniCiclo },
     passi: [
-      { nome: 'Proforma.', testo: 'Nasce dal riepilogo, senza ricopiare nulla.', aggiunto: '2/12', funzioni: ['report', 'proforma'] },
+      { nome: 'Proforma.', testo: 'Nasce dal Riepilogo attività, senza ricopiare nulla.', aggiunto: '2/12', funzioni: ['report', 'proforma'] },
       { nome: 'Fatturata.', testo: 'Segni quando la proforma diventa fattura.', aggiunto: '2/12', funzioni: ['fatturazione'] },
       { nome: 'Pagata.', testo: 'Segni il pagamento ricevuto e la pratica si aggiorna.', aggiunto: '2/12', funzioni: ['pagamento-registrato'] },
     ] satisfies Voce[],
@@ -444,7 +447,7 @@ export const visibilita = {
       numero: 'Fattura 2026/118',
       importo: '3.750 €',
       stati: [
-        { nome: 'Proforma', nota: 'Dal riepilogo di novembre' },
+        { nome: 'Proforma', nota: 'Dal Riepilogo attività di novembre' },
         { nome: 'Fatturata', nota: 'Inviata a Rossi Srl' },
         { nome: 'Pagata', nota: 'Bonifico di 3.750 € ricevuto' },
       ],
@@ -547,20 +550,33 @@ export const compliance = {
 
 // ---------- 8. Risultati reali ----------
 
+// Sito finale (04/12/2026): il caso in tre blocchi. Restano titolo, logo, citazione e i quattro numeri
+// (src/content/funzioni.ts, casoScln). Il terzo blocco, "Risultati misurati", è pronto ma nascosto
+// (risultatiMisuratiInPagina): niente testo segnaposto.
 export const risultati = {
   titolo: 'Non una demo. Uno studio reale, con numeri reali, su flussi reali.',
   cliente: 'SCLN Legal Network',
-  // [2/12] (era il titolo di main, "Da ore disperse ogni settimana a un'Infrastruttura Operativa misurabile."; dal 30/11
-  // "Il controllo economico che usiamo ogni giorno, prima di proporlo a te.")
   casoTitolo: 'Il sistema che usiamo ogni giorno, prima di proporlo a te.',
-  casoTesto: {
-    testo:
-      'SCLN Legal Network è lo studio del nostro co-fondatore, l’Avv. Francesco Cocola: qui INNOVALEX è nato e qui lavora ogni giorno. Il progetto ha lavorato su archiviazione automatica di tutte le comunicazioni, riepiloghi economici per pratica e cliente, dashboard collaboratori in tempo reale.',
-    funzioni: ['archiviazione', 'report', 'carichi-team'] as IdFunzione[],
+  blocchi: {
+    contesto: {
+      titolo: 'Il contesto',
+      testo: 'Lo studio del co-fondatore Avv. Francesco Cocola, a Roma, dove INNOVALEX è nato.',
+    },
+    uso: {
+      titolo: 'Cosa usano ogni giorno',
+      voci: [
+        { testo: 'Pannello in Outlook per assegnare e archiviare', funzioni: ['pannello-outlook', 'cartella-lavoro', 'archiviazione'] as IdFunzione[] },
+        { testo: 'Fascicolo ordinato su OneDrive', funzioni: ['archiviazione'] as IdFunzione[] },
+        { testo: 'Dashboard di pratiche e collaboratori', funzioni: ['pratiche', 'carichi-team'] as IdFunzione[] },
+      ],
+    },
+    misurati: { titolo: 'Risultati misurati', voci: [] as { valore: string; etichetta: string }[] },
   },
 };
 
 // ---------- 9. Analisi gratuita e form ----------
+// Sito finale (04/12/2026): campi visibili Nome, Studio, Email, Telefono (facoltativo), Dimensione dello studio e il
+// consenso. Via Ruolo, Priorità, Email/PEC al giorno e Strumenti: api/lead.js richiede solo nome, studio ed email.
 // Campi, etichette, valori delle tendine e nomi inviati identici al form di main (index.html, dopo il commit 58e6b05).
 // Invio a /api/lead con lo stesso formato di main (src/scripts/diagnosi.ts). Nuovi [+]: il consenso privacy,
 // gli errori accanto ai campi e la conferma dopo l'invio senza mail, caso studio e whitepaper (piano, sezione 9).
@@ -576,36 +592,12 @@ export const diagnosi = {
     nome: { etichetta: 'Nome', segnaposto: 'Nome e cognome', errore: 'Scrivi nome e cognome.' },
     studio: { etichetta: 'Studio', errore: 'Scrivi il nome dello studio.' },
     email: { etichetta: 'Email', segnaposto: 'nome@studio.it', errore: 'Inserisci un indirizzo email valido.' },
-    telefono: { etichetta: 'Telefono', facoltativo: '(opzionale)', segnaposto: '+39 ...' },
-    ruolo: {
-      etichetta: 'Ruolo',
-      vuoto: 'Seleziona ruolo',
-      opzioni: ['Titolare / Founder', 'Managing Partner', 'Partner', 'Responsabile operativo / IT', 'Altro'],
-      errore: 'Scegli il tuo ruolo.',
-    },
+    telefono: { etichetta: 'Telefono', facoltativo: '(facoltativo)', segnaposto: '+39 ...' },
     persone: {
-      etichetta: 'Quante persone lavorano nello studio?',
+      etichetta: 'Dimensione dello studio',
       vuoto: 'Seleziona dimensione studio',
       opzioni: ['1-3 persone', '4-10 persone', '11-20 persone', '21-50 persone', '50+ persone'],
       errore: 'Scegli quante persone lavorano nello studio.',
-    },
-    priorita: {
-      etichetta: 'Quali sono oggi le priorità più urgenti?',
-      aiuto: 'Puoi selezionare più opzioni.',
-      // valore inviato (come main) e testo mostrato (come main)
-      opzioni: [
-        { valore: 'Email, PEC', testo: 'Gestire Email, PEC' },
-        { valore: 'Archiviazione', testo: 'Recuperare Valore economico' },
-        { valore: 'Collaboratori', testo: 'Organizzare Collaboratori e soci' },
-        { valore: 'Altro sistema personalizzato', testo: 'Altro sistema personalizzato' },
-      ],
-      errore: 'Scegli almeno una priorità.',
-    },
-    volume: { etichetta: 'Quante email/PEC gestite mediamente al giorno?', segnaposto: 'Es. 40 email + 12 PEC', errore: 'Scrivi quante email e PEC gestite al giorno.' },
-    strumenti: {
-      etichetta: 'Che strumenti usate oggi?',
-      segnaposto: 'Es. Outlook, Gmail, PEC, Kleos, Cliens, OneDrive, SharePoint...',
-      errore: 'Scrivi gli strumenti che usate oggi.',
     },
     consenso: {
       prima: 'Ho letto la',
@@ -615,7 +607,11 @@ export const diagnosi = {
     },
     pulsante: 'Prenota l’analisi del tuo studio',
     invio: 'Invio in corso',
-    sotto: 'Partiamo dai tuoi numeri reali.',
+    // Sito finale (04/12/2026): sotto il pulsante, cosa succede dopo l'invio
+    sotto: {
+      titolo: 'Cosa succede dopo:',
+      testo: 'ti scrivo entro un giorno lavorativo per fissare 30 minuti. Ti mostro INNOVALEX su casi simili al tuo studio e ti dico con franchezza se ha senso per voi. Nessun impegno.',
+    },
     riuscito: 'Grazie. Ti contatteremo entro 24h.',
     errore: 'Invio non riuscito. Riprova tra pochi minuti.',
     // Conferma dopo l'invio [≈]: senza mail di conferma, caso studio e whitepaper, che oggi non partono.

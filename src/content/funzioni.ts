@@ -6,6 +6,9 @@
 // (src/content/verifica.ts). Le anteprime funzionano comunque e mostrano gli avvisi.
 // Dal 02/12/2026 (fase 11, Federico): fattura e pagamento li segna l'avvocato sulla proforma; solleciti, avvisi di
 // insoluto e riconciliazione non sono attivi; la proforma si invia al cliente, non parte da sola.
+// Dal 04/12/2026 (sito finale, spec di Federico): tutto ciò che compare nel video demo è in produzione, quindi i
+// solleciti sono attivi (pronti quando una proforma scade, inviati con un clic, fermati da "Pagata"). Il documento
+// economico si chiama "Riepilogo attività"; l'identificativo interno resta `report`.
 
 export type StatoFunzione = 'attiva' | 'in rilascio';
 export type StatoDato = 'confermato' | 'da confermare';
@@ -17,7 +20,7 @@ export const funzioni = {
   archiviazione: { nome: 'Archiviazione di mail e allegati in PDF per cliente e pratica', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   'nomi-progressivi': { nome: 'Nomi dei file con numerazione progressiva per pratica', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   'cartella-lavoro': { nome: 'Cartella di lavoro con riepilogo AI e avviso al collaboratore', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
-  report: { nome: 'Report per cliente e pratica', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  report: { nome: 'Riepilogo attività per cliente e pratica', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   pratiche: { nome: 'Pratiche in lista e in pipeline con scheda', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   ruoli: { nome: 'Ruoli e permessi', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   etichette: { nome: 'Etichette in Outlook dall’analisi', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
@@ -33,18 +36,18 @@ export const funzioni = {
   'server-ue': { nome: 'Elaborazione su server in Europa, dati non usati per addestrare modelli', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   // Dal 29/11/2026 (fase 4, sessione 11: il controllo economico al centro della pagina). Attive per Federico:
   'calendario-valore': { nome: 'Calendario con eventi valorizzati: appuntamenti in ore e valore', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
-  proforma: { nome: 'Proforma dal report', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  proforma: { nome: 'Proforma dal Riepilogo attività', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   fatturazione: { nome: 'Stato fatturata segnato dall’avvocato sulla proforma', stato: 'attiva', fonte: 'Federico, 02/12/2026' },
   'pagamento-registrato': { nome: 'Pagamento segnato dall’avvocato sulla proforma fatturata', stato: 'attiva', fonte: 'Federico, 02/12/2026' },
   'costo-interno': { nome: 'Costo orario interno di soci e collaboratori', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   'valore-persona': { nome: 'Valore e costo per persona', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   // Dal 29/11/2026 (fase 4, sessione 12: il filo del fatturato). Attive per Federico:
-  'stima-ore': { nome: 'Stima AI delle ore delle attività incluse nel report senza ore scritte a mano', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
-  'conferma-ore': { nome: 'Revisione e conferma delle ore stimate prima di generare il report o la proforma', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  'stima-ore': { nome: 'Stima AI delle ore delle attività incluse nel Riepilogo attività senza ore scritte a mano', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  'conferma-ore': { nome: 'Revisione e conferma delle ore stimate prima di generare il Riepilogo attività o la proforma', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   'invio-proforma': { nome: 'Invio della proforma al cliente', stato: 'attiva', fonte: 'Federico, 02/12/2026' },
-  // In rilascio fino al 29/11, attive dal 30/11/2026 (fase 7), di nuovo non attive dal 02/12/2026 (fase 11):
-  // nessuna frase della pagina può citarle.
-  solleciti: { nome: 'Solleciti automatici ai clienti che non pagano', stato: 'in rilascio', fonte: 'Federico, 02/12/2026' },
+  // Solleciti: attivi dal 04/12/2026 (spec del sito finale: sono nel video demo, quindi in produzione).
+  solleciti: { nome: 'Solleciti pronti quando una proforma scade, inviati con un clic, fermati da Pagata', stato: 'attiva', fonte: 'Federico, 04/12/2026' },
+  // Non attive dal 02/12/2026 (fase 11): nessuna frase della pagina può citarle.
   'avvisi-insoluto': { nome: 'Avvisi di insoluto', stato: 'in rilascio', fonte: 'Federico, 02/12/2026' },
   riconciliazione: { nome: 'Riconciliazione bancaria degli incassi', stato: 'in rilascio', fonte: 'Federico, 02/12/2026' },
 } satisfies Record<string, { nome: string; stato: StatoFunzione; fonte: string }>;
@@ -185,10 +188,10 @@ export const faqSottotitolo = 'Le domande reali che ogni studio fa, con risposte
 export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: string; modificato?: string; domandaModificata?: string; nuova?: boolean }[] = [
   {
     d: 'Abbiamo già una segretaria che gestisce email e PEC. Serve comunque?',
-    r: 'Dipende da cosa fa la segretaria. Se gestisce le relazioni con i clienti, coordina le agende e supporta i soci, INNOVALEX non tocca nulla di questo. Se passa ore ad archiviare email, costruire riepiloghi a mano e mandare recap ai collaboratori via WhatsApp, allora stai pagando una risorsa qualificata per fare lavoro che un sistema fa meglio, più velocemente e senza errori. INNOVALEX libera quella persona per fare il lavoro che vale davvero.',
-    funzioni: [],
-    // Fase 11 (02/12): tolta la parola "automatizzato", vietata nei testi visibili
-    modificato: '2/12',
+    // Sito finale (04/12/2026): risposta nuova di Federico
+    r: 'Sì. Smette di rinominare allegati e archiviare mail, e si dedica a clienti, agenda e cancelleria.',
+    funzioni: ['archiviazione', 'nomi-progressivi'],
+    modificato: '4/12',
   },
   {
     d: 'Dobbiamo cambiare gestionale?',
@@ -218,12 +221,12 @@ export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: str
     modificato: '1/12-b',
   },
   {
-    // Fase 11 (02/12): domanda e risposta nuove. La proforma non parte da sola; fattura e pagamento li segna l'avvocato.
-    d: 'Posso preparare la parcella direttamente dal riepilogo?',
-    r: 'Sì. Rivedi le eventuali ore stimate, generi la proforma dal riepilogo e poi segni quando è fatturata e pagata.',
-    funzioni: ['stima-ore', 'conferma-ore', 'report', 'proforma', 'fatturazione', 'pagamento-registrato'],
-    aggiunto: '2/12',
-    domandaModificata: '2/12',
+    // Sito finale (04/12/2026): domanda e risposta nuove di Federico
+    d: 'Si può generare la proforma dal Riepilogo attività?',
+    r: 'Sì. Confermi le ore, INNOVALEX prepara Riepilogo attività e proforma, e li invii al cliente con un clic. Quando la proforma scade, il sollecito è già pronto.',
+    funzioni: ['conferma-ore', 'report', 'proforma', 'invio-proforma', 'solleciti'],
+    aggiunto: '4/12',
+    domandaModificata: '4/12',
   },
   { d: 'L’AI decide al posto dell’avvocato?', r: 'No. L’AI propone, l’avvocato conferma.', funzioni: [] },
   {

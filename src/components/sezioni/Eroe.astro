@@ -1,46 +1,31 @@
 ---
-// 1. Prima schermata: come il sito attuale (foto dello studio a tutto schermo, velatura blu, testo bianco a sinistra),
-// con la tipografia e i colori del sistema nuovo. La foto è quella di main (public/hero), non rigenerata.
-// È l'elemento LCP: precaricata in index.astro, fetchpriority alta, width e height espliciti, srcset come su main.
-// Movimento allo scorrimento solo con transform (src/scripts/filo.ts), spento con movimento ridotto.
-// Fase 11 (02/12/2026): titolo sul controllo dello studio, una riga sotto, il testo; pulsanti "Prenota l'analisi del
-// tuo studio" (al form, pieno oro) e "Guarda come funziona" (a filo sottile); al posto dei tre numeri e della nota,
-// la striscia di fiducia con tre voci, sulla stessa linea oro dei numeri.
+// 1. Prima schermata. Dal 04/12/2026 (sito finale): al posto della foto dello studio, il pannello INNOVALEX in
+// Outlook (la stessa lastra che stava in Come funziona), su fondo blu notte. Sopra il titolo la riga etichetta.
+// Da 1024 px testo a sinistra e pannello a destra; sotto, il pannello viene dopo i pulsanti e prima delle voci di
+// fiducia. La lastra si compila quando entra nello schermo (src/scripts/filo.ts, data-lastra-entra); senza
+// JavaScript o con movimento ridotto è già compilata. Titolo invariato dalla fase 11 (02/12/2026).
+import LastraPannello from '../filo/LastraPannello.astro';
 import { eroe as c } from '../../content/storia';
-import { fotoEroe } from '../../content/foto-eroe';
-
 ---
 <section id="home" class="eroe" aria-labelledby="titolo">
-  <div class="eroe-foto">
-    <picture>
-      <source type="image/avif" srcset={fotoEroe.avif} sizes={fotoEroe.sizes} />
-      <source type="image/webp" srcset={fotoEroe.webp} sizes={fotoEroe.sizes} />
-      <img
-        src="/hero/hero-studio.png"
-        alt={c.foto}
-        width="1672"
-        height="941"
-        loading="eager"
-        decoding="async"
-        fetchpriority="high"
-        data-parallasse
-      />
-    </picture>
-  </div>
-  <div class="eroe-velo" aria-hidden="true"></div>
-
   <div class="contenitore eroe-interno">
-    <h1 id="titolo" class="eroe-titolo" data-modificato="2/12">{c.titolo}</h1>
-    <p class="eroe-riga" data-aggiunto="2/12">{c.riga.testo}</p>
-    <p class="eroe-lead" data-modificato="2/12">{c.sottotitolo.testo}</p>
-    <p class="eroe-pulsanti">
-      <a class="btn btn-oro" href={c.pulsanti.principale.href} data-cta={c.pulsanti.principale.cta}>{c.pulsanti.principale.testo}</a>
-      <a class="btn btn-filo-chiaro" href={c.pulsanti.secondario.href} data-cta={c.pulsanti.secondario.cta} data-modificato="2/12">{c.pulsanti.secondario.testo}</a>
-    </p>
+    <div class="eroe-testo">
+      <p class="eroe-sopra" data-aggiunto="4/12">{c.etichetta.testo}</p>
+      <h1 id="titolo" class="eroe-titolo" data-modificato="2/12">{c.titolo}</h1>
+      <p class="eroe-riga" data-aggiunto="2/12">{c.riga.testo}</p>
+      <p class="eroe-lead" data-modificato="4/12">{c.sottotitolo.testo}</p>
+      <p class="eroe-pulsanti">
+        <a class="btn btn-oro" href={c.pulsanti.principale.href} data-cta={c.pulsanti.principale.cta}>{c.pulsanti.principale.testo}</a>
+        <a class="btn btn-filo-chiaro" href={c.pulsanti.secondario.href} data-cta={c.pulsanti.secondario.cta} data-modificato="4/12">{c.pulsanti.secondario.testo}</a>
+      </p>
+    </div>
+
+    <div class="eroe-scena" data-lastra-entra>
+      <LastraPannello class="lastra-eroe" stato="futura" />
+    </div>
 
     <ul class="eroe-fiducia">
       {c.fiducia.map((v) => <li data-aggiunto="2/12">{v.testo}</li>)}
     </ul>
   </div>
-
 </section>
