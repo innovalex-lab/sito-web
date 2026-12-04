@@ -1,0 +1,23 @@
+// Riprese sulla demo: archivio email filtrato sul cliente (scena 3) e scadenze nella scheda pratica (scena 4). Non cambia dati.
+import { collega } from './collega.mjs';
+import { preparaRipresa } from './riprendi.mjs';
+const BASE = 'https://demo.innovalexai.it';
+const { browser, contesto } = await collega();
+const d = contesto.pages().find((x) => x.url().startsWith(BASE)); await d.bringToFront();
+const chiudiMenu = async () => { const x = d.getByRole('button', { name: 'Chiudi menu', exact: true }).first(); if (await x.count()) { await x.click(); await d.waitForTimeout(700); } };
+await d.goto(BASE + '/#/posta/archivio'); await d.waitForTimeout(2500); await chiudiMenu();
+let r = await preparaRipresa(d, contesto, 'D3-archivio', { larghezza: 1392, scala: 2 });
+await r.vai(900, 600, 0); await r.inizia(); await r.pausa(1200);
+const cerca = d.locator('main input[type=search]').first();
+await r.clic(cerca, { dopo: 400 }); await d.keyboard.type('Rossi Srl', { delay: 110 }); await r.pausa(1200);
+await r.muovi(760, 560, 900); await r.pausa(2800);
+await r.finisci(); await r.chiudi();
+await d.goto(BASE + '/#/pratiche/scheda/pr-001'); await d.waitForTimeout(2500); await chiudiMenu();
+r = await preparaRipresa(d, contesto, 'D4-scadenze', { larghezza: 1392, scala: 2 });
+await r.vai(700, 500, 0); await r.inizia(); await r.pausa(1000);
+const tit = d.locator('main h2, main h3', { hasText: /^Scadenze$/ }).first();
+await tit.evaluate((e) => e.scrollIntoView({ behavior: 'smooth', block: 'start' })); await r.pausa(1800);
+console.log('SCADENZE:', (await tit.locator('xpath=ancestor::*[self::section or self::div][1]').innerText().catch(() => '')).replace(/\n+/g, ' ~ ').slice(0, 500));
+await r.muovi(1050, 330, 900); await r.pausa(2500);
+await r.finisci(); await r.chiudi();
+browser.close().catch(() => {}); setTimeout(() => process.exit(0), 1500);

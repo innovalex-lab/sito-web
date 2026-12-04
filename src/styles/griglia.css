@@ -419,10 +419,10 @@
     margin-top: 0;
   }
 
-  /* Dal 02/12 (fase 11) tre passaggi, su tre colonne: Proforma, Fatturata, Pagata */
+  /* Dal 04/12 quattro passaggi, su quattro colonne: Proforma, Fatturata, Solleciti automatici, Pagata */
   .ciclo-passi {
     grid-column: 1 / -1;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: var(--spazio-colonne);
   }
 

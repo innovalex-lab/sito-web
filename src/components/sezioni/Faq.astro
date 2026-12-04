@@ -1,6 +1,7 @@
 ---
 // 10. FAQ. Fino all'1/12 sotto il form; dal 02/12/2026 (fase 11) una sezione sua, dopo la Compliance e prima della
 // fascia finale. Domande e risposte in src/content/funzioni.ts; il JSON-LD le ripete identiche (src/lib/dati-strutturati.ts).
+import Prenota from '../Prenota.astro';
 import { faq, faqSottotitolo } from '../../content/funzioni';
 ---
 <section id="faq" class="faq-sezione" aria-labelledby="t-faq">
@@ -17,6 +18,7 @@ import { faq, faqSottotitolo } from '../../content/funzioni';
           <p data-aggiunto={f.aggiunto} data-modificato={f.modificato}>{f.r}</p>
         </details>
       ))}
+      <Prenota cta="faq-diagnosi" />
     </div>
   </div>
 </section>

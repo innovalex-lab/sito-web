@@ -5,6 +5,9 @@
 // Il form invia a /api/lead con lo stesso formato di main (src/scripts/diagnosi.ts; api/lead.js non cambia).
 // Etichette sempre visibili, errori accanto al campo, consenso privacy non preselezionato.
 // Dopo l'invio: la conferma del piano al posto del form. Con un errore il form resta compilato.
+// Dal 04/12/2026 (sito finale): campi visibili Nome, Studio, Email, Telefono (facoltativo), Dimensione dello studio
+// e il consenso; sotto il pulsante, cosa succede dopo. Ruolo, priorità, volume di mail e strumenti non si chiedono più:
+// partono vuoti, con le stesse chiavi (src/scripts/diagnosi.ts), e api/lead.js non li richiede.
 import { diagnosi as d } from '../../content/storia';
 
 const f = d.form;
@@ -41,46 +44,13 @@ const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
             <label for="phone">{f.telefono.etichetta} <span class="mo-facoltativo">{f.telefono.facoltativo}</span></label>
             <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder={f.telefono.segnaposto} />
           </div>
-          <div class="mo-campo">
-            <label for="role" data-uguale>{f.ruolo.etichetta}</label>
-            <select {...campo('role')} name="role" required>
-              <option value="">{f.ruolo.vuoto}</option>
-              {f.ruolo.opzioni.map((o) => <option value={o}>{o}</option>)}
-            </select>
-            <p class="mo-errore" id="err-role" hidden>{f.ruolo.errore}</p>
-          </div>
-          <div class="mo-campo">
-            <label for="teamSize" data-uguale>{f.persone.etichetta}</label>
+          <div class="mo-campo mo-largo">
+            <label for="teamSize" data-modificato="4/12">{f.persone.etichetta}</label>
             <select {...campo('teamSize')} name="teamSize" required>
               <option value="">{f.persone.vuoto}</option>
               {f.persone.opzioni.map((o) => <option value={o}>{o}</option>)}
             </select>
             <p class="mo-errore" id="err-teamSize" hidden>{f.persone.errore}</p>
-          </div>
-
-          <fieldset class="mo-campo mo-largo mo-scelte" id="urgentProblem" aria-describedby="aiuto-urgentProblem err-urgentProblem">
-            <legend data-uguale>{f.priorita.etichetta}</legend>
-            <p class="mo-aiuto" id="aiuto-urgentProblem" data-uguale>{f.priorita.aiuto}</p>
-            <div class="mo-opzioni">
-              {f.priorita.opzioni.map((o) => (
-                <label class="mo-opzione">
-                  <input type="checkbox" name="urgentProblem" value={o.valore} />
-                  <span data-uguale>{o.testo}</span>
-                </label>
-              ))}
-            </div>
-            <p class="mo-errore" id="err-urgentProblem" hidden>{f.priorita.errore}</p>
-          </fieldset>
-
-          <div class="mo-campo mo-largo">
-            <label for="dailyEmailVolume" data-uguale>{f.volume.etichetta}</label>
-            <input {...campo('dailyEmailVolume')} name="dailyEmailVolume" type="text" placeholder={f.volume.segnaposto} required />
-            <p class="mo-errore" id="err-dailyEmailVolume" hidden>{f.volume.errore}</p>
-          </div>
-          <div class="mo-campo mo-largo">
-            <label for="currentTools" data-uguale>{f.strumenti.etichetta}</label>
-            <textarea {...campo('currentTools')} name="currentTools" rows="3" placeholder={f.strumenti.segnaposto} required></textarea>
-            <p class="mo-errore" id="err-currentTools" hidden>{f.strumenti.errore}</p>
           </div>
 
           <div class="mo-campo mo-largo mo-consenso">
@@ -94,7 +64,7 @@ const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
 
         <div class="mo-invio">
           <button type="submit" class="btn btn-primario" data-testo={f.pulsante} data-invio={f.invio} data-modificato="1/12">{f.pulsante}</button>
-          <p class="mo-sotto" data-uguale>{f.sotto}</p>
+          <p class="mo-sotto" data-modificato="4/12"><strong>{f.sotto.titolo}</strong> {f.sotto.testo}</p>
         </div>
         <p class="mo-esito mo-esito-errore" role="alert" hidden data-diagnosi-errore data-uguale>{f.errore}</p>
       </form>

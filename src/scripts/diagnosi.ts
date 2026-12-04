@@ -1,6 +1,9 @@
 // Form della diagnosi: stesso invio di main (index.html dopo 58e6b05), con la grafica nuova.
-// - Stessi campi obbligatori di main, più il consenso privacy. Errori accanto al campo, fuoco sul primo.
-// - POST a /api/lead con le stesse chiavi, nello stesso ordine e nello stesso formato di main (api/lead.js non cambia).
+// - Dal 04/12/2026 (sito finale) i campi sono Nome, Studio, Email, Telefono (facoltativo), Dimensione dello studio e
+//   il consenso privacy. Errori accanto al campo, fuoco sul primo.
+// - POST a /api/lead con le stesse chiavi, nello stesso ordine e nello stesso formato di main (api/lead.js non cambia):
+//   ruolo, priorità, volume di mail e strumenti non si chiedono più e partono vuoti. Il server richiede solo nome,
+//   studio ed email.
 // - I dati del calcolatore si aggiungono solo se il visitatore l'ha usato; altrimenti le chiavi restano vuote.
 // - sourceCta: l'ultimo link con data-cta cliccato, come su main ('direct' se nessuno).
 // - Esiti sempre visibili: conferma al posto del form, oppure errore con i dati ancora nel form. Doppio invio bloccato.
@@ -21,23 +24,21 @@ function avvia(area: HTMLElement) {
   const fatto = area.querySelector<HTMLElement>('[data-diagnosi-fatto]')!;
   const erroreRete = form.querySelector<HTMLElement>('[data-diagnosi-errore]')!;
   const pulsante = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-  const priorita = [...form.querySelectorAll<HTMLInputElement>('input[name="urgentProblem"]')];
   const consenso = form.querySelector<HTMLInputElement>('#consenso')!;
   const campo = (id: string) => form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(`#${id}`)!;
 
-  // Obbligatori di main, nello stesso ordine; poi la priorità (almeno una) e il consenso.
-  const testi = ['name', 'studio', 'email', 'role', 'teamSize', 'dailyEmailVolume', 'currentTools'];
+  // Obbligatori: nome, studio, email e dimensione dello studio; poi il consenso.
+  const testi = ['name', 'studio', 'email', 'teamSize'];
   const regole: { id: string; valido: () => boolean; fuoco: () => HTMLElement }[] = [
     ...testi.map((id) => ({
       id,
       valido: () => (id === 'email' ? /\S+@\S+\.\S+/.test(campo(id).value) : campo(id).value.trim() !== ''),
       fuoco: () => campo(id) as HTMLElement,
     })),
-    { id: 'urgentProblem', valido: () => priorita.some((p) => p.checked), fuoco: () => priorita[0] },
     { id: 'consenso', valido: () => consenso.checked, fuoco: () => consenso },
   ];
   // Ordine visivo del form: il fuoco va al primo campo sbagliato dall'alto.
-  const ordine = ['name', 'studio', 'email', 'role', 'teamSize', 'urgentProblem', 'dailyEmailVolume', 'currentTools', 'consenso'];
+  const ordine = ['name', 'studio', 'email', 'teamSize', 'consenso'];
 
   let tentato = false;
   let inVolo = false;
@@ -45,11 +46,9 @@ function avvia(area: HTMLElement) {
   function segna(id: string, sbagliato: boolean) {
     const messaggio = form.querySelector<HTMLElement>(`#err-${id}`)!;
     messaggio.hidden = !sbagliato;
-    const bersagli = id === 'urgentProblem' ? [form.querySelector<HTMLElement>('#urgentProblem')!] : [form.querySelector<HTMLElement>(`#${id}`)!];
-    for (const b of bersagli) {
-      if (sbagliato) b.setAttribute('aria-invalid', 'true');
-      else b.removeAttribute('aria-invalid');
-    }
+    const b = form.querySelector<HTMLElement>(`#${id}`)!;
+    if (sbagliato) b.setAttribute('aria-invalid', 'true');
+    else b.removeAttribute('aria-invalid');
   }
 
   function controlla() {
@@ -99,11 +98,11 @@ function avvia(area: HTMLElement) {
       studio: campo('studio').value.trim(),
       email: campo('email').value.trim(),
       phone: campo('phone').value.trim(),
-      role: campo('role').value,
+      role: '',
       teamSize: campo('teamSize').value,
-      dailyEmailVolume: campo('dailyEmailVolume').value.trim(),
-      currentTools: campo('currentTools').value.trim(),
-      urgentProblem: priorita.filter((p) => p.checked).map((p) => p.value).join(', '),
+      dailyEmailVolume: '',
+      currentTools: '',
+      urgentProblem: '',
       hoursPerDay: calc.hoursPerDay,
       lawyers: calc.lawyers,
       hourlyRate: calc.hourlyRate,

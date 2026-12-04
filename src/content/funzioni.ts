@@ -6,6 +6,9 @@
 // (src/content/verifica.ts). Le anteprime funzionano comunque e mostrano gli avvisi.
 // Dal 02/12/2026 (fase 11, Federico): fattura e pagamento li segna l'avvocato sulla proforma; solleciti, avvisi di
 // insoluto e riconciliazione non sono attivi; la proforma si invia al cliente, non parte da sola.
+// Dal 04/12/2026 (sito finale, spec di Federico): tutto ciò che compare nel video demo è in produzione, quindi i
+// solleciti sono attivi (pronti quando una proforma scade, inviati con un clic, fermati da "Pagata"). Il documento
+// economico si chiama "Riepilogo attività"; l'identificativo interno resta `report`.
 
 export type StatoFunzione = 'attiva' | 'in rilascio';
 export type StatoDato = 'confermato' | 'da confermare';
@@ -17,7 +20,7 @@ export const funzioni = {
   archiviazione: { nome: 'Archiviazione di mail e allegati in PDF per cliente e pratica', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   'nomi-progressivi': { nome: 'Nomi dei file con numerazione progressiva per pratica', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   'cartella-lavoro': { nome: 'Cartella di lavoro con riepilogo AI e avviso al collaboratore', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
-  report: { nome: 'Report per cliente e pratica', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  report: { nome: 'Riepilogo attività per cliente e pratica', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   pratiche: { nome: 'Pratiche in lista e in pipeline con scheda', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   ruoli: { nome: 'Ruoli e permessi', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   etichette: { nome: 'Etichette in Outlook dall’analisi', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
@@ -33,18 +36,18 @@ export const funzioni = {
   'server-ue': { nome: 'Elaborazione su server in Europa, dati non usati per addestrare modelli', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   // Dal 29/11/2026 (fase 4, sessione 11: il controllo economico al centro della pagina). Attive per Federico:
   'calendario-valore': { nome: 'Calendario con eventi valorizzati: appuntamenti in ore e valore', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
-  proforma: { nome: 'Proforma dal report', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  proforma: { nome: 'Proforma dal Riepilogo attività', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   fatturazione: { nome: 'Stato fatturata segnato dall’avvocato sulla proforma', stato: 'attiva', fonte: 'Federico, 02/12/2026' },
   'pagamento-registrato': { nome: 'Pagamento segnato dall’avvocato sulla proforma fatturata', stato: 'attiva', fonte: 'Federico, 02/12/2026' },
   'costo-interno': { nome: 'Costo orario interno di soci e collaboratori', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   'valore-persona': { nome: 'Valore e costo per persona', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   // Dal 29/11/2026 (fase 4, sessione 12: il filo del fatturato). Attive per Federico:
-  'stima-ore': { nome: 'Stima AI delle ore delle attività incluse nel report senza ore scritte a mano', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
-  'conferma-ore': { nome: 'Revisione e conferma delle ore stimate prima di generare il report o la proforma', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  'stima-ore': { nome: 'Stima AI delle ore delle attività incluse nel Riepilogo attività senza ore scritte a mano', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  'conferma-ore': { nome: 'Revisione e conferma delle ore stimate prima di generare il Riepilogo attività o la proforma', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   'invio-proforma': { nome: 'Invio della proforma al cliente', stato: 'attiva', fonte: 'Federico, 02/12/2026' },
-  // In rilascio fino al 29/11, attive dal 30/11/2026 (fase 7), di nuovo non attive dal 02/12/2026 (fase 11):
-  // nessuna frase della pagina può citarle.
-  solleciti: { nome: 'Solleciti automatici ai clienti che non pagano', stato: 'in rilascio', fonte: 'Federico, 02/12/2026' },
+  // Solleciti: attivi dal 04/12/2026 (spec del sito finale: sono nel video demo, quindi in produzione).
+  solleciti: { nome: 'Solleciti automatici o inviati con un clic, con testi pronti in base ai giorni di ritardo, fermati da Pagata', stato: 'attiva', fonte: 'Federico, 04/12/2026' },
+  // Non attive dal 02/12/2026 (fase 11): nessuna frase della pagina può citarle.
   'avvisi-insoluto': { nome: 'Avvisi di insoluto', stato: 'in rilascio', fonte: 'Federico, 02/12/2026' },
   riconciliazione: { nome: 'Riconciliazione bancaria degli incassi', stato: 'in rilascio', fonte: 'Federico, 02/12/2026' },
 } satisfies Record<string, { nome: string; stato: StatoFunzione; fonte: string }>;
@@ -153,13 +156,24 @@ export const persone: Persona[] = [
 
 export const casoScln = {
   studio: 'SCLN Legal Network',
-  // 8, 80 e 41: numeri al 17/11/2026 dal piano F.8, confermati da Federico il 30/11/2026, aggiornabili.
-  // 600+: già pubblicato sul sito attuale (caso studio SCLN, "600+ email/mese gestite automaticamente").
+  // Dal 04/12/2026 (sera): dati reali di SCLN dal 16 luglio al 4 dicembre 2026, forniti da Federico (lettura del
+  // database in sola lettura, fatta da lui). Sostituiscono 600+ email al mese, 8 caselle, 80 pratiche e 41 clienti,
+  // che con i dati nuovi sarebbero in contraddizione. Fuori per scelta: le caselle (8 su 9), le circa 7.500 date
+  // individuate ma mai esaminate, le ore stimate (circa 2.400, non confermate) e qualsiasi valore in euro.
   numeri: [
-    { valore: '600+', etichetta: 'email al mese', stato: 'confermato', fonte: 'sito attuale' },
-    { valore: '8', etichetta: 'caselle email collegate', stato: 'confermato', fonte: 'Federico, 30/11/2026, aggiornabili' },
-    { valore: '80', etichetta: 'pratiche aperte', stato: 'confermato', fonte: 'Federico, 30/11/2026, aggiornabili' },
-    { valore: '41', etichetta: 'clienti attivi', stato: 'confermato', fonte: 'Federico, 30/11/2026, aggiornabili' },
+    { valore: '5.850', etichetta: 'email al mese circa, a ottobre e novembre', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '89', etichetta: 'pratiche gestite', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '44', etichetta: 'clienti', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '9', etichetta: 'avvocati', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+  ] as { valore: string; etichetta: string; stato: StatoDato; fonte: string }[],
+  // Risultati misurati: i sei dati più forti tra quelli che reggono (archivio, documenti, scadenze, collaboratori).
+  misurati: [
+    { valore: '19.035', etichetta: 'email archiviate in PDF, ricevute e inviate', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '14.914', etichetta: 'email lette, riassunte e classificate in automatico', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '7.211', etichetta: 'allegati archiviati', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '1.578', etichetta: 'email arrivate di sera o nel weekend, già archiviate e classificate al mattino', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '290', etichetta: 'scadenze messe in calendario dalle email', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '88', etichetta: 'assegnazioni ai collaboratori, tutte andate a buon fine', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
   ] as { valore: string; etichetta: string; stato: StatoDato; fonte: string }[],
   // Già pubblicata sul sito attuale (caso studio SCLN, "Voce dal progetto").
   citazione: {
@@ -185,10 +199,10 @@ export const faqSottotitolo = 'Le domande reali che ogni studio fa, con risposte
 export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: string; modificato?: string; domandaModificata?: string; nuova?: boolean }[] = [
   {
     d: 'Abbiamo già una segretaria che gestisce email e PEC. Serve comunque?',
-    r: 'Dipende da cosa fa la segretaria. Se gestisce le relazioni con i clienti, coordina le agende e supporta i soci, INNOVALEX non tocca nulla di questo. Se passa ore ad archiviare email, costruire riepiloghi a mano e mandare recap ai collaboratori via WhatsApp, allora stai pagando una risorsa qualificata per fare lavoro che un sistema fa meglio, più velocemente e senza errori. INNOVALEX libera quella persona per fare il lavoro che vale davvero.',
-    funzioni: [],
-    // Fase 11 (02/12): tolta la parola "automatizzato", vietata nei testi visibili
-    modificato: '2/12',
+    // Sito finale (04/12/2026): risposta nuova di Federico
+    r: 'Sì. Smette di rinominare allegati e archiviare mail, e si dedica a clienti, agenda e cancelleria.',
+    funzioni: ['archiviazione', 'nomi-progressivi'],
+    modificato: '4/12',
   },
   {
     d: 'Dobbiamo cambiare gestionale?',
@@ -218,12 +232,12 @@ export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: str
     modificato: '1/12-b',
   },
   {
-    // Fase 11 (02/12): domanda e risposta nuove. La proforma non parte da sola; fattura e pagamento li segna l'avvocato.
-    d: 'Posso preparare la parcella direttamente dal riepilogo?',
-    r: 'Sì. Rivedi le eventuali ore stimate, generi la proforma dal riepilogo e poi segni quando è fatturata e pagata.',
-    funzioni: ['stima-ore', 'conferma-ore', 'report', 'proforma', 'fatturazione', 'pagamento-registrato'],
-    aggiunto: '2/12',
-    domandaModificata: '2/12',
+    // Sito finale (04/12/2026): domanda e risposta nuove di Federico
+    d: 'Si può generare la proforma dal Riepilogo attività?',
+    r: 'Sì. Confermi le ore, INNOVALEX prepara Riepilogo attività e proforma, e li invii al cliente con un clic. Se il pagamento non arriva alla scadenza partono i solleciti: automatici, oppure inviati da te con un clic, con testi già pronti in base ai giorni di ritardo.',
+    funzioni: ['conferma-ore', 'report', 'proforma', 'invio-proforma', 'solleciti'],
+    aggiunto: '4/12',
+    domandaModificata: '4/12',
   },
   { d: 'L’AI decide al posto dell’avvocato?', r: 'No. L’AI propone, l’avvocato conferma.', funzioni: [] },
   {

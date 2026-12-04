@@ -1,0 +1,118 @@
+src/content/funzioni.ts:19:  'cartella-lavoro': { nome: 'Cartella di lavoro con riepilogo AI e avviso al collaboratore', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
+src/content/funzioni.ts:20:  report: { nome: 'Report per cliente e pratica', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+src/content/funzioni.ts:36:  proforma: { nome: 'Proforma dal report', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+src/content/funzioni.ts:41:  // Dal 29/11/2026 (fase 4, sessione 12: il filo del fatturato). Attive per Federico:
+src/content/funzioni.ts:42:  'stima-ore': { nome: 'Stima AI delle ore delle attività incluse nel report senza ore scritte a mano', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+src/content/funzioni.ts:43:  'conferma-ore': { nome: 'Revisione e conferma delle ore stimate prima di generare il report o la proforma', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+src/content/funzioni.ts:196:    funzioni: ['report', 'pratiche', 'crm', 'scadenze-da-mail'],
+src/content/funzioni.ts:203:    funzioni: ['attivita-valore', 'calendario-valore', 'report', 'costo-interno'],
+src/content/funzioni.ts:216:    r: 'Gli obiettivi vengono definiti prima della firma, non dopo. In discovery stabiliamo insieme cosa significa successo per il tuo studio: quante ore recuperate, quali numeri ricevi, come funziona l’assegnazione ai collaboratori
+src/content/funzioni.ts:222:    d: 'Posso preparare la parcella direttamente dal riepilogo?',
+src/content/funzioni.ts:223:    r: 'Sì. Rivedi le eventuali ore stimate, generi la proforma dal riepilogo e poi segni quando è fatturata e pagata.',
+src/content/funzioni.ts:224:    funzioni: ['stima-ore', 'conferma-ore', 'report', 'proforma', 'fatturazione', 'pagamento-registrato'],
+src/content/storia.ts:42:// sul filo del fatturato. Fase 8 bis (30/11): title e descrizione nuovi di Federico, senza il controllo di gestione, e
+src/content/storia.ts:43:// fra le funzioni proforma e fatturazione (le ore fatturate) al posto del report.
+src/content/storia.ts:51:    funzioni: ['pannello-outlook', 'cartella-lavoro', 'carichi-team', 'archiviazione', 'nomi-progressivi', 'attivita-valore', 'report', 'proforma', 'fatturazione', 'pagamento-registrato'] as IdFunzione[],
+src/content/storia.ts:58:// Sessione 12 (29/11): il filo del fatturato. Titolo con "studio legale", sottotitolo sui due modi di recuperarlo:
+src/content/storia.ts:65:const funzioniEroe: IdFunzione[] = ['pannello-outlook', 'cartella-lavoro', 'carichi-team', 'archiviazione', 'nomi-progressivi', 'analisi-documenti', 'scadenze-da-mail', 'attivita-valore', 'report', 'proforma', 'fatturazione', 'pagament
+src/content/storia.ts:100:        { testo: 'Assegni la pratica dalla mail: il collaboratore riceve cartella, documenti e riepilogo.', funzioni: ['pannello-outlook', 'cartella-lavoro'] as IdFunzione[] },
+src/content/storia.ts:128:      funzioni: ['report', 'attivita-valore', 'valore-persona', 'costo-interno'] as IdFunzione[],
+src/content/storia.ts:138:  // Fase 11 (02/12): testo introduttivo nuovo; via i due numeri (37% con la fonte Clio, 750 €).
+src/content/storia.ts:145:  // Dal 29/11 (sessione 12, il filo del fatturato) la timeline racconta tutta la giornata: titolo nuovo [29/11],
+src/content/storia.ts:148:    titolo: 'La giornata scorre. Il lavoro fatturabile sparisce.',
+src/content/storia.ts:155:      { ora: '13:00', testo: 'Quattro ore lavorate. Una e mezza fatturabili.', uguale: true },
+src/content/storia.ts:168:// alla partenza, con il 50% (le ore perse che tornano nel report); Ordine Operativo 8%, Governance Operativa 7%.
+src/content/storia.ts:169:// Massimo e risultato di partenza invariati (165.000 € l'anno).
+src/content/storia.ts:172:// Dall'1/12/2026 (fase 10) nei testi della pagina non si dice più "report" ma riepilogo, proforma, parcella. Resta solo
+src/content/storia.ts:173:// nella fonte Clio e nelle schermate del prodotto ("Includi nel report" nel pannello).
+src/content/storia.ts:178:  lead: 'Anche uno studio che funziona lascia sul tavolo tempo e fatturato. Inserisci i dati del tuo studio: il calcolo parte dai tuoi numeri e mostra quanto lavoro già svolto può arrivare in fattura.',
+src/content/storia.ts:179:  nota: 'Il calcolo usa i tuoi numeri. L’unica ipotesi è quanto tempo recupera ogni sistema, ed è scritta accanto a ognuno.',
+src/content/storia.ts:190:  // Il 50% della Visibilità Economica sono le ore perse che tornano nel report: lo dice la riga dell'ipotesi prudente.
+src/content/storia.ts:200:      funzioni: ['report', 'attivita-valore'] as IdFunzione[],
+src/content/storia.ts:226:    annuale: 'Valore annuale recuperabile',
+src/content/storia.ts:230:    risparmio: 'Valore recuperabile al mese',
+src/content/storia.ts:256:  'INNOVALEX lavora in background mentre gestisci la posta. Un click dal pannello e parte tutto: archivio, cartella al collaboratore con il riepilogo, scadenza in calendario, ore nel riepilogo della pratica, fino alla proforma.',
+src/content/storia.ts:276:    funzioni: ['analisi-mail', 'pannello-outlook', 'archiviazione', 'cartella-lavoro', 'scadenze-da-mail', 'calendario', 'report', 'proforma'] as IdFunzione[],
+src/content/storia.ts:293:        frase: 'Le scadenze vanno in agenda e il collaboratore riceve cartella e riepilogo.',
+src/content/storia.ts:299:        frase: 'L’attività entra nel riepilogo della pratica, fino alla parcella e al pagamento.',
+src/content/storia.ts:301:        funzioni: ['report', 'attivita-valore', 'proforma', 'pagamento-registrato'] as IdFunzione[],
+src/content/storia.ts:338:        'La mail in PDF e i suoi allegati, in ordine, nella cartella del cliente e della pratica. Se assegni la pratica, il collaboratore li trova anche nella sua cartella di lavoro, con il riepilogo.',
+src/content/storia.ts:372:const funzioniCiclo: IdFunzione[] = ['report', 'proforma', 'fatturazione', 'pagamento-registrato'];
+src/content/storia.ts:381:  funzioni: ['pannello-outlook', 'report', 'attivita-valore', 'valore-socio'] as IdFunzione[],
+src/content/storia.ts:383:  // quando la durata non si sa ancora, e si rivede prima del report o della proforma. Testi nuovi dei tre passaggi.
+src/content/storia.ts:389:      { nome: 'Includi.', testo: 'Dalla mail o dal calendario includi l’attività nel riepilogo del cliente, con un click. Se sai quanto tempo ti ha preso, scrivi le ore: la videocall di due ore entra con le sue due ore.', funzioni: ['
+src/content/storia.ts:390:      { nome: 'Stima, se serve.', testo: 'Se ancora non lo sai, lascia il campo vuoto: l’AI legge l’attività e stima il tempo. Il contratto da analizzare entra subito nel riepilogo.', funzioni: ['stima-ore', 'attivita-valore', 'report
+src/content/storia.ts:391:      { nome: 'Conferma.', testo: 'Prima del riepilogo o della proforma rivedi le ore stimate e le correggi se serve. L’ultima parola è tua.', funzioni: ['conferma-ore', 'report', 'proforma'] },
+src/content/storia.ts:415:      funzioni: ['report', 'costo-interno'],
+src/content/storia.ts:426:      testo: 'Ogni euro del riepilogo è collegato alle mail e agli appuntamenti da cui nasce.',
+src/content/storia.ts:427:      funzioni: ['report', 'calendario-valore'],
+src/content/storia.ts:435:      { nome: 'Proforma.', testo: 'Nasce dal riepilogo, senza ricopiare nulla.', aggiunto: '2/12', funzioni: ['report', 'proforma'] },
+src/content/storia.ts:447:        { nome: 'Proforma', nota: 'Dal riepilogo di novembre' },
+src/content/storia.ts:457:// Fino all'1/12 un blocco solo, aperto da "E le ore che oggi spendi in lavoro manuale tornano fatturabili." (tolto).
+src/content/storia.ts:499:          testo: 'Dall’interno della casella email, con un click, assegni la pratica al collaboratore. Il sistema crea automaticamente la cartella con tutti gli allegati, invia il riepilogo operativo e popola la dashboard. Nessun What
+src/content/storia.ts:517:// ---------- Fascia finale (fase 11, 02/12/2026): prima del form, al posto del riepilogo tolto ----------
+src/content/storia.ts:559:    funzioni: ['archiviazione', 'report', 'carichi-team'] as IdFunzione[],
+src/content/storia.ts:572:    'In 30 minuti analizziamo insieme i flussi reali del tuo studio: come gestisci le email oggi, quanto tempo va in operatività non fatturabile, come monitori il lavoro dei collaboratori, se sai esattamente quanto vale ogni pratica a
+src/content/storia.ts:598:        { valore: 'Archiviazione', testo: 'Recuperare Valore economico' },
+src/content/storia.ts:635:    funzioni: ['analisi-mail', 'pannello-outlook', 'pratiche', 'archiviazione', 'report'] as IdFunzione[],
+src/styles/storia.css:25:  /* I due numeri del problema (37% e 750 €): 96 px a 1440, 64 px a 390 */
+src/styles/storia.css:54:.riepilogo-titolo,
+src/styles/storia.css:89:.riepilogo-titolo,
+src/styles/storia.css:246:   va su tre righe e i tre numeri scendono sulla scrivania illuminata: la velatura resta fitta (0,84) fino al 60%,
+src/styles/storia.css:252:  background: linear-gradient(105deg, rgb(var(--velo) / 0.9) 0%, rgb(var(--velo) / 0.84) 60%, rgb(var(--velo) / 0.3) 100%);
+src/styles/storia.css:1271:/* Il meccanismo (sessione 12): dall'attività al report, senza timesheet. Titolo (H3) e tre passaggi numerati con
+src/styles/storia.css:1332:/* ---------- 5. Visibilità Economica: il ciclo economico, dal report all'incasso (dal 29/11, sessione 11) ----------
+src/styles/storia.css:1924:/* ---------- 7. Riepilogo (al posto della sezione AI) ----------
+src/styles/storia.css:1929:.riepilogo {
+src/styles/storia.css:1937:.riepilogo :focus-visible,
+src/styles/storia.css:1942:.riepilogo-interno {
+src/styles/storia.css:1948:.riepilogo-titolo {
+src/styles/storia.css:1953:.riepilogo-titolo span {
+src/styles/storia.css:1958:.riepilogo-testo {
+src/styles/storia.css:1967:.riepilogo-video {
+src/styles/storia.css:1971:.riepilogo-video > * {
+src/styles/storia.css:1978:.riepilogo-blocchi {
+src/styles/storia.css:1986:.riepilogo-blocco {
+src/styles/storia.css:2046:.riepilogo-azione {
+src/styles/storia.css:2051:  .riepilogo-azione .btn {
+src/styles/storia.css:2069:  .riepilogo-blocco {
+src/styles/storia.css:2437:  .bp-riepilogo,
+src/styles/storia.css:2632:/* Compliance da sola, dopo Chi siamo: lo spazio sopra che prima dava il riepilogo */
+src/components/sezioni/Visibilita.astro:6:// fatturato), il meccanismo al posto della leva "Niente timesheet.": titolo (H3) e tre passaggi numerati, Includi,
+src/components/sezioni/Visibilita.astro:9:// colonne da 1024 px). Poi il ciclo economico, dal report all'incasso: titolo (H3), testo, la lastra della fattura
+src/styles/griglia.css:362:  /* ---------- 7. Riepilogo e compliance ---------- */
+src/styles/griglia.css:364:  .riepilogo-blocchi {
+src/components/sezioni/FasciaFinale.astro:2:// Fascia finale (fase 11, 02/12/2026): prima del form, al posto del riepilogo tolto. Stessa fascia blu notte e
+src/components/sezioni/FasciaFinale.astro:3:// stessa tipografia del riepilogo: titolo, una riga, il pulsante oro verso il form. Il pulsante tiene l'origine del
+src/components/sezioni/FasciaFinale.astro:4:// riepilogo (`riepilogo-diagnosi`): eventi delle statistiche e origine inviata dal form restano quelli di prima.
+src/components/sezioni/FasciaFinale.astro:7:<section id="fascia-finale" class="riepilogo finale" aria-labelledby="t-finale">
+src/components/sezioni/FasciaFinale.astro:8:  <div class="contenitore riepilogo-interno">
+src/components/sezioni/FasciaFinale.astro:9:    <div class="riepilogo-testa testa-sezione">
+src/components/sezioni/FasciaFinale.astro:10:      <h2 id="t-finale" class="riepilogo-titolo" data-aggiunto="2/12">{f.titolo}</h2>
+src/components/sezioni/FasciaFinale.astro:11:      <p class="riepilogo-testo testa-intro" data-aggiunto="2/12">{f.riga.testo}</p>
+src/components/sezioni/FasciaFinale.astro:13:    <p class="riepilogo-azione"><a class="btn btn-oro" href="#contatti" data-cta="riepilogo-diagnosi">{prenota}</a></p>
+src/components/sezioni/Sistemi.astro:2:// 6. Documenti (fase 11, 02/12/2026; fino all'1/12 "Il lavoro manuale che torna fatturabile", con Governance
+src/components/sezioni/Sistemi.astro:5:// in lavoro manuale tornano fatturabili." e il suo testo sono tolti; Collaboratori è una sezione sua, prima di questa
+src/styles/filo.css:476:.pn-report {
+src/styles/filo.css:1534:/* La lastra piccola (dal 29/11, sessione 12): la richiesta di conferma del prodotto, "Prima di generare il report".
+src/styles/filo.css:1722:.bp-riepilogo {
+src/components/sezioni/Problema.astro:4:// introduttivo nuovo, senza i due numeri (37% con la fonte Clio, 750 €); nella timeline in più le 10:30.
+src/components/sezioni/Problema.astro:29:        <span><i class="gl-oro"></i>Lavoro fatturabile, circa 3 ore su 8</span>
+src/components/sezioni/Compliance.astro:2:// Compliance. Fino all'1/12 nella fascia scura del riepilogo, sotto i tre blocchi; dal 02/12/2026 (fase 11) il
+src/components/sezioni/Compliance.astro:3:// riepilogo è tolto e la compliance è una sezione sua, tra Chi siamo e le FAQ, sullo stesso fondo blu notte.
+src/components/sezioni/Calcolatore.astro:67:                <span class="cs-quota">recupera {conArticolo(s.quota)} delle ore sulla posta</span>
+src/components/filo/ScenaValore.astro:4:// Dal 29/11 (sessione 12) la lastra piccola è la richiesta di conferma del prodotto, "Prima di generare il report":
+src/components/filo/LastraPannello.astro:17:  <div class="carta pn" role="img" aria-label="Pannello INNOVALEX in Outlook: cliente Rossi Srl, pratica Rossi Srl c. Edilvetta, assegnata ad Avv. Sara Lombrici, 1,5 ore, inclusa nel report. Si preme Conferma.">
+src/components/filo/LastraPannello.astro:42:      <div class="pn-report"><span class="ui-spunta"></span>Includi nel report</div>
+src/components/filo/ScenaPassaggio.astro:12:    <div class="carta" role="img" aria-label="La pratica Rossi Srl c. Edilvetta passa da Avv. Sara Lombrici ad Avv. Paolo Neri: la cartella di lavoro con il riepilogo della conversazione e tre documenti arriva a lui,
+src/components/filo/ScenaPassaggio.astro:21:          <div class="bp-riepilogo">
+src/components/filo/ScenaPassaggio.astro:22:            <p class="bp-etichetta">Riepilogo della conversazione</p>
+src/scripts/statistiche.ts:18:  'riepilogo-diagnosi': 'riepilogo',
+src/lib/calcolo.ts:2://   quota recuperata = somma delle quote dei sistemi scelti, al massimo 0,65
+src/lib/calcolo.ts:3://   ore recuperate all'anno = ore perse al giorno × 220 giorni × avvocati × quota
+src/lib/calcolo.ts:4://   valore annuale = ore recuperate all'anno × tariffa
+src/pages/privacy-policy.astro:32:      <li>I valori del calcolatore: ore al giorno, tariffa oraria, numero di avvocati, sistemi scelti, valore annuale, ore al mese recuperate e risparmio mensile.</li>
+src/scripts/calcolatore.ts:139:      ore_mese_recuperate: `${Math.round(ultimo?.oreMese ?? 0)}h`,
+api/roi-lead.js:25:    ore_mese_recuperate,
+api/roi-lead.js:44:    `Ore/mese recuperate: ${ore_mese_recuperate || '-'}`,
+api/roi-lead.js:84:      `Ore/mese recuperate: ${ore_mese_recuperate || '-'}`,

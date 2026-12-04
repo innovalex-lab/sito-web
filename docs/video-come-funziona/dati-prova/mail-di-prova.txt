@@ -1,0 +1,22 @@
+MAIL DI PROVA (script versione 2, 3/12; mittente Paolo Rossi)
+
+Paolo Rossi, referente di Rossi Srl, inoltra allo studio la diffida ricevuta da Edilvetta.
+
+Da: una casella che Federico ha già, con nome mittente "Paolo Rossi, Rossi Srl"
+A: INNOVALEX@innovalexai.it
+Oggetto: Diffida ad adempiere Edilvetta
+Allegati: scan_0042.pdf e IMG_2231.jpg (in questa cartella; si rigenerano con la data giusta il giorno delle riprese)
+
+Testo (dal 3/12 con la data del termine scritta nella mail: il prodotto rileva le scadenze dal testo della mail):
+Buongiorno Avvocata,
+le inoltro la diffida ad adempiere che Edilvetta ci ha mandato ieri.
+Ci dà 15 giorni: il termine per rispondere scade il 17 dicembre 2026.
+In allegato la scansione e la foto della busta.
+
+Paolo Rossi
+Rossi Srl
+
+MAIL PRECEDENTI (per avere 2 o 3 documenti già archiviati prima della ripresa; da confermare dopo la prima prova)
+1. Oggetto: Mancato pagamento forniture Edilvetta: contratto e fatture. Allegati: contratto quadro di fornitura, fatture insolute.
+2. Oggetto: Mancato pagamento forniture Edilvetta: incarico firmato. Allegato: incarico firmato.
+(Stessi oggetti che la demo ha già nella pratica di Rossi Srl. Gli allegati li preparo quando è chiaro come il prodotto numera.)

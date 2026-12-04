@@ -1,0 +1,22 @@
+// Apre (senza inviare niente) la scheda Solleciti e la finestra "Richiedi documenti" della demo e ne stampa il testo.
+import { collega } from './collega.mjs';
+const BASE = 'https://demo.innovalexai.it';
+const { browser, contesto } = await collega();
+const d = contesto.pages().find((x) => x.url().startsWith(BASE)); await d.bringToFront();
+const cdp = await contesto.newCDPSession(d); await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1392, height: 783, deviceScaleFactor: 1, mobile: false });
+const pulsanti = async (sel) => (await d.locator(sel + ' button').allInnerTexts()).map((x) => x.trim().replace(/\n+/g, ' / ')).filter(Boolean).join(' | ');
+await d.goto(BASE + '/?ripresa=1&solleciti=1#/economico/proforma'); await d.waitForTimeout(3000);
+await d.getByRole('button', { name: 'Solleciti', exact: true }).first().click().catch(async () => { await d.getByText('Solleciti', { exact: true }).last().click(); }); await d.waitForTimeout(1500);
+console.log('URL', d.url());
+const t = (await d.locator('main').innerText()).replace(/\n+/g, ' ~ '); const i = t.indexOf('Proforma e fatture (');
+console.log('=== SOLLECITI ===\n' + t.slice(i, i + 2200)); console.log('PULSANTI:', (await pulsanti('main')).slice(-700));
+await d.screenshot({ path: '../riprese/esplora-solleciti.png' });
+await d.evaluate(() => { const m = document.querySelector('main'); m.scrollTo({ top: 520 }); }); await d.waitForTimeout(600); await d.screenshot({ path: '../riprese/esplora-solleciti2.png' });
+await d.goto(BASE + '/?ripresa=1&solleciti=1#/pratiche/scheda/pr-001'); await d.waitForTimeout(3000);
+await d.getByRole('button', { name: 'Richiedi documenti', exact: true }).first().click(); await d.waitForTimeout(1500);
+console.log('\n=== RICHIEDI DOCUMENTI ===\n' + (await d.locator('[role=dialog]').first().innerText().catch(() => '(nessuna finestra)')).replace(/\n+/g, ' ~ ').slice(0, 1500));
+console.log('PULSANTI:', await pulsanti('[role=dialog]')); console.log('CAMPI:', await d.locator('[role=dialog] textarea').first().inputValue().catch(() => ''));
+await d.screenshot({ path: '../riprese/esplora-documenti.png' });
+await d.keyboard.press('Escape'); await d.waitForTimeout(500);
+await cdp.send('Emulation.clearDeviceMetricsOverride'); await cdp.detach();
+browser.close().catch(() => {}); setTimeout(() => process.exit(0), 1500);

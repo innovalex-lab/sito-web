@@ -1,48 +1,50 @@
 ---
-// 2. Il problema. Una sezione sola su fondo blu notte (dal 28/11/2026, sessione 6): intestazione in colonna,
-// la barra della giornata (statica), la giornata tipo e la timeline dello spreco. Dal 02/12/2026 (fase 11) testo
-// introduttivo nuovo, senza i due numeri (37% con la fonte Clio, 750 €); nella timeline in più le 10:30.
-// Unica animazione della sezione: la timeline si accende un orario alla volta mentre scorri.
-// Dal 26/11 la timeline ha sei orari: dopo le 13:00, "Venerdì, 18:30" (stesso stile, stessa accensione).
-// Dal 29/11 (sessione 12) sette orari sulla giornata intera: 8:00, 9:30, 11:00, 13:00, 15:00, 18:00, "Venerdì, 18:30".
-// Solo CSS (timeline di scorrimento, src/styles/storia.css); senza supporto o con movimento ridotto è tutta accesa.
+// 2. Il problema, su fondo blu notte: intestazione in colonna, la barra della giornata (statica), la frase grande
+// e la timeline della giornata, che si accende una fermata alla volta mentre scorri (solo CSS, src/styles/storia.css;
+// senza supporto o con movimento ridotto è tutta accesa).
+// Dal 04/12/2026 (sito finale): contenuti nuovi (punto A4 della spec) resi con la grafica della sezione, come ha
+// chiesto Federico. La barra va dalle 9 alle 19: in oro i ritagli in cui si fa l'avvocato. Nessun numero dichiarato.
 import { problema as c } from '../../content/storia';
+
+const { dalle, alle, avvocato, legenda } = c.barra;
+const ore = alle - dalle;
+const pezzi = avvocato.map(([da, a]) => ({ left: ((da - dalle) / ore) * 100, width: ((a - da) / ore) * 100 }));
+const scala = Array.from({ length: ore + 1 }, (_, i) => String(dalle + i));
 ---
 <section id="problema" class="problema notte" aria-labelledby="t-problema">
   <div class="contenitore notte-interno griglia-12">
     <div class="problema-testa testa-sezione">
-      <h2 id="t-problema" class="sezione-titolo" data-uguale>{c.titolo[0]}<br />{c.titolo[1]}</h2>
-      <p class="lead testa-intro" data-modificato="2/12">{c.lead}</p>
+      <h2 id="t-problema" class="sezione-titolo" data-modificato="4/12">{c.titolo}</h2>
+      <p class="lead testa-intro" data-modificato="4/12">{c.lead}</p>
     </div>
 
-    <figure class="giornata">
+    <figure class="giornata" style={`--ore:${ore}`}>
       <div class="giornata-lastra" aria-hidden="true">
         <div class="giornata-ore">
-          {Array.from({ length: 8 }, () => <span></span>)}
+          {Array.from({ length: ore }, () => <span></span>)}
         </div>
-        <div class="giornata-pieno"></div>
+        {pezzi.map((p) => <i class="giornata-pezzo" style={`left:${p.left.toFixed(2)}%;width:${p.width.toFixed(2)}%`}></i>)}
       </div>
       <div class="giornata-scala" aria-hidden="true">
-        {['9', '10', '11', '12', '13', '14', '15', '16', '17'].map((h) => <span>{h}</span>)}
+        {scala.map((h) => <span>{h}</span>)}
       </div>
       <figcaption class="giornata-legenda">
-        <span><i class="gl-oro"></i>Lavoro fatturabile, circa 3 ore su 8</span>
-        <span><i class="gl-resto"></i>Il resto: posta, ricerca di documenti, passaggi di consegne, aggiornamenti ai clienti</span>
+        <span><i class="gl-oro"></i>{legenda.avvocato}</span>
+        <span><i class="gl-resto"></i>{legenda.resto}</span>
       </figcaption>
     </figure>
 
     <div class="giornata-tipo col-1-5">
-      <h3 class="gt-titolo" data-uguale>{c.giornata.titolo[0]}<br />{c.giornata.titolo[1]}</h3>
-      <p class="gt-testo" data-uguale>{c.giornata.testo}</p>
+      <h3 class="gt-titolo" data-modificato="4/12">{c.chiusura[0]}<br />{c.chiusura[1]}<br /><span class="gt-oro">{c.chiusura[2]}</span></h3>
     </div>
 
     <div class="spreco col-7-12">
-      <h3 class="spreco-titolo" data-modificato="29/11">{c.timeline.titolo}</h3>
+      <h3 class="spreco-titolo" data-modificato="4/12">{c.timeline.titolo}</h3>
       <ol class="spreco-ore">
         {c.timeline.ore.map((o) => (
           <li class="spreco-ora">
             <time class="so-ora">{o.ora}</time>
-            <span class="so-testo" data-uguale={o.uguale ? '' : undefined} data-aggiunto={o.aggiunto}>{o.testo}</span>
+            <span class="so-testo" data-modificato="4/12">{o.testo}</span>
           </li>
         ))}
       </ol>
