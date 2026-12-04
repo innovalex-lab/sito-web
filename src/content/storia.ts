@@ -59,8 +59,8 @@ export const pagina = {
   title: 'INNOVALEX: il gestionale nato dentro uno studio legale',
   descrizione: {
     testo:
-      'Collaboratori e pratiche, documenti e scadenze, redditività: tre cose che oggi ti portano via la settimana, in un solo sistema dentro Outlook.',
-    funzioni: ['pannello-outlook', 'cartella-lavoro', 'pratiche', 'carichi-team', 'archiviazione', 'nomi-progressivi', 'scadenze-da-mail', 'attivita-valore', 'costo-interno'] as IdFunzione[],
+      'Collaboratori e pratiche, documenti e scadenze, redditività e pagamenti: tre cose che oggi ti portano via la settimana, in un solo sistema dentro Outlook.',
+    funzioni: ['pannello-outlook', 'cartella-lavoro', 'pratiche', 'carichi-team', 'archiviazione', 'nomi-progressivi', 'scadenze-da-mail', 'attivita-valore', 'costo-interno', 'proforma', 'fatturazione', 'solleciti', 'pagamento-registrato'] as IdFunzione[],
   },
 };
 
