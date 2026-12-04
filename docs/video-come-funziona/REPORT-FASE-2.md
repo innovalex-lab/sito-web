@@ -97,3 +97,12 @@ Tutte dall'interfaccia del prodotto.
 - Ok di Federico sulla versione completa, poi versione breve e quadrata.
 - Ripristino di DEV e cancellazione di `profilo-chrome/`: dopo l'ok sul video, perché dopo la cancellazione ogni nuova ripresa richiede di rifare gli accessi.
 - Inserimento nel sito: richiesta separata.
+
+## Reel verticale per Instagram (4 dicembre 2026, sera)
+
+- `finale/INNOVALEX-come-funziona-reel.mp4`: 1080×1920, H.264 + AAC, 129 s, colori standard (bt709), circa 16 MB. Copertina: `finale/copertina-reel.jpg`.
+- Stesse scene, stessi tempi e stesse frasi della terza versione, quindi l'audio è quello del file di Federico (`INNOVALEX_Come-Funziona.mp4`, copia in `finale/INNOVALEX-come-funziona-con-audio.mp4`) e resta a tempo.
+- Luogo e frase stanno sopra l'inquadratura; l'inquadratura è 10:9 e stringe sul punto dell'azione (pannello a grandezza naturale sul telefono). Margini liberi in alto e in basso per i comandi di Instagram.
+- Montaggio: `strumenti/monta-reel.py` (riusa tagli e tempi di `monta3.py`; i riquadri verticali sono nel dizionario `RIQ`). Grafiche verticali in `strumenti/grafica.mjs` (`corniceV`, `titoloV`, `logoV`, `fineV`).
+- Controlli: un fotogramma ogni 1,5 s su tutto il video. Indirizzo del mittente coperto in tutte le inquadrature del pannello, anche durante lo zoom. Collaboratori di prova, altre mail e "Archivio non disponibile" fuori inquadratura.
+- Limiti: nelle tabelle larghe della dashboard (solleciti, conferma delle stime, pipeline) alcune righe sono tagliate a destra o a sinistra, per tenere il testo leggibile sul telefono.
