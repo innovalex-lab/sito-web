@@ -1,6 +1,6 @@
 ---
-// 4. Come funziona. Dal 04/12/2026 (sito finale): titolo della sezione, sottotitolo, il video demo (2 min 9 s, senza
-// audio, didascalie nel video) e quattro blocchi, su quattro colonne da 1024 px e in colonna sotto. I testi di
+// 4. Come funziona. Dal 04/12/2026 (sito finale): titolo della sezione, sottotitolo, il video demo (2 min 9 s, con
+// audio e didascalie nel video; parte da solo senza audio e il pulsante "Attiva l'audio" lo accende) e quattro blocchi, su quattro colonne da 1024 px e in colonna sotto. I testi di
 // apertura di prima e la frase in evidenza (dal 26/11) sono fuori pagina: tornano con comeIntroInPagina
 // (src/content/storia.ts), e allora il sottotitolo diventa il titolo sopra il video. Le lastre della scena restano in
 // src/components/filo. Il video parte da solo una volta, senza audio, quando è visibile almeno per metà
@@ -48,6 +48,11 @@ const v = c.video;
         <source src={v.leggero} type="video/mp4" media="(max-width: 767px)" />
         <source src={v.hd} type="video/mp4" />
       </video>
+      {/* Il video parte da solo senza audio (i browser non permettono altro): un tocco qui e si sente */}
+      <button type="button" class="btn btn-oro come-audio" data-video-audio hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM12 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+        <span>{v.audio}</span>
+      </button>
     </div>
 
     <ol class="come-blocchi">

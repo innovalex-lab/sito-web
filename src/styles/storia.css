@@ -2695,6 +2695,36 @@
   box-shadow: 0 0 0 1px var(--lastra-bordo), var(--ombra-corta);
 }
 
+/* Il video sta sempre tutto nello schermo: largo al massimo 60rem e mai più alto dello spazio sotto l'intestazione
+   (meno un margine), centrato nella pagina. "Attiva l'audio" sta sopra il video, in alto a destra, finché è muto. */
+.come-video {
+  position: relative;
+  width: min(100%, 60rem, max(20rem, (100svh - var(--spacing-barra) - 17rem) * 16 / 9));
+  margin-inline: auto;
+}
+
+/* Chi arriva dal pulsante "Guarda come funziona (2 min)" o dal menu atterra con il titolo subito sotto
+   l'intestazione, senza lo spazio vuoto della sezione sopra: titolo, sottotitolo e video stanno nello schermo. */
+#come-funziona {
+  scroll-margin-top: calc(1rem - var(--spacing-sezione));
+}
+
+.come-audio {
+  position: absolute;
+  top: clamp(0.6rem, 2vw, 1.25rem);
+  right: clamp(0.6rem, 2vw, 1.25rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  box-shadow: 0 0.4rem 1.2rem -0.4rem rgb(0 0 0 / 0.6);
+}
+
+.come-audio[hidden] {
+  display: none;
+}
+
 .come-video video {
   display: block;
   width: 100%;
