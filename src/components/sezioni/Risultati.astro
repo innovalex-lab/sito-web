@@ -4,7 +4,7 @@
 // fermerebbe la build.
 // Accanto alla citazione il logo di SCLN Legal Network, come nel sito precedente (public/clienti/, ritagliato dal file di Federico).
 // Dal 04/12/2026 (sito finale) il caso è in blocchi: "Il contesto" con i quattro numeri, "Cosa usano ogni giorno" e
-// "Risultati misurati", pronto ma fuori pagina finché risultatiMisuratiInPagina è false (nessun testo segnaposto).
+// "Risultati misurati" (in pagina dal 04/12 sera con i dati reali di SCLN; si spegne con risultatiMisuratiInPagina).
 import { casoScln } from '../../content/funzioni';
 import { risultati as c, prenota, risultatiMisuratiInPagina } from '../../content/storia';
 import { produzione } from '../../content/verifica';
@@ -42,14 +42,16 @@ const b = c.blocchi;
               {b.uso.voci.map((v) => <li data-aggiunto="4/12">{v.testo}</li>)}
             </ul>
           </section>
-          {risultatiMisuratiInPagina && b.misurati.voci.length > 0 && (
+          {risultatiMisuratiInPagina && casoScln.misurati.length > 0 && (
             <section class="caso-blocco" aria-labelledby="t-caso-misurati">
-              <h4 id="t-caso-misurati" class="caso-blocco-titolo">{b.misurati.titolo}</h4>
-              <dl class="caso-numeri">
-                {b.misurati.voci.map((n) => (
+              <h4 id="t-caso-misurati" class="caso-blocco-titolo" data-aggiunto="4/12">{b.misurati.titolo}</h4>
+              <p class="caso-testo" data-aggiunto="4/12">{b.misurati.nota}</p>
+              <dl class="caso-numeri caso-misurati">
+                {casoScln.misurati.map((n) => (
                   <div>
-                    <dt>{n.etichetta}</dt>
+                    <dt data-aggiunto="4/12">{n.etichetta}</dt>
                     <dd>{n.valore}</dd>
+                    {!produzione && n.stato !== 'confermato' && <dd class="avviso-anteprima">Da confermare</dd>}
                   </div>
                 ))}
               </dl>

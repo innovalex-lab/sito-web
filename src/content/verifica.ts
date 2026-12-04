@@ -42,7 +42,7 @@ export function avvisiContenuti(): Avviso[] {
   for (const f of frasiConFunzioni()) controlla(`${f.dove}, "${f.testo.slice(0, 60)}"`, f.funzioni, false);
   for (const b of studio) controlla(`Tutto lo studio, ${b.titolo}`, b.funzioni, false);
   for (const f of faq) controlla(`FAQ, "${f.d}"`, f.funzioni, false);
-  for (const n of casoScln.numeri) {
+  for (const n of [...casoScln.numeri, ...casoScln.misurati]) {
     if (n.stato !== 'confermato') avvisi.push({ dove: 'Caso SCLN', problema: `dato da confermare: ${n.valore} ${n.etichetta} (fonte: ${n.fonte})`, esistente: false });
   }
   const c = casoScln.citazione;
@@ -62,7 +62,7 @@ export function avvisiContenuti(): Avviso[] {
 /** Dati del caso SCLN già confermati, con la loro fonte. Non generano avvisi. */
 export function datiConfermati() {
   return [
-    ...casoScln.numeri.filter((n) => n.stato === 'confermato').map((n) => ({ dato: `${n.valore} ${n.etichetta}`, fonte: n.fonte })),
+    ...[...casoScln.numeri, ...casoScln.misurati].filter((n) => n.stato === 'confermato').map((n) => ({ dato: `${n.valore} ${n.etichetta}`, fonte: n.fonte })),
     ...(casoScln.citazione.stato === 'confermato'
       ? [{ dato: `citazione di ${casoScln.citazione.autore}, ${casoScln.citazione.ente}`, fonte: casoScln.citazione.fonte }]
       : []),

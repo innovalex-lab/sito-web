@@ -2866,3 +2866,24 @@
   opacity: 0;
   visibility: hidden;
 }
+
+/* ---------- Caso SCLN, "Risultati misurati" (04/12/2026, sera) ----------
+   I sei dati reali: cifre più grandi di quelle del contesto, due colonne sul telefono e tre da 640 px. */
+.risultati .caso-misurati {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1.5rem;
+}
+
+.caso-misurati dd:not(.avviso-anteprima) {
+  font-size: clamp(1.875rem, 1.5rem + 1.3vw, 2.75rem);
+}
+
+.caso-misurati dt {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .risultati .caso-misurati {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

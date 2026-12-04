@@ -23,7 +23,7 @@ export const chiSiamoInPagina = true;
 // Sito finale (04/12/2026, spec di Federico). Il calcolatore resta nel codice ma non è in pagina; il terzo blocco del
 // caso SCLN ("Risultati misurati") è pronto ma nascosto finché non ci sono numeri misurati. Con true tornano in pagina.
 export const calcolatoreInPagina = false;
-export const risultatiMisuratiInPagina = false;
+export const risultatiMisuratiInPagina = true;
 // Come funziona: i testi di apertura di prima (due paragrafi, il paragrafo sul pannello e la frase in evidenza) non
 // sono nella spec, che chiede titolo, sottotitolo, video e quattro blocchi. Con loro in pagina il video finiva oltre
 // mille pixel sotto il titolo e il pulsante "Guarda come funziona (2 min)" non lo mostrava. Restano qui sotto
@@ -605,7 +605,8 @@ export const risultati = {
         { testo: 'Dashboard di pratiche e collaboratori', funzioni: ['pratiche', 'carichi-team'] as IdFunzione[] },
       ],
     },
-    misurati: { titolo: 'Risultati misurati', voci: [] as { valore: string; etichetta: string }[] },
+    // I numeri sono in src/content/funzioni.ts (casoScln.misurati); `nota` è il periodo a cui si riferiscono.
+    misurati: { titolo: 'Risultati misurati', nota: 'Dal 16 luglio al 4 dicembre 2026.' },
   },
 };
 

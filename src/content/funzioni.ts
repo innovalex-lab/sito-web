@@ -156,13 +156,24 @@ export const persone: Persona[] = [
 
 export const casoScln = {
   studio: 'SCLN Legal Network',
-  // 8, 80 e 41: numeri al 17/11/2026 dal piano F.8, confermati da Federico il 30/11/2026, aggiornabili.
-  // 600+: già pubblicato sul sito attuale (caso studio SCLN, "600+ email/mese gestite automaticamente").
+  // Dal 04/12/2026 (sera): dati reali di SCLN dal 16 luglio al 4 dicembre 2026, forniti da Federico (lettura del
+  // database in sola lettura, fatta da lui). Sostituiscono 600+ email al mese, 8 caselle, 80 pratiche e 41 clienti,
+  // che con i dati nuovi sarebbero in contraddizione. Fuori per scelta: le caselle (8 su 9), le circa 7.500 date
+  // individuate ma mai esaminate, le ore stimate (circa 2.400, non confermate) e qualsiasi valore in euro.
   numeri: [
-    { valore: '600+', etichetta: 'email al mese', stato: 'confermato', fonte: 'sito attuale' },
-    { valore: '8', etichetta: 'caselle email collegate', stato: 'confermato', fonte: 'Federico, 30/11/2026, aggiornabili' },
-    { valore: '80', etichetta: 'pratiche aperte', stato: 'confermato', fonte: 'Federico, 30/11/2026, aggiornabili' },
-    { valore: '41', etichetta: 'clienti attivi', stato: 'confermato', fonte: 'Federico, 30/11/2026, aggiornabili' },
+    { valore: '5.850', etichetta: 'email al mese circa, a ottobre e novembre', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '89', etichetta: 'pratiche gestite', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '44', etichetta: 'clienti', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '9', etichetta: 'avvocati', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+  ] as { valore: string; etichetta: string; stato: StatoDato; fonte: string }[],
+  // Risultati misurati: i sei dati più forti tra quelli che reggono (archivio, documenti, scadenze, collaboratori).
+  misurati: [
+    { valore: '19.035', etichetta: 'email archiviate in PDF, ricevute e inviate', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '14.914', etichetta: 'email lette, riassunte e classificate in automatico', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '7.211', etichetta: 'allegati archiviati', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '1.578', etichetta: 'email arrivate di sera o nel weekend, già archiviate e classificate al mattino', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '290', etichetta: 'scadenze messe in calendario dalle email', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '88', etichetta: 'assegnazioni ai collaboratori, tutte andate a buon fine', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
   ] as { valore: string; etichetta: string; stato: StatoDato; fonte: string }[],
   // Già pubblicata sul sito attuale (caso studio SCLN, "Voce dal progetto").
   citazione: {
