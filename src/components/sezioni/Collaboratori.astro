@@ -4,6 +4,7 @@
 // L'ancora è #collaboratori; #governance-operativa resta per i link di prima.
 import SistemaAffiancato from './SistemaAffiancato.astro';
 import ScenaPassaggio from '../filo/ScenaPassaggio.astro';
+import Prenota from '../Prenota.astro';
 import { sistemi as c } from '../../content/storia';
 
 const collaboratori = c.elenco.find((s) => s.id === 'collaboratori')!;
@@ -14,5 +15,6 @@ const collaboratori = c.elenco.find((s) => s.id === 'collaboratori')!;
     <SistemaAffiancato s={collaboratori} lato="destra" fila="fila-3" livello={2} etichettaAggiunta="2/12" class="sistema-governance">
       <ScenaPassaggio />
     </SistemaAffiancato>
+    <Prenota cta="collaboratori-diagnosi" />
   </div>
 </section>

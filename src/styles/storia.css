@@ -2840,3 +2840,29 @@
     gap: 2.25rem;
   }
 }
+
+/* ---------- Pulsanti (04/12/2026, sera) ----------
+   Prima schermata: un solo pulsante, che fa scendere. Dal video in giù: il pulsante per la call in ogni sezione
+   (src/components/Prenota.astro). Nell'intestazione della home il pulsante compare da dopo il video. */
+.eroe-scorri {
+  gap: 0.5rem;
+}
+
+.sezione-azione {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+@media (max-width: 479px) {
+  .sezione-azione .btn {
+    width: 100%;
+  }
+}
+
+.js .barra-fissa [data-cta='menu-diagnosi'] {
+  transition: opacity 0.2s ease, visibility 0.2s;
+}
+
+.js .barra-fissa:not(.dopo-video) [data-cta='menu-diagnosi'] {
+  opacity: 0;
+  visibility: hidden;
+}

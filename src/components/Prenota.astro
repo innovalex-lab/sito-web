@@ -1,0 +1,16 @@
+---
+// Il pulsante che porta al form (#contatti). Dal 04/12/2026 (richiesta di Federico): dal video in giù c'è in ogni
+// sezione; nella prima schermata no, lì c'è solo il pulsante per scendere. `cta` è l'origine del clic (statistiche).
+import { prenota } from '../content/storia';
+
+interface Props {
+  cta: string;
+  /** Sui fondi scuri il pulsante è oro, sui chiari blu. */
+  scuro?: boolean;
+  class?: string;
+}
+const { cta, scuro = false, class: classe } = Astro.props;
+---
+<p class:list={['sezione-azione', classe]}>
+  <a class:list={['btn', scuro ? 'btn-oro' : 'btn-primario']} href="#contatti" data-cta={cta} data-aggiunto="4/12">{prenota}</a>
+</p>

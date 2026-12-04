@@ -7,6 +7,7 @@
 import SistemaAffiancato from './SistemaAffiancato.astro';
 import DocumentiFascia from './DocumentiFascia.astro';
 import LastraContatto from '../filo/LastraContatto.astro';
+import Prenota from '../Prenota.astro';
 import { sistemi as c } from '../../content/storia';
 
 const ordine = c.elenco.find((s) => s.id === 'ordine-operativo')!;
@@ -20,5 +21,6 @@ const ordine = c.elenco.find((s) => s.id === 'ordine-operativo')!;
         <LastraContatto class="lastra-libera bn-contatto" stato="futura" />
       </div>
     </SistemaAffiancato>
+    <Prenota cta="documenti-diagnosi" />
   </div>
 </section>

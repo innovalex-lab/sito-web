@@ -13,7 +13,11 @@ export function evento(nome: 'Analisi inviata' | 'Calcolo richiesto' | 'Clic su 
 // Posizione del pulsante a partire dal suo data-cta (che non cambia: va a /api/lead come sourceCta)
 const posizioni: Record<string, string> = {
   'menu-diagnosi': 'menu',
-  'hero-diagnosi': 'prima schermata',
+  'come-diagnosi': 'come funziona',
+  'collaboratori-diagnosi': 'collaboratori',
+  'documenti-diagnosi': 'documenti',
+  'compliance-diagnosi': 'compliance',
+  'faq-diagnosi': 'domande frequenti',
   'visibilita-diagnosi': 'visibilità economica',
   'riepilogo-diagnosi': 'riepilogo',
   'risultati-diagnosi': 'risultati reali',

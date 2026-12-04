@@ -5,6 +5,7 @@
 // (src/content/storia.ts), e allora il sottotitolo diventa il titolo sopra il video. Le lastre della scena restano in
 // src/components/filo. Il video parte da solo una volta, senza audio, quando è visibile almeno per metà
 // (src/scripts/video.ts); con movimento ridotto non parte.
+import Prenota from '../Prenota.astro';
 import { comeFunziona as c, comeIntroInPagina } from '../../content/storia';
 
 const v = c.video;
@@ -64,6 +65,7 @@ const v = c.video;
         </li>
       ))}
     </ol>
+    <Prenota cta="come-diagnosi" />
   </div>
 </section>
 

@@ -86,11 +86,10 @@ export const eroe = {
       'Mail, PEC, allegati, scadenze e collaboratori si gestiscono con un clic dal pannello in Outlook, fino al pagamento. Il lavoro che non è fare l’avvocato smette di rubarti la giornata.',
     funzioni: funzioniEroe,
   },
-  // Principale: al form, pieno oro (lo stile dei pulsanti sui fondi scuri). Secondario: a Come funziona, a filo sottile.
-  pulsanti: {
-    principale: { testo: prenota, href: '#contatti', cta: 'hero-diagnosi' },
-    secondario: { testo: 'Guarda come funziona (2 min)', href: '#come-funziona', cta: 'hero-demo' },
-  },
+  // Dal 04/12/2026 (sera, richiesta di Federico): nella prima schermata un solo pulsante, che fa scendere alla
+  // sezione successiva. Niente pulsante per la call né per il video: prima si deve sentire il problema.
+  // Il pulsante per la call compare dal video in giù, in ogni sezione (src/components/Prenota.astro).
+  scorri: { testo: 'Scopri di più', href: '#pilastri' },
   fiducia: [
     { testo: 'Dentro Outlook e Microsoft 365, PEC comprese', funzioni: ['pannello-outlook'] as IdFunzione[] },
     { testo: 'Dati su server in Europa, mai usati per addestrare l’AI', funzioni: ['server-ue'] as IdFunzione[] },
