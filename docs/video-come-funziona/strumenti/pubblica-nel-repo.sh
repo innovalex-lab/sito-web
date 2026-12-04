@@ -8,7 +8,7 @@ mkdir -p "$DEST/strumenti" "$DEST/dati-prova" "$DEST/archivio"
 cp "$QUI/STORYBOARD.md" "$DEST/"
 cp "$QUI/fase2/APPUNTI-FASE-2.md" "$DEST/"
 cp "$QUI"/archivio/*.md "$DEST/archivio/"
-rsync -a --delete --exclude node_modules --exclude '.DS_Store' "$QUI/strumenti/" "$DEST/strumenti/"
+rsync -a --delete --exclude node_modules --exclude __pycache__ --exclude '.DS_Store' "$QUI/strumenti/" "$DEST/strumenti/"
 rsync -a --delete --exclude '.DS_Store' "$QUI/dati-prova/" "$DEST/dati-prova/"
 [ -f "$QUI/REPORT-FASE-2.md" ] && cp "$QUI/REPORT-FASE-2.md" "$DEST/" || true
 [ -d "$QUI/finale" ] && rsync -a --exclude '.DS_Store' "$QUI/finale/" "$DEST/finale/" || true
