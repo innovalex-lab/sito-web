@@ -226,3 +226,25 @@ Da fare:
 2. Ripresa B sulla stessa mail: pannello, pratica, Assegna a Avv. Sara Lombrici, Scadenze rilevate con Conferma, Conferma finale. Poi calendario di Outlook.
 3. Ripresa C: cartella STUDIO su OneDrive (e un secondo su ARCHIVIAZIONE).
 4. Montaggio, controllo dei fotogrammi, consegna in `finale/`, ripristini, "registrazione finita".
+
+## Stato alle 9:00 del 4/12 (video montato)
+
+Girato definitivo (in `riprese/`):
+- `AB-outlook.mp4`: lista con la mail non letta delle 18:49, apertura, pannello, pratica, Assegna a Avv. Sara Lombrici, scadenza rilevata e confermata, Conferma finale. Girato alle 8:00 del 4/12 nella finestra vera (1392 punti, scala 2).
+- `C-studio.mp4`: OneDrive, cartella del cliente, pratica, Mail, Allegati.
+- `D3-archivio.mp4`: archivio email della demo filtrato su Rossi Srl.
+- `D5a`, `D5b`, `D6a`, `D6b`: come sopra. `D4-scadenze.mp4` e `A-arrivo.mp4` non usati.
+
+Montaggio:
+- `strumenti/grafica.mjs` disegna le cornici con il testo di scena e il cartello finale (font e colori del sito, resi da Chrome senza finestra perché ffmpeg qui non ha il filtro per il testo).
+- `strumenti/monta.py <completo|breve|quadrato>` ritaglia ogni inquadratura, la mette nella cornice e unisce tutto con dissolvenze. I tagli e i ritagli sono nel file.
+- L'indirizzo del mittente nel pannello è coperto: la zona viene ridotta a pochi punti e riallargata, non si legge più.
+- I ritagli della scena 6 si fermano sopra l'avviso "Esito simulato" della demo.
+
+Consegna in `finale/`: completo 63,4 s, breve 27,5 s, quadrato 27,5 s, più WebM, copertine e fotogrammi chiave. Il report è `REPORT-FASE-2.md`.
+
+Calendario: alle 8:19 del 4/12, venti minuti dopo la conferma della scadenza, il 17 dicembre nel calendario di Outlook non mostrava eventi. La scena 4 usa solo il pannello.
+
+Aggiunte al REGISTRO DELLE MODIFICHE SU DEV: mail delle 18:49 confermata il 4/12 alle 8:00 sulla pratica con assegnazione ad Avv. Sara Lombrici; scadenza del 17/12/2026 confermata dal pannello; colonna "Nome" di OneDrive allargata; mail di prova segnate come lette.
+
+Da fare: ok di Federico sul video, poi ripristini, cancellazione di `profilo-chrome/`, "registrazione finita".

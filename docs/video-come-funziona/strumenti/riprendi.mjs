@@ -26,11 +26,12 @@ const CURSORE = () => {
   const b = document.createElement('div'); b.id = '__battito'; document.documentElement.appendChild(b); // tiene vivo il flusso dei fotogrammi
 };
 
-export async function preparaRipresa(pagina, contesto, nome, { cartella = '../riprese', larghezza = 1920 } = {}) {
+export async function preparaRipresa(pagina, contesto, nome, { cartella = '../riprese', larghezza = 1920, scala } = {}) {
   const LV = larghezza, AV = Math.round(larghezza * 9 / 16);
+  const SC = scala ?? L / LV; const PW = Math.round(LV * SC / 2) * 2, PH = Math.round(AV * SC / 2) * 2; // dimensioni in punti veri del girato
   const dir = path.resolve(cartella, nome); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
   const cdp = await contesto.newCDPSession(pagina);
-  await cdp.send('Emulation.setDeviceMetricsOverride', { width: LV, height: AV, deviceScaleFactor: L / LV, mobile: false });
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: LV, height: AV, deviceScaleFactor: SC, mobile: false });
   await pagina.waitForTimeout(1200);
   await pagina.evaluate(CURSORE);
   const fot = []; let n = 0; let attiva = false; let pos = { x: Math.round(LV / 2), y: Math.round(AV * 0.6) };
@@ -42,7 +43,7 @@ export async function preparaRipresa(pagina, contesto, nome, { cartella = '../ri
     dir, pagina, cdp,
     async cursore() { await pagina.evaluate(CURSORE); },
     async vai(x, y, ms = 0) { await pagina.evaluate(([x, y, ms]) => { const c = document.getElementById('__cur'); c.style.transitionDuration = ms + 'ms'; c.style.transform = `translate(${x - 5}px,${y - 3}px)`; }, [x, y, ms]); pos = { x, y }; },
-    async inizia() { attiva = true; await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 96, maxWidth: L * SCALA, maxHeight: A * SCALA, everyNthFrame: 1 }); await pagina.waitForTimeout(400); },
+    async inizia() { attiva = true; await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 96, maxWidth: PW, maxHeight: PH, everyNthFrame: 1 }); await pagina.waitForTimeout(400); },
     async pausa(ms) { await pagina.waitForTimeout(ms); },
     // movimento lento e pulito fino al punto, poi pausa breve
     async muovi(x, y, ms) { const d = Math.hypot(x - pos.x, y - pos.y); const durata = ms ?? Math.max(650, Math.min(1500, d * 1.5)); await r.vai(x, y, durata); await pagina.mouse.move(x, y, { steps: 12 }).catch(() => {}); await pagina.waitForTimeout(durata + 180); },
@@ -57,7 +58,7 @@ export async function preparaRipresa(pagina, contesto, nome, { cartella = '../ri
       righe.push(`file '${fot[fot.length - 1].f}'`);
       const elenco = path.join(dir, 'elenco.txt'); fs.writeFileSync(elenco, righe.join('\n'));
       const uscita = path.resolve(cartella, nome + '.mp4');
-      execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', elenco, '-vf', `fps=30,scale=${L * SCALA}:${A * SCALA}:flags=lanczos,format=yuv420p`, '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', uscita]);
+      execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', elenco, '-vf', `fps=30,scale=${PW}:${PH}:flags=lanczos,format=yuv420p`, '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', uscita]);
       const durata = fot[fot.length - 1].t - fot[0].t;
       fs.writeFileSync(path.join(dir, 'dati.json'), JSON.stringify({ fotogrammi: fot.length, durata }, null, 1));
       console.log(`RIPRESA ${nome}: ${fot.length} fotogrammi, ${durata.toFixed(1)} s → ${uscita}`);
