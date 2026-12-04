@@ -169,8 +169,9 @@ export const problema = {
 // Massimo e risultato di partenza invariati (165.000 € l'anno).
 // Mensile = annuale / 12 (prima il mensile usava 22 giorni al mese e l'annuale 220: 12 mesi non davano l'anno).
 
-// Dall'1/12/2026 (fase 10) nei testi della pagina non si dice più "report" ma riepilogo, proforma, parcella. Resta solo
-// nella fonte Clio e nelle schermate del prodotto ("Includi nel report" nel pannello).
+// Dall'1/12/2026 (fase 10) nei testi della pagina non si dice più "report" ma riepilogo, proforma, parcella. Dal
+// 04/12/2026 (Federico: "report non deve più esserci da nessuna parte") neanche nella grafica del pannello, che dice
+// "Includi nel riepilogo" come il prodotto. Gli id interni (funzione 'report', classe pn-report) restano.
 // Fase 11 (02/12/2026): titolo nuovo, moduli con i nomi delle tre sezioni, riga sotto il risultato. I valori inviati
 // (invio, etichettaLead), la logica e gli intervalli non cambiano.
 export const calcolatore = {
