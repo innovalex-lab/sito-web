@@ -2867,23 +2867,57 @@
   visibility: hidden;
 }
 
-/* ---------- Caso SCLN, "Risultati misurati" (04/12/2026, sera) ----------
-   I sei dati reali: cifre più grandi di quelle del contesto, due colonne sul telefono e tre da 640 px. */
-.risultati .caso-misurati {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem 1.5rem;
+/* ---------- Caso SCLN (04/12/2026, sera, richiesta di Federico) ----------
+   Sopra: a sinistra titolo e contesto, a destra la citazione, alta quanto il testo accanto (niente riquadro bianco
+   lungo). Sotto, a tutta larghezza: i sei risultati misurati in una riga (due colonne sul telefono, tre da 640 px,
+   sei da 1024 px) e "Cosa usano ogni giorno" su tre colonne. */
+.caso-fascia {
+  margin-top: 1.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--linea);
 }
 
-.caso-misurati dd:not(.avviso-anteprima) {
+.caso-fascia-testa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+
+.caso-fascia-testa .caso-testo {
+  margin-top: 0;
+}
+
+.risultati .caso-fascia-misurati .caso-numeri {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.caso-fascia-misurati dd:not(.avviso-anteprima) {
   font-size: clamp(1.875rem, 1.5rem + 1.3vw, 2.75rem);
 }
 
-.caso-misurati dt {
+.caso-fascia-misurati dt {
   margin-top: 0.5rem;
 }
 
 @media (min-width: 640px) {
-  .risultati .caso-misurati {
+  .risultati .caso-fascia-misurati .caso-numeri {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .caso-fascia-uso .caso-uso {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--spazio-colonne);
+  }
+}
+
+@media (min-width: 1024px) {
+  .risultati .caso-fascia-misurati .caso-numeri {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: var(--spazio-colonne);
   }
 }
