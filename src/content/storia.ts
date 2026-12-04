@@ -134,7 +134,7 @@ export const pilastri = {
       righe: [
         { testo: 'Il valore del lavoro nasce da mail e appuntamenti, anche sugli incarichi a forfait.', funzioni: ['attivita-valore', 'calendario-valore', 'costo-interno'] as IdFunzione[] },
         { testo: 'Vedi costo e resa di ogni socio e collaboratore.', funzioni: ['valore-socio', 'valore-persona', 'costo-interno'] as IdFunzione[] },
-        { testo: 'Dalla proforma al pagamento, senza timesheet.', funzioni: ['proforma', 'fatturazione', 'pagamento-registrato'] as IdFunzione[] },
+        { testo: 'Dalla proforma ai solleciti automatici, fino al pagamento. Senza timesheet.', funzioni: ['proforma', 'fatturazione', 'solleciti', 'pagamento-registrato'] as IdFunzione[] },
       ],
       funzioni: ['report', 'attivita-valore', 'valore-persona', 'costo-interno'] as IdFunzione[],
     },
@@ -333,7 +333,7 @@ export const comeFunziona = {
     {
       luogo: 'Dashboard',
       titolo: 'Il lavoro prende valore.',
-      testo: 'Confermi le ore, generi Riepilogo attività e proforma e li invii al cliente con un clic. Se non paga alla scadenza, il sollecito è già pronto. Arriva il pagamento: segni Pagata e i solleciti si fermano.',
+      testo: 'Confermi le ore, generi Riepilogo attività e proforma e li invii al cliente con un clic. Se non paga alla scadenza parte il sollecito, in automatico o con un tuo clic, con il testo già pronto. Arriva il pagamento: segni Pagata e i solleciti si fermano.',
       funzioni: ['conferma-ore', 'report', 'proforma', 'invio-proforma', 'solleciti', 'pagamento-registrato'] as IdFunzione[],
     },
   ],
@@ -404,7 +404,9 @@ export const documenti = {
 // invariati. Fase 11 (02/12): etichetta "Redditività", ancora #redditivita; il ciclo economico si ferma a proforma,
 // fatturata e pagata. Fattura e pagamento li segna l'avvocato; solleciti e riconciliazione non sono attivi.
 
-const funzioniCiclo: IdFunzione[] = ['report', 'proforma', 'fatturazione', 'pagamento-registrato'];
+// Dal 04/12/2026 (sera, Federico): i solleciti sono attivi e vanno detti chiaramente. Partono in automatico oppure
+// li fa partire l'avvocato dalla piattaforma, con testi già pronti che cambiano in base ai giorni di ritardo.
+const funzioniCiclo: IdFunzione[] = ['report', 'proforma', 'fatturazione', 'solleciti', 'pagamento-registrato'];
 
 export const visibilita = {
   id: 'redditivita',
@@ -465,11 +467,12 @@ export const visibilita = {
   ] satisfies Voce[],
   ciclo: {
     titolo: { testo: 'Dal lavoro svolto al pagamento.', funzioni: funzioniCiclo },
-    testo: { testo: 'Proforma, fattura e pagamento di ogni pratica, nello stesso posto.', funzioni: funzioniCiclo },
+    testo: { testo: 'Proforma, fattura, solleciti e pagamento di ogni pratica, nello stesso posto.', funzioni: funzioniCiclo },
     passi: [
       { nome: 'Proforma.', testo: 'Nasce dal Riepilogo attività, senza ricopiare nulla.', aggiunto: '2/12', funzioni: ['report', 'proforma'] },
       { nome: 'Fatturata.', testo: 'Segni quando la proforma diventa fattura.', aggiunto: '2/12', funzioni: ['fatturazione'] },
-      { nome: 'Pagata.', testo: 'Segni il pagamento ricevuto e la pratica si aggiorna.', aggiunto: '2/12', funzioni: ['pagamento-registrato'] },
+      { nome: 'Solleciti automatici.', testo: 'Se il pagamento non arriva alla scadenza, INNOVALEX sollecita il cliente: in automatico, oppure li fai partire tu con un clic. Il testo è già pronto e cambia in base ai giorni di ritardo.', aggiunto: '4/12', funzioni: ['solleciti'] },
+      { nome: 'Pagata.', testo: 'Segni il pagamento ricevuto: la pratica si aggiorna e i solleciti si fermano.', aggiunto: '2/12', funzioni: ['pagamento-registrato', 'solleciti'] },
     ] satisfies Voce[],
     // La grafica: una fattura fittizia che avanza nei tre stati. Dati coerenti con la scena del valore e con la
     // pratica della scena (Rossi Srl c. Edilvetta). `nota` è la riga sotto ogni stato, nella lastra.

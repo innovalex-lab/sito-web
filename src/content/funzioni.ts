@@ -46,7 +46,7 @@ export const funzioni = {
   'conferma-ore': { nome: 'Revisione e conferma delle ore stimate prima di generare il Riepilogo attività o la proforma', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   'invio-proforma': { nome: 'Invio della proforma al cliente', stato: 'attiva', fonte: 'Federico, 02/12/2026' },
   // Solleciti: attivi dal 04/12/2026 (spec del sito finale: sono nel video demo, quindi in produzione).
-  solleciti: { nome: 'Solleciti pronti quando una proforma scade, inviati con un clic, fermati da Pagata', stato: 'attiva', fonte: 'Federico, 04/12/2026' },
+  solleciti: { nome: 'Solleciti automatici o inviati con un clic, con testi pronti in base ai giorni di ritardo, fermati da Pagata', stato: 'attiva', fonte: 'Federico, 04/12/2026' },
   // Non attive dal 02/12/2026 (fase 11): nessuna frase della pagina può citarle.
   'avvisi-insoluto': { nome: 'Avvisi di insoluto', stato: 'in rilascio', fonte: 'Federico, 02/12/2026' },
   riconciliazione: { nome: 'Riconciliazione bancaria degli incassi', stato: 'in rilascio', fonte: 'Federico, 02/12/2026' },
@@ -223,7 +223,7 @@ export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: str
   {
     // Sito finale (04/12/2026): domanda e risposta nuove di Federico
     d: 'Si può generare la proforma dal Riepilogo attività?',
-    r: 'Sì. Confermi le ore, INNOVALEX prepara Riepilogo attività e proforma, e li invii al cliente con un clic. Quando la proforma scade, il sollecito è già pronto.',
+    r: 'Sì. Confermi le ore, INNOVALEX prepara Riepilogo attività e proforma, e li invii al cliente con un clic. Se il pagamento non arriva alla scadenza partono i solleciti: automatici, oppure inviati da te con un clic, con testi già pronti in base ai giorni di ritardo.',
     funzioni: ['conferma-ore', 'report', 'proforma', 'invio-proforma', 'solleciti'],
     aggiunto: '4/12',
     domandaModificata: '4/12',
