@@ -49,11 +49,8 @@ const b = c.blocchi;
       {/* Sotto, a tutta larghezza: i risultati misurati in una riga, poi cosa usano ogni giorno (04/12 sera, Federico:
           citazione più corta e numeri in riga, sezione più contenuta) */}
       {risultatiMisuratiInPagina && casoScln.misurati.length > 0 && (
-        <section class="caso-fascia caso-fascia-misurati" aria-labelledby="t-caso-misurati">
-          <div class="caso-fascia-testa">
-            <h4 id="t-caso-misurati" class="caso-blocco-titolo" data-aggiunto="4/12">{b.misurati.titolo}</h4>
-            <p class="caso-testo" data-aggiunto="4/12">{b.misurati.nota}</p>
-          </div>
+        <section class="caso-fascia caso-fascia-misurati" aria-label={b.misurati.titolo}>
+          {/* Senza titolo né periodo a vista (Federico, 04/12 sera): solo i numeri */}
           <dl class="caso-numeri">
             {casoScln.misurati.map((n) => (
               <div>

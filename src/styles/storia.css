@@ -2877,21 +2877,10 @@
   border-top: 1px solid var(--linea);
 }
 
-.caso-fascia-testa {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 1rem;
-}
-
-.caso-fascia-testa .caso-testo {
-  margin-top: 0;
-}
-
 .risultati .caso-fascia-misurati .caso-numeri {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.75rem 1.5rem;
-  margin-top: 1.5rem;
+  margin-top: 0.5rem;
 }
 
 .caso-fascia-misurati dd:not(.avviso-anteprima) {

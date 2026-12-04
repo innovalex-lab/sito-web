@@ -605,8 +605,9 @@ export const risultati = {
         { testo: 'Dashboard di pratiche e collaboratori', funzioni: ['pratiche', 'carichi-team'] as IdFunzione[] },
       ],
     },
-    // I numeri sono in src/content/funzioni.ts (casoScln.misurati); `nota` è il periodo a cui si riferiscono.
-    misurati: { titolo: 'Risultati misurati', nota: 'Dal 16 luglio al 4 dicembre 2026.' },
+    // I numeri sono in src/content/funzioni.ts (casoScln.misurati), dal 16 luglio al 4 dicembre 2026. Il titolo non è
+    // a vista (solo per i lettori di schermo); il periodo non si scrive in pagina (Federico, 04/12 sera).
+    misurati: { titolo: 'Risultati misurati' },
   },
 };
 
