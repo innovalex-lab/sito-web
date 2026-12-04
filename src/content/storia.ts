@@ -53,12 +53,14 @@ export const prenota = 'Prenota l’analisi del tuo studio';
 // fra le funzioni proforma e fatturazione (le ore fatturate) al posto del report.
 
 // Fase 11 (02/12/2026): title e descrizione sul gestionale dentro Outlook. Open Graph, Twitter e JSON-LD usano gli stessi.
+// Dal 04/12/2026 (sera, Federico): via "gestionale", INNOVALEX non si presenta così. Il title è il titolo della prima
+// schermata (lo stesso dell'immagine dell'anteprima), la descrizione è il suo testo, più "Senza timesheet".
 export const pagina = {
-  title: 'Gestionale per studi legali dentro Outlook | INNOVALEX',
+  title: 'Tutto lo studio legale sotto il tuo controllo | INNOVALEX',
   descrizione: {
     testo:
-      'Collaboratori, documenti e redditività dello studio legale, partendo dalla mail in Outlook. Da un clic sulla mail al pagamento, senza timesheet.',
-    funzioni: ['pannello-outlook', 'cartella-lavoro', 'carichi-team', 'archiviazione', 'nomi-progressivi', 'attivita-valore', 'report', 'proforma', 'fatturazione', 'pagamento-registrato'] as IdFunzione[],
+      'Mail, PEC, allegati, scadenze e collaboratori si gestiscono con un clic dal pannello in Outlook, fino al pagamento. Senza timesheet.',
+    funzioni: ['pannello-outlook', 'cartella-lavoro', 'carichi-team', 'archiviazione', 'scadenze-da-mail', 'attivita-valore', 'proforma', 'fatturazione', 'pagamento-registrato'] as IdFunzione[],
   },
 };
 
