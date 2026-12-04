@@ -248,3 +248,24 @@ Calendario: alle 8:19 del 4/12, venti minuti dopo la conferma della scadenza, il
 Aggiunte al REGISTRO DELLE MODIFICHE SU DEV: mail delle 18:49 confermata il 4/12 alle 8:00 sulla pratica con assegnazione ad Avv. Sara Lombrici; scadenza del 17/12/2026 confermata dal pannello; colonna "Nome" di OneDrive allargata; mail di prova segnate come lette.
 
 Da fare: ok di Federico sul video, poi ripristini, cancellazione di `profilo-chrome/`, "registrazione finita".
+
+## Seconda versione, 4/12 ore 12:30
+
+La prima versione è stata scartata da Federico (poco comprensibile, mancava il riepilogo; nel frattempo "report" è diventato "riepilogo attività").
+
+Riprese nuove, tutte 2784×1566 (2 punti veri per punto CSS):
+- `A2-arrivo` (`ripresa-a2.mjs`): la mail delle 11:55 entra in lista e si apre.
+- `B2-pannello` (`ripresa-b2.mjs`): apertura del pannello, pratica, scadenza rilevata e confermata. Buona fino a 43 s.
+- `B2c-pannello` (`ripresa-b2c.mjs`): assegnazione a Sara, "Includi nel riepilogo attività", tariffa, ore, Conferma.
+- `C2-studio` (`ripresa-c2.mjs`): OneDrive, cartella di Sara, pratica, Mail, Allegati.
+- `E1`…`E6` (`riprese-demo3.mjs`): demo in modalità ripresa: archivio, carichi e pratica, CRM, attività, pipeline, riepilogo e proforma.
+
+Cose imparate:
+- Dopo una nuova connessione a Chrome il pannello già aperto non si vede più: va riaperto dal pulsante e le scelte non confermate si perdono. Una ripresa del pannello va fatta in una sola connessione.
+- Outlook dopo il ricaricamento rifiuta `innerHTML`: il cursore finto si costruisce con il DOM.
+- La tariffa è un menu del sistema: si sceglie per valore dell'opzione, la tendina non entra nella ripresa.
+- Tra 4,6 e 4,7 s di `B2-pannello` compare "Pannello non collegato" mentre il pannello si carica: tagliato.
+
+Montaggio: `strumenti/monta2.py` (il vecchio `monta.py` resta per la versione scartata). Ogni inquadratura ha ritaglio in punti CSS, titolo, riga di spiegazione e luogo; la copertura dell'indirizzo è un parametro dell'inquadratura. `grafica.mjs` ha la cornice nuova (`cornice2`). Uscita: `montaggio/completo2.mp4`, 137 s.
+
+Consegna: `finale/come-funziona-completo.mp4` e `.webm`, `copertina.jpg`, `fotogrammi-v2/`. Report: `REPORT-FASE-2.md`. Breve e quadrata dopo l'ok di Federico.

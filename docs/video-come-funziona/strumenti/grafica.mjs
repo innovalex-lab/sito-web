@@ -12,7 +12,8 @@ const FONT = `
 html,body{margin:0;background:transparent}`;
 const PROFONDO = '#141a3d', ORO = '#d2b072', CREMA = '#f8f3ea', INCHIOSTRO = '#1e2656', TESTO2 = '#454b6b', ORO_SCURO = '#9e7a35';
 
-function cornice({ W, H, card, testo }) {
+function cornice({ W, H, card, testo, sub, dove }) {
+  if (sub !== undefined) return cornice2({ W, H, card, testo, sub, dove });
   const [x, y, w, h] = card; const r = 16; const q = W === H;
   const buco = `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
   const sx = q ? 40 : 80, ty = q ? 838 : 916, fs_ = q ? 60 : 64;
@@ -25,6 +26,23 @@ function cornice({ W, H, card, testo }) {
   <path fill-rule="evenodd" fill="${PROFONDO}" d="M0 0H${W}V${H}H0Z ${buco}"/>
   <path fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2" d="${buco}"/></svg>
   ${testo ? `<div class="riga"></div><div class="t">${testo}</div>` : ''}</div>`;
+}
+
+// Versione con riga di spiegazione sotto il titolo e, a destra, dove siamo (Outlook, OneDrive, Dashboard).
+function cornice2({ W, H, card, testo, sub, dove }) {
+  const [x, y, w, h] = card; const r = 16;
+  const buco = `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
+  return `<!doctype html><meta charset="utf-8"><style>${FONT}
+  .c{position:relative;width:${W}px;height:${H}px;overflow:hidden}
+  svg{position:absolute;left:0;top:0}
+  .riga{position:absolute;left:80px;top:878px;width:64px;height:3px;background:${ORO}}
+  .t{position:absolute;left:80px;top:896px;font:500 56px/1.1 'Serif',Georgia,serif;color:#fff;letter-spacing:-0.012em;white-space:nowrap}
+  .s{position:absolute;left:80px;top:972px;font:400 31px/1.25 'Sans',system-ui,sans-serif;color:#d7daea;white-space:nowrap}
+  .d{position:absolute;right:80px;top:912px;font:600 21px/1 'Sans',system-ui,sans-serif;color:${ORO};letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+  </style><div class="c"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <path fill-rule="evenodd" fill="${PROFONDO}" d="M0 0H${W}V${H}H0Z ${buco}"/>
+  <path fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2" d="${buco}"/></svg>
+  <div class="riga"></div><div class="t">${testo}</div><div class="s">${sub || ''}</div>${dove ? `<div class="d">${dove}</div>` : ''}</div>`;
 }
 
 function fine({ W, H }) {

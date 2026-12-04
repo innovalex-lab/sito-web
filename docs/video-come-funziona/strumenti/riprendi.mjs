@@ -21,7 +21,12 @@ const CURSORE = () => {
   @keyframes __b{from{background:#fefefe}to{background:#fdfdfd}}`;
   document.documentElement.appendChild(s);
   const c = document.createElement('div'); c.id = '__cur';
-  c.innerHTML = '<svg width="28" height="28" viewBox="0 0 28 28"><path d="M5 3 L5 23 L10.2 18.4 L13.6 26 L17 24.5 L13.7 17 L21 17 Z" fill="#111827" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  // costruito con il DOM, non con innerHTML: Outlook lo rifiuta (Trusted Types)
+  const NS = 'http://www.w3.org/2000/svg'; const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('width', '28'); svg.setAttribute('height', '28'); svg.setAttribute('viewBox', '0 0 28 28');
+  const tr = document.createElementNS(NS, 'path'); tr.setAttribute('d', 'M5 3 L5 23 L10.2 18.4 L13.6 26 L17 24.5 L13.7 17 L21 17 Z');
+  tr.setAttribute('fill', '#111827'); tr.setAttribute('stroke', '#ffffff'); tr.setAttribute('stroke-width', '1.6'); tr.setAttribute('stroke-linejoin', 'round');
+  svg.appendChild(tr); c.appendChild(svg);
   document.documentElement.appendChild(c);
   const b = document.createElement('div'); b.id = '__battito'; document.documentElement.appendChild(b); // tiene vivo il flusso dei fotogrammi
 };
