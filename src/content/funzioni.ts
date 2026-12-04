@@ -17,7 +17,7 @@ export const funzioni = {
   archiviazione: { nome: 'Archiviazione di mail e allegati in PDF per cliente e pratica', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   'nomi-progressivi': { nome: 'Nomi dei file con numerazione progressiva per pratica', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   'cartella-lavoro': { nome: 'Cartella di lavoro con riepilogo AI e avviso al collaboratore', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
-  report: { nome: 'Report per cliente e pratica', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  report: { nome: 'Riepilogo per cliente e pratica', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   pratiche: { nome: 'Pratiche in lista e in pipeline con scheda', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   ruoli: { nome: 'Ruoli e permessi', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   etichette: { nome: 'Etichette in Outlook dall’analisi', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
@@ -33,14 +33,14 @@ export const funzioni = {
   'server-ue': { nome: 'Elaborazione su server in Europa, dati non usati per addestrare modelli', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   // Dal 29/11/2026 (fase 4, sessione 11: il controllo economico al centro della pagina). Attive per Federico:
   'calendario-valore': { nome: 'Calendario con eventi valorizzati: appuntamenti in ore e valore', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
-  proforma: { nome: 'Proforma dal report', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  proforma: { nome: 'Proforma dal riepilogo', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   fatturazione: { nome: 'Stato fatturata segnato dall’avvocato sulla proforma', stato: 'attiva', fonte: 'Federico, 02/12/2026' },
   'pagamento-registrato': { nome: 'Pagamento segnato dall’avvocato sulla proforma fatturata', stato: 'attiva', fonte: 'Federico, 02/12/2026' },
   'costo-interno': { nome: 'Costo orario interno di soci e collaboratori', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   'valore-persona': { nome: 'Valore e costo per persona', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   // Dal 29/11/2026 (fase 4, sessione 12: il filo del fatturato). Attive per Federico:
-  'stima-ore': { nome: 'Stima AI delle ore delle attività incluse nel report senza ore scritte a mano', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
-  'conferma-ore': { nome: 'Revisione e conferma delle ore stimate prima di generare il report o la proforma', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  'stima-ore': { nome: 'Stima AI delle ore delle attività incluse nel riepilogo senza ore scritte a mano', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  'conferma-ore': { nome: 'Revisione e conferma delle ore stimate prima di generare il riepilogo o la proforma', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   'invio-proforma': { nome: 'Invio della proforma al cliente', stato: 'attiva', fonte: 'Federico, 02/12/2026' },
   // In rilascio fino al 29/11, attive dal 30/11/2026 (fase 7), di nuovo non attive dal 02/12/2026 (fase 11):
   // nessuna frase della pagina può citarle.

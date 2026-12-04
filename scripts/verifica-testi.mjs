@@ -25,9 +25,10 @@ export const regole = [
 
 // Parole vietate nei testi della home e della 404 (fase 11, decisione di Federico del 02/12/2026). Privacy e cookie
 // policy non passano da qui: sono testi legali che non cambiano ("decisioni automatizzate" è la formula del GDPR).
-// "report" resta solo nella grafica del pannello, che riproduce il prodotto.
+// Dal 04/12/2026 (Federico: "report non deve più esserci da nessuna parte") "report" non ha eccezioni: anche la grafica
+// del pannello dice "Includi nel riepilogo", come il prodotto. Le classi (pn-report) non sono testo e non passano da qui.
 export const regoleHome = [
-  { nome: '"report" (si dice "riepilogo")', re: /\breport\b/gi, eccezioni: ['Includi nel report', 'inclusa nel report'] },
+  { nome: '"report" (si dice "riepilogo")', re: /\breport\b/gi },
   { nome: '"automazione"', re: /\bautomazion[ei]\b/gi },
   { nome: '"automatizzato"', re: /\bautomatizzat\w*/gi },
   { nome: '"recupera il fatturato"', re: /\brecuper\w* il fatturato\b/gi },

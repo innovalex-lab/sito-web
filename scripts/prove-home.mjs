@@ -1849,9 +1849,9 @@ for (const ridotto of [false, true]) {
       // citazione dell'Avv. Cocola è confermata, con Chi siamo di nuovo nella pagina
       const avvisi = await pagina.locator('.avvisi-anteprima li').allTextContents();
       ok('nessun avviso di anteprima (fase 7; dal 02/12 anche con Chi siamo)', avvisi.length === 0, avvisi.join(' | '));
-      // Fase 11: parole vietate nella home (scripts/verifica-testi.mjs, regoleHome), "report" solo nella grafica del pannello
+      // Fase 11: parole vietate nella home (scripts/verifica-testi.mjs, regoleHome); dal 04/12 "report" mai, neanche nel pannello
       const vietate = verificaTesti(html, { home: true });
-      ok('fase 11: nessuna parola vietata nella home ("report" solo nella grafica del pannello)', vietate.length === 0, vietate.map((t) => `${t.regola}: ${t.contesto}`).join(' | '));
+      ok('fase 11: nessuna parola vietata nella home ("report" mai, dal 04/12 neanche nel pannello)', vietate.length === 0, vietate.map((t) => `${t.regola}: ${t.contesto}`).join(' | '));
     }
     await pagina.close();
   }
@@ -2052,11 +2052,12 @@ if (PRODUZIONE) {
   await pagina.close();
 }
 
-// Fase 10 (1/12): via "report" dai testi, quote e ore del calcolatore, pagina di lavoro solo nelle anteprime
+// Fase 10 (1/12): via "report" dai testi, quote e ore del calcolatore, pagina di lavoro solo nelle anteprime.
+// Dal 04/12 (Federico) "report" non resta neanche nel pannello: tolta l'eccezione, il pannello dice "Includi nel riepilogo".
 {
   const html = readFileSync(new URL('index.html', dist), 'utf8');
-  const resto = html.replace('Clio, Legal Trends Report 2024', '').replace('inclusa nel report. Si preme Conferma.', '').replace('class="pn-report"', '').replace('Includi nel report', '').replace('clio.com/resources/legal-trends', '');
-  ok('fase 10: "report" solo nella fonte Clio e nel pannello; mai "ore perse", "bruciato", "Risparmio" nella home', !/report|ore perse|bruciato|risparmio/i.test(resto), resto.match(/.{30}(report|ore perse|bruciato|risparmio).{20}/i)?.[0]);
+  const resto = html.replace('Clio, Legal Trends Report 2024', '').replace('class="pn-report"', '').replace('clio.com/resources/legal-trends', '');
+  ok('fase 10: "report" mai (resta solo la classe pn-report), il pannello dice "Includi nel riepilogo"; mai "ore perse", "bruciato", "Risparmio" nella home', !/report|ore perse|bruciato|risparmio/i.test(resto) && html.includes('Includi nel riepilogo') && html.includes('inclusa nel riepilogo. Si preme Conferma.'), resto.match(/.{30}(report|ore perse|bruciato|risparmio).{20}/i)?.[0]);
   const lavoro = await fetch(new URL('/anteprima/sistema', url));
   ok('fase 10: /anteprima/sistema 404 in produzione, presente in anteprima', lavoro.status === (process.argv[4] === 'produzione' ? 404 : 200), String(lavoro.status));
 }
