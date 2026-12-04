@@ -45,6 +45,36 @@ function cornice2({ W, H, card, testo, sub, dove }) {
   <div class="riga"></div><div class="t">${testo}</div><div class="s">${sub || ''}</div>${dove ? `<div class="d">${dove}</div>` : ''}</div>`;
 }
 
+// Terza versione: una sola frase grande sotto l'inquadratura, con sopra il luogo (Outlook, OneDrive, Dashboard).
+function cornice3({ W, H, card, testo, dove }) {
+  const [x, y, w, h] = card; const r = 14;
+  const buco = `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
+  return `<!doctype html><meta charset="utf-8"><style>${FONT}
+  .c{position:relative;width:${W}px;height:${H}px;overflow:hidden}
+  svg{position:absolute;left:0;top:0}
+  .d{position:absolute;left:${x}px;top:${y + h + 24}px;font:600 21px/1 'Sans',system-ui,sans-serif;color:${ORO};letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+  .t{position:absolute;left:${x}px;top:${y + h + 60}px;font:500 54px/1.15 'Sans',system-ui,sans-serif;color:#fff;letter-spacing:-0.012em;white-space:nowrap}
+  </style><div class="c"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <path fill-rule="evenodd" fill="${PROFONDO}" d="M0 0H${W}V${H}H0Z ${buco}"/>
+  <path fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2" d="${buco}"/></svg>
+  <div class="d">${dove || ''}</div><div class="t">${testo}</div></div>`;
+}
+// Cartello con il titolo di scena, a tutto schermo.
+function titolo({ W, H, testo }) {
+  return `<!doctype html><meta charset="utf-8"><style>${FONT}
+  .c{width:${W}px;height:${H}px;background:${PROFONDO};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
+  .r{width:72px;height:3px;background:${ORO}}
+  .t{font:500 108px/1.08 'Serif',Georgia,serif;color:#fff;letter-spacing:-0.015em;text-align:center;max-width:1560px}
+  </style><div class="c"><div class="r"></div><div class="t">${testo}</div></div>`;
+}
+// Solo la scritta INNOVALEX su fondo crema: il montaggio la fa crescere.
+function logo({ W, H }) {
+  return `<!doctype html><meta charset="utf-8"><style>
+  .c{width:${W}px;height:${H}px;background:${CREMA};display:flex;align-items:center;justify-content:center}
+  img{width:${Math.round(W * 0.4)}px;height:auto}
+  </style><div class="c"><img src="${u('public/brand/innovalex-logo.svg')}"></div>`;
+}
+
 function fine({ W, H }) {
   const q = W === H;
   return `<!doctype html><meta charset="utf-8"><style>${FONT}
@@ -64,9 +94,9 @@ const pagina = await browser.newPage({ deviceScaleFactor: 1 });
 const tmp = path.resolve(path.dirname(process.argv[2]), '_grafica.html');
 for (const g of elenco) {
   await pagina.setViewportSize({ width: g.W, height: g.H });
-  fs.writeFileSync(tmp, g.tipo === 'fine' ? fine(g) : cornice(g));
+  fs.writeFileSync(tmp, g.tipo === 'fine' ? fine(g) : g.tipo === 'titolo' ? titolo(g) : g.tipo === 'logo' ? logo(g) : g.tipo === 'cornice3' ? cornice3(g) : cornice(g));
   await pagina.goto('file://' + encodeURI(tmp)); await pagina.evaluate(() => document.fonts.ready); await pagina.waitForTimeout(150);
-  await pagina.screenshot({ path: g.out, omitBackground: g.tipo !== 'fine' });
+  await pagina.screenshot({ path: g.out, omitBackground: !['fine', 'titolo', 'logo'].includes(g.tipo) });
 }
 fs.rmSync(tmp, { force: true });
 await browser.close();

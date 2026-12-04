@@ -104,5 +104,41 @@ if (fai('riepilogo')) await prova('E6-riepilogo', async () => {
   await chiudi();
 });
 
+const stampa = async (et, sel = 'main', da = '', n = 700) => { const t = (await d.locator(sel).first().innerText().catch(() => '(niente)')).replace(/\n+/g, ' ~ '); const i = da ? Math.max(0, t.indexOf(da)) : 0; console.log('  [' + et + ']', t.slice(i, i + n)); };
+
+// Solleciti: dalla dashboard al sollecito pronto, invio con un clic, poi Pagata e lo scaduto torna a zero.
+if (fai('solleciti')) await prova('F1-solleciti', async () => {
+  await d.goto(BASE + '/?ripresa=1&solleciti=1#/panoramica/dashboard'); await d.waitForTimeout(3000);
+  await apri('F1-solleciti', 760, 300); await r.pausa(2200);
+  await sopra(d.locator('main').getByText('Scaduto 3.000,00 €', { exact: false }).last()); segna('scaduto'); await r.pausa(2600);
+  await r.clic(d.locator('main').getByText('Vedi il sollecito', { exact: true }).first(), { dopo: 3000 }); segna('sollecito pronto');
+  await sopra(d.locator('main').getByText('Sollecito pronto per Rossi Srl', { exact: false }).first(), { dx: -120 }); await r.pausa(1500);
+  await sopra(d.locator('main').getByText('Salvo errore, non risulta', { exact: false }).first(), { dx: -200 }); await r.pausa(2600);
+  await r.clic(d.locator('main').getByText('Invia sollecito', { exact: true }).first(), { dopo: 4000 }); segna('sollecito inviato');
+  await stampa('dopo invio', 'main', 'Solleciti', 900); await stampa('finestra', '[role=dialog]');
+  await r.pausa(1500); await su(); segna('in alto');
+  await r.clic(b('Pagata'), { dopo: 1800 }); await stampa('finestra pagata', '[role=dialog]');
+  await r.clic(b('Segna “Pagata”'), { dopo: 4500 }); segna('pagata');
+  await stampa('dopo pagata', 'main', 'Dal lavoro', 700);
+  await chiudi();
+});
+
+// Richiesta documenti al cliente, dalla scheda della pratica.
+if (fai('documenti')) await prova('F2-documenti', async () => {
+  await vai('#/pratiche/scheda/pr-001'); await apri('F2-documenti', 820, 620); await r.pausa(2400);
+  await r.clic(b('Richiedi documenti').first(), { dopo: 2600 }); segna('finestra aperta');
+  const dlg = d.locator('[role=dialog]').first();
+  const elenco = dlg.locator('textarea').last();
+  await r.clic(elenco, { dopo: 600 }); segna('clic elenco');
+  await elenco.pressSequentially('Visura camerale aggiornata', { delay: 55 }); await d.keyboard.press('Enter');
+  await elenco.pressSequentially('Estratto conto del cliente Edilvetta', { delay: 55 }); segna('elenco scritto'); await r.pausa(1800);
+  const invia = dlg.getByRole('button', { name: 'Invia', exact: true });
+  await invia.scrollIntoViewIfNeeded(); await r.pausa(900); segna('in fondo');
+  await stampa('finestra prima', '[role=dialog]', 'Documenti da chiedere', 700);
+  await r.clic(invia, { dopo: 4000 }); segna('richiesta inviata');
+  await stampa('finestra dopo', '[role=dialog]'); await r.pausa(1500);
+  await chiudi();
+});
+
 if (fai('ripristina')) await ripristina();
 browser.close().catch(() => {}); setTimeout(() => process.exit(0), 1500);

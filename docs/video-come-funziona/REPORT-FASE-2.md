@@ -1,8 +1,8 @@
-# Video "Come funziona": report di consegna (seconda versione)
+# Video "Come funziona": report di consegna (terza versione)
 
-Data: 4 dicembre 2026, ore 12:30. La prima versione (63 s) è stata scartata: poco comprensibile e senza la parte del riepilogo. Questa è rifatta da capo, con riprese nuove dopo il cambio di nome da "report" a "riepilogo attività".
+Data: 4 dicembre 2026, ore 13:10. La prima versione (63 s) è stata scartata: poco comprensibile e senza il riepilogo. La seconda (137 s) è stata corretta da Federico: mancavano i solleciti, inquadrature strette, scorrimenti, testi poco leggibili, troppi dettagli della pratica. Questa è la terza.
 
-Tutto girato sul prodotto vero (studio DEV, casella INNOVALEX) e sulla demo in modalità ripresa (`demo.innovalexai.it/?ripresa=1`). Nessun audio, 30 fotogrammi al secondo.
+Tutto girato sul prodotto vero (studio DEV, casella INNOVALEX) e sulla demo in modalità ripresa (`demo.innovalexai.it/?ripresa=1`, per i solleciti `&solleciti=1`). Nessun audio, 30 fotogrammi al secondo.
 
 ## File consegnati
 
@@ -10,87 +10,68 @@ Cartella: `video-innovalex/finale/` (copia in `docs/video-come-funziona/finale/`
 
 | File | Formato | Durata | Peso |
 |---|---|---|---|
-| `come-funziona-completo.mp4` | H.264, 1920×1080 | 137 s (2 min 17 s) | 9,5 MB |
-| `come-funziona-completo.webm` | VP9, 1920×1080 | 137 s | 11,3 MB |
-| `copertina.jpg` | 1920×1080 | | 0,19 MB |
-| `fotogrammi-v2/` | 13 fotogrammi chiave | | |
+| `come-funziona-completo.mp4` | H.264, 1920×1080 | 129 s (2 min 9 s) | 11,6 MB |
+| `come-funziona-completo.webm` | VP9, 1920×1080 | 129 s | 15,7 MB |
+| `copertina.jpg` | 1920×1080 | | 0,16 MB |
+| `fotogrammi-v3/` | 16 fotogrammi chiave | | |
 
-Versione breve e versione quadrata per LinkedIn: si fanno dopo l'ok di Federico su questa. I file `come-funziona-breve.*`, `come-funziona-quadrato.mp4`, `copertina-quadrata.jpg` e la cartella `fotogrammi/` sono ancora quelli della prima versione scartata.
+Versione breve e versione quadrata per LinkedIn: si fanno dopo l'ok di Federico su questa. I file `come-funziona-breve.*`, `come-funziona-quadrato.mp4`, `copertina-quadrata.jpg` e le cartelle `fotogrammi/` e `fotogrammi-v2/` sono delle versioni scartate.
 
 ## Com'è fatto
 
-Sotto ogni inquadratura ci sono tre cose: il titolo di scena, una riga che dice cosa sta succedendo, e a destra dove siamo (Outlook, OneDrive, Dashboard INNOVALEX). Le riprese sono quasi tutte a velocità reale; quattro tratti di attesa vanno da 1,2 a 1,4 volte.
+- Apertura: la scritta INNOVALEX che cresce su fondo crema.
+- Prima di ogni scena un cartello a tutto schermo con il titolo.
+- Sotto l'inquadratura una sola frase grande, con sopra il luogo (Outlook, OneDrive, Dashboard INNOVALEX). Ogni frase resta a schermo almeno 3 secondi.
+- Si parte dalla schermata intera e si stringe con uno zoom veloce nel punto del clic. Nessuno scorrimento.
+- Outlook a velocità reale salvo i tratti di attesa (1,3–1,5 volte); demo a 1,1–1,5 volte; la scrittura dell'elenco documenti a 2,4 volte.
 
-| Tempo | Titolo | Riga di spiegazione | Dove |
-|---|---|---|---|
-| 0–3 s | (foto del sito) | | |
-| 3–6 s | Arriva la mail. | Il cliente scrive allo studio. | Outlook |
-| 6–11 s | | Approva la bozza del ricorso e ricorda un termine. | Outlook |
-| 11–13 s | Un clic. | Apri INNOVALEX dentro Outlook. | Outlook |
-| 13–21 s | | Il cliente è già riconosciuto. Scegli la pratica. | Outlook |
-| 21–25 s | Nessun termine dimenticato. | La scadenza è letta dal testo della mail. | Outlook |
-| 25–29 s | | La confermi tu, con un clic. | Outlook |
-| 29–36 s | Un clic. | Assegni la mail a una collaboratrice. | Outlook |
-| 36–39 s | Il lavoro entra nel riepilogo. | Includi la mail nel riepilogo attività. | Outlook |
-| 39–42 s | | Scegli la tariffa. | Outlook |
-| 42–45 s | | Controlli le ore stimate. | Outlook |
-| 45–49 s | | Conferma. Da qui fa tutto INNOVALEX. | Outlook |
-| 49–52 s | Il fascicolo si ordina. | Nella cartella della collaboratrice a cui hai assegnato la mail. | OneDrive |
-| 52–55 s | | La cartella della pratica: mail, allegati, recap. | OneDrive |
-| 55–59 s | | La mail di oggi è già archiviata. | OneDrive |
-| 59–62 s | | Gli allegati sono al loro posto. | OneDrive |
-| 62–67 s | | In archivio, collegata a cliente e pratica, con la scadenza confermata. | Dashboard |
-| 67–72 s | | L'assegnazione compare tra i carichi dello studio. | Dashboard |
-| 72–77 s | | Dentro la pratica: fase, team, valore. | Dashboard |
-| 77–80 s | | La checklist, le ore, le scadenze. | Dashboard |
-| 80–85 s | | Ogni azione fatta dal pannello resta in cronologia. | Dashboard |
-| 85–89 s | | La scadenza confermata, con chi la segue. | Dashboard |
-| 89–92 s | | La collaboratrice ha la sua cartella di lavoro. | Dashboard |
-| 92–95 s | | Nella scheda del cliente, la mail tra le email recenti. | Dashboard |
-| 95–98 s | La pratica va avanti. | Sposti la pratica alla fase successiva. | Dashboard |
-| 98–106 s | | Il cliente riceve l'aggiornamento. | Dashboard |
-| 106–110 s | Il lavoro prende valore. | Le ore della mail sono tra le attività, con il loro valore. | Dashboard |
-| 110–114 s | | Chiedi il riepilogo per il cliente. | Dashboard |
-| 114–116 s | | Confermi le ore stimate. | Dashboard |
-| 116–121 s | | Riepilogo attività e proforma sono pronti. | Dashboard |
-| 121–124 s | | Li invii al cliente con un clic. | Dashboard |
-| 124–128 s | | Segni la fattura inviata. | Dashboard |
-| 128–132 s | | Fino all'incasso. | Dashboard |
-| 132–137 s | Tutto lo studio legale sotto il tuo controllo. / Da un clic sulla mail al pagamento. | (logo su fondo crema) | |
+| Tempo | Titolo (cartello) | Frasi sotto l'inquadratura |
+|---|---|---|
+| 0–2 s | (scritta INNOVALEX) | |
+| 2–11 s | Arriva la mail. | Il cliente scrive allo studio. / Nel testo c'è un termine: il 17 dicembre. |
+| 11–22 s | Un clic. | Apri INNOVALEX dentro Outlook. / Il cliente è già riconosciuto. Scegli la pratica. |
+| 22–32 s | Nessun termine dimenticato. | La scadenza è letta dal testo della mail. / La confermi tu, con un clic. |
+| 32–40 s | Assegni con un clic. | Assegni la mail a una collaboratrice. |
+| 40–53 s | Il lavoro entra nel riepilogo. | Includi la mail nel riepilogo attività. / Scegli la tariffa e controlli le ore stimate. / Conferma. Da qui fa tutto INNOVALEX. |
+| 53–67 s | Il fascicolo si ordina. | Nella cartella della collaboratrice: mail, allegati, recap. / Mail e allegati sono già al loro posto. / In dashboard la mail è collegata a cliente e pratica. |
+| 67–75 s | Sai sempre chi fa cosa. | Sai sempre cosa sta facendo ogni collaboratore. |
+| 75–93 s | La pratica va avanti. | Sai a che punto è ogni pratica. / Cambi fase: il cliente riceve l'aggiornamento. / Chiedi i documenti al cliente. / Li carica da un link: arrivano nella pratica. |
+| 93–106 s | Il lavoro prende valore. | Le ore della mail hanno già un valore. Le confermi. / Riepilogo attività e proforma sono pronti. / Li invii al cliente con un clic. |
+| 106–125 s | Nessun pagamento dimenticato. | Una fattura è scaduta: il sollecito è già pronto. / Lo invii con un clic. / Arriva il pagamento: segni Pagata e i solleciti si fermano. |
+| 125–129 s | (logo) | Tutto lo studio legale sotto il tuo controllo. / Da un clic sulla mail al pagamento. |
 
-I titoli sono quelli dello storyboard. Nuovi: il titolo "Il lavoro entra nel riepilogo." e tutte le righe di spiegazione, scritte da me: da confermare o correggere.
+Titoli dello storyboard: Arriva la mail, Un clic, Nessun termine dimenticato, Il fascicolo si ordina, La pratica va avanti, Il lavoro prende valore. Titoli nuovi scritti da me, da confermare: "Assegni con un clic.", "Il lavoro entra nel riepilogo.", "Sai sempre chi fa cosa.", "Nessun pagamento dimenticato.". Anche tutte le frasi sotto l'inquadratura sono mie.
 
 ## Fotogrammi chiave
 
-In `finale/fotogrammi-v2/`: `01-arriva-la-mail`, `02-un-clic-pannello`, `03-scadenza-confermata`, `04-assegnazione`, `05-riepilogo-conferma`, `06-cartella-mail`, `07-archivio`, `08-assegnazione-in-dashboard`, `09-cronologia-pratica`, `10-avviso-cliente`, `11-riepilogo-proforma`, `12-pagata`, `13-chiusura`.
+In `finale/fotogrammi-v3/`: `00-scritta`, `01-titolo`, `02-arriva-la-mail`, `03-un-clic-pannello`, `04-scadenza-confermata`, `05-assegnazione`, `06-riepilogo-conferma`, `07-cartella-mail`, `08-archivio`, `09-collaboratori`, `10-pipeline`, `11-documenti-richiesti`, `12-riepilogo-proforma`, `13-sollecito-pronto`, `14-pagata`, `15-chiusura`.
 
 ## Controlli fatti
 
-- Un fotogramma per ognuna delle 37 inquadrature, più fotogrammi fitti (2,5 al secondo) su tutta la parte del pannello.
-- Indirizzo del mittente: nel pannello sta sotto l'oggetto. È coperto in ogni inquadratura in cui compare, controllato a piena risoluzione. Nelle inquadrature basse del pannello è fuori dal ritaglio.
-- Fuori inquadratura: i cinque collaboratori di prova nell'elenco "Persone", la scritta "Archivio non disponibile" nella pratica della demo, l'istante "Pannello non collegato" durante il caricamento, le altre mail della casella.
-- Nessuna parola "report", nessun sollecito, nessun trattino lungo, nessun dato di SCLN.
+- Due fotogrammi per ognuna delle 46 inquadrature (inizio e fine, cioè prima e dopo lo zoom), più fotogrammi fitti sul pannello.
+- Indirizzo del mittente: nel pannello sta sotto l'oggetto. È coperto in ogni inquadratura in cui compare, anche durante gli zoom; nelle inquadrature basse del pannello è fuori dal riquadro.
+- Fuori inquadratura: i cinque collaboratori di prova nell'elenco "Persone" (per questo le inquadrature di assegnazione e riepilogo restano strette sul pannello), "Archivio non disponibile" della demo, l'istante "Pannello non collegato" durante il caricamento, le altre mail della casella.
+- Nessuna parola "report", nessun trattino lungo, nessun dato di SCLN.
 - Nomi in video: Paolo Rossi, Rossi Srl, Edilvetta, Avv. Giulia Ferrandi, Avv. Sara Lombrici, più i nomi della demo.
 
 ## Differenze tra prodotto e video
 
-1. **Durata.** 137 s contro i 65 circa previsti all'inizio: è la conseguenza del ritmo lento e delle scene in più (riepilogo, assegnazione, dentro la pratica).
-2. **Ora della mail.** In Outlook la mail è delle 11:55, nella demo la stessa mail risulta alle 10:41.
-3. **Titolo della scadenza.** Nel pannello "termine deposito", nella demo "Deposito del ricorso per decreto ingiuntivo".
-4. **Pratica scelta a mano.** Il pannello riconosce il cliente dal mittente; la pratica si sceglie dal menu.
-5. **Ore.** Il pannello ha proposto 0,5 h ("Stima del sistema: verificala prima di confermare"). In ripresa sono corrette a 0,2 h, come nella demo.
-6. **Scadenza.** Rilevata 9 minuti dopo l'arrivo della mail. Nel video è un taglio.
-7. **Menu della tariffa.** È un menu del sistema: la tendina aperta non viene catturata, si vede il clic e poi la tariffa scelta.
-8. **PDF delle mail.** I due file nella cartella Mail iniziano entrambi con `001`.
-9. **Allegati.** Tengono il nome originale (`scan_0042.pdf`, `CCF_000123.pdf`, `IMG_2231.jpg`).
-10. **OneDrive in tema scuro**, com'era impostato.
-11. **Calendario.** L'evento della scadenza in calendario non è stato verificato oggi (ieri, venti minuti dopo la conferma, non c'era). Nel video non si mostra il calendario.
-12. **Fascia della proforma.** Nelle ultime due inquadrature si legge "di cui Scaduto 3.000,00 €, 1 fattura oltre la scadenza": è un dato della demo, non un sollecito.
-13. **In basso nel pannello** si vede la voce "Esci" (non viene toccata).
+1. **Ora della mail.** In Outlook la mail è delle 11:55, nella demo la stessa mail risulta alle 10:41.
+2. **Pratica scelta a mano.** Il pannello riconosce il cliente dal mittente; la pratica si sceglie dal menu.
+3. **Ore.** Il pannello ha proposto 0,5 h ("Stima del sistema: verificala prima di confermare"). In ripresa sono corrette a 0,2 h, come nella demo.
+4. **Scadenza.** Rilevata 9 minuti dopo l'arrivo della mail. Nel video è un taglio.
+5. **Menu della tariffa.** È un menu del sistema: la tendina aperta non viene catturata, si vede il clic e poi la tariffa scelta.
+6. **PDF delle mail.** I due file nella cartella Mail iniziano entrambi con `001`. Gli allegati tengono il nome originale.
+7. **OneDrive in tema scuro**, com'era impostato.
+8. **Calendario.** L'evento della scadenza in calendario non è stato verificato oggi. Nel video non si mostra il calendario.
+9. **Richiesta documenti.** La finestra della demo riporta "Per questa fase è già stato inviato un avviso il 10 ott 2026" e il testo della fase "Diffida inviata": l'inquadratura stringe sulla parte dei documenti.
+10. **Solleciti.** Sono sulla proforma PF-2026/022 (ottobre), non su quella nata dalla mail (PF-2026/027). Fattura inviata e Pagata della PF-2026/027 non si vedono più: "Pagata" compare nella scena dei solleciti.
+11. **Dentro la pratica.** Checklist, cronologia, scadenza e cartella di lavoro della scheda pratica non sono più nel video, come chiesto. Nemmeno la scheda CRM e la pagina Attività e valore.
+12. **In basso nel pannello** si vede la voce "Esci" (non viene toccata).
 
 ## Note sulla demo
 
-La demo non è stata modificata. Dopo le riprese della pipeline e del riepilogo è stata riportata allo stato iniziale con "Ripristina demo" ed è rimasta su `?ripresa=1`. I solleciti (`&solleciti=1`) non sono stati ripresi.
+La demo non è stata modificata. Dopo le riprese (pipeline, riepilogo, solleciti, richiesta documenti) è stata riportata allo stato iniziale con "Ripristina demo" ed è rimasta su `?ripresa=1`.
 
 ## Modifiche fatte su DEV
 

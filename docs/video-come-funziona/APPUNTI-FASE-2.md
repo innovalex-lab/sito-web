@@ -269,3 +269,16 @@ Cose imparate:
 Montaggio: `strumenti/monta2.py` (il vecchio `monta.py` resta per la versione scartata). Ogni inquadratura ha ritaglio in punti CSS, titolo, riga di spiegazione e luogo; la copertura dell'indirizzo è un parametro dell'inquadratura. `grafica.mjs` ha la cornice nuova (`cornice2`). Uscita: `montaggio/completo2.mp4`, 137 s.
 
 Consegna: `finale/come-funziona-completo.mp4` e `.webm`, `copertina.jpg`, `fotogrammi-v2/`. Report: `REPORT-FASE-2.md`. Breve e quadrata dopo l'ok di Federico.
+
+## Terza versione, 4/12 ore 13:10
+
+Correzioni di Federico alla seconda versione: includere i solleciti; aprire con la scritta INNOVALEX che cresce; inquadrature meno strette, schermata intera e zoom veloce sul clic invece degli scorrimenti; testi in basso più leggibili; sui collaboratori dire che sai sempre cosa fa ognuno, a che punto è ogni pratica e che puoi chiedere i documenti al cliente, senza i dettagli della scheda pratica; durata intorno ai 2 minuti.
+
+Riprese nuove sulla demo (`riprese-demo3.mjs solleciti documenti`):
+- `F1-solleciti` (68 s, con 30 s morti in mezzo): dashboard con "Scaduto 3.000,00 €", "Vedi il sollecito" porta alla proforma PF-2026/022 con il sollecito pronto, "Invia sollecito", poi "Pagata" e lo scaduto va a zero.
+- `F2-documenti` (24 s): scheda pratica, "Richiedi documenti", elenco scritto a mano, Invia, conferma con il link di caricamento.
+Demo ripristinata dopo le riprese.
+
+Montaggio: `strumenti/monta3.py`. Ogni inquadratura ha un riquadro di partenza 16:9 e, se serve, uno o più riquadri di arrivo con l'istante dello zoom (filtro zoompan, mezzo secondo). Cartelli dei titoli e scritta iniziale in `grafica.mjs` (`titolo`, `logo`, `cornice3`). Uscita: `montaggio/completo3.mp4`, 129 s.
+
+Consegna: `finale/come-funziona-completo.mp4` e `.webm`, `copertina.jpg`, `fotogrammi-v3/`.
