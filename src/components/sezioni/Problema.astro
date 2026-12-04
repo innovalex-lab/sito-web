@@ -1,16 +1,49 @@
 ---
-// 2. Il problema, su fondo blu notte. Dal 04/12/2026 (sito finale): titolo e testo nuovi; via il testo introduttivo,
-// la barra della giornata, la giornata tipo e la timeline degli orari. Nessuna animazione.
+// 2. Il problema, su fondo blu notte: intestazione in colonna, la barra della giornata (statica), la giornata tipo
+// e la timeline dello spreco, che si accende un orario alla volta mentre scorri (solo CSS, src/styles/storia.css;
+// senza supporto o con movimento ridotto è tutta accesa).
+// Dal 04/12/2026 (sito finale) titolo e testo nuovi. La grafica era stata tolta e Federico l'ha rivoluta la sera
+// stessa: è tornata com'era, con la chiusura nuova sotto la giornata tipo.
 import { problema as c } from '../../content/storia';
 ---
 <section id="problema" class="problema notte" aria-labelledby="t-problema">
-  <div class="contenitore notte-interno">
+  <div class="contenitore notte-interno griglia-12">
     <div class="problema-testa testa-sezione">
       <h2 id="t-problema" class="sezione-titolo" data-modificato="4/12">{c.titolo}</h2>
-      <div class="testa-intro problema-testo">
-        {c.testo.map((t) => <p class="lead" data-modificato="4/12">{t}</p>)}
-        <p class="problema-chiusura" data-aggiunto="4/12">{c.chiusura}</p>
+      {c.testo.map((t) => <p class="lead testa-intro" data-modificato="4/12">{t}</p>)}
+    </div>
+
+    <figure class="giornata">
+      <div class="giornata-lastra" aria-hidden="true">
+        <div class="giornata-ore">
+          {Array.from({ length: 8 }, () => <span></span>)}
+        </div>
+        <div class="giornata-pieno"></div>
       </div>
+      <div class="giornata-scala" aria-hidden="true">
+        {['9', '10', '11', '12', '13', '14', '15', '16', '17'].map((h) => <span>{h}</span>)}
+      </div>
+      <figcaption class="giornata-legenda">
+        <span><i class="gl-oro"></i>Lavoro fatturabile, circa 3 ore su 8</span>
+        <span><i class="gl-resto"></i>Il resto: posta, ricerca di documenti, passaggi di consegne, aggiornamenti ai clienti</span>
+      </figcaption>
+    </figure>
+
+    <div class="giornata-tipo col-1-5">
+      <h3 class="gt-titolo" data-uguale>{c.giornata.titolo[0]}<br />{c.giornata.titolo[1]}</h3>
+      <p class="gt-testo" data-modificato="4/12">{c.chiusura}</p>
+    </div>
+
+    <div class="spreco col-7-12">
+      <h3 class="spreco-titolo" data-uguale>{c.timeline.titolo}</h3>
+      <ol class="spreco-ore">
+        {c.timeline.ore.map((o) => (
+          <li class="spreco-ora">
+            <time class="so-ora">{o.ora}</time>
+            <span class="so-testo" data-uguale={o.uguale ? '' : undefined} data-aggiunto={o.aggiunto}>{o.testo}</span>
+          </li>
+        ))}
+      </ol>
     </div>
   </div>
 </section>

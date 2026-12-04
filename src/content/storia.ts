@@ -153,6 +153,28 @@ export const problema = {
     'Sono le 19. Hai risposto a decine di mail, alcune erano PEC. Gli allegati sono ancora nella posta con nomi come “scan_0042.pdf”. Un collaboratore ti chiede il ricorso arrivato stamattina. Un cliente vuole sapere a che punto è la sua pratica, e per rispondergli devi chiedere a chi la segue. A fine mese non sai quanto ti è costata davvero, e qualcuno non ha ancora pagato.',
   ],
   chiusura: 'Non è disorganizzazione. È lavoro che non è fare l’avvocato, e oggi lo fai tu.',
+  // Dal 04/12/2026 (sera): Federico rivuole la sezione com'era graficamente. Tornano la barra della giornata, la
+  // giornata tipo e la timeline degli orari; titolo e testo sono quelli nuovi, la chiusura sta sotto la giornata tipo.
+  giornata: {
+    titolo: ['Alle 13 hai lavorato quattro ore.', 'Ne fatturerai forse una e mezza.'],
+  },
+  // Dal 29/11 (sessione 12, il filo del fatturato) la timeline racconta tutta la giornata: titolo nuovo [29/11],
+  // tre orari nuovi sul lavoro che non si segna (8:00, 15:00, 18:00) [+29/11]; escono 8:42 e 10:04 [-29/11].
+  timeline: {
+    titolo: 'La giornata scorre. Il lavoro fatturabile sparisce.',
+    ore: [
+      { ora: '8:00', testo: 'Arriva un contratto da analizzare. Ci lavori due ore. Non le segni.', uguale: false, aggiunto: '29/11' },
+      { ora: '9:30', testo: 'Un cliente cerca un allegato di tre mesi fa.', uguale: true },
+      // [+2/12] Fase 11: il passaggio di una pratica a un collaboratore mancava
+      { ora: '10:30', testo: 'Rispieghi una pratica al collaboratore che la prende in mano.', uguale: false, aggiunto: '2/12' },
+      { ora: '11:00', testo: 'Cinque messaggi WhatsApp per sapere a che punto siete.', uguale: true },
+      { ora: '13:00', testo: 'Quattro ore lavorate. Una e mezza fatturabili.', uguale: true },
+      { ora: '15:00', testo: 'Videocall di due ore con il cliente. Non finirà in fattura.', uguale: false, aggiunto: '29/11' },
+      { ora: '18:00', testo: 'Telefonata di un’ora. Nessuno la segna.', uguale: false, aggiunto: '29/11' },
+      // [+] 26/11 (call con l'esperta di marketing legale): il venerdì sera, il timesheet da ricostruire.
+      { ora: 'Venerdì, 18:30', testo: 'Il timesheet della settimana, ricostruito a memoria.', uguale: false },
+    ] as { ora: string; testo: string; uguale: boolean; aggiunto?: string }[],
+  },
 };
 
 // ---------- 3. Calcolatore ----------
