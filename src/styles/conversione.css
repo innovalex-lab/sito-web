@@ -263,6 +263,114 @@
   color: #fff;
 }
 
+/* Prima e dopo: testata (16/12/2026, spec di Federico). La foto delle 8:30 non è mai un riquadro: niente bordi, angoli
+   o ombre. Una maschera la fa svanire nel blu notte della sezione (#141a3d, var(--profondo)) a sinistra, in alto e in
+   basso, quindi dove finisce si vede solo il fondo, senza linee di stacco. Una velatura blu leggera porta i toni caldi
+   della foto verso quelli della pagina, come nella prima schermata. */
+.pd-testa {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--spacing-sezione);
+}
+
+.pd-intro {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.82);
+}
+
+.pd-foto {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-top: clamp(1.5rem, 5vw, 2.5rem);
+  aspect-ratio: 4 / 3;
+  /* Sopra e sotto svanisce nel fondo: in alto sotto l'intro, in basso dove inizia la tabella */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 0.3) 10%, rgb(0 0 0 / 0.75) 22%, #000 32%, #000 66%, rgb(0 0 0 / 0.6) 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 0.3) 10%, rgb(0 0 0 / 0.75) 22%, #000 32%, #000 66%, rgb(0 0 0 / 0.6) 82%, transparent 100%);
+}
+
+.pd-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* L'avvocato è a circa il 60% della foto: su telefono resta al centro, con il caffè ancora dentro */
+  object-position: 58% center;
+}
+
+.pd-foto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(20 26 61 / 0.18);
+}
+
+/* La tabella parte subito sotto la foto, che in basso è già blu notte */
+.pd-corpo.notte-interno {
+  padding-top: 0;
+}
+
+.pd-corpo .pd-tabella {
+  margin-top: 0;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .pd-foto {
+    aspect-ratio: 16 / 9;
+  }
+
+  .pd-foto img {
+    object-position: 62% center;
+  }
+}
+
+/* Da 1024 px: fascia a tutta larghezza. Testo a sinistra (0-52%) su blu pieno, foto a destra (48-100%): la maschera la
+   fa partire trasparente sul lato del testo e svanire in alto e in basso; le due maschere si sommano (intersect). */
+@media (min-width: 1024px) {
+  .pd-testa {
+    justify-content: center;
+    min-height: clamp(30rem, 40vw, 40rem);
+    padding-block: clamp(4rem, 7vw, 6rem) clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .pd-testa-interno {
+    position: relative;
+    z-index: 1;
+  }
+
+  .pd-testa .sezione-titolo,
+  .pd-intro {
+    max-width: min(34rem, 44vw);
+  }
+
+  .pd-foto {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 48%;
+    width: auto;
+    margin: 0;
+    aspect-ratio: auto;
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.12) 12%, rgb(0 0 0 / 0.45) 26%, rgb(0 0 0 / 0.82) 40%, #000 56%),
+      linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 0.3) 10%, rgb(0 0 0 / 0.75) 22%, #000 32%, #000 66%, rgb(0 0 0 / 0.6) 82%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.12) 12%, rgb(0 0 0 / 0.45) 26%, rgb(0 0 0 / 0.82) 40%, #000 56%),
+      linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 0.3) 10%, rgb(0 0 0 / 0.75) 22%, #000 32%, #000 66%, rgb(0 0 0 / 0.6) 82%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  .pd-foto img {
+    object-position: 70% center;
+  }
+}
+
 .pd-tabella {
   width: 100%;
   margin-top: clamp(2.5rem, 5vw, 4rem);
