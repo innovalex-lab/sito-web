@@ -1,0 +1,51 @@
+---
+// "Chi ha scritto questa guida" (16/12/2026, testi di Federico): Federico e l'Avv. Cocola, SCLN, il metodo nato dalla
+// posta elettronica. Impaginazione di Chi siamo della home (.chi, .persona) su fondo bianco (src/styles/audit.css,
+// .ap-autori). La usano la pagina /audit (con il pulsante oro che torna al form, passato nello slot) e la pagina /video
+// (subito prima del form della Diagnosi, senza pulsante: il form è subito sotto).
+// Testi in src/content/storia.ts (auditPagina.autori); ritratti e citazione dell'Avv. Cocola da src/content/funzioni.ts.
+import { auditPagina as p } from '../../content/storia';
+import { persone } from '../../content/funzioni';
+
+// Ritratti come in Chi siamo della home (public/team/)
+const larghezze = [104, 208, 240, 480];
+const srcset = (foto: string, formato: string) => larghezze.map((l) => `/team/${foto}-${l}.${formato} ${l}w`).join(', ');
+const sizes = '(min-width: 560px) 240px, 104px';
+// Ruoli e testo di Federico propri delle landing; la citazione dell'Avv. Cocola è quella approvata
+const ruolo = (i: number) => (i === 0 ? p.autori.federico.ruolo : p.autori.ruoloCocola);
+---
+<section class="chi ap-autori" aria-labelledby="t-autori">
+  <div class="contenitore chi-interno">
+    <div class="chi-testa">
+      <h2 id="t-autori" class="sezione-titolo">{p.autori.titolo}</h2>
+      <p class="lead chi-testo ap-autori-testo">{p.autori.testo}</p>
+    </div>
+
+    <div class="chi-persone">
+      {persone.map((r, i) => (
+        <div class:list={['persona', i === 0 ? 'persona-fondatore' : 'persona-cofondatore']}>
+          <picture class="ritratto">
+            <source type="image/avif" srcset={srcset(r.foto, 'avif')} sizes={sizes} />
+            <source type="image/webp" srcset={srcset(r.foto, 'webp')} sizes={sizes} />
+            <img src={`/team/${r.foto}-240.webp`} width="240" height="300" alt={`Ritratto di ${r.nome}`} loading="lazy" decoding="async" />
+          </picture>
+          <div class="persona-testa">
+            <h3 class="persona-nome">{r.nome}</h3>
+            <p class="persona-ruolo">{ruolo(i)}</p>
+          </div>
+          {r.citazione ? (
+            <figure class="persona-citazione">
+              <blockquote><p>“{r.citazione.testo}”</p></blockquote>
+            </figure>
+          ) : (
+            <div class="persona-testo">
+              <p>{p.autori.federico.testo}</p>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <slot />
+</section>

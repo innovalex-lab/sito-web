@@ -3,7 +3,8 @@
 // conferma (/audit/grazie) e dall'email. Il percorso è PDF, poi video, poi Diagnosi. Tre blocchi:
 // 1. prima schermata blu notte: titolo sul lavoro non-legale, sottotitolo (dalla mail al pagamento, Outlook o IMAP, l'AI
 //    propone e tu confermi), il video demo di 2 minuti accanto (sotto su telefono), il pulsante che scende al form;
-// 2. il caso SCLN e la compliance, gli stessi componenti della home (Risultati e Compliance, invariati);
+// 2. il caso SCLN e la compliance, gli stessi componenti della home (Risultati e Compliance, invariati), poi
+//    "Chi ha scritto questa guida" come in /audit (src/components/audit/ChiHaScritto.astro);
 // 3. il form della Diagnosi della home (cellulare obbligatorio, Cal.com da src/content/calendario.ts), con source
 //    "diagnosi_video".
 // Il video si comporta come nella home (src/scripts/video.ts): parte senza audio quando è visibile per metà, con il
@@ -14,6 +15,7 @@ import Testo from '../../components/Testo.astro';
 import Risultati from '../../components/sezioni/Risultati.astro';
 import Compliance from '../../components/sezioni/Compliance.astro';
 import Diagnosi from '../../components/sezioni/Diagnosi.astro';
+import ChiHaScritto from '../../components/audit/ChiHaScritto.astro';
 import PiePagina from '../../components/sezioni/PiePagina.astro';
 import { videoPagina as p, comeFunziona } from '../../content/storia';
 import { leadMagnet } from '../../content/lead-magnet';
@@ -87,6 +89,8 @@ const avvisi = verificaPerBuild();
 
       <Risultati />
       <Compliance />
+      {/* Dal 16/12/2026 sera (Federico): la stessa sezione di /audit, subito prima del form */}
+      <ChiHaScritto />
       <Diagnosi sorgente={leadMagnet.sorgenti.diagnosiVideo} incorporato />
     </main>
     <PiePagina essenziale />
