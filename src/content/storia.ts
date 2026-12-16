@@ -632,8 +632,8 @@ export const primaDopo = {
 // Invio a /api/lead con lo stesso formato di main (src/scripts/diagnosi.ts). Nuovi [+]: il consenso privacy,
 // gli errori accanto ai campi e la conferma dopo l'invio senza mail, caso studio e whitepaper (piano, sezione 9).
 
-// Dal 16/12/2026 (spec di Federico, CRO): Diagnosi di 20 minuti, quattro campi più il consenso. Escono studio e
-// telefono. Invio a /api/lead con le chiavi di prima più emailSystem e source (src/scripts/diagnosi.ts).
+// Dal 16/12/2026 (spec di Federico, CRO): Diagnosi di 20 minuti, cinque campi più il consenso (il cellulare aggiunto
+// lo stesso giorno). Esce lo studio. Invio a /api/lead con le chiavi di prima più emailSystem e source (src/scripts/diagnosi.ts).
 export const diagnosi = {
   titolo: 'Scopri quante ore non-legali puoi liberare nel tuo studio',
   titoloSotto: '(Diagnosi di 20 minuti)',
@@ -641,6 +641,8 @@ export const diagnosi = {
   form: {
     nome: { etichetta: 'Nome e cognome', segnaposto: 'Avv. Mario Rossi', errore: 'Scrivi nome e cognome.' },
     email: { etichetta: 'Email dello studio', segnaposto: 'nome@studio.it', errore: 'Inserisci un indirizzo email valido.' },
+    // Dal 16/12/2026 (richiesta di Federico) anche il cellulare, obbligatorio: va nella chiave phone di /api/lead
+    telefono: { etichetta: 'Cellulare', segnaposto: '333 123 4567', errore: 'Inserisci un numero di cellulare valido.' },
     persone: {
       etichetta: 'Professionisti in studio',
       vuoto: 'Seleziona',

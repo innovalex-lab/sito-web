@@ -1,7 +1,7 @@
 // Form della Diagnosi di 20 minuti.
 // - Dal 16/12/2026 (spec di Federico, CRO) i campi sono Nome e cognome, Email dello studio, Professionisti in studio,
 //   Sistema email e il consenso privacy. Errori accanto al campo, fuoco sul primo.
-// - POST a /api/lead con le chiavi di prima (studio, telefono, ruolo, priorità, volume di mail e strumenti partono
+// - POST a /api/lead con le chiavi di prima (studio, ruolo, priorità, volume di mail e strumenti partono
 //   vuoti) più emailSystem e source ("diagnosi"). Il server richiede nome ed email.
 // - I dati del calcolatore si aggiungono solo se il visitatore l'ha usato; altrimenti le chiavi restano vuote.
 // - sourceCta: l'ultimo link con data-cta cliccato, come su main ('direct' se nessuno).
@@ -28,18 +28,21 @@ function avvia(area: HTMLElement) {
   const consenso = form.querySelector<HTMLInputElement>('#consenso')!;
   const campo = (id: string) => form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(`#${id}`)!;
 
-  // Obbligatori: nome, email, professionisti e sistema email; poi il consenso.
-  const testi = ['name', 'email', 'teamSize', 'emailSystem'];
+  // Obbligatori: nome, email, cellulare, professionisti e sistema email; poi il consenso.
+  // Cellulare: da 9 a 15 cifre, con spazi, punti, trattini, parentesi e un + iniziale ammessi (+39 333 123 4567).
+  const testi = ['name', 'email', 'phone', 'teamSize', 'emailSystem'];
+  const telefonoValido = (v: string) => /^\+?[\d\s.()\-\/]+$/.test(v.trim()) && (v.match(/\d/g) ?? []).length >= 9 && (v.match(/\d/g) ?? []).length <= 15;
   const regole: { id: string; valido: () => boolean; fuoco: () => HTMLElement }[] = [
     ...testi.map((id) => ({
       id,
-      valido: () => (id === 'email' ? /\S+@\S+\.\S+/.test(campo(id).value) : campo(id).value.trim() !== ''),
+      valido: () =>
+        id === 'email' ? /\S+@\S+\.\S+/.test(campo(id).value) : id === 'phone' ? telefonoValido(campo(id).value) : campo(id).value.trim() !== '',
       fuoco: () => campo(id) as HTMLElement,
     })),
     { id: 'consenso', valido: () => consenso.checked, fuoco: () => consenso },
   ];
   // Ordine visivo del form: il fuoco va al primo campo sbagliato dall'alto.
-  const ordine = ['name', 'email', 'teamSize', 'emailSystem', 'consenso'];
+  const ordine = ['name', 'email', 'phone', 'teamSize', 'emailSystem', 'consenso'];
 
   let tentato = false;
   let inVolo = false;
@@ -98,7 +101,7 @@ function avvia(area: HTMLElement) {
       name: campo('name').value.trim(),
       studio: '',
       email: campo('email').value.trim(),
-      phone: '',
+      phone: campo('phone').value.trim(),
       role: '',
       teamSize: campo('teamSize').value,
       dailyEmailVolume: '',

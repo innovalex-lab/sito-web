@@ -1,7 +1,7 @@
 ---
-// 8. Form della Diagnosi di 20 minuti (dal 16/12/2026, spec di Federico, CRO). Quattro campi: nome e cognome, email
-// dello studio, professionisti in studio, sistema email; poi il consenso privacy, non preselezionato.
-// Escono studio e telefono. Invio a /api/lead (src/scripts/diagnosi.ts), con source "diagnosi".
+// 8. Form della Diagnosi di 20 minuti (dal 16/12/2026, spec di Federico, CRO). Cinque campi: nome e cognome (a tutta
+// riga), email dello studio e cellulare, professionisti in studio e sistema email; poi il consenso privacy, non
+// preselezionato. Il cellulare, obbligatorio, è stato aggiunto il 16/12/2026 su richiesta di Federico. Invio a /api/lead (src/scripts/diagnosi.ts), con source "diagnosi".
 // Etichette sempre visibili, errori accanto al campo, fuoco sul primo sbagliato. Dopo l'invio la conferma prende il
 // posto del form; con un errore il form resta compilato. I nomi interni (data-diagnosi, #contatti) restano quelli.
 import Testo from '../Testo.astro';
@@ -20,7 +20,7 @@ const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
     <div class="modulo-area col-7-12" data-diagnosi>
       <form id="lead-form" class="modulo" novalidate autocomplete="on" data-diagnosi-form>
         <div class="mo-griglia">
-          <div class="mo-campo">
+          <div class="mo-campo mo-largo">
             <label for="name">{f.nome.etichetta}</label>
             <input {...campo('name')} name="name" type="text" autocomplete="name" placeholder={f.nome.segnaposto} required />
             <p class="mo-errore" id="err-name" hidden>{f.nome.errore}</p>
@@ -29,6 +29,11 @@ const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
             <label for="email">{f.email.etichetta}</label>
             <input {...campo('email')} name="email" type="email" autocomplete="email" inputmode="email" placeholder={f.email.segnaposto} required />
             <p class="mo-errore" id="err-email" hidden>{f.email.errore}</p>
+          </div>
+          <div class="mo-campo">
+            <label for="phone">{f.telefono.etichetta}</label>
+            <input {...campo('phone')} name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder={f.telefono.segnaposto} required />
+            <p class="mo-errore" id="err-phone" hidden>{f.telefono.errore}</p>
           </div>
           <div class="mo-campo">
             <label for="teamSize">{f.persone.etichetta}</label>

@@ -811,3 +811,11 @@ html.uscita-aperta {
 .calc-risultato .cr-stima {
   margin-top: 1rem;
 }
+
+/* Form della Diagnosi con il cellulare (16/12/2026): le etichette stanno su una riga, quindi i campi si allineano in
+   alto; così un messaggio d'errore su due righe non sfalsa il campo accanto */
+@media (min-width: 640px) {
+  .diagnosi .mo-griglia {
+    align-items: start;
+  }
+}
