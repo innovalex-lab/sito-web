@@ -45,8 +45,25 @@
     grid-template-areas: 'testo';
   }
 
+  /* Dal 16/12/2026 colonna più larga: il titolo sta su due righe invece di quattro (richiesta di Federico) */
   .eroe-testo {
-    max-width: min(36rem, 42vw);
+    max-width: min(50rem, 56vw);
+  }
+
+  /* Una frase per riga; la misura segue lo schermo così la seconda riga finisce sempre verso metà sezione,
+     prima dei volti nella foto */
+  .eroe-titolo {
+    max-width: none;
+    font-size: min(3.75rem, 4.1vw);
+  }
+
+  .eroe-titolo-riga {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .eroe-lead {
+    max-width: min(36rem, 100%);
   }
 
   .eroe-foto {
