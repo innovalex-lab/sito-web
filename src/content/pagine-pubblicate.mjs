@@ -2,7 +2,7 @@
 // /audit/grazie), poi /video. Finché `video` è false la pagina /video esiste solo nelle anteprime
 // (src/pagine-lavoro/video/index.astro, aggiunta da astro.config.mjs). Dalla sera del 16/12 il video è comunque già
 // dentro /audit/grazie, con il form della Diagnosi.
-// Quando /video è pronta: true, build e pubblicazione.
+// Quando /video è pronta: true, build e pubblicazione. Dalla sera del 16/12/2026 è pubblicata (Federico).
 export const pubblicate = {
-  video: false,
+  video: true,
 };
