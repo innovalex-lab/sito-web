@@ -144,6 +144,9 @@ for (const w of [375, 768, 1440]) {
   const p = await ctx.newPage();
   const inviati = [];
   await intercetta(p, inviati);
+  // Cal.com: lo script vero non serve qui, basta la coda dei comandi dello snippet; si conta quando viene chiesto
+  const chiamateCal = [];
+  await p.route('https://app.cal.com/**', (r) => (chiamateCal.push(r.request().url()), r.fulfill({ contentType: 'text/javascript', body: '' })));
   await p.goto(url);
   const campi = await p.$$eval('#lead-form :is(input, select)', (c) => c.map((x) => x.name));
   ok('Diagnosi: sei campi (con studio e cellulare) più il consenso', campi.join(',') === 'name,studio,email,phone,teamSize,emailSystem,consenso', campi.join(','));
@@ -151,6 +154,7 @@ for (const w of [375, 768, 1440]) {
   ok('Diagnosi: opzioni del sistema email', (await p.$$eval('#emailSystem option', (o) => o.map((x) => x.value).filter(Boolean).join('|'))) === 'Outlook / Microsoft 365|Gmail / Google Workspace|Altro IMAP / Webmail');
   await p.click('#lead-form button[type="submit"]');
   ok('Diagnosi: errori con il form vuoto', (await p.locator('#lead-form .mo-errore:visible').count()) === 7 && inviati.length === 0);
+  ok('Diagnosi: nessuna chiamata a Cal.com prima dell’invio', chiamateCal.length === 0, chiamateCal.join(' '));
   ok('Diagnosi: fuoco sul primo campo sbagliato', (await p.evaluate(() => document.activeElement.id)) === 'name');
   await p.fill('#name', 'Avv. Prova Test');
   await p.fill('#email', 'prova@studio.it');
@@ -170,6 +174,14 @@ for (const w of [375, 768, 1440]) {
   await p.waitForSelector('[data-diagnosi-fatto]:not([hidden])');
   const d = inviati[0] ?? {};
   ok('Diagnosi: chiavi inviate', d.source === 'diagnosi' && d.emailSystem === 'Gmail / Google Workspace' && d.teamSize === '4–10' && d.name && d.email && d.phone === '+39 333 123 4567' && d.studio === 'Studio Legale Bianchi', JSON.stringify(d));
+  const cal = await p.evaluate(() => {
+    const q = window.Cal?.ns?.innovalex?.q ?? [];
+    const inline = [...q].map((a) => [...a]).find((a) => a[0] === 'inline')?.[1];
+    return { titolo: document.querySelector('[data-diagnosi-fatto] .mo-fatto-titolo')?.textContent, inline, riserva: document.querySelector('[data-cal-pagina]')?.href };
+  });
+  ok('Diagnosi: dopo l’invio la riga del calendario', cal.titolo === 'Richiesta ricevuta. Scegli direttamente giorno e ora per i 20 minuti di Diagnosi:', cal.titolo);
+  ok('Diagnosi: Cal.com caricato solo dopo l’invio, con nome ed email', chiamateCal.length === 1 && chiamateCal[0].endsWith('/embed/embed.js') && cal.inline?.calLink === 'federico-garau-innovalex/innovalex' && cal.inline?.config?.name === 'Avv. Prova Test' && cal.inline?.config?.email === 'prova@studio.it', JSON.stringify({ chiamateCal, inline: cal.inline }));
+  ok('Diagnosi: link di riserva a Cal.com con nome ed email', /^https:\/\/cal\.com\/federico-garau-innovalex\/innovalex\?name=Avv\.\+Prova\+Test&email=prova%40studio\.it$/.test(cal.riserva ?? ''), cal.riserva);
   ok('Diagnosi: conversione salvata', await p.evaluate(() => Boolean(localStorage.getItem('innovalex_converted_at'))));
   await ctx.close();
 }
