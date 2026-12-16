@@ -927,3 +927,12 @@ html.uscita-aperta {
     align-items: start;
   }
 }
+
+/* Conferma della Diagnosi con il calendario Cal.com collegato (src/content/calendario.ts): il pulsante sotto il titolo */
+.mo-calendario {
+  margin-top: 1.25rem;
+}
+
+.mo-calendario + .mo-sotto {
+  margin-top: 0.85rem;
+}

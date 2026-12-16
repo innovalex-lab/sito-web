@@ -10,6 +10,7 @@
 import { evento } from './statistiche';
 import { segnaConvertito } from './conversione';
 import { leadMagnet } from '../content/lead-magnet';
+import { linkCalendario } from '../content/calendario';
 
 let ultimoCta = 'direct';
 document.addEventListener('click', (ev) => {
@@ -139,6 +140,10 @@ function avvia(area: HTMLElement) {
       // Richiesta ricevuta: la conferma prende il posto del form.
       evento('Analisi inviata');
       segnaConvertito();
+      // Calendario Cal.com collegato (src/content/calendario.ts): il pulsante della conferma apre il calendario con
+      // nome ed email già compilati
+      const cal = fatto.querySelector<HTMLAnchorElement>('[data-calendario]');
+      if (cal) cal.href = linkCalendario({ nome: payload.name, email: payload.email });
       form.reset();
       form.hidden = true;
       fatto.hidden = false;

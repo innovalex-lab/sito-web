@@ -14,11 +14,13 @@ const verificaContenuti = {
   name: 'verifica-contenuti',
   hooks: {
     'astro:build:done': ({ dir, logger }) => {
-      const trovati = ['index.html', 'privacy-policy.html', 'cookie-policy.html', '404.html'].flatMap((nome) => {
+      // Dal 16/12/2026 anche la pagina /audit (audit/index.html), con le regole della home
+      const conRegoleHome = ['index.html', '404.html', 'audit/index.html'];
+      const trovati = ['index.html', 'privacy-policy.html', 'cookie-policy.html', '404.html', 'audit/index.html'].flatMap((nome) => {
         const file = fileURLToPath(new URL(nome, dir));
         if (!fs.existsSync(file)) throw new Error(`Verifica contenuti: manca ${nome}`);
-        // Home e 404 anche con le parole vietate dalla fase 11 (scripts/verifica-testi.mjs, regoleHome)
-        return verificaTesti(fs.readFileSync(file, 'utf8'), { home: nome === 'index.html' || nome === '404.html' }).map((t) => ({ ...t, nome }));
+        // Home, 404 e /audit anche con le parole vietate dalla fase 11 (scripts/verifica-testi.mjs, regoleHome)
+        return verificaTesti(fs.readFileSync(file, 'utf8'), { home: conRegoleHome.includes(nome) }).map((t) => ({ ...t, nome }));
       });
       // Questi indirizzi del dominio sono di un altro progetto (docs/PIANO-RIFACIMENTO-SITO.md, B.6): un file qui li coprirebbe.
       for (const nome of ['contratti', 'contratti.html', 'robots.txt', 'sitemap.xml']) {
@@ -44,8 +46,9 @@ const paginaDiLavoro = {
   },
 };
 
-// Sitemap: solo home, privacy e cookie, con i loro indirizzi pubblici. Le pagine di lavoro e la 404 restano fuori.
-const inSitemap = { '/': '/', '/privacy-policy': '/privacy-policy.html', '/cookie-policy': '/cookie-policy.html' };
+// Sitemap: home, pagina /audit (dal 16/12/2026), privacy e cookie, con i loro indirizzi pubblici. Le pagine di lavoro e
+// la 404 restano fuori.
+const inSitemap = { '/': '/', '/audit': '/audit', '/privacy-policy': '/privacy-policy.html', '/cookie-policy': '/cookie-policy.html' };
 const percorso = (url) => new URL(url).pathname.replace(/(\.html|\/)$/, '') || '/';
 
 export default defineConfig({

@@ -58,12 +58,13 @@ export const prenota = 'Prenota una Diagnosi di 20 min';
 // Dal 04/12/2026 (sera, scelta di Federico): INNOVALEX all'inizio del title, poi "il gestionale nato dentro uno studio
 // legale"; la descrizione è quella dei tre pilastri (collaboratori, documenti, redditività), non l'elenco delle mail.
 // Dal 16/12/2026 (spec di Federico, nuovo posizionamento): title e descrizione nuovi, con INNOVALEX all'inizio.
+// Dalla sera del 16/12/2026 (Federico) niente "da 4 a 20 professionisti": "Per avvocati e studi legali".
 // Il trattino lungo è ammesso solo qui (scripts/verifica-testi.mjs): il title lo legge il browser, non i font del sito.
 export const pagina = {
   title: 'INNOVALEX — Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX',
   descrizione: {
     testo:
-      'Dalla mail al pagamento, partendo dalla tua casella email. Per studi legali da 4 a 20 professionisti. Nato nello studio dell’Avv. Francesco Cocola a Roma.',
+      'Dalla mail al pagamento, partendo dalla tua casella email. Per avvocati e studi legali. Nato nello studio dell’Avv. Francesco Cocola a Roma.',
     funzioni: ['pannello-outlook', 'imap', 'proforma', 'solleciti', 'pagamento-registrato'] as IdFunzione[],
   },
 };
@@ -670,6 +671,13 @@ export const diagnosi = {
     riuscito: 'Grazie. Ti scrivo entro un giorno lavorativo per fissare i 20 minuti.',
     errore: 'Invio non riuscito. Riprova tra pochi minuti.',
     dopo: ['Guardo i dati che hai inviato.', 'Nella Diagnosi partiamo dai flussi reali del tuo studio, non da una demo generica.'],
+    // Conferma quando il calendario Cal.com è collegato (src/content/calendario.ts): al posto della promessa di
+    // ricontatto, il pulsante per scegliere subito giorno e ora.
+    calendario: {
+      riuscito: 'Grazie. Ora scegli giorno e ora dei 20 minuti.',
+      pulsante: 'Scegli giorno e ora',
+      nota: 'Il calendario si apre in una nuova scheda, con nome ed email già compilati. Se preferisci, ti scrivo io entro un giorno lavorativo.',
+    },
   },
 };
 
@@ -719,6 +727,67 @@ export const audit = {
   riuscito: 'Fatto. Ti mando l’Audit delle 18:30 via email entro un giorno lavorativo.',
   riuscitoTesto: 'Se non lo trovi, controlla anche la cartella spam.',
   invito: 'Preferisci parlarne a voce? Prenota una Diagnosi di 20 minuti',
+};
+
+// ---------- Pagina /audit: landing dell'Audit delle 18:30 (16/12/2026, spec di Federico) ----------
+// Riceve il traffico della card "In primo piano" di LinkedIn e dei post sul lead magnet. Form, invio e conferme sono
+// quelli della fascia della home (src/components/audit/AuditForm.astro), con un'origine propria
+// (src/content/lead-magnet.ts, sorgenti). Pagina: src/pages/audit/index.astro.
+// Dal 16/12/2026 (sera, Federico): la pagina ha un solo obiettivo, scaricare il PDF. Niente Diagnosi, niente link al
+// video, niente LinkedIn: il percorso è PDF, poi video, poi Diagnosi. Al posto della Diagnosi, le immagini: in prima
+// schermata il mockup della guida stampata (Federico). Poi solo i tre blocchi del PDF e il piè di pagina.
+export const auditPagina = {
+  // Il trattino lungo del title è ammesso come quello della home (scripts/verifica-testi.mjs): lo mostra il browser.
+  title: 'INNOVALEX — L’Audit delle 18:30',
+  // Dal 16/12/2026 (sera, Federico) niente "4–20 professionisti": né soprattitolo né descrizione.
+  descrizione:
+    'Guida pratica gratuita per avvocati e studi legali: le 7 attività che tengono gli avvocati in studio fino a sera, l’autodiagnosi a punti e il calcolo del costo annuo del tempo non-legale.',
+  // La spec unisce le due frasi con un trattino lungo, che i font del sito non hanno: due frasi, una per riga.
+  titolo: ['Le 7 attività che tengono gli avvocati in studio fino a sera.', 'E come toglierle dalla giornata.'],
+  sottotitolo:
+    'Scarica L’Audit delle 18:30: autodiagnosi a punti e calcolo del costo annuo del tempo non-legale, costruiti sull’esperienza quotidiana di SCLN Legal Network a Roma (9 avvocati, 5.850 email al mese, Avv. Francesco Cocola).',
+  // Barra di fiducia sotto il sottotitolo, come nella prima schermata della home
+  fiducia: [
+    { testo: 'Co-fondato con l’Avv. Francesco Cocola (quasi 30 anni di professione)' },
+    { testo: 'Dalla mail al pagamento, su Outlook o IMAP. L’AI propone, tu confermi.', funzioni: ['pannello-outlook', 'imap', 'scadenze-da-mail', 'proforma', 'pagamento-registrato'] as IdFunzione[] },
+    { testo: 'Server EU, GDPR by design, AI Act e Legge 132/2025', funzioni: ['server-ue'] as IdFunzione[] },
+  ],
+  // Prima schermata: il mockup di Federico, la guida stampata sulla scrivania (public/audit-mockup.jpeg)
+  mockup: 'La guida stampata L’Audit delle 18:30 sulla scrivania in noce di uno studio legale, accanto a penna stilografica e occhiali.',
+  // Anteprima del link (public/og-audit.jpg)
+  og: { immagine: '/og-audit.jpg?v=20261216', alt: 'L’Audit delle 18:30, la guida stampata di INNOVALEX sulla scrivania di uno studio legale.' },
+  form: {
+    nota: 'Gratuito, in PDF. Ti serve solo l’email dello studio.',
+    // Più corto di quello della home: accanto al pulsante, da 1024 a 1440 px, quello lungo si tagliava
+    segnaposto: 'La tua email di studio',
+    pulsante: 'Ricevi l’Audit delle 18:30',
+  },
+  dentro: {
+    titolo: 'Cosa trovi dentro il PDF',
+    blocchi: [
+      {
+        cifra: '7',
+        unita: 'scene in 3 aree',
+        titolo: 'Le attività che allungano la giornata',
+        testo: 'Posta, allegati e scadenze. Clienti e collaboratori. Ore, parcelle e incassi. Per ogni scena: cosa fare e cosa evitare.',
+      },
+      {
+        cifra: '0–14',
+        unita: 'punti',
+        titolo: 'L’autodiagnosi',
+        testo: 'Misura il peso reale sul tuo studio e ti colloca in una fascia: Struttura leggera, Emorragia silenziosa o Collo di bottiglia critico.',
+      },
+      {
+        cifra: '46',
+        unita: 'settimane',
+        titolo: 'Il costo di un anno, e il metodo',
+        testo: 'Il calcolo del tempo e del valore perso in un anno, su 46 settimane. Poi il metodo per passare dalla mail al pagamento su Outlook o IMAP, senza cambiare abitudini.',
+        funzioni: ['pannello-outlook', 'imap', 'proforma', 'pagamento-registrato'] as IdFunzione[],
+      },
+    ],
+  },
+  // Piè di pagina della pagina: solo l'email generica, nessun link che porti fuori (src/components/sezioni/PiePagina.astro)
+  email: 'info@innovalexai.it',
 };
 
 // ---------- 11. Chi siamo e 12. piè di pagina ----------

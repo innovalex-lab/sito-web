@@ -3,6 +3,7 @@
 // Il campo `source` dice da dove arriva la richiesta:
 //   "diagnosi" (o assente, per le richieste di prima)  -> obbligatori nome ed email
 //   "lead_magnet_footer" | "lead_magnet_exit_intent"   -> obbligatoria solo l'email
+//   "lead_magnet_landing"                              -> idem, dal form della pagina /audit (dal 16/12/2026)
 // Variabili d'ambiente (Vercel):
 //   CLICKUP_TOKEN, CLICKUP_LIST_ID, CLICKUP_STATUS           Diagnosi (come prima)
 //   CLICKUP_LEAD_MAGNET_LIST_ID, CLICKUP_LEAD_MAGNET_STATUS  Audit: lista e stato propri (facoltativi, se no come sopra)
@@ -10,7 +11,12 @@
 //   LEAD_MAGNET_PDF_URL                                      indirizzo del PDF dell'Audit: se c'è, parte anche la mail
 //                                                            con il link a chi l'ha chiesto (serve un RESEND_FROM_EMAIL
 //                                                            su un dominio verificato in Resend)
-const SORGENTI_AUDIT = ['lead_magnet_footer', 'lead_magnet_exit_intent'];
+// Origini dell'Audit e come si leggono nel task e nella mail (le stesse di src/content/lead-magnet.ts, sorgenti)
+const ORIGINI_AUDIT = {
+  lead_magnet_footer: 'fascia in fondo alla home',
+  lead_magnet_exit_intent: 'finestra all\'uscita',
+  lead_magnet_landing: 'pagina /audit'
+};
 const pulisci = (v, max = 300) => String(v ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);
 const emailValida = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
@@ -27,7 +33,7 @@ module.exports = async (req, res) => {
   }
 
   const source = pulisci(body.source, 60) || 'diagnosi';
-  const audit = SORGENTI_AUDIT.includes(source);
+  const audit = Object.hasOwn(ORIGINI_AUDIT, source);
 
   const token = process.env.CLICKUP_TOKEN;
   const listId = audit ? (process.env.CLICKUP_LEAD_MAGNET_LIST_ID || process.env.CLICKUP_LIST_ID) : process.env.CLICKUP_LIST_ID;
@@ -68,7 +74,7 @@ module.exports = async (req, res) => {
   const description = (audit ? [
     `Richiesta: Audit delle 18:30`,
     `Email: ${email}`,
-    `Origine: ${source === 'lead_magnet_footer' ? 'fascia in fondo alla pagina' : 'finestra all\'uscita'} (${source})`,
+    `Origine: ${ORIGINI_AUDIT[source]} (${source})`,
     `Pagina: ${page || '-'}`,
     `Consenso privacy: ${body.consenso ? 'sì' : '-'}`,
     `Invio automatico del PDF: ${process.env.LEAD_MAGNET_PDF_URL ? 'sì' : 'no, da mandare a mano'}`,

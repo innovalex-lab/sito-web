@@ -18,17 +18,22 @@ interface Props {
   percorso?: string;
   /** Pagina 404: mai indicizzata e senza canonical. */
   errore?: boolean;
+  /** Immagine di condivisione propria (1200 × 630) e il suo testo alternativo; senza, quella della home. */
+  ogImmagine?: string;
+  ogAlt?: string;
 }
 
 const {
   title = 'INNOVALEX — Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX',
-  description = 'Dalla mail al pagamento, partendo dalla tua casella email. Per studi legali da 4 a 20 professionisti. Nato nello studio dell’Avv. Francesco Cocola a Roma.',
+  description = 'Dalla mail al pagamento, partendo dalla tua casella email. Per avvocati e studi legali. Nato nello studio dell’Avv. Francesco Cocola a Roma.',
   anteprima = false,
   fontPropri = false,
   sito = false,
   og = false,
   percorso = Astro.url.pathname,
   errore = false,
+  ogImmagine,
+  ogAlt,
 } = Astro.props;
 
 // Solo la build di produzione è indicizzabile: le anteprime non devono finire su Google.
@@ -36,8 +41,9 @@ const isProduction = process.env.VERCEL_ENV === 'production';
 const canonical = new URL(percorso, Astro.site);
 const indicizzabile = isProduction && !anteprima && !errore;
 // Dal 16/12/2026 l'immagine ha il titolo nuovo; il ?v cambia con l'immagine, per le anteprime già salvate.
-const immagineOg = new URL('/og-innovalex.jpg?v=20261216b', Astro.site);
-const altOg = 'Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX.';
+// Dal 16/12/2026 la pagina /audit ha la sua (public/og-audit.jpg, scripts/immagini-audit.py).
+const immagineOg = new URL(ogImmagine ?? '/og-innovalex.jpg?v=20261216b', Astro.site);
+const altOg = ogAlt ?? 'Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX.';
 const classiBody = anteprima || sito
   ? 'bg-bianco font-sans text-corpo text-inchiostro antialiased'
   : 'bg-white font-sans text-slate-900 antialiased';

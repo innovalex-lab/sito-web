@@ -1,30 +1,48 @@
 ---
 // Piè di pagina: testi e dati societari identici al sito attuale (scripts/legacy/index.html, righe 2101-2122),
 // tranne il ruolo di Federico Garau: "Fondatore e amministratore" dal 24/11/2026, solo "Fondatore" dal 26/11/2026.
-import { piede } from '../../content/storia';
+// Dal 16/12/2026 la variante `essenziale` (pagina /audit, richiesta di Federico): logo senza link, email info@, niente
+// LinkedIn né Contratti; Privacy e Cookie Policy restano (obbligatorie) e si aprono in una nuova scheda.
+import { auditPagina, piede } from '../../content/storia';
+
+interface Props {
+  essenziale?: boolean;
+}
+const { essenziale = false } = Astro.props;
+const fuori = essenziale ? { target: '_blank', rel: 'noopener' } : {};
 ---
 <footer class="piede">
   <div class="contenitore piede-interno griglia-12">
     <div class="piede-marchio col-1-4">
-      <a href="/" class="piede-logo" aria-label="INNOVALEX, torna all’inizio">
-        <img src="/brand/innovalex-logo.svg" width="164" height="50" alt="" loading="lazy" />
-      </a>
+      {essenziale ? (
+        <span class="piede-logo"><img src="/brand/innovalex-logo.svg" width="164" height="50" alt="INNOVALEX" loading="lazy" /></span>
+      ) : (
+        <a href="/" class="piede-logo" aria-label="INNOVALEX, torna all’inizio">
+          <img src="/brand/innovalex-logo.svg" width="164" height="50" alt="" loading="lazy" />
+        </a>
+      )}
       <p class="piede-motto">{piede.testo[0]}<br />{piede.testo[1]}</p>
     </div>
     <div class="piede-dati col-5-9">
       <p class="piede-titolo">Contatti</p>
       <p>Federico Garau, Fondatore</p>
-      <p>Email: <a href="mailto:federico.garau@innovalexai.it">federico.garau@innovalexai.it</a></p>
-      <p>LinkedIn: <a href="https://linkedin.com/in/federicogarau" rel="noopener">linkedin.com/in/federicogarau</a></p>
+      {essenziale ? (
+        <p>Email: <a href={`mailto:${auditPagina.email}`}>{auditPagina.email}</a></p>
+      ) : (
+        <Fragment>
+          <p>Email: <a href="mailto:federico.garau@innovalexai.it">federico.garau@innovalexai.it</a></p>
+          <p>LinkedIn: <a href="https://linkedin.com/in/federicogarau" rel="noopener">linkedin.com/in/federicogarau</a></p>
+        </Fragment>
+      )}
       <p class="piede-spazio">P. IVA: 01283740957</p>
     </div>
     <div class="piede-compliance col-10-12">
       <p class="piede-titolo">Compliance</p>
       <p>{piede.compliance}</p>
       <nav class="piede-link" aria-label="Documenti">
-        <a href="/privacy-policy.html">Privacy Policy</a>
-        <a href="/cookie-policy.html">Cookie Policy</a>
-        <a href="/contratti">Contratti</a>
+        <a href="/privacy-policy.html" {...fuori}>Privacy Policy</a>
+        <a href="/cookie-policy.html" {...fuori}>Cookie Policy</a>
+        {!essenziale && <a href="/contratti">Contratti</a>}
       </nav>
     </div>
   </div>

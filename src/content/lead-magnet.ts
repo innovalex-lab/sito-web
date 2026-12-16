@@ -18,8 +18,14 @@ export const leadMagnet = {
   endpoint: '/api/lead',
   // Percorso pubblico del PDF, da mettere in public/ con questo nome (src/components/audit/AuditForm.astro).
   pdf: '/audit/innovalex-audit-18-30.pdf',
-  // Origine di ogni form, inviata come `source`: così si vede da dove converte di più.
-  sorgenti: { fascia: 'lead_magnet_footer', uscita: 'lead_magnet_exit_intent', diagnosi: 'diagnosi' },
+  // Origine di ogni form, inviata come `source`: così si vede da dove converte di più. Dal 16/12/2026 anche il form
+  // della pagina /audit. Una sorgente nuova va aggiunta anche in api/lead.js (ORIGINI_AUDIT).
+  sorgenti: {
+    fascia: 'lead_magnet_footer',
+    uscita: 'lead_magnet_exit_intent',
+    pagina: 'lead_magnet_landing',
+    diagnosi: 'diagnosi',
+  },
   // Chiavi in localStorage. `mostrataIl`: quando è comparsa l'ultima volta la finestra o la barra (al massimo una volta
   // ogni `frequenzaGiorni`). `convertitoIl`: Diagnosi o Audit già inviati, da questo browser: niente più finestra.
   chiavi: { mostrataIl: 'innovalex_exit_shown_at', convertitoIl: 'innovalex_converted_at' },
