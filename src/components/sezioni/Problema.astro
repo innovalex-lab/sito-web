@@ -2,9 +2,9 @@
 // 2. Lo specchio (dal 16/12/2026, spec di Federico): il problema delle 8:30 e delle 20:30. Titolo, sottotitolo e tre
 // blocchi riconoscibili, su fondo chiaro dopo la prima schermata blu notte. Prende il posto della barra della giornata
 // e della timeline del 04/12 (le loro regole restano in storia.css, non più usate).
-// Dal 16/12/2026 (Federico): in ogni sezione il pulsante che porta al form della Diagnosi.
+// Seconda spec del 16/12/2026: il pulsante per la Diagnosi resta solo nei punti chiave (intestazione, prima schermata,
+// calcolatore, prima e dopo le 18:30, form).
 import Testo from '../Testo.astro';
-import Prenota from '../Prenota.astro';
 import { problema as c } from '../../content/storia';
 
 ---
@@ -22,6 +22,5 @@ import { problema as c } from '../../content/storia';
         </li>
       ))}
     </ul>
-    <Prenota cta="problema-diagnosi" />
   </div>
 </section>

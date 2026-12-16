@@ -30,9 +30,6 @@ const pulsante = { ...menuPulsante, href: base + menuPulsante.href };
             <a
               class="voce-menu"
               href={v.href}
-              data-uguale={'uguale' in v.segno ? '' : undefined}
-              data-modificato={'modificato' in v.segno ? v.segno.modificato : undefined}
-              data-aggiunto={'aggiunto' in v.segno ? v.segno.aggiunto : undefined}
             >{v.nome}</a>
           </li>
         ))}

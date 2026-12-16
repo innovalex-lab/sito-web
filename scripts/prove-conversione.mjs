@@ -106,8 +106,12 @@ for (const w of [375, 768, 1440]) {
   ok('logo originale', (await p.getAttribute('header img', 'src')) === '/brand/innovalex-logo.svg');
   ok('favicon', (await p.getAttribute('link[rel="icon"]', 'href'))?.startsWith('/favicon.ico'));
   const testo = (await p.evaluate(() => document.body.innerText)).toLowerCase();
-  for (const parola of ['gestionale', 'timesheet', 'sotto il tuo controllo', 'scopri di più'])
+  for (const parola of ['gestional', 'timesheet', 'sotto il tuo controllo', 'scopri di più', 'discovery', '30 minuti', 'trenta minuti', 'sede fiscale'])
     ok(`nessun "${parola}"`, !testo.includes(parola));
+  ok('scan_0042.pdf citato una volta sola nel testo', (testo.match(/scan_0042\.pdf diventa/g) || []).length === 1);
+  const html = await (await p.request.get(url)).text();
+  ok('nessun attributo di revisione', !/data-(aggiunto|modificato|uguale)/.test(html));
+  ok('niente dopo </html>', html.trimEnd().endsWith('</html>'));
   ok('pulsante hero verso il video', (await p.getAttribute('[data-guarda-video]', 'href')) === '#come-funziona');
   await p.click('[data-guarda-video]');
   await p.waitForTimeout(400);
@@ -125,10 +129,11 @@ for (const w of [375, 768, 1440]) {
   await p.goto(url);
   const ordine = await p.$$eval('main > section[id]', (s) => s.map((x) => x.id).join(' '));
   ok('ordine: caso studio e calcolatore dopo il video', /come-funziona risultati calcolatore /.test(ordine), ordine);
-  ok('ordine: Compliance subito prima del form', /compliance contatti /.test(ordine), ordine);
-  const senza = await p.$$eval('main > section', (s) => s.filter((x) => x.id !== 'contatti' && ![...x.querySelectorAll('a[href="#contatti"]')].some((a) => !a.closest('[hidden]'))).map((x) => x.id || x.className));
-  ok('ogni sezione ha il pulsante per il form', senza.length === 0, senza.join(', '));
-  ok('ordine: Chi siamo dopo il form', /contatti chi-siamo audit$/.test(ordine), ordine);
+  ok('ordine: Compliance, Chi siamo, form, Audit', /compliance chi-siamo contatti audit$/.test(ordine), ordine);
+  // Seconda spec del 16/12: pulsanti per la Diagnosi solo nei punti chiave
+  const conPulsante = await p.$$eval('main > section', (s) => s.filter((x) => [...x.querySelectorAll('a[href="#contatti"]')].some((a) => !a.closest('[hidden]'))).map((x) => x.id || x.className).join(' '));
+  ok('pulsanti per la Diagnosi solo nei punti chiave', conPulsante === 'home calcolatore prima-dopo', conPulsante);
+  ok('il calcolatore porta alla Diagnosi', (await p.getAttribute('.cr-pulsante', 'href')) === '#contatti');
   ok('logo SCLN nel caso studio', await p.locator('#risultati img[src="/clienti/scln-legal-network.webp"]').count() === 1);
   await p.close();
 }
@@ -176,6 +181,7 @@ for (const w of [375, 768, 1440]) {
   await p.waitForSelector('#audit [data-audit-fatto]:not([hidden])');
   ok('Audit fascia: source lead_magnet_footer', inviati[0]?.source === 'lead_magnet_footer' && inviati[0]?.email === 'audit@studio.it', JSON.stringify(inviati[0]));
   ok('Audit fascia: invito alla Diagnosi nella conferma', await p.locator('#audit [data-audit-fatto] a[href="#contatti"]').isVisible());
+  ok('Audit fascia: senza invio automatico niente "inviato"', !(await p.locator('#audit [data-stato="inviato"]').isVisible()) && (await p.locator('#audit [data-stato="pdf"], #audit [data-stato="mano"]').filter({ visible: true }).count()) === 1);
   await ctx.close();
 
   // Errore del server: messaggio e email ancora nel form
@@ -189,6 +195,20 @@ for (const w of [375, 768, 1440]) {
   await p2.waitForSelector('#audit [data-audit-errore]:not([hidden])');
   ok('Audit fascia: errore del server visibile, email conservata', (await p2.inputValue('#audit input[type="email"]')) === 'audit@studio.it');
   await ctx2.close();
+}
+
+// Con l'invio automatico attivo (sent: true) la conferma dice che l'Audit è partito
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const p = await ctx.newPage();
+  await p.route('**/api/lead', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true,"sent":true}' }));
+  await p.goto(url);
+  await p.fill('#audit input[type="email"]', 'audit@studio.it');
+  await p.check('#audit input[type="checkbox"]');
+  await p.click('#audit button[type="submit"]');
+  await p.waitForSelector('#audit [data-stato="inviato"]:not([hidden])');
+  ok('Audit: conferma "in arrivo tra pochi secondi" solo con sent: true', (await p.innerText('#audit [data-stato="inviato"]')).includes('in arrivo tra pochi secondi'));
+  await ctx.close();
 }
 
 // ---------- Finestra all'uscita (computer) ----------

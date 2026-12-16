@@ -134,8 +134,8 @@ export const persone: Persona[] = [
     foto: 'federico-garau',
     testo: [
       'Ho deciso di costruire INNOVALEX perché, dopo due anni a fianco degli studi legali, ho visto che il problema che risolve non aveva una soluzione sul mercato.',
-      'Gli studi professionali hanno gestionali per le pratiche, banche dati per la giurisprudenza, software per la fatturazione. Non hanno mai avuto qualcosa che trasformi il flusso email quotidiano in dati strutturati, visibilità economica e governance operativa.',
-      'Ogni studio che usa INNOVALEX lo seguo direttamente. Ci sono io, il mio team, i tuoi flussi reali e trenta minuti per capire se INNOVALEX ha senso per il tuo studio.',
+            // 16/12/2026 (seconda spec): via il paragrafo sui gestionali; 20 minuti come la Diagnosi
+      'Ogni studio che usa INNOVALEX lo seguo io, a partire dai 20 minuti della Diagnosi.',
     ],
     // 02/12 (fase 11, testo di Federico): primo paragrafo nuovo, via il paragrafo sul primo cliente; gli altri due restano
     modificati: { 0: '2/12' },
@@ -171,12 +171,12 @@ export const casoScln = {
   ] as { valore: string; etichetta: string; stato: StatoDato; fonte: string }[],
   // Risultati misurati: i sei dati più forti tra quelli che reggono (archivio, documenti, scadenze, collaboratori).
   misurati: [
-    { valore: '19.035', etichetta: 'email archiviate in PDF, ricevute e inviate', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
-    { valore: '14.914', etichetta: 'email lette, riassunte e classificate in automatico', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '19.035', etichetta: 'email archiviate in PDF', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '14.914', etichetta: 'email lette, riassunte e classificate', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
     { valore: '7.211', etichetta: 'allegati archiviati', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
-    { valore: '1.578', etichetta: 'email arrivate di sera o nel weekend, già archiviate e classificate al mattino', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
-    { valore: '290', etichetta: 'scadenze messe in calendario dalle email', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
-    { valore: '88', etichetta: 'assegnazioni ai collaboratori, tutte andate a buon fine', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '1.578', etichetta: 'email della sera e del weekend, già in ordine al mattino', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '290', etichetta: 'scadenze messe in calendario', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
+    { valore: '88', etichetta: 'assegnazioni ai collaboratori', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
   ] as { valore: string; etichetta: string; stato: StatoDato; fonte: string }[],
   // Già pubblicata sul sito attuale (caso studio SCLN, "Voce dal progetto").
   citazione: {
@@ -203,21 +203,21 @@ export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: str
   // Dal 16/12/2026 (spec di Federico, FAQ anti-obiezione): in testa le cinque obiezioni chiave, poi le domande di prima.
   {
     d: 'Funziona con la casella email che usiamo già?',
-    r: 'Sì. INNOVALEX parte dalla casella che usi ogni giorno: Outlook e Microsoft 365, PEC comprese, oppure qualsiasi altro provider con accesso IMAP, come Gmail, Google Workspace o la webmail del tuo dominio. Non cambi indirizzo e non cambi abitudini.',
+    r: 'Sì. Outlook e Microsoft 365, PEC comprese, oppure qualsiasi provider IMAP, come Gmail, Google Workspace o la webmail del tuo dominio. Non cambi indirizzo né abitudini.',
     funzioni: ['pannello-outlook', 'imap'],
     aggiunto: '16/12',
     nuova: true,
   },
   {
     d: 'L’AI invia mail ai clienti da sola?',
-    r: 'No, mai. L’AI legge, riassume e propone: cliente, pratica, scadenze, ore. Tu confermi. Al cliente parte solo quello che decidi tu, con un clic o con una regola che hai attivato tu, come i solleciti di pagamento.',
+    r: 'No, mai. L’AI legge e propone, tu confermi. Al cliente parte solo quello che decidi tu, con un clic o con una regola che hai attivato tu, come i solleciti.',
     funzioni: ['analisi-mail', 'scadenze-da-mail', 'stima-ore', 'conferma-ore', 'solleciti'],
     aggiunto: '16/12',
     nuova: true,
   },
   {
     d: 'Quanto ci vuole per partire? Dobbiamo migrare i dati?',
-    r: 'Nessuna migrazione. INNOVALEX si collega alle caselle che usate già e lavora sulle mail da quel momento in avanti: non si ricopiano archivi e non si cambiano programmi. I tempi di attivazione per il tuo studio li vediamo insieme nella Diagnosi.',
+    r: 'Nessuna migrazione. INNOVALEX si collega alle caselle che usate già e lavora da quel momento in avanti. I tempi per il tuo studio li vediamo nella Diagnosi.',
     funzioni: ['imap', 'pannello-outlook'],
     aggiunto: '16/12',
     nuova: true,
@@ -246,7 +246,7 @@ export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: str
   {
     // 16/12/2026: senza la parola "gestionale" (spec di Federico)
     d: 'Dobbiamo abbandonare i programmi che usiamo?',
-    r: 'No. INNOVALEX si affianca agli strumenti che usi e ti dà i numeri che mancano. Se vuoi, pratiche, clienti e scadenze li gestisci anche qui.',
+    r: 'No. INNOVALEX si affianca agli strumenti che usi e ti dà i numeri che mancano.',
     funzioni: ['report', 'pratiche', 'crm', 'scadenze-da-mail'],
     aggiunto: '29/11',
     domandaModificata: '16/12',
@@ -254,7 +254,7 @@ export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: str
   {
     d: 'Funziona anche se non lavoriamo a ore?',
     // 16/12/2026: "fogli ore" al posto di "timesheet"
-    r: 'Sì. INNOVALEX non ti chiede di compilare fogli ore: il valore del lavoro nasce da mail e appuntamenti. Sugli incarichi a forfait o per fasi vedi quanto lavoro ha richiesto davvero ogni pratica e quanto ti rende ogni cliente.',
+    r: 'Sì. Niente fogli ore: il valore del lavoro nasce da mail e appuntamenti. Anche a forfait vedi quanto lavoro ha richiesto ogni pratica.',
     funzioni: ['attivita-valore', 'calendario-valore', 'report', 'costo-interno'],
     aggiunto: '2/12',
     modificato: '16/12',
@@ -263,7 +263,7 @@ export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: str
   {
     // Sito finale (04/12/2026): domanda e risposta nuove di Federico
     d: 'Si può generare la proforma dal Riepilogo attività?',
-    r: 'Sì. Confermi le ore, INNOVALEX prepara Riepilogo attività e proforma, e li invii al cliente con un clic. Se il pagamento non arriva alla scadenza partono i solleciti: automatici, oppure inviati da te con un clic, con testi già pronti in base ai giorni di ritardo.',
+    r: 'Sì. Confermi le ore, INNOVALEX prepara Riepilogo attività e proforma e li invii con un clic. Se il pagamento tarda partono i solleciti, automatici o con un clic.',
     funzioni: ['conferma-ore', 'report', 'proforma', 'invio-proforma', 'solleciti'],
     aggiunto: '4/12',
     domandaModificata: '4/12',
@@ -277,7 +277,7 @@ export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: str
   },
   {
     d: 'Cosa succede se INNOVALEX non soddisfa le aspettative?',
-    r: 'Gli obiettivi vengono definiti prima della firma, non dopo. In discovery stabiliamo insieme cosa significa successo per il tuo studio: quante ore recuperate, quali numeri ricevi, come funziona l’assegnazione ai collaboratori. Se INNOVALEX non raggiunge quegli obiettivi nei primi 30 giorni, interveniamo direttamente sui flussi fino a che non funziona come concordato.',
+    r: 'Gli obiettivi si fissano prima della firma. Nella Diagnosi stabiliamo insieme cosa significa successo per il tuo studio; se nei primi 30 giorni INNOVALEX non li raggiunge, interveniamo sui flussi finché non funziona come concordato.',
     funzioni: [],
     modificato: '1/12-b',
   },

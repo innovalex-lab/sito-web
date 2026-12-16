@@ -3,8 +3,8 @@
 // pagina. Riquadro blu notte con il filo oro, due colonne da 1024 px (testo a sinistra, form a destra), in colonna sotto.
 import AuditForm from './AuditForm.astro';
 import Testo from '../Testo.astro';
-// Dal 16/12/2026 (Federico): anche qui il pulsante per il form della Diagnosi, a filo, per non competere con quello oro dell'Audit.
-import { audit as a, prenota } from '../../content/storia';
+// Seconda spec del 16/12/2026: nessun pulsante per la Diagnosi prima dell'invio; il form resta solo sull'email.
+import { audit as a } from '../../content/storia';
 
 const f = a.fascia;
 ---
@@ -18,7 +18,6 @@ const f = a.fascia;
         <ul class="audit-voci">
           {f.voci.map((v) => <li>{v}</li>)}
         </ul>
-        <p class="audit-diagnosi"><a class="btn btn-filo-chiaro" href="#contatti" data-cta="audit-diagnosi">{prenota}</a></p>
       </div>
       <div class="audit-colonna">
         <p class="audit-nome">{a.nome}</p>

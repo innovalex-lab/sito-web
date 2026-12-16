@@ -2,30 +2,24 @@
 // 4. I tre pilastri (dal 16/12/2026, spec di Federico): Documenti e scadenze, Collaboratori e pratiche, Redditività.
 // Ogni scheda apre con cosa smette di fare il socio (in serif), poi tre righe concrete e il link alla sezione di
 // dettaglio, che segue subito dopo con le sue grafiche. Affiancate da 1024 px, in colonna sotto.
-import Testo from '../Testo.astro';
 import { pilastri as c } from '../../content/storia';
-// Dal 16/12/2026 (Federico): in ogni sezione il pulsante che porta al form della Diagnosi.
-import Prenota from '../Prenota.astro';
+// Seconda spec del 16/12/2026: il pulsante per la Diagnosi resta solo nei punti chiave (intestazione, prima schermata,
+// calcolatore, prima e dopo le 18:30, form).
 ---
 <section id="pilastri" class="pilastri" aria-labelledby="t-pilastri">
   <div class="contenitore">
     <div class="pilastri-testa testa-sezione">
       <p class="etichetta">{c.etichetta}</p>
       <h2 id="t-pilastri" class="sezione-titolo">{c.titolo}</h2>
-      <p class="lead testa-intro">{c.testo}</p>
     </div>
     <ul class="pilastri-carte">
       {c.carte.map((k) => (
         <li class="pilastro">
           <h3 class="pilastro-nome">{k.titolo}</h3>
           <p class="pilastro-titolo pilastro-smetti">{k.smetti}</p>
-          <ul class="pilastro-righe">
-            {k.righe.map((r) => <li><Testo testo={r.testo} /></li>)}
-          </ul>
           <a class="pilastro-link" href={k.href}><span>{c.link}</span><span class="sr-only">: {k.titolo}</span></a>
         </li>
       ))}
     </ul>
-    <Prenota cta="pilastri-diagnosi" />
   </div>
 </section>

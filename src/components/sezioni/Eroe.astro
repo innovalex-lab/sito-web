@@ -4,8 +4,9 @@
 // - "Guarda come funziona (2 min)" (pieno oro) scende al video e lo avvia con l'audio (src/scripts/video.ts,
 //   data-guarda-video). Senza JavaScript resta un'ancora che porta al video.
 // - "Prenota una Diagnosi di 20 min" (a filo) scende al form.
-// Accanto (da 1024 px) o sotto (telefono) il pannello INNOVALEX in Outlook, che si compila quando entra nello schermo.
-import LastraPannello from '../filo/LastraPannello.astro';
+// Dal 16/12/2026 (terza spec): la foto delle 18:30 (public/hero-1830.jpeg, versioni leggere in public/hero/) al posto
+// del pannello, che passa sotto il video in Come funziona. Da 1024 px la foto copre la sezione, a destra, sotto un
+// gradiente blu notte che tiene il testo su fondo pieno; sotto i 1024 px è un riquadro sotto i pulsanti, senza testo sopra.
 import Testo from '../Testo.astro';
 import { eroe as c } from '../../content/storia';
 ---
@@ -22,13 +23,15 @@ import { eroe as c } from '../../content/storia';
         </a>
         <a class="btn btn-filo-chiaro" href={c.diagnosi.href} data-cta="eroe-diagnosi">{c.diagnosi.testo}</a>
       </p>
+      <picture class="eroe-foto">
+        <source type="image/avif" srcset="/hero/hero-1830-768.avif 768w, /hero/hero-1830-1344.avif 1344w" sizes="(min-width: 1024px) 100vw, 92vw" />
+        <source type="image/webp" srcset="/hero/hero-1830-768.webp 768w, /hero/hero-1830-1344.webp 1344w" sizes="(min-width: 1024px) 100vw, 92vw" />
+        <img src="/hero/hero-1830-1344.jpg" width="1344" height="756" alt={c.foto} fetchpriority="high" decoding="async" />
+      </picture>
       <ul class="eroe-ancora">
         {c.fiducia.map((v) => <li>{v.testo}</li>)}
       </ul>
     </div>
 
-    <div class="eroe-scena" data-lastra-entra>
-      <LastraPannello class="lastra-eroe" stato="futura" />
-    </div>
   </div>
 </section>

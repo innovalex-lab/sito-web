@@ -9,11 +9,73 @@
   max-width: 12em;
 }
 
-/* Testo, pulsanti e barra di fiducia a sinistra, pannello a destra (da 1024 px); niente più seconda riga */
+/* Dal 16/12/2026 (terza spec) la foto delle 18:30 al posto del pannello.
+   Sotto i 1024 px: riquadro sotto i pulsanti, nessun testo sopra i volti. Da 1024 px: la foto copre la sezione, ancorata
+   a destra, e il gradiente tiene testo, pulsanti e barra di fiducia su blu notte pieno (0-45%), poi sfuma (60-90%). */
+.eroe-foto {
+  display: block;
+  margin-top: 2rem;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--raggio-riquadro);
+  background: var(--profondo);
+}
+
+.eroe-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 78% center;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .eroe-foto {
+    aspect-ratio: 16 / 9;
+  }
+
+  .eroe-foto img {
+    object-position: right center;
+  }
+}
+
 @media (min-width: 1024px) {
   .eroe-interno {
-    grid-template-areas: 'testo scena';
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'testo';
   }
+
+  .eroe-testo {
+    max-width: min(36rem, 42vw);
+  }
+
+  .eroe-foto {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    margin: 0;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+
+  .eroe-foto img {
+    object-position: right center;
+  }
+
+  .eroe-foto::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #141a3d 0%, #141a3d 45%, rgba(20, 26, 61, 0.85) 60%, rgba(20, 26, 61, 0) 90%);
+  }
+}
+
+/* Il pannello in Outlook sotto il video (16/12/2026): stessa misura che aveva nella prima schermata */
+.come-pannello {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 40rem;
+  margin: clamp(2rem, 5vw, 3rem) auto 0;
 }
 
 .eroe-video {
@@ -183,10 +245,6 @@
 .pilastro-smetti {
   margin-top: 0.85rem;
   font-size: clamp(1.25rem, 1.15rem + 0.35vw, 1.5rem);
-}
-
-.pilastro-righe li {
-  overflow-wrap: anywhere;
 }
 
 /* ---------- 6. Prima e dopo le 18:30 ---------- */
@@ -407,17 +465,6 @@
   width: 0.85rem;
   height: 1px;
   background: var(--oro-chiaro);
-}
-
-/* Pulsante per la Diagnosi sotto i tre punti (16/12/2026): a filo, chiaro, per non competere con quello oro dell'Audit */
-.audit-diagnosi {
-  margin: 1.75rem 0 0;
-}
-
-@media (max-width: 639px) {
-  .audit-diagnosi .btn {
-    width: 100%;
-  }
 }
 
 .audit-colonna {
@@ -744,4 +791,13 @@ html.uscita-aperta {
   .barra-audit {
     animation: none;
   }
+}
+
+/* ---------- Calcolatore (16/12/2026): un solo dettaglio, il valore del tempo; la nota sotto, leggibile ---------- */
+.cr-dettagli-uno {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.calc-risultato .cr-stima {
+  margin-top: 1rem;
 }

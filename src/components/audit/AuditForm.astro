@@ -4,6 +4,8 @@
 // (src/content/lead-magnet.ts). Invio, errori e conferma: src/scripts/audit.ts.
 import { audit as a } from '../../content/storia';
 import { leadMagnet } from '../../content/lead-magnet';
+import fs from 'node:fs';
+import path from 'node:path';
 
 interface Props {
   origine: 'fascia' | 'uscita';
@@ -11,6 +13,9 @@ interface Props {
 }
 const { origine, pulsante } = Astro.props;
 const id = `audit-${origine}`;
+// Il PDF c'è? Allora la conferma è immediata, con il pulsante per scaricarlo (src/content/lead-magnet.ts)
+const pdfPronto = fs.existsSync(path.join(process.cwd(), 'public', leadMagnet.pdf));
+if (!pdfPronto && origine === 'fascia') console.warn(`[audit] PDF non trovato in public${leadMagnet.pdf}: conferma con invio a mano.`);
 ---
 <div class="audit-area" data-audit data-source={leadMagnet.sorgenti[origine]} data-origine={origine}>
   <form class="audit-form" novalidate autocomplete="on" data-audit-form>
@@ -42,9 +47,21 @@ const id = `audit-${origine}`;
   </form>
 
   <div class="audit-fatto" hidden data-audit-fatto>
-    <p class="audit-fatto-titolo" tabindex="-1">{a.riuscito}</p>
-    <p class="audit-fatto-testo">{a.riuscitoTesto}</p>
-    {leadMagnet.pdfDiretto && <p class="audit-fatto-testo"><a class="audit-link" href={leadMagnet.pdfDiretto} download>Scarica subito il PDF</a></p>}
+    {/* Una sola delle tre conferme si vede: la sceglie src/scripts/audit.ts dalla risposta (src/content/storia.ts, audit) */}
+    <div data-stato="inviato" hidden>
+      <p class="audit-fatto-titolo" tabindex="-1">{a.riuscitoInviato}</p>
+      <p class="audit-fatto-testo">{a.riuscitoTesto}</p>
+    </div>
+    {pdfPronto && (
+      <div data-stato="pdf" hidden>
+        <p class="audit-fatto-titolo" tabindex="-1">{a.riuscitoSubito}</p>
+        <p class="audit-fatto-testo"><a class="btn btn-oro audit-scarica" href={leadMagnet.pdf} download data-audit-scarica>{a.scarica}</a></p>
+      </div>
+    )}
+    <div data-stato="mano" hidden>
+      <p class="audit-fatto-titolo" tabindex="-1">{a.riuscito}</p>
+      <p class="audit-fatto-testo">{a.riuscitoTesto}</p>
+    </div>
     <p class="audit-fatto-testo"><a class="audit-link" href="#contatti" data-cta={`audit-${origine}-diagnosi`}>{a.invito}</a></p>
   </div>
 </div>

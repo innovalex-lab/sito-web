@@ -78,8 +78,15 @@ function avvia(area: HTMLElement) {
       segnaConvertito();
       form.reset();
       form.hidden = true;
+      // La conferma dice solo il vero: "inviato" se l'email con l'Audit è partita, altrimenti il PDF da scaricare
+      // se c'è, altrimenti l'invio a mano (src/components/audit/AuditForm.astro)
+      const stato =
+        (dati.sent && fatto.querySelector<HTMLElement>('[data-stato="inviato"]')) ||
+        fatto.querySelector<HTMLElement>('[data-stato="pdf"]') ||
+        fatto.querySelector<HTMLElement>('[data-stato="mano"]')!;
+      stato.hidden = false;
       fatto.hidden = false;
-      fatto.querySelector<HTMLElement>('[tabindex="-1"]')!.focus();
+      stato.querySelector<HTMLElement>('[tabindex="-1"]')!.focus();
     } catch (e) {
       console.warn('Richiesta dell’Audit non inviata:', e);
       erroreRete.hidden = false;
