@@ -1,7 +1,7 @@
 ---
-// 8. Form della Diagnosi di 20 minuti (dal 16/12/2026, spec di Federico, CRO). Cinque campi: nome e cognome (a tutta
-// riga), email dello studio e cellulare, professionisti in studio e sistema email; poi il consenso privacy, non
-// preselezionato. Il cellulare, obbligatorio, è stato aggiunto il 16/12/2026 su richiesta di Federico. Invio a /api/lead (src/scripts/diagnosi.ts), con source "diagnosi".
+// 8. Form della Diagnosi di 20 minuti (dal 16/12/2026, spec di Federico, CRO). Sei campi, due per riga: nome e cognome
+// e nome dello studio legale, email dello studio e cellulare, professionisti in studio e sistema email; poi il consenso
+// privacy, non preselezionato. Cellulare e nome dello studio, obbligatori, aggiunti il 16/12/2026 su richiesta di Federico. Invio a /api/lead (src/scripts/diagnosi.ts), con source "diagnosi".
 // Etichette sempre visibili, errori accanto al campo, fuoco sul primo sbagliato. Dopo l'invio la conferma prende il
 // posto del form; con un errore il form resta compilato. I nomi interni (data-diagnosi, #contatti) restano quelli.
 import Testo from '../Testo.astro';
@@ -28,10 +28,15 @@ const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
     <div class="modulo-area col-7-12" data-diagnosi data-source={sorgente}>
       <form id="lead-form" class="modulo" novalidate autocomplete="on" data-diagnosi-form>
         <div class="mo-griglia">
-          <div class="mo-campo mo-largo">
+          <div class="mo-campo">
             <label for="name">{f.nome.etichetta}</label>
             <input {...campo('name')} name="name" type="text" autocomplete="name" placeholder={f.nome.segnaposto} required />
             <p class="mo-errore" id="err-name" hidden>{f.nome.errore}</p>
+          </div>
+          <div class="mo-campo">
+            <label for="studio">{f.studio.etichetta}</label>
+            <input {...campo('studio')} name="studio" type="text" autocomplete="organization" placeholder={f.studio.segnaposto} required />
+            <p class="mo-errore" id="err-studio" hidden>{f.studio.errore}</p>
           </div>
           <div class="mo-campo">
             <label for="email">{f.email.etichetta}</label>
