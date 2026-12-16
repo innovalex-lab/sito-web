@@ -85,7 +85,17 @@ for (const w of [375, 768, 1440]) {
   ok(`${w}: un solo H1`, (await p.locator('h1').count()) === 1);
   const contr = await p.evaluate(contrasti);
   ok(`${w}: contrasto AA dei testi nelle sezioni nuove`, contr.length === 0, contr.slice(0, 6).join(' | '));
-  const immagini = await p.evaluate(() => [...document.images].filter((i) => !i.closest('dialog') && (!i.complete || i.naturalWidth === 0)).map((i) => i.currentSrc || i.src));
+  // Online le immagini differite partono durante lo scorrimento e possono non aver finito: si aspetta il caricamento
+  // di ognuna (al massimo 10 s), poi si contano quelle mancanti
+  const immagini = await p.evaluate(async () => {
+    const tutte = [...document.images].filter((i) => !i.closest('dialog'));
+    await Promise.all(tutte.filter((i) => !i.complete).map((i) => new Promise((f) => {
+      i.addEventListener('load', f, { once: true });
+      i.addEventListener('error', f, { once: true });
+      setTimeout(f, 10000);
+    })));
+    return tutte.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.currentSrc || i.src);
+  });
   ok(`${w}: immagini caricate (logo, ritratti, SCLN)`, immagini.length === 0, immagini.join(', '));
   ok(`${w}: console pulita`, errori.length === 0, errori.join(' | '));
   await p.close();
@@ -174,6 +184,8 @@ for (const w of [375, 768, 1440]) {
   await p.waitForSelector('[data-diagnosi-fatto]:not([hidden])');
   const d = inviati[0] ?? {};
   ok('Diagnosi: chiavi inviate', d.source === 'diagnosi' && d.emailSystem === 'Gmail / Google Workspace' && d.teamSize === '4–10' && d.name && d.email && d.phone === '+39 333 123 4567' && d.studio === 'Studio Legale Bianchi', JSON.stringify(d));
+  // calcom.ts arriva con un import dinamico: online ci mette un attimo
+  await p.waitForFunction(() => window.Cal?.ns?.innovalex?.q?.length, null, { timeout: 15000 }).catch(() => {});
   const cal = await p.evaluate(() => {
     const q = window.Cal?.ns?.innovalex?.q ?? [];
     const inline = [...q].map((a) => [...a]).find((a) => a[0] === 'inline')?.[1];
