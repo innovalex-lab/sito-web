@@ -59,12 +59,13 @@ export const prenota = 'Prenota una Diagnosi di 20 min';
 // legale"; la descrizione è quella dei tre pilastri (collaboratori, documenti, redditività), non l'elenco delle mail.
 // Dal 16/12/2026 (spec di Federico, nuovo posizionamento): title e descrizione nuovi, con INNOVALEX all'inizio.
 // Dalla sera del 16/12/2026 (Federico) niente "da 4 a 20 professionisti": "Per avvocati e studi legali".
+// Dalla sera del 16/12/2026 (Federico) niente nome dell’Avv. Cocola nella descrizione: "Nato dentro uno studio legale".
 // Il trattino lungo è ammesso solo qui (scripts/verifica-testi.mjs): il title lo legge il browser, non i font del sito.
 export const pagina = {
   title: 'INNOVALEX — Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX',
   descrizione: {
     testo:
-      'Dalla mail al pagamento, partendo dalla tua casella email. Per avvocati e studi legali. Nato nello studio dell’Avv. Francesco Cocola a Roma.',
+      'Dalla mail al pagamento, partendo dalla tua casella email. Per avvocati e studi legali. Nato dentro uno studio legale.',
     funzioni: ['pannello-outlook', 'imap', 'proforma', 'solleciti', 'pagamento-registrato'] as IdFunzione[],
   },
 };
