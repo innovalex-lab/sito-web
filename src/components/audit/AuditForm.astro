@@ -20,7 +20,6 @@ const id = `audit-${origine}`;
 // Il PDF c'è? Allora la conferma è immediata, con il pulsante per scaricarlo (src/content/lead-magnet.ts)
 const pdfPronto = fs.existsSync(path.join(process.cwd(), 'public', leadMagnet.pdf));
 if (!pdfPronto && origine === 'fascia') console.warn(`[audit] PDF non trovato in public${leadMagnet.pdf}: conferma con invio a mano.`);
-const freccia = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" /></svg>';
 ---
 <div class="audit-area" data-audit data-source={leadMagnet.sorgenti[origine]} data-origine={origine}>
   <form class="audit-form" novalidate autocomplete="on" data-audit-form>
@@ -39,7 +38,7 @@ const freccia = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="tr
       />
       <button type="submit" class="btn btn-oro audit-pulsante" data-testo={pulsante} data-invio={a.invio}>
         <span data-audit-testo>{pulsante}</span>
-        <Fragment set:html={freccia} />
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" /></svg>
       </button>
     </div>
     <p class="audit-errore" id={`${id}-err-email`} hidden>{a.campo.errore}</p>
