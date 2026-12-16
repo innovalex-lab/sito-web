@@ -67,7 +67,8 @@ const jsonLd = JSON.stringify(datiStrutturati(Astro.site!)).replace(/</g, '\\u00
       <Compliance />
       {/* Chi siamo subito prima del form (seconda spec del 16/12/2026): volti e storia prima della prenotazione */}
       {chiSiamoInPagina && <ChiSiamo />}
-      <Diagnosi />
+      {/* Dal 16/12/2026 sera (Federico): dopo l'invio, il calendario Cal.com dentro la conferma (src/scripts/calcom.ts) */}
+      <Diagnosi incorporato />
       <FasciaAudit />
     </main>
     <PiePagina />
