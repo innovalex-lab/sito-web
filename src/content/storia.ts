@@ -855,6 +855,13 @@ export const videoPagina = {
     funzioni: ['pannello-outlook', 'imap', 'scadenze-da-mail', 'conferma-ore', 'proforma', 'pagamento-registrato'] as IdFunzione[],
   },
   cta: { testo: 'Prenota la Diagnosi di 20 minuti', nota: 'Gratuita e senza impegno. Parli direttamente con Federico Garau, fondatore.' },
+  // Sezione prima del form: la stessa di /audit (src/components/audit/ChiHaScritto.astro), con titolo e testo propri
+  // (Federico, 16/12/2026 sera: qui non c'è nessuna guida)
+  autori: {
+    titolo: 'Chi c’è dietro INNOVALEX',
+    testo:
+      'INNOVALEX nasce dalla pratica di ogni giorno in SCLN Legal Network, lo studio dell’Avv. Francesco Cocola a Roma: 9 avvocati, 5.850 email al mese, 89 pratiche. È lì che l’abbiamo costruito e messo alla prova, partendo dalla posta elettronica.',
+  },
   fiducia: [
     { testo: 'Co-fondato con l’Avv. Francesco Cocola (quasi 30 anni di professione)' },
     { testo: 'In uso ogni giorno a Roma: 9 avvocati · 89 pratiche · ~5.850 email/mese' },

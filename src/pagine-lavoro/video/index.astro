@@ -4,7 +4,7 @@
 // 1. prima schermata blu notte: titolo sul lavoro non-legale, sottotitolo (dalla mail al pagamento, Outlook o IMAP, l'AI
 //    propone e tu confermi), il video demo di 2 minuti accanto (sotto su telefono), il pulsante che scende al form;
 // 2. il caso SCLN e la compliance, gli stessi componenti della home (Risultati e Compliance, invariati), poi
-//    "Chi ha scritto questa guida" come in /audit (src/components/audit/ChiHaScritto.astro);
+//    la sezione dei fondatori di /audit con il titolo "Chi c'è dietro INNOVALEX" (src/components/audit/ChiHaScritto.astro);
 // 3. il form della Diagnosi della home (cellulare obbligatorio, Cal.com da src/content/calendario.ts), con source
 //    "diagnosi_video".
 // Il video si comporta come nella home (src/scripts/video.ts): parte senza audio quando è visibile per metà, con il
@@ -89,8 +89,8 @@ const avvisi = verificaPerBuild();
 
       <Risultati />
       <Compliance />
-      {/* Dal 16/12/2026 sera (Federico): la stessa sezione di /audit, subito prima del form */}
-      <ChiHaScritto />
+      {/* Dal 16/12/2026 sera (Federico): la stessa sezione di /audit, subito prima del form, con titolo e testo propri */}
+      <ChiHaScritto titolo={p.autori.titolo} testo={p.autori.testo} />
       <Diagnosi sorgente={leadMagnet.sorgenti.diagnosiVideo} incorporato />
     </main>
     <PiePagina essenziale />
