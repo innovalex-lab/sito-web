@@ -6,6 +6,9 @@
 // posto del form; con un errore il form resta compilato. I nomi interni (data-diagnosi, #contatti) restano quelli.
 import Testo from '../Testo.astro';
 import { diagnosi as d } from '../../content/storia';
+// Calendario Cal.com (src/content/calendario.ts): con l'indirizzo pieno, dopo l'invio la conferma propone di scegliere
+// subito giorno e ora; vuoto, resta la conferma di prima.
+import { calendario, linkCalendario } from '../../content/calendario';
 
 const f = d.form;
 const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
@@ -69,10 +72,22 @@ const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
       </form>
 
       <div class="mo-fatto" hidden data-diagnosi-fatto>
-        <p class="mo-fatto-titolo" tabindex="-1">{f.riuscito}</p>
-        <ul class="mo-fatto-passi">
-          {f.dopo.map((t) => <li>{t}</li>)}
-        </ul>
+        {calendario.url ? (
+          <Fragment>
+            <p class="mo-fatto-titolo" tabindex="-1">{f.calendario.riuscito}</p>
+            <p class="mo-calendario">
+              <a class="btn btn-primario mo-pulsante" href={linkCalendario()} target="_blank" rel="noopener" data-calendario data-cta="diagnosi-calendario">{f.calendario.pulsante}</a>
+            </p>
+            <p class="mo-sotto">{f.calendario.nota}</p>
+          </Fragment>
+        ) : (
+          <Fragment>
+            <p class="mo-fatto-titolo" tabindex="-1">{f.riuscito}</p>
+            <ul class="mo-fatto-passi">
+              {f.dopo.map((t) => <li>{t}</li>)}
+            </ul>
+          </Fragment>
+        )}
       </div>
     </div>
   </div>

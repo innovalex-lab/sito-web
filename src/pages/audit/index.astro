@@ -1,0 +1,99 @@
+---
+// Pagina /audit: landing dell'Audit delle 18:30 (16/12/2026, spec di Federico). Riceve il traffico della card
+// "In primo piano" di LinkedIn e dei post sul lead magnet. Un solo obiettivo: scaricare il PDF (Federico, sera del
+// 16/12: il percorso è PDF, poi video, poi Diagnosi; qui niente Diagnosi e nessun link che porti fuori dalla pagina).
+// 1. prima schermata blu notte, a tutta larghezza come la home: H1, sottotitolo, form dell'Audit e barra di fiducia a
+//    sinistra; a destra il mockup di Federico (la guida stampata sulla scrivania) che emerge dal blu notte, senza cornice;
+// 2. cosa c'è dentro il PDF: tre blocchi affiancati, da sinistra a destra; poi subito il piè di pagina.
+// Dalla sera del 16/12 (Federico): pagina semplicissima, niente foto delle 18:30 e niente secondo form.
+// Intestazione e piè di pagina nella variante essenziale: logo senza link, email info@, Privacy e Cookie in una nuova scheda.
+// Testi in src/content/storia.ts (auditPagina), origini dei form in src/content/lead-magnet.ts.
+// Niente finestra all'uscita e niente barra su telefono: qui l'Audit è già il contenuto della pagina.
+import Base from '../../layouts/Base.astro';
+import Intestazione from '../../components/Intestazione.astro';
+import AuditForm from '../../components/audit/AuditForm.astro';
+import Testo from '../../components/Testo.astro';
+import PiePagina from '../../components/sezioni/PiePagina.astro';
+import { auditPagina as p } from '../../content/storia';
+import { verificaPerBuild, produzione } from '../../content/verifica';
+import serifTitolo from '../../fonts/filo/serif-latino.woff2?url';
+// Stessi fogli e stesso ordine della home, più quello della pagina
+import '../../styles/filo.css';
+import '../../styles/sezioni.css';
+import '../../styles/storia.css';
+import '../../styles/griglia.css';
+import '../../styles/conversione.css';
+import '../../styles/audit.css';
+
+// Le frasi con funzioni (auditPagina compresa) passano dalla stessa verifica della home: in produzione ferma la build.
+const avvisi = verificaPerBuild();
+---
+<Base sito fontPropri title={p.title} description={p.descrizione} og ogImmagine={p.og.immagine} ogAlt={p.og.alt} percorso="/audit">
+  <link slot="head" rel="preload" href={serifTitolo} as="font" type="font/woff2" crossorigin />
+
+  <div class="pagina-filo">
+    <Intestazione essenziale />
+
+    <main id="contenuto">
+      <section class="ap-eroe" aria-labelledby="titolo">
+        <div class="contenitore ap-eroe-interno">
+          <div class="ap-eroe-testo">
+            <h1 id="titolo" class="ap-titolo">
+              {p.titolo.map((frase) => <span class="ap-titolo-riga">{frase} </span>)}
+            </h1>
+            <p class="ap-lead"><Testo testo={p.sottotitolo} /></p>
+
+            <div class="ap-modulo" id="richiedi">
+              <AuditForm origine="pagina" pulsante={p.form.pulsante} invito={false} segnaposto={p.form.segnaposto} />
+              <p class="ap-modulo-nota">{p.form.nota}</p>
+            </div>
+          </div>
+
+          {/* Il mockup. Da 1024 px copre la parte destra della sezione e sfuma nel blu notte, senza cornice; sotto i
+              1024 px viene subito dopo il form, a tutta larghezza, sfumato sopra e sotto (src/styles/audit.css) */}
+          <picture class="ap-mockup">
+            <source type="image/avif" srcset="/hero/audit-mockup-768.avif 768w, /hero/audit-mockup-1152.avif 1152w" sizes="(min-width: 1024px) 54vw, 100vw" />
+            <source type="image/webp" srcset="/hero/audit-mockup-768.webp 768w, /hero/audit-mockup-1152.webp 1152w" sizes="(min-width: 1024px) 54vw, 100vw" />
+            <img src="/hero/audit-mockup-1152.jpg" width="1152" height="864" alt={p.mockup} fetchpriority="high" decoding="async" />
+          </picture>
+
+          <ul class="eroe-ancora ap-ancora">
+            {p.fiducia.map((v) => <li>{v.testo}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="ap-dentro" aria-labelledby="t-dentro">
+        <div class="contenitore">
+          <h2 id="t-dentro" class="sezione-titolo ap-dentro-titolo">{p.dentro.titolo}</h2>
+          <ul class="ap-blocchi">
+            {p.dentro.blocchi.map((b) => (
+              <li class="ap-blocco">
+                <p class="ap-cifra"><span class="ap-cifra-numero">{b.cifra}</span> <span class="ap-cifra-unita">{b.unita}</span></p>
+                <h3 class="ap-blocco-titolo">{b.titolo}</h3>
+                <p class="ap-blocco-testo">{b.testo}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </main>
+    <PiePagina essenziale />
+
+    {!produzione && avvisi.length > 0 && (
+      <aside class="avvisi-anteprima" aria-label="Avvisi dell'anteprima">
+        <div class="contenitore">
+          <p><b>Avvisi dell’anteprima ({avvisi.length}).</b> In produzione la build si ferma finché non sono risolti.</p>
+          <ul>
+            {avvisi.map((a) => <li>{a.dove}: {a.problema}</li>)}
+          </ul>
+        </div>
+      </aside>
+    )}
+  </div>
+
+  <script>
+    import '../../scripts/audit';
+    import '../../scripts/statistiche';
+  </script>
+</Base>

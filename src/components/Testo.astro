@@ -8,8 +8,9 @@ interface Props {
 }
 const { testo } = Astro.props;
 const unire = ['non-legali', '(1–20 professionisti)'];
+const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const pezzi = testo
-  .split(/(\S+\.pdf|non-legali|\(1–20 professionisti\))/)
+  .split(new RegExp(`(\\S+\\.pdf|${unire.map(esc).join('|')})`))
   .filter(Boolean)
   .map((t) => ({ t, file: t.endsWith('.pdf'), unito: unire.includes(t) }));
 ---

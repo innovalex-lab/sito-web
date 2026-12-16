@@ -1,13 +1,17 @@
 ---
 // Voci del menu e pulsante. Dal 16/12/2026 (spec di Federico, conversione): quattro voci e il pulsante "Prenota la
 // Diagnosi", sempre visibile, anche su telefono. Le voci compaiono da 1024 px; sotto, il menu a tendina.
+// Dal 16/12/2026 (pagina /audit) la variante `essenziale`: solo il logo, senza link. Federico: chi è sulla pagina
+// dell'Audit non deve uscirne, nemmeno verso la home.
 import { menu, menuPulsante } from '../content/storia';
 
 interface Props {
   /** Home: intestazione fissa allo scorrimento, con il pulsante sempre visibile anche su telefono. */
   fissa?: boolean;
+  /** Landing (pagina /audit): solo il logo, senza link. */
+  essenziale?: boolean;
 }
-const { fissa = false } = Astro.props;
+const { fissa = false, essenziale = false } = Astro.props;
 
 // Fuori dalla home le ancore puntano alla home.
 const base = fissa ? '' : '/';
@@ -18,11 +22,17 @@ const pulsante = { ...menuPulsante, href: base + menuPulsante.href };
 <header class:list={['z-40 bg-bianco', fissa ? 'barra-fissa sticky top-0' : 'relative']} data-barra>
   <div class="contenitore flex h-barra items-center justify-between gap-3 lg:gap-6">
     <div class="relative shrink-0">
-      <a href="/" class="block" aria-label="INNOVALEX, torna alla home">
-        <img src="/brand/innovalex-logo.svg" width="164" height="50" alt="" class="logo-barra block h-[50px] w-[164px]" />
-      </a>
+      {essenziale ? (
+        <img src="/brand/innovalex-logo.svg" width="164" height="50" alt="INNOVALEX" class="logo-barra block h-[50px] w-[164px]" />
+      ) : (
+        <a href="/" class="block" aria-label="INNOVALEX, torna alla home">
+          <img src="/brand/innovalex-logo.svg" width="164" height="50" alt="" class="logo-barra block h-[50px] w-[164px]" />
+        </a>
+      )}
     </div>
 
+    {!essenziale && (
+    <Fragment>
     <nav aria-label="Principale" class="hidden lg:block">
       <ul class="flex items-center gap-6">
         {voci.map((v) => (
@@ -53,6 +63,8 @@ const pulsante = { ...menuPulsante, href: base + menuPulsante.href };
         </nav>
       </details>
     </div>
+    </Fragment>
+    )}
   </div>
 </header>
 

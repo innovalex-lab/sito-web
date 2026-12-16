@@ -1,0 +1,219 @@
+/* Pagina /audit, landing dell'Audit delle 18:30 (16/12/2026, spec di Federico). Si carica dopo conversione.css e usa
+   solo i suoi token e quelli di .pagina-filo: blu notte, crema, oro. Riusa il form della fascia dell'Audit
+   (.audit-riquadro, .audit-colonna, .audit-area) e la barra di fiducia della prima schermata (.eroe-ancora).
+   Dalla sera del 16/12: in prima schermata il mockup di Federico (public/audit-mockup.jpeg) che emerge dal blu notte,
+   come la foto nella home; poi i tre blocchi del PDF e il piè di pagina. */
+
+/* ---------- 1. Prima schermata ----------
+   Sotto i 1024 px, in colonna: titolo, sottotitolo, form, il mockup a tutta larghezza sfumato sopra e sotto, la barra
+   di fiducia. Da 1024 px: testo, form e barra a sinistra; il mockup copre la parte destra della sezione, da
+   --ap-inizio fino al bordo, senza cornice né ombra, e sfuma nel blu notte a sinistra, sopra e sotto. */
+
+.ap-eroe {
+  --ap-inizio: 46vw;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #141a3d;
+  color: #fff;
+}
+
+.ap-eroe-interno {
+  display: grid;
+  gap: 2.25rem;
+  padding-block: clamp(2.5rem, 6vw, 4rem) clamp(3rem, 7vw, 5rem);
+}
+
+.ap-titolo {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 1.4rem + 1.9vw, 2.875rem);
+  font-weight: var(--peso-titoli);
+  line-height: 1.12;
+  letter-spacing: var(--spaziatura-eroe);
+  font-synthesis: none;
+  text-wrap: balance;
+}
+
+/* Una frase per riga: la seconda, la promessa, in oro chiaro */
+.ap-titolo-riga {
+  display: block;
+}
+
+.ap-titolo-riga + .ap-titolo-riga {
+  margin-top: 0.15em;
+  color: var(--oro-chiaro);
+}
+
+.ap-lead {
+  max-width: 36rem;
+  margin-top: 1.25rem;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.88);
+}
+
+/* Il form sul blu notte, senza scatola: email e pulsante su una riga, il consenso sotto */
+.ap-modulo {
+  max-width: 36rem;
+  margin-top: 2rem;
+}
+
+.ap-modulo-nota {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.ap-ancora.eroe-ancora {
+  margin-top: 0;
+}
+
+/* Il mockup sotto i 1024 px: da bordo a bordo, centrato sulla guida, sfumato nel blu notte sopra e sotto */
+.ap-mockup {
+  position: relative;
+  display: block;
+  margin-inline: calc(-1 * var(--spacing-margine));
+  aspect-ratio: 4 / 3;
+}
+
+.ap-mockup img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* Le sfumature sono una maschera sull'immagine, non un velo sopra: il fondo è blu notte pieno, quindi dove l'immagine
+   sparisce resta il blu notte, senza nessun bordo (con un velo sopra, il primo pixel dell'immagine si vedeva come una riga) */
+.ap-mockup {
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%),
+    radial-gradient(ellipse 80% 75% at 50% 50%, #000 62%, rgb(0 0 0 / 0.55) 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%),
+    radial-gradient(ellipse 80% 75% at 50% 50%, #000 62%, rgb(0 0 0 / 0.55) 100%);
+  mask-composite: intersect;
+}
+
+@media (min-width: 1024px) {
+  .ap-eroe-interno {
+    align-content: center;
+    min-height: calc(100svh - var(--spacing-barra));
+  }
+
+  /* La colonna del testo finisce prima che cominci il mockup (al massimo 38rem: il form resta su una riga) */
+  .ap-eroe-testo,
+  .ap-ancora.eroe-ancora {
+    max-width: min(38rem, calc(var(--ap-inizio) - var(--spacing-margine) - 1.5rem));
+  }
+
+  /* Il mockup copre la destra della sezione con le sue proporzioni (4:3), centrato in altezza; se la sezione è più bassa
+     si taglia solo il legno sopra e sotto */
+  .ap-mockup {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    z-index: -1;
+    width: calc(100% - var(--ap-inizio));
+    max-height: 100%;
+    margin: 0;
+    transform: translateY(-50%);
+  }
+
+  /* Sfumature: a sinistra dal blu notte pieno al trasparente entro il primo 32% dell'immagine (le proporzioni del
+     gradiente della spec, 44-56-75-92%, portate sulla sola immagine: così la guida stampata resta tutta scoperta);
+     sopra e sotto verso il blu notte; un velo leggero sul bordo destro */
+  .ap-mockup {
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.12) 9%, rgb(0 0 0 / 0.75) 22%, #000 32%, #000 92%, rgb(0 0 0 / 0.7) 100%),
+      linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
+    mask-image:
+      linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.12) 9%, rgb(0 0 0 / 0.75) 22%, #000 32%, #000 92%, rgb(0 0 0 / 0.7) 100%),
+      linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
+  }
+}
+
+/* Da 1024 a 1279 px la colonna del testo è più stretta: il mockup parte un po' più a destra */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .ap-eroe {
+    --ap-inizio: 50vw;
+  }
+}
+
+/* ---------- 2. Cosa trovi dentro il PDF: tre blocchi da sinistra a destra (in colonna sotto i 1024 px) ---------- */
+
+.ap-dentro {
+  padding-block: clamp(4rem, 2.5rem + 6vw, 7rem);
+  background: var(--crema);
+}
+
+.ap-dentro-titolo {
+  max-width: 20em;
+}
+
+.ap-blocchi {
+  display: grid;
+  gap: 2.5rem;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 1024px) {
+  .ap-blocchi {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--spazio-colonne);
+  }
+}
+
+.ap-blocco {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linea-oro);
+}
+
+.ap-cifra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.6rem;
+}
+
+.ap-cifra-numero {
+  font-family: var(--font-serif);
+  font-size: var(--text-numero);
+  font-weight: var(--peso-cifre);
+  line-height: 1;
+  letter-spacing: var(--spaziatura-titoli);
+  font-synthesis: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--inchiostro);
+}
+
+.ap-cifra-unita {
+  color: var(--oro-testo);
+  font-size: var(--text-etichetta);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: var(--spaziatura-etichetta);
+  text-transform: uppercase;
+}
+
+.ap-blocco-titolo {
+  margin-top: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-voce);
+  font-weight: var(--peso-titoli);
+  line-height: var(--interlinea-titoli);
+  font-synthesis: none;
+  color: var(--inchiostro);
+}
+
+.ap-blocco-testo {
+  max-width: 36rem;
+  margin-top: 0.75rem;
+  line-height: 1.65;
+  color: var(--testo-2);
+}
