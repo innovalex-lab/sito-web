@@ -5,7 +5,6 @@
 // almeno per metà; dal pulsante della prima schermata parte con l'audio (src/scripts/video.ts). Con movimento ridotto
 // non parte da solo. Per sostituire il file basta cambiare i percorsi in src/content/storia.ts (comeFunziona.video).
 import Testo from '../Testo.astro';
-import LastraPannello from '../filo/LastraPannello.astro';
 import { comeFunziona as c } from '../../content/storia';
 
 const v = c.video;
@@ -47,10 +46,7 @@ const v = c.video;
       <figcaption id="didascalia-video" class="come-didascalia">{c.didascalia}</figcaption>
     </figure>
 
-    {/* Dal 16/12/2026 (terza spec): il pannello, prima nella prima schermata, subito sotto il video: mail, pratica, ore */}
-    <div class="come-pannello" data-lastra-entra>
-      <LastraPannello class="lastra-eroe" stato="futura" />
-    </div>
+    {/* Il pannello in Outlook sotto il video è stato tolto il 16/12/2026 su richiesta di Federico */}
 
     <ol class="come-blocchi">
       {c.blocchi.map((b) => (

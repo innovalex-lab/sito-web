@@ -88,11 +88,11 @@ const funzioniEroe: IdFunzione[] = ['pannello-outlook', 'archiviazione', 'scaden
 export const eroe = {
   // Testo alternativo della foto delle 18:30 (16/12/2026)
   foto: 'Un avvocato rientra a casa alle 18:30, accolto dalla moglie sulla porta.',
-  etichetta: 'Per titolari e soci di studi legali (4–20 professionisti)',
+  etichetta: 'Per avvocati e studi legali (1–20 professionisti)',
   titolo: 'Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX.',
   sottotitolo: {
     testo:
-      'La piattaforma completa che gestisce tutto lo studio, dalla mail al pagamento, partendo direttamente dalla tua casella email (Outlook e provider IMAP). Così entri la mattina sereno e alle 18:30 puoi chiudere davvero.',
+      'La piattaforma completa che gestisce tutto lo studio, dalla mail al pagamento, partendo direttamente dalla tua casella email. Così entri la mattina sereno e alle 18:30 puoi chiudere davvero.',
     funzioni: ['pannello-outlook', 'imap', 'archiviazione', 'scadenze-da-mail', 'cartella-lavoro', 'carichi-team', 'proforma', 'solleciti', 'pagamento-registrato'] as IdFunzione[],
   },
   video: { testo: 'Guarda come funziona (2 min)', href: '#come-funziona' },

@@ -87,13 +87,6 @@
   }
 }
 
-/* Il pannello in Outlook sotto il video (16/12/2026): stessa misura che aveva nella prima schermata */
-.come-pannello {
-  container-type: inline-size;
-  width: 100%;
-  max-width: 40rem;
-  margin: clamp(2rem, 5vw, 3rem) auto 0;
-}
 
 .eroe-video {
   gap: 0.55rem;
