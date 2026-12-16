@@ -19,7 +19,7 @@ import Testo from '../../components/Testo.astro';
 import PiePagina from '../../components/sezioni/PiePagina.astro';
 import { auditPagina as p } from '../../content/storia';
 import { leadMagnet } from '../../content/lead-magnet';
-import { persone } from '../../content/funzioni';
+import ChiHaScritto from '../../components/audit/ChiHaScritto.astro';
 import { verificaPerBuild, produzione } from '../../content/verifica';
 import serifTitolo from '../../fonts/filo/serif-latino.woff2?url';
 // Stessi fogli e stesso ordine della home, più quello della pagina
@@ -33,13 +33,6 @@ import '../../styles/audit.css';
 // Le frasi con funzioni (auditPagina compresa) passano dalla stessa verifica della home: in produzione ferma la build.
 const avvisi = verificaPerBuild();
 
-// Ritratti come in Chi siamo della home (public/team/)
-const larghezze = [104, 208, 240, 480];
-const srcset = (foto: string, formato: string) => larghezze.map((l) => `/team/${foto}-${l}.${formato} ${l}w`).join(', ');
-const sizes = '(min-width: 560px) 240px, 104px';
-// Ruoli e testo di Federico propri di questa pagina (src/content/storia.ts, auditPagina.autori); la citazione
-// dell'Avv. Cocola è quella approvata (src/content/funzioni.ts)
-const ruolo = (i: number) => (i === 0 ? p.autori.federico.ruolo : p.autori.ruoloCocola);
 ---
 <Base sito fontPropri title={p.title} description={p.descrizione} og ogImmagine={p.og.immagine} ogAlt={p.og.alt} percorso="/audit">
   <link slot="head" rel="preload" href={serifTitolo} as="font" type="font/woff2" crossorigin />
@@ -91,39 +84,7 @@ const ruolo = (i: number) => (i === 0 ? p.autori.federico.ruolo : p.autori.ruolo
         </div>
       </section>
 
-      <section class="chi ap-autori" aria-labelledby="t-autori">
-        <div class="contenitore chi-interno">
-          <div class="chi-testa">
-            <h2 id="t-autori" class="sezione-titolo">{p.autori.titolo}</h2>
-            <p class="lead chi-testo ap-autori-testo">{p.autori.testo}</p>
-          </div>
-
-          <div class="chi-persone">
-            {persone.map((r, i) => (
-              <div class:list={['persona', i === 0 ? 'persona-fondatore' : 'persona-cofondatore']}>
-                <picture class="ritratto">
-                  <source type="image/avif" srcset={srcset(r.foto, 'avif')} sizes={sizes} />
-                  <source type="image/webp" srcset={srcset(r.foto, 'webp')} sizes={sizes} />
-                  <img src={`/team/${r.foto}-240.webp`} width="240" height="300" alt={`Ritratto di ${r.nome}`} loading="lazy" decoding="async" />
-                </picture>
-                <div class="persona-testa">
-                  <h3 class="persona-nome">{r.nome}</h3>
-                  <p class="persona-ruolo">{ruolo(i)}</p>
-                </div>
-                {r.citazione ? (
-                  <figure class="persona-citazione">
-                    <blockquote><p>“{r.citazione.testo}”</p></blockquote>
-                  </figure>
-                ) : (
-                  <div class="persona-testo">
-                    <p>{p.autori.federico.testo}</p>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-
+      <ChiHaScritto>
         {/* Riporta al form in prima schermata e mette il cursore nel campo email (script qui sotto); senza JavaScript è
             un'ancora al form */}
         <div class="contenitore ap-autori-azione">
@@ -132,7 +93,7 @@ const ruolo = (i: number) => (i === 0 ? p.autori.federico.ruolo : p.autori.ruolo
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" /></svg>
           </a>
         </div>
-      </section>
+      </ChiHaScritto>
     </main>
     <PiePagina essenziale />
 
