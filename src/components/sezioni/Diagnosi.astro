@@ -10,6 +10,11 @@ import { diagnosi as d } from '../../content/storia';
 // subito giorno e ora; vuoto, resta la conferma di prima.
 import { calendario, linkCalendario } from '../../content/calendario';
 
+// `sorgente`: il `source` inviato, se diverso da "diagnosi" (pagina /video: diagnosi_video, src/content/lead-magnet.ts)
+interface Props {
+  sorgente?: string;
+}
+const { sorgente } = Astro.props;
 const f = d.form;
 const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
 ---
@@ -20,7 +25,7 @@ const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
       <p class="chiusura-testo">{d.testo}</p>
     </div>
 
-    <div class="modulo-area col-7-12" data-diagnosi>
+    <div class="modulo-area col-7-12" data-diagnosi data-source={sorgente}>
       <form id="lead-form" class="modulo" novalidate autocomplete="on" data-diagnosi-form>
         <div class="mo-griglia">
           <div class="mo-campo mo-largo">

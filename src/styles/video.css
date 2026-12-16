@@ -1,0 +1,98 @@
+/* Pagina /video (16/12/2026, quarta spec di Federico). Si carica dopo audit.css, da cui prende titolo e sottotitolo
+   (.ap-titolo, .ap-lead); il resto della pagina sono le sezioni della home (Risultati, Compliance, Diagnosi), invariate.
+   Prima schermata: sotto i 1024 px in colonna (titolo, sottotitolo, video, pulsante, barra di fiducia); da 1024 px il
+   testo e il pulsante a sinistra, il video a destra, tutto nella prima schermata. */
+
+.vp-eroe {
+  background: #141a3d;
+  color: #fff;
+}
+
+.vp-eroe-interno {
+  display: grid;
+  grid-template-areas:
+    'testo'
+    'figura'
+    'azione';
+  gap: 2rem;
+  padding-block: clamp(2.5rem, 6vw, 4rem) clamp(3rem, 7vw, 5rem);
+}
+
+.vp-testo {
+  grid-area: testo;
+}
+
+.vp-figura {
+  grid-area: figura;
+  margin: 0;
+}
+
+.vp-azione {
+  grid-area: azione;
+}
+
+.vp-titolo {
+  font-size: clamp(1.875rem, 1.3rem + 1.7vw, 2.625rem);
+}
+
+.vp-video {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--profondo);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 1.5rem 3rem -1.25rem rgb(0 0 0 / 0.6);
+}
+
+.vp-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.vp-didascalia {
+  margin-top: 0.85rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.vp-azione-nota {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.vp-ancora.eroe-ancora {
+  margin-top: 1.75rem;
+}
+
+/* Il pulsante "Prenota la Diagnosi" porta al form: il titolo del form resta sotto l'intestazione */
+#contatti {
+  scroll-margin-top: var(--spacing-barra);
+}
+
+@media (max-width: 639px) {
+  .vp-azione .btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .vp-eroe-interno {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas:
+      'testo figura'
+      'azione figura';
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+    row-gap: 2rem;
+    align-content: center;
+    min-height: calc(100svh - var(--spacing-barra));
+  }
+
+  .vp-figura {
+    align-self: center;
+  }
+}

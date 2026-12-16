@@ -14,9 +14,10 @@ const verificaContenuti = {
   name: 'verifica-contenuti',
   hooks: {
     'astro:build:done': ({ dir, logger }) => {
-      // Dal 16/12/2026 anche la pagina /audit (audit/index.html), con le regole della home
-      const conRegoleHome = ['index.html', '404.html', 'audit/index.html'];
-      const trovati = ['index.html', 'privacy-policy.html', 'cookie-policy.html', '404.html', 'audit/index.html'].flatMap((nome) => {
+      // Dal 16/12/2026 anche le landing /audit, /audit/grazie e /video, con le regole della home
+      const landing = ['audit/index.html', 'audit/grazie/index.html', 'video/index.html'];
+      const conRegoleHome = ['index.html', '404.html', ...landing];
+      const trovati = ['index.html', 'privacy-policy.html', 'cookie-policy.html', '404.html', ...landing].flatMap((nome) => {
         const file = fileURLToPath(new URL(nome, dir));
         if (!fs.existsSync(file)) throw new Error(`Verifica contenuti: manca ${nome}`);
         // Home, 404 e /audit anche con le parole vietate dalla fase 11 (scripts/verifica-testi.mjs, regoleHome)
@@ -46,9 +47,9 @@ const paginaDiLavoro = {
   },
 };
 
-// Sitemap: home, pagina /audit (dal 16/12/2026), privacy e cookie, con i loro indirizzi pubblici. Le pagine di lavoro e
+// Sitemap: home, pagine /audit e /video (dal 16/12/2026; /audit/grazie no), privacy e cookie, con i loro indirizzi pubblici. Le pagine di lavoro e
 // la 404 restano fuori.
-const inSitemap = { '/': '/', '/audit': '/audit', '/privacy-policy': '/privacy-policy.html', '/cookie-policy': '/cookie-policy.html' };
+const inSitemap = { '/': '/', '/audit': '/audit', '/video': '/video', '/privacy-policy': '/privacy-policy.html', '/cookie-policy': '/cookie-policy.html' };
 const percorso = (url) => new URL(url).pathname.replace(/(\.html|\/)$/, '') || '/';
 
 export default defineConfig({

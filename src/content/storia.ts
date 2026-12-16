@@ -786,8 +786,66 @@ export const auditPagina = {
       },
     ],
   },
-  // Piè di pagina della pagina: solo l'email generica, nessun link che porti fuori (src/components/sezioni/PiePagina.astro)
-  email: 'info@innovalexai.it',
+  // Dal 16/12/2026 (quarta spec di Federico): sotto i tre blocchi, chi ha scritto la guida, poi il pulsante oro che
+  // riporta al form e mette il cursore nel campo email. Ritratti e citazione dell'Avv. Cocola da src/content/funzioni.ts.
+  autori: {
+    titolo: 'Chi ha scritto questa guida',
+    testo: {
+      testo:
+        'L’Audit nasce dalla pratica di ogni giorno in SCLN Legal Network, lo studio dell’Avv. Francesco Cocola a Roma: 9 avvocati, 5.850 email al mese, 89 pratiche. Lì è nato anche INNOVALEX, partendo dalla casella email dello studio. Funziona su Outlook o su qualsiasi provider IMAP: legge la posta, propone dove archiviare, cosa mettere in calendario e cosa fatturare, e l’avvocato conferma.',
+      funzioni: ['analisi-mail', 'pannello-outlook', 'imap', 'archiviazione', 'scadenze-da-mail', 'proforma'] as IdFunzione[],
+    },
+    ruoloCocola: 'Co-fondatore, quasi trent’anni di professione',
+    pulsante: 'Ricevi l’Audit delle 18:30',
+  },
+  // Dopo l'invio il form porta a /audit/grazie (auditGrazie, qui sotto). Il piè di pagina ha l'email di Federico
+  // (quarta spec del 16/12/2026; prima info@): src/components/sezioni/PiePagina.astro, variante essenziale.
+};
+
+// ---------- Pagina /audit/grazie: conferma dopo l'invio dell'Audit (16/12/2026, quarta spec di Federico) ----------
+// Nessun pulsante per scaricare il PDF: l'Audit arriva per email. Due conferme, scelte da src/pages/audit/grazie/index.astro
+// con il parametro ?invio=email che mette src/scripts/audit.ts quando /api/lead risponde sent: true:
+// - inviato: l'email con l'Audit è partita davvero (servono LEAD_MAGNET_PDF_URL e Resend su Vercel);
+// - a mano: l'Audit parte a mano entro un giorno lavorativo (la conferma non promette pochi secondi).
+// Poi il rilancio verso /video. Pagina mai indicizzata.
+export const auditGrazie = {
+  title: 'INNOVALEX — Grazie, l’Audit delle 18:30 è stato richiesto',
+  descrizione: 'Conferma della richiesta dell’Audit delle 18:30 di INNOVALEX.',
+  inviato: {
+    titolo: 'Ti abbiamo inviato l’Audit delle 18:30.',
+    testo: 'Arriva tra pochi secondi all’indirizzo che hai indicato. Se non lo vedi, controlla anche le cartelle Spam o Promozioni.',
+  },
+  mano: {
+    titolo: 'Grazie. Ti mando l’Audit delle 18:30 via email entro un giorno lavorativo.',
+    testo: 'Arriva all’indirizzo che hai indicato. Se non lo vedi, controlla anche le cartelle Spam o Promozioni.',
+  },
+  rilancio: {
+    testo: 'Riconosci già alcune delle 7 attività nella tua giornata? Guarda come INNOVALEX le toglie nella pratica quotidiana di uno studio, in 2 minuti.',
+    pulsante: 'Guarda il video di 2 minuti',
+    copertina: 'Apri il video: come funziona INNOVALEX, da una mail al pagamento',
+  },
+};
+
+// ---------- Pagina /video: video, caso studio e form della Diagnosi (16/12/2026, quarta spec di Federico) ----------
+// Ci arriva chi ha chiesto l'Audit (dalla pagina di conferma e dall'email). Tre blocchi: il video con il pulsante che
+// scende al form, il caso SCLN e la compliance come nella home (src/components/sezioni/Risultati.astro e Compliance.astro),
+// il form della Diagnosi della home con la sua origine (diagnosi_video). Pagina: src/pages/video/index.astro.
+export const videoPagina = {
+  title: 'INNOVALEX — Come funziona, in 2 minuti',
+  descrizione:
+    'In 2 minuti, come INNOVALEX toglie il lavoro non-legale dalla giornata dell’avvocato: dalla mail al pagamento, su Outlook o IMAP. L’AI propone, tu confermi.',
+  titolo: ['Liberati dal lavoro non-legale che ti tiene in studio fino a sera.', 'Guarda come, in 2 minuti.'],
+  sottotitolo: {
+    testo:
+      'Dalla mail al pagamento, partendo dalla casella che usi già: Outlook o qualsiasi provider IMAP. L’AI propone, tu confermi: nulla parte verso clienti o scadenze senza la tua approvazione.',
+    funzioni: ['pannello-outlook', 'imap', 'scadenze-da-mail', 'conferma-ore', 'proforma', 'pagamento-registrato'] as IdFunzione[],
+  },
+  cta: { testo: 'Prenota la Diagnosi di 20 minuti', nota: 'Gratuita e senza impegno. Parli direttamente con Federico Garau, fondatore.' },
+  fiducia: [
+    { testo: 'Co-fondato con l’Avv. Francesco Cocola (quasi 30 anni di professione)' },
+    { testo: 'In uso ogni giorno a Roma: 9 avvocati · 89 pratiche · ~5.850 email/mese' },
+    { testo: 'Server EU, GDPR by design, AI Act e Legge 132/2025', funzioni: ['server-ue'] as IdFunzione[] },
+  ],
 };
 
 // ---------- 11. Chi siamo e 12. piè di pagina ----------

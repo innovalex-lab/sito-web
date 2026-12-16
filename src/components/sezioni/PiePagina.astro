@@ -1,9 +1,10 @@
 ---
 // Piè di pagina: testi e dati societari identici al sito attuale (scripts/legacy/index.html, righe 2101-2122),
 // tranne il ruolo di Federico Garau: "Fondatore e amministratore" dal 24/11/2026, solo "Fondatore" dal 26/11/2026.
-// Dal 16/12/2026 la variante `essenziale` (pagina /audit, richiesta di Federico): logo senza link, email info@, niente
-// LinkedIn né Contratti; Privacy e Cookie Policy restano (obbligatorie) e si aprono in una nuova scheda.
-import { auditPagina, piede } from '../../content/storia';
+// Dal 16/12/2026 la variante `essenziale` (landing /audit, /audit/grazie e /video, richiesta di Federico): logo senza
+// link, niente LinkedIn né Contratti; Privacy e Cookie Policy restano (obbligatorie) e si aprono in una nuova scheda.
+// L'email è quella di Federico, come nella home (quarta spec del 16/12/2026; per qualche ora è stata info@).
+import { piede } from '../../content/storia';
 
 interface Props {
   essenziale?: boolean;
@@ -26,14 +27,8 @@ const fuori = essenziale ? { target: '_blank', rel: 'noopener' } : {};
     <div class="piede-dati col-5-9">
       <p class="piede-titolo">Contatti</p>
       <p>Federico Garau, Fondatore</p>
-      {essenziale ? (
-        <p>Email: <a href={`mailto:${auditPagina.email}`}>{auditPagina.email}</a></p>
-      ) : (
-        <Fragment>
-          <p>Email: <a href="mailto:federico.garau@innovalexai.it">federico.garau@innovalexai.it</a></p>
-          <p>LinkedIn: <a href="https://linkedin.com/in/federicogarau" rel="noopener">linkedin.com/in/federicogarau</a></p>
-        </Fragment>
-      )}
+      <p>Email: <a href="mailto:federico.garau@innovalexai.it">federico.garau@innovalexai.it</a></p>
+      {!essenziale && <p>LinkedIn: <a href="https://linkedin.com/in/federicogarau" rel="noopener">linkedin.com/in/federicogarau</a></p>}
       <p class="piede-spazio">P. IVA: 01283740957</p>
     </div>
     <div class="piede-compliance col-10-12">
