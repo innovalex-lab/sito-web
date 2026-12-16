@@ -936,3 +936,27 @@ html.uscita-aperta {
 .mo-calendario + .mo-sotto {
   margin-top: 0.85rem;
 }
+
+/* Calendario Cal.com incorporato nella conferma del form della Diagnosi (Diagnosi con `incorporato`, src/scripts/calcom.ts): da 1024 px il form
+   occupa la colonna di destra; quando compare il calendario l'area va a tutta larghezza, sotto il titolo della sezione,
+   perché la vista mensile con gli orari ha bisogno di spazio. */
+/* Larghezza massima 54rem: oltre, la vista mensile di Cal.com taglia la colonna degli orari */
+.mo-cal {
+  width: 100%;
+  max-width: 54rem;
+  min-height: 32rem;
+  margin-top: 1.5rem;
+  overflow: auto;
+}
+
+@media (min-width: 1024px) {
+  .diagnosi-interno .modulo-area.con-calendario {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  /* Il testo della sezione, accanto al form, resta fermo mentre si scorre: sopra il calendario non deve */
+  .diagnosi-interno:has(.con-calendario) .diagnosi-testo {
+    position: static;
+  }
+}

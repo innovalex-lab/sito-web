@@ -11,8 +11,9 @@
 //   compilati (parametri `name` e `email` di Cal.com). Testi in src/content/storia.ts (diagnosi.form.calendario),
 //   comportamento in src/components/sezioni/Diagnosi.astro e src/scripts/diagnosi.ts.
 //
-// Perché un link e non il calendario incorporato nella pagina: l'embed di Cal.com carica script e cookie di terze parti,
-// che andrebbero dichiarati nella Cookie Policy e nella Privacy Policy. Il link apre Cal.com sul suo sito.
+// Dalla sera del 16/12/2026 c'è anche il calendario incorporato (calendarioIncorporato, in fondo al file): dove il form
+// della Diagnosi ha `incorporato`, dopo l'invio il calendario compare dentro la pagina. Script e cookie di Cal.com si
+// caricano solo in quel momento; Cal.com è dichiarato in Privacy Policy e Cookie Policy.
 
 export const calendario = {
   url: '',
@@ -30,3 +31,16 @@ export function linkCalendario(dati: { nome?: string; email?: string } = {}): st
   }
   return link.href;
 }
+
+// Calendario Cal.com incorporato nella conferma del form della Diagnosi (16/12/2026, codice "inline embed" di Federico).
+// Lo usa src/scripts/calcom.ts, solo dopo un invio riuscito, dove Diagnosi ha `incorporato`.
+export const calendarioIncorporato = {
+  script: 'https://app.cal.com/embed/embed.js',
+  origin: 'https://app.cal.com',
+  namespace: 'innovalex',
+  calLink: 'federico-garau-innovalex/innovalex',
+  config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true', theme: 'light' },
+  ui: { theme: 'light', cssVarsPerTheme: { light: { 'cal-brand': '#000000' } }, hideEventTypeDetails: false, layout: 'month_view' },
+  // La stessa pagina di prenotazione sul sito di Cal.com, per il link di riserva sotto il calendario
+  pagina: 'https://cal.com/federico-garau-innovalex/innovalex',
+} as const;

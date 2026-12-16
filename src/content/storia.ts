@@ -681,6 +681,13 @@ export const diagnosi = {
       pulsante: 'Scegli giorno e ora',
       nota: 'Il calendario si apre in una nuova scheda, con nome ed email già compilati. Se preferisci, ti scrivo io entro un giorno lavorativo.',
     },
+    // Calendario Cal.com dentro la pagina, sulle landing con il video (src/content/calendario.ts, calendarioIncorporato)
+    incorporato: {
+      riuscito: 'Richiesta ricevuta. Scegli direttamente giorno e ora per i 20 minuti di Diagnosi:',
+      etichetta: 'Calendario per scegliere giorno e ora della Diagnosi',
+      riserva: 'Il calendario non si vede?',
+      link: 'Aprilo in una nuova scheda',
+    },
   },
 };
 

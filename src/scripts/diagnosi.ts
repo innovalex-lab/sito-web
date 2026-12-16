@@ -145,6 +145,12 @@ function avvia(area: HTMLElement) {
       // nome ed email già compilati
       const cal = fatto.querySelector<HTMLAnchorElement>('[data-calendario]');
       if (cal) cal.href = linkCalendario({ nome: payload.name, email: payload.email });
+      // Landing con il calendario incorporato: Cal.com si carica adesso, non prima (src/scripts/calcom.ts)
+      const inline = fatto.querySelector<HTMLElement>('[data-cal-inline]');
+      if (inline) {
+        area.classList.add('con-calendario');
+        import('./calcom').then((m) => m.mostraCalendario(inline, { nome: payload.name, email: payload.email }));
+      }
       form.reset();
       form.hidden = true;
       fatto.hidden = false;

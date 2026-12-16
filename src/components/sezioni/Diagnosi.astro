@@ -8,13 +8,15 @@ import Testo from '../Testo.astro';
 import { diagnosi as d } from '../../content/storia';
 // Calendario Cal.com (src/content/calendario.ts): con l'indirizzo pieno, dopo l'invio la conferma propone di scegliere
 // subito giorno e ora; vuoto, resta la conferma di prima.
-import { calendario, linkCalendario } from '../../content/calendario';
+import { calendario, calendarioIncorporato, linkCalendario } from '../../content/calendario';
 
 // `sorgente`: il `source` inviato, se diverso da "diagnosi" (pagina /video: diagnosi_video, src/content/lead-magnet.ts)
+// `incorporato`: dopo l'invio, il calendario Cal.com dentro la pagina (src/scripts/calcom.ts, src/content/calendario.ts)
 interface Props {
   sorgente?: string;
+  incorporato?: boolean;
 }
-const { sorgente } = Astro.props;
+const { sorgente, incorporato = false } = Astro.props;
 const f = d.form;
 const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
 ---
@@ -82,7 +84,14 @@ const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
       </form>
 
       <div class="mo-fatto" hidden data-diagnosi-fatto>
-        {calendario.url ? (
+        {incorporato ? (
+          <Fragment>
+            <p class="mo-fatto-titolo" tabindex="-1">{f.incorporato.riuscito}</p>
+            {/* Il calendario lo carica src/scripts/calcom.ts solo dopo l'invio, con nome ed email del form */}
+            <div class="mo-cal" id="cal-inline-innovalex" role="region" aria-label={f.incorporato.etichetta} data-cal-inline></div>
+            <p class="mo-sotto">{f.incorporato.riserva} <a href={calendarioIncorporato.pagina} target="_blank" rel="noopener" data-cal-pagina>{f.incorporato.link}</a></p>
+          </Fragment>
+        ) : calendario.url ? (
           <Fragment>
             <p class="mo-fatto-titolo" tabindex="-1">{f.calendario.riuscito}</p>
             <p class="mo-calendario">
