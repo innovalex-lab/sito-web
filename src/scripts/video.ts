@@ -49,4 +49,18 @@ if (video) {
           { threshold: 0.5 },
         );
   osserva?.observe(video);
+
+  // "Guarda come funziona (2 min)" nella prima schermata: la pagina scende al video (è un'ancora) e il video parte
+  // con l'audio, perché il clic è un gesto del visitatore. Se il browser rifiuta l'audio, parte muto con il pulsante.
+  document.querySelectorAll('[data-guarda-video]').forEach((a) =>
+    a.addEventListener('click', () => {
+      partito = true;
+      osserva?.disconnect();
+      video.muted = false;
+      video.play().catch(() => {
+        video.muted = true;
+        video.play().catch(() => {});
+      });
+    }),
+  );
 }

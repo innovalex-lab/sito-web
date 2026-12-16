@@ -1,0 +1,29 @@
+---
+// 9. Lead magnet in fondo alla pagina (16/12/2026, spec di Federico): dopo il form della Diagnosi, prima del piè di
+// pagina. Riquadro blu notte con il filo oro, due colonne da 1024 px (testo a sinistra, form a destra), in colonna sotto.
+import AuditForm from './AuditForm.astro';
+import Testo from '../Testo.astro';
+// Dal 16/12/2026 (Federico): anche qui il pulsante per il form della Diagnosi, a filo, per non competere con quello oro dell'Audit.
+import { audit as a, prenota } from '../../content/storia';
+
+const f = a.fascia;
+---
+<section id="audit" class="audit-sezione" aria-labelledby="t-audit">
+  <div class="contenitore">
+    <div class="audit-riquadro">
+      <div class="audit-testo">
+        <p class="etichetta etichetta-scura">{f.etichetta}</p>
+        <h2 id="t-audit" class="audit-titolo"><Testo testo={f.titolo} /></h2>
+        <p class="audit-sottotitolo">{f.sottotitolo}</p>
+        <ul class="audit-voci">
+          {f.voci.map((v) => <li>{v}</li>)}
+        </ul>
+        <p class="audit-diagnosi"><a class="btn btn-filo-chiaro" href="#contatti" data-cta="audit-diagnosi">{prenota}</a></p>
+      </div>
+      <div class="audit-colonna">
+        <p class="audit-nome">{a.nome}</p>
+        <AuditForm origine="fascia" pulsante={f.pulsante} />
+      </div>
+    </div>
+  </div>
+</section>

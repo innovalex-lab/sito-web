@@ -1,0 +1,94 @@
+// Form dell'Audit delle 18:30 (fascia in fondo alla pagina e finestra all'uscita).
+// - POST JSON a leadMagnet.endpoint (src/content/lead-magnet.ts): { email, consenso, source, page, timestamp }.
+//   `source` è "lead_magnet_footer" o "lead_magnet_exit_intent": dice da dove converte di più.
+// - Errori accanto al campo; con un errore di rete l'email resta nel form. Doppio invio bloccato, limite di 25 s.
+// - Dopo l'invio: la conferma al posto del form, il fuoco sulla conferma, e da questo browser la finestra all'uscita
+//   non compare più (src/scripts/conversione.ts).
+import { leadMagnet } from '../content/lead-magnet';
+import { evento } from './statistiche';
+import { segnaConvertito } from './conversione';
+
+const emailValida = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+
+for (const area of document.querySelectorAll<HTMLElement>('[data-audit]')) avvia(area);
+
+function avvia(area: HTMLElement) {
+  const form = area.querySelector<HTMLFormElement>('[data-audit-form]')!;
+  const fatto = area.querySelector<HTMLElement>('[data-audit-fatto]')!;
+  const email = form.querySelector<HTMLInputElement>('[data-audit-email]')!;
+  const consenso = form.querySelector<HTMLInputElement>('[data-audit-consenso]')!;
+  const pulsante = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const testoPulsante = pulsante.querySelector<HTMLElement>('[data-audit-testo]')!;
+  const erroreRete = form.querySelector<HTMLElement>('[data-audit-errore]')!;
+  const source = area.dataset.source!;
+  let tentato = false;
+  let inVolo = false;
+
+  const segna = (campo: HTMLInputElement, sbagliato: boolean) => {
+    const messaggio = document.getElementById(campo.getAttribute('aria-describedby')!)!;
+    messaggio.hidden = !sbagliato;
+    if (sbagliato) campo.setAttribute('aria-invalid', 'true');
+    else campo.removeAttribute('aria-invalid');
+  };
+
+  const controlla = () => {
+    const emailOk = emailValida(email.value);
+    segna(email, !emailOk);
+    segna(consenso, !consenso.checked);
+    return !emailOk ? email : !consenso.checked ? consenso : null;
+  };
+
+  form.addEventListener('input', () => tentato && controlla());
+  form.addEventListener('change', () => tentato && controlla());
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    if (inVolo) return;
+    tentato = true;
+    erroreRete.hidden = true;
+    const sbagliato = controlla();
+    if (sbagliato) {
+      sbagliato.focus();
+      return;
+    }
+
+    inVolo = true;
+    pulsante.disabled = true;
+    testoPulsante.textContent = pulsante.dataset.invio!;
+    form.setAttribute('aria-busy', 'true');
+    const controllo = new AbortController();
+    const limite = setTimeout(() => controllo.abort(), 25000);
+
+    try {
+      const risposta = await fetch(leadMagnet.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: email.value.trim(),
+          consenso: true,
+          source,
+          page: location.pathname,
+          timestamp: new Date().toISOString(),
+        }),
+        signal: controllo.signal,
+      });
+      const dati = await risposta.json().catch(() => ({}));
+      if (!risposta.ok || !dati.ok) throw new Error(dati?.error || 'Richiesta non riuscita');
+      evento('Audit richiesto', { origine: source });
+      segnaConvertito();
+      form.reset();
+      form.hidden = true;
+      fatto.hidden = false;
+      fatto.querySelector<HTMLElement>('[tabindex="-1"]')!.focus();
+    } catch (e) {
+      console.warn('Richiesta dell’Audit non inviata:', e);
+      erroreRete.hidden = false;
+    } finally {
+      clearTimeout(limite);
+      inVolo = false;
+      pulsante.disabled = false;
+      testoPulsante.textContent = pulsante.dataset.testo!;
+      form.removeAttribute('aria-busy');
+    }
+  });
+}

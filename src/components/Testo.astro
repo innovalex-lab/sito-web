@@ -1,0 +1,25 @@
+---
+// Testo con due accorgimenti tipografici, per frasi scritte in src/content/storia.ts:
+// - i nomi di file (scan_0042.pdf, 2026-11-12_015_Diffida_Edilvetta.pdf) si vedono come nomi di file e vanno a capo
+//   solo dove serve, non al trattino della data;
+// - alcune espressioni brevi non si spezzano a fine riga ("non-legali", "(4–20 professionisti)").
+interface Props {
+  testo: string;
+}
+const { testo } = Astro.props;
+const unire = ['non-legali', '(4–20 professionisti)'];
+const pezzi = testo
+  .split(/(\S+\.pdf|non-legali|\(4–20 professionisti\))/)
+  .filter(Boolean)
+  .map((t) => ({ t, file: t.endsWith('.pdf'), unito: unire.includes(t) }));
+---
+{pezzi.map((p) =>
+  p.file ? (
+    // Nei nomi di file si va a capo solo dopo un trattino basso; il trattino della data non si spezza (U+2011)
+    <code class="nome-file">{p.t.replace(/-/g, '\u2011').split('_').map((x, i, tutti) => (i < tutti.length - 1 ? <Fragment>{x}_<wbr /></Fragment> : x))}</code>
+  ) : p.unito ? (
+    <span class="unito">{p.t}</span>
+  ) : (
+    p.t
+  ),
+)}

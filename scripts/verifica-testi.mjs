@@ -5,7 +5,9 @@
 import fs from 'node:fs';
 
 export const regole = [
-  { nome: 'trattino lungo', re: /\u2014/g },
+  // Dal 16/12/2026 l'unica eccezione è il title della home, scelto da Federico con il trattino ("INNOVALEX — Tu fai solo
+  // l'avvocato..."): lo mostra il browser, non i font del sito, che il trattino lungo non lo hanno.
+  { nome: 'trattino lungo', re: /\u2014/g, eccezioni: ['INNOVALEX — Tu fai solo'] },
   // Prezzi del prodotto: parole di listino o cifre in euro legate a un periodo o a un utente.
   // Le cifre fittizie dentro le interfacce disegnate (per esempio 2.775 €) non sono prezzi.
   // Dal 29/11 (sessione 10) la prima schermata dice "66.000 € di lavoro che ogni anno non diventa fattura": non scatta
@@ -18,9 +20,8 @@ export const regole = [
   { nome: '"agente AI"', re: /\bagent[ei]\s+(AI|IA)\b/gi },
   { nome: '"Germania"', re: /german[iy]a?\b/gi },
   { nome: '"Tavolo Fondatori"', re: /tavolo\s+fondatori/gi },
-  // Decisione di Federico del 25/11/2026: la "Diagnosi Operativa" si chiama "analisi gratuita" in tutto il testo visibile.
-  // I nomi interni (data-cta="menu-diagnosi", classi, id) non sono testo e non passano da qui.
-  { nome: '"diagnosi" (dal 25/11/2026 si dice "analisi gratuita")', re: /\bdiagnos\w*/gi },
+  // Dal 25/11 al 15/12/2026 qui era vietata anche "diagnosi" (si diceva "analisi gratuita"). Dal 16/12/2026 (spec di
+  // Federico) l'offerta si chiama di nuovo "Diagnosi di 20 minuti": la regola è tolta.
 ];
 
 // Parole vietate nei testi della home e della 404 (fase 11, decisione di Federico del 02/12/2026). Privacy e cookie
@@ -35,6 +36,12 @@ export const regoleHome = [
   { nome: '"fatturato invisibile"', re: /\bfatturato invisibile\b/gi },
   { nome: '"ore fatturate"', re: /\bore fatturate\b/gi },
   { nome: '"più fatturato"', re: /\bpiù fatturato\b/gi },
+  // Dal 16/12/2026 (spec di Federico, nuovo posizionamento): parole da eliminare ovunque nella home
+  // Eccezione: la bio di Federico in Chi siamo parla dei programmi che gli studi hanno già, non di INNOVALEX
+  { nome: '"gestionale"', re: /\bgestional[ei]\b/gi, eccezioni: ['hanno gestionali per le pratiche'] },
+  { nome: '"timesheet"', re: /\btimesheet\b/gi },
+  { nome: '"sotto il tuo controllo"', re: /\bsotto il tuo controllo\b/gi },
+  { nome: '"Scopri di più"', re: /\bscopri di più\b/gi },
   // La riconciliazione non è attiva (src/content/funzioni.ts): nessuna frase la può promettere
   { nome: '"riconciliazione" (funzione non attiva)', re: /\briconcili\w*/gi },
 ];

@@ -1,0 +1,40 @@
+---
+// Finestra all'uscita e barra su telefono per l'Audit delle 18:30 (16/12/2026, spec di Federico). Comportamento in
+// src/scripts/uscita.ts, regole in src/content/lead-magnet.ts:
+// - computer (puntatore fine): la finestra compare solo quando il mouse esce dal bordo alto della pagina, mai nei
+//   primi 12 secondi, mai dopo una Diagnosi o un Audit inviati, al massimo una volta ogni 7 giorni;
+// - telefono: nessuna finestra improvvisa; dopo il 65% della pagina compare una barra in basso, che si chiude con la X
+//   e porta al form dell'Audit in fondo alla pagina.
+// La finestra è un <dialog> modale: si chiude con la X, con "No grazie, chiudi", con un clic fuori e con Esc; il fuoco
+// resta dentro finché è aperta e poi torna dove era.
+import AuditForm from './AuditForm.astro';
+import Testo from '../Testo.astro';
+import { audit as a } from '../../content/storia';
+
+const u = a.uscita;
+const b = a.barra;
+const x = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m6 6 12 12M18 6 6 18" /></svg>';
+---
+<dialog class="uscita" role="dialog" aria-modal="true" aria-labelledby="t-uscita" aria-describedby="d-uscita" data-uscita>
+  <div class="uscita-scatola">
+    <button type="button" class="uscita-x" aria-label={u.chiudi} data-uscita-chiudi set:html={x} />
+    <p class="etichetta etichetta-scura">{u.etichetta}</p>
+    <h2 id="t-uscita" class="uscita-titolo"><Testo testo={u.titolo} /></h2>
+    <p id="d-uscita" class="uscita-testo">{u.testo}</p>
+    <AuditForm origine="uscita" pulsante={u.pulsante} />
+    <button type="button" class="uscita-no" data-uscita-chiudi>{u.no}</button>
+  </div>
+</dialog>
+
+<div class="barra-audit" hidden data-barra-audit>
+  <a class="barra-audit-azione" href="#audit" data-barra-vai>
+    <span class="barra-audit-domanda">{b.testo}</span>
+    <span class="barra-audit-link">{b.azione}<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" /></svg></span>
+  </a>
+  <button type="button" class="barra-audit-x" aria-label={b.chiudi} data-barra-chiudi set:html={x} />
+</div>
+
+<script>
+  import '../../scripts/audit';
+  import '../../scripts/uscita';
+</script>

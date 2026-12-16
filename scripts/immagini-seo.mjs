@@ -46,7 +46,7 @@ const og = await scatta(
     h1 { position: absolute; left: 72px; bottom: 72px; width: 820px; font: 600 68px/1.14 'Filo Serif', Georgia, serif; letter-spacing: -0.005em; color: #fff; text-wrap: balance; }
   </style>
   <img class="foto" src="${foto}"><div class="velo"></div><div class="logo"><img src="${logo}"></div>
-  <h1>Tutto lo studio legale sotto il tuo controllo.</h1>`,
+  <h1>Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX.</h1>`,
   1200,
   630,
   { type: 'jpeg', quality: 84 },

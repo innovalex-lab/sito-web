@@ -6,6 +6,8 @@
 // - Esiti sempre visibili: riuscito, errore con l'email ancora nel campo, doppio invio bloccato.
 import { calcola, formula, testiEsito, type Esito } from '../lib/calcolo';
 import { evento } from './statistiche';
+// Dal 16/12/2026: una richiesta riuscita conta come conversione (niente finestra all'uscita né barra dell'Audit)
+import { segnaConvertito } from './conversione';
 
 const radice = document.querySelector<HTMLElement>('[data-calcolatore]');
 if (radice) avvia(radice);
@@ -161,6 +163,7 @@ function avvia(radice: HTMLElement) {
       if (!risposta.ok || !dati.ok) throw new Error(dati?.error || 'Richiesta non riuscita');
       inviata = true;
       evento('Calcolo richiesto');
+      segnaConvertito();
       form.reset();
       modulo.hidden = true;
       fatto.hidden = false;

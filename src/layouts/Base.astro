@@ -21,8 +21,8 @@ interface Props {
 }
 
 const {
-  title = 'INNOVALEX | Gestione dello studio legale dalla posta',
-  description = 'Da Outlook qualifichi ogni email con cliente, pratica, collaboratore e ore. Archivio, pratiche, team e valore economico in un solo posto.',
+  title = 'INNOVALEX — Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX',
+  description = 'Dalla mail al pagamento, partendo dalla tua casella email. Per studi legali da 4 a 20 professionisti. Nato nello studio dell’Avv. Francesco Cocola a Roma.',
   anteprima = false,
   fontPropri = false,
   sito = false,
@@ -35,9 +35,9 @@ const {
 const isProduction = process.env.VERCEL_ENV === 'production';
 const canonical = new URL(percorso, Astro.site);
 const indicizzabile = isProduction && !anteprima && !errore;
-// Dal 02/12/2026 (fase 11) l'immagine ha il titolo nuovo; il ?v cambia con l'immagine, per le anteprime già salvate.
-const immagineOg = new URL('/og-innovalex.jpg?v=20261202', Astro.site);
-const altOg = 'Tutto lo studio legale sotto il tuo controllo. INNOVALEX';
+// Dal 16/12/2026 l'immagine ha il titolo nuovo; il ?v cambia con l'immagine, per le anteprime già salvate.
+const immagineOg = new URL('/og-innovalex.jpg?v=20261216', Astro.site);
+const altOg = 'Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX.';
 const classiBody = anteprima || sito
   ? 'bg-bianco font-sans text-corpo text-inchiostro antialiased'
   : 'bg-white font-sans text-slate-900 antialiased';

@@ -1,14 +1,15 @@
-// Form della diagnosi: stesso invio di main (index.html dopo 58e6b05), con la grafica nuova.
-// - Dal 04/12/2026 (sito finale) i campi sono Nome, Studio, Email, Telefono (facoltativo), Dimensione dello studio e
-//   il consenso privacy. Errori accanto al campo, fuoco sul primo.
-// - POST a /api/lead con le stesse chiavi, nello stesso ordine e nello stesso formato di main (api/lead.js non cambia):
-//   ruolo, priorità, volume di mail e strumenti non si chiedono più e partono vuoti. Il server richiede solo nome,
-//   studio ed email.
+// Form della Diagnosi di 20 minuti.
+// - Dal 16/12/2026 (spec di Federico, CRO) i campi sono Nome e cognome, Email dello studio, Professionisti in studio,
+//   Sistema email e il consenso privacy. Errori accanto al campo, fuoco sul primo.
+// - POST a /api/lead con le chiavi di prima (studio, telefono, ruolo, priorità, volume di mail e strumenti partono
+//   vuoti) più emailSystem e source ("diagnosi"). Il server richiede nome ed email.
 // - I dati del calcolatore si aggiungono solo se il visitatore l'ha usato; altrimenti le chiavi restano vuote.
 // - sourceCta: l'ultimo link con data-cta cliccato, come su main ('direct' se nessuno).
 // - Esiti sempre visibili: conferma al posto del form, oppure errore con i dati ancora nel form. Doppio invio bloccato.
 
 import { evento } from './statistiche';
+import { segnaConvertito } from './conversione';
+import { leadMagnet } from '../content/lead-magnet';
 
 let ultimoCta = 'direct';
 document.addEventListener('click', (ev) => {
@@ -27,8 +28,8 @@ function avvia(area: HTMLElement) {
   const consenso = form.querySelector<HTMLInputElement>('#consenso')!;
   const campo = (id: string) => form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(`#${id}`)!;
 
-  // Obbligatori: nome, studio, email e dimensione dello studio; poi il consenso.
-  const testi = ['name', 'studio', 'email', 'teamSize'];
+  // Obbligatori: nome, email, professionisti e sistema email; poi il consenso.
+  const testi = ['name', 'email', 'teamSize', 'emailSystem'];
   const regole: { id: string; valido: () => boolean; fuoco: () => HTMLElement }[] = [
     ...testi.map((id) => ({
       id,
@@ -38,7 +39,7 @@ function avvia(area: HTMLElement) {
     { id: 'consenso', valido: () => consenso.checked, fuoco: () => consenso },
   ];
   // Ordine visivo del form: il fuoco va al primo campo sbagliato dall'alto.
-  const ordine = ['name', 'studio', 'email', 'teamSize', 'consenso'];
+  const ordine = ['name', 'email', 'teamSize', 'emailSystem', 'consenso'];
 
   let tentato = false;
   let inVolo = false;
@@ -92,12 +93,12 @@ function avvia(area: HTMLElement) {
     }
 
     const calc = datiCalcolatore();
-    // Stesse chiavi e stesso ordine di main.
+    // Le chiavi di prima, nello stesso ordine, più emailSystem e source.
     const payload = {
       name: campo('name').value.trim(),
-      studio: campo('studio').value.trim(),
+      studio: '',
       email: campo('email').value.trim(),
-      phone: campo('phone').value.trim(),
+      phone: '',
       role: '',
       teamSize: campo('teamSize').value,
       dailyEmailVolume: '',
@@ -110,6 +111,8 @@ function avvia(area: HTMLElement) {
       estimatedAnnualValue: calc.estimatedAnnualValue,
       estimatedMonthlyHours: calc.estimatedMonthlyHours,
       sourceCta: ultimoCta,
+      emailSystem: campo('emailSystem').value,
+      source: leadMagnet.sorgenti.diagnosi,
       timestamp: new Date().toISOString(),
     };
 
@@ -132,6 +135,7 @@ function avvia(area: HTMLElement) {
       if (!risposta.ok || !dati.ok) throw new Error(dati?.error || 'Richiesta non riuscita');
       // Richiesta ricevuta: la conferma prende il posto del form.
       evento('Analisi inviata');
+      segnaConvertito();
       form.reset();
       form.hidden = true;
       fatto.hidden = false;

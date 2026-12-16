@@ -2858,14 +2858,7 @@
   }
 }
 
-.js .barra-fissa [data-cta='menu-diagnosi'] {
-  transition: opacity 0.2s ease, visibility 0.2s;
-}
-
-.js .barra-fissa:not(.dopo-video) [data-cta='menu-diagnosi'] {
-  opacity: 0;
-  visibility: hidden;
-}
+/* Dal 16/12/2026 il pulsante "Prenota la Diagnosi" dell'intestazione è sempre visibile (spec di Federico). */
 
 /* ---------- Caso SCLN (04/12/2026, sera, richiesta di Federico) ----------
    Sopra: a sinistra titolo e contesto, a destra la citazione, alta quanto il testo accanto (niente riquadro bianco
