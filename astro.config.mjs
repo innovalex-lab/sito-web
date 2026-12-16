@@ -5,8 +5,11 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { verificaTesti } from './scripts/verifica-testi.mjs';
+import { pubblicate } from './src/content/pagine-pubblicate.mjs';
 
 const produzione = process.env.VERCEL_ENV === 'production';
+// /video in produzione solo quando Federico la dà per pronta (src/content/pagine-pubblicate.mjs); nelle anteprime sempre
+const conVideo = pubblicate.video || !produzione;
 
 // Controllo dei testi delle pagine pubbliche a fine build: in produzione ferma il deploy, in anteprima avvisa.
 // Lo stato delle funzioni e i dati "da confermare" si controllano già nella pagina (src/content/verifica.ts).
@@ -15,7 +18,7 @@ const verificaContenuti = {
   hooks: {
     'astro:build:done': ({ dir, logger }) => {
       // Dal 16/12/2026 anche le landing /audit, /audit/grazie e /video, con le regole della home
-      const landing = ['audit/index.html', 'audit/grazie/index.html', 'video/index.html'];
+      const landing = ['audit/index.html', 'audit/grazie/index.html', ...(conVideo ? ['video/index.html'] : [])];
       const conRegoleHome = ['index.html', '404.html', ...landing];
       const trovati = ['index.html', 'privacy-policy.html', 'cookie-policy.html', '404.html', ...landing].flatMap((nome) => {
         const file = fileURLToPath(new URL(nome, dir));
@@ -43,6 +46,8 @@ const paginaDiLavoro = {
   hooks: {
     'astro:config:setup': ({ injectRoute }) => {
       if (!produzione) injectRoute({ pattern: '/anteprima/sistema/index', entrypoint: './src/pagine-lavoro/anteprima/sistema/index.astro' });
+      // La landing /video (16/12/2026): nelle anteprime sempre, in produzione quando è pubblicata (pagine-pubblicate.mjs)
+      if (conVideo) injectRoute({ pattern: '/video/index', entrypoint: './src/pagine-lavoro/video/index.astro' });
     },
   },
 };

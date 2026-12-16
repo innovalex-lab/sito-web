@@ -829,7 +829,8 @@ export const auditGrazie = {
 // ---------- Pagina /video: video, caso studio e form della Diagnosi (16/12/2026, quarta spec di Federico) ----------
 // Ci arriva chi ha chiesto l'Audit (dalla pagina di conferma e dall'email). Tre blocchi: il video con il pulsante che
 // scende al form, il caso SCLN e la compliance come nella home (src/components/sezioni/Risultati.astro e Compliance.astro),
-// il form della Diagnosi della home con la sua origine (diagnosi_video). Pagina: src/pages/video/index.astro.
+// il form della Diagnosi della home con la sua origine (diagnosi_video). Pagina: src/pagine-lavoro/video/index.astro, in
+// produzione solo quando è pubblicata (src/content/pagine-pubblicate.mjs).
 export const videoPagina = {
   title: 'INNOVALEX — Come funziona, in 2 minuti',
   descrizione:
