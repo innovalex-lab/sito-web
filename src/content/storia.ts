@@ -645,6 +645,8 @@ export const diagnosi = {
   testo: 'Gratuita, riservata e senza impegno. Guardiamo insieme i tuoi flussi reali di email, collaboratori e pratiche per capire se INNOVALEX fa al caso del tuo studio.',
   form: {
     nome: { etichetta: 'Nome e cognome', segnaposto: 'Avv. Mario Rossi', errore: 'Scrivi nome e cognome.' },
+    // Dal 16/12/2026 sera (richiesta di Federico) anche il nome dello studio, obbligatorio: chiave studio di /api/lead
+    studio: { etichetta: 'Nome studio legale', segnaposto: 'Studio Legale Rossi', errore: 'Scrivi il nome dello studio legale.' },
     email: { etichetta: 'Email dello studio', segnaposto: 'nome@studio.it', errore: 'Inserisci un indirizzo email valido.' },
     // Dal 16/12/2026 (richiesta di Federico) anche il cellulare, obbligatorio: va nella chiave phone di /api/lead
     telefono: { etichetta: 'Cellulare', segnaposto: '333 123 4567', errore: 'Inserisci un numero di cellulare valido.' },

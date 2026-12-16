@@ -146,11 +146,11 @@ for (const w of [375, 768, 1440]) {
   await intercetta(p, inviati);
   await p.goto(url);
   const campi = await p.$$eval('#lead-form :is(input, select)', (c) => c.map((x) => x.name));
-  ok('Diagnosi: cinque campi (con il cellulare) più il consenso', campi.join(',') === 'name,email,phone,teamSize,emailSystem,consenso', campi.join(','));
+  ok('Diagnosi: sei campi (con studio e cellulare) più il consenso', campi.join(',') === 'name,studio,email,phone,teamSize,emailSystem,consenso', campi.join(','));
   ok('Diagnosi: opzioni dei professionisti', (await p.$$eval('#teamSize option', (o) => o.map((x) => x.value).filter(Boolean).join('|'))) === '1–3|4–10|11–20|20+');
   ok('Diagnosi: opzioni del sistema email', (await p.$$eval('#emailSystem option', (o) => o.map((x) => x.value).filter(Boolean).join('|'))) === 'Outlook / Microsoft 365|Gmail / Google Workspace|Altro IMAP / Webmail');
   await p.click('#lead-form button[type="submit"]');
-  ok('Diagnosi: errori con il form vuoto', (await p.locator('#lead-form .mo-errore:visible').count()) === 6 && inviati.length === 0);
+  ok('Diagnosi: errori con il form vuoto', (await p.locator('#lead-form .mo-errore:visible').count()) === 7 && inviati.length === 0);
   ok('Diagnosi: fuoco sul primo campo sbagliato', (await p.evaluate(() => document.activeElement.id)) === 'name');
   await p.fill('#name', 'Avv. Prova Test');
   await p.fill('#email', 'prova@studio.it');
@@ -159,6 +159,9 @@ for (const w of [375, 768, 1440]) {
   await p.selectOption('#emailSystem', 'Gmail / Google Workspace');
   await p.check('#consenso');
   await p.click('#lead-form button[type="submit"]');
+  ok('Diagnosi: nome dello studio obbligatorio', inviati.length === 0 && (await p.isVisible('#err-studio')) && (await p.evaluate(() => document.activeElement.id)) === 'studio');
+  await p.fill('#studio', 'Studio Legale Bianchi');
+  await p.click('#lead-form button[type="submit"]');
   ok('Diagnosi: cellulare troppo corto rifiutato', inviati.length === 0 && (await p.isVisible('#err-phone')) && (await p.evaluate(() => document.activeElement.id)) === 'phone');
   await p.fill('#phone', '+39 333 123 4567');
   await p.selectOption('#emailSystem', 'Gmail / Google Workspace');
@@ -166,7 +169,7 @@ for (const w of [375, 768, 1440]) {
   await p.click('#lead-form button[type="submit"]');
   await p.waitForSelector('[data-diagnosi-fatto]:not([hidden])');
   const d = inviati[0] ?? {};
-  ok('Diagnosi: chiavi inviate', d.source === 'diagnosi' && d.emailSystem === 'Gmail / Google Workspace' && d.teamSize === '4–10' && d.name && d.email && d.phone === '+39 333 123 4567', JSON.stringify(d));
+  ok('Diagnosi: chiavi inviate', d.source === 'diagnosi' && d.emailSystem === 'Gmail / Google Workspace' && d.teamSize === '4–10' && d.name && d.email && d.phone === '+39 333 123 4567' && d.studio === 'Studio Legale Bianchi', JSON.stringify(d));
   ok('Diagnosi: conversione salvata', await p.evaluate(() => Boolean(localStorage.getItem('innovalex_converted_at'))));
   await ctx.close();
 }
