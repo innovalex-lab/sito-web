@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { verificaTesti } from './scripts/verifica-testi.mjs';
 
@@ -64,5 +65,21 @@ export default defineConfig({
     plugins: [tailwindcss()],
     // Le statistiche sono solo nella build di produzione (src/scripts/statistiche.ts)
     define: { __STATISTICHE__: JSON.stringify(produzione) },
+    // 16/12/2026: con Vite 8 il CSS cambiava contenuto ma non nome (index.Bwv1TJ5F.css uguale prima e dopo), e Vercel
+    // serve /_astro/ come immutabile per un anno: i browser che avevano già visto il sito tenevano il foglio vecchio e
+    // la pagina nuova usciva sformata. Il nome ora viene dall'impronta del contenuto: cambia il CSS, cambia il file.
+    build: {
+      rollupOptions: {
+        output: {
+          assetFileNames: (asset) => {
+            const sorgente = asset.source ?? '';
+            if (!sorgente.length) return '_astro/[name].[hash][extname]';
+            const impronta = createHash('sha256').update(sorgente).digest('hex').slice(0, 10);
+            const nome = (asset.names?.[0] ?? 'file').replace(/\.[^.]+$/, '').replace(/[^a-z0-9_-]+/gi, '-').replace(/^-+|-+$/g, '') || 'file';
+            return `_astro/${nome}.${impronta}[extname]`;
+          },
+        },
+      },
+    },
   },
 });
