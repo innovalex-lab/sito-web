@@ -790,10 +790,14 @@ export const auditPagina = {
   // riporta al form e mette il cursore nel campo email. Ritratti e citazione dell'Avv. Cocola da src/content/funzioni.ts.
   autori: {
     titolo: 'Chi ha scritto questa guida',
-    testo: {
+    // Testi di Federico del 16/12/2026 (sera). Nella spec nome e ruolo sono uniti da un trattino lungo: qui il ruolo va
+    // sotto il nome, come in Chi siamo della home.
+    testo:
+      'L’Audit nasce dalla pratica di ogni giorno in SCLN Legal Network, lo studio dell’Avv. Francesco Cocola a Roma: 9 avvocati, 5.850 email al mese, 89 pratiche. È lì che abbiamo messo alla prova il metodo che porta lo studio a chiudere alle 18:30, partendo dalla posta elettronica.',
+    federico: {
+      ruolo: 'Fondatore, imprenditore digitale e AI engineer',
       testo:
-        'L’Audit nasce dalla pratica di ogni giorno in SCLN Legal Network, lo studio dell’Avv. Francesco Cocola a Roma: 9 avvocati, 5.850 email al mese, 89 pratiche. Lì è nato anche INNOVALEX, partendo dalla casella email dello studio. Funziona su Outlook o su qualsiasi provider IMAP: legge la posta, propone dove archiviare, cosa mettere in calendario e cosa fatturare, e l’avvocato conferma.',
-      funzioni: ['analisi-mail', 'pannello-outlook', 'imap', 'archiviazione', 'scadenze-da-mail', 'proforma'] as IdFunzione[],
+        'Progetto sistemi e architetture di intelligenza artificiale applicate ai flussi di lavoro. Ho costruito INNOVALEX per dare agli studi legali un’infrastruttura concreta dove l’AI propone e l’avvocato mantiene sempre il controllo.',
     },
     ruoloCocola: 'Co-fondatore, quasi trent’anni di professione',
     pulsante: 'Ricevi l’Audit delle 18:30',

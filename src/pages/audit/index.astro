@@ -37,7 +37,9 @@ const avvisi = verificaPerBuild();
 const larghezze = [104, 208, 240, 480];
 const srcset = (foto: string, formato: string) => larghezze.map((l) => `/team/${foto}-${l}.${formato} ${l}w`).join(', ');
 const sizes = '(min-width: 560px) 240px, 104px';
-const ruolo = (i: number, r: string) => (i === 1 ? p.autori.ruoloCocola : r);
+// Ruoli e testo di Federico propri di questa pagina (src/content/storia.ts, auditPagina.autori); la citazione
+// dell'Avv. Cocola è quella approvata (src/content/funzioni.ts)
+const ruolo = (i: number) => (i === 0 ? p.autori.federico.ruolo : p.autori.ruoloCocola);
 ---
 <Base sito fontPropri title={p.title} description={p.descrizione} og ogImmagine={p.og.immagine} ogAlt={p.og.alt} percorso="/audit">
   <link slot="head" rel="preload" href={serifTitolo} as="font" type="font/woff2" crossorigin />
@@ -93,7 +95,7 @@ const ruolo = (i: number, r: string) => (i === 1 ? p.autori.ruoloCocola : r);
         <div class="contenitore chi-interno">
           <div class="chi-testa">
             <h2 id="t-autori" class="sezione-titolo">{p.autori.titolo}</h2>
-            <p class="lead chi-testo ap-autori-testo">{p.autori.testo.testo}</p>
+            <p class="lead chi-testo ap-autori-testo">{p.autori.testo}</p>
           </div>
 
           <div class="chi-persone">
@@ -106,7 +108,7 @@ const ruolo = (i: number, r: string) => (i === 1 ? p.autori.ruoloCocola : r);
                 </picture>
                 <div class="persona-testa">
                   <h3 class="persona-nome">{r.nome}</h3>
-                  <p class="persona-ruolo">{ruolo(i, r.ruolo)}</p>
+                  <p class="persona-ruolo">{ruolo(i)}</p>
                 </div>
                 {r.citazione ? (
                   <figure class="persona-citazione">
@@ -114,8 +116,7 @@ const ruolo = (i: number, r: string) => (i === 1 ? p.autori.ruoloCocola : r);
                   </figure>
                 ) : (
                   <div class="persona-testo">
-                    {/* Solo il primo paragrafo: il secondo parla della Diagnosi, che su questa pagina non c'è */}
-                    {r.testo.slice(0, 1).map((t) => <p>{t}</p>)}
+                    <p>{p.autori.federico.testo}</p>
                   </div>
                 )}
               </div>
