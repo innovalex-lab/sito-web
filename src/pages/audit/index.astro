@@ -4,9 +4,12 @@
 // 16/12: il percorso è PDF, poi video, poi Diagnosi; qui niente Diagnosi e nessun link che porti fuori dalla pagina).
 // 1. prima schermata blu notte, a tutta larghezza come la home: H1, sottotitolo, form dell'Audit e barra di fiducia a
 //    sinistra; a destra il mockup di Federico (la guida stampata sulla scrivania) che emerge dal blu notte, senza cornice;
-// 2. cosa c'è dentro il PDF: tre blocchi affiancati, da sinistra a destra; poi subito il piè di pagina.
+// 2. cosa c'è dentro il PDF: tre blocchi affiancati, da sinistra a destra;
+// 3. chi ha scritto la guida (Federico e l'Avv. Cocola, SCLN, INNOVALEX nato sulla casella email) e il pulsante oro che
+//    riporta al form e mette il cursore nel campo email (quarta spec del 16/12/2026); poi il piè di pagina.
 // Dalla sera del 16/12 (Federico): pagina semplicissima, niente foto delle 18:30 e niente secondo form.
-// Intestazione e piè di pagina nella variante essenziale: logo senza link, email info@, Privacy e Cookie in una nuova scheda.
+// Dopo l'invio si va a /audit/grazie, che rilancia verso /video (src/pages/audit/grazie/index.astro).
+// Intestazione e piè di pagina nella variante essenziale: logo senza link, Privacy e Cookie in una nuova scheda.
 // Testi in src/content/storia.ts (auditPagina), origini dei form in src/content/lead-magnet.ts.
 // Niente finestra all'uscita e niente barra su telefono: qui l'Audit è già il contenuto della pagina.
 import Base from '../../layouts/Base.astro';
@@ -15,6 +18,8 @@ import AuditForm from '../../components/audit/AuditForm.astro';
 import Testo from '../../components/Testo.astro';
 import PiePagina from '../../components/sezioni/PiePagina.astro';
 import { auditPagina as p } from '../../content/storia';
+import { leadMagnet } from '../../content/lead-magnet';
+import { persone } from '../../content/funzioni';
 import { verificaPerBuild, produzione } from '../../content/verifica';
 import serifTitolo from '../../fonts/filo/serif-latino.woff2?url';
 // Stessi fogli e stesso ordine della home, più quello della pagina
@@ -27,6 +32,12 @@ import '../../styles/audit.css';
 
 // Le frasi con funzioni (auditPagina compresa) passano dalla stessa verifica della home: in produzione ferma la build.
 const avvisi = verificaPerBuild();
+
+// Ritratti come in Chi siamo della home (public/team/)
+const larghezze = [104, 208, 240, 480];
+const srcset = (foto: string, formato: string) => larghezze.map((l) => `/team/${foto}-${l}.${formato} ${l}w`).join(', ');
+const sizes = '(min-width: 560px) 240px, 104px';
+const ruolo = (i: number, r: string) => (i === 1 ? p.autori.ruoloCocola : r);
 ---
 <Base sito fontPropri title={p.title} description={p.descrizione} og ogImmagine={p.og.immagine} ogAlt={p.og.alt} percorso="/audit">
   <link slot="head" rel="preload" href={serifTitolo} as="font" type="font/woff2" crossorigin />
@@ -44,7 +55,7 @@ const avvisi = verificaPerBuild();
             <p class="ap-lead"><Testo testo={p.sottotitolo} /></p>
 
             <div class="ap-modulo" id="richiedi">
-              <AuditForm origine="pagina" pulsante={p.form.pulsante} invito={false} segnaposto={p.form.segnaposto} />
+              <AuditForm origine="pagina" pulsante={p.form.pulsante} invito={false} segnaposto={p.form.segnaposto} grazie={leadMagnet.grazie} />
               <p class="ap-modulo-nota">{p.form.nota}</p>
             </div>
           </div>
@@ -77,6 +88,50 @@ const avvisi = verificaPerBuild();
           </ul>
         </div>
       </section>
+
+      <section class="chi ap-autori" aria-labelledby="t-autori">
+        <div class="contenitore chi-interno">
+          <div class="chi-testa">
+            <h2 id="t-autori" class="sezione-titolo">{p.autori.titolo}</h2>
+            <p class="lead chi-testo ap-autori-testo">{p.autori.testo.testo}</p>
+          </div>
+
+          <div class="chi-persone">
+            {persone.map((r, i) => (
+              <div class:list={['persona', i === 0 ? 'persona-fondatore' : 'persona-cofondatore']}>
+                <picture class="ritratto">
+                  <source type="image/avif" srcset={srcset(r.foto, 'avif')} sizes={sizes} />
+                  <source type="image/webp" srcset={srcset(r.foto, 'webp')} sizes={sizes} />
+                  <img src={`/team/${r.foto}-240.webp`} width="240" height="300" alt={`Ritratto di ${r.nome}`} loading="lazy" decoding="async" />
+                </picture>
+                <div class="persona-testa">
+                  <h3 class="persona-nome">{r.nome}</h3>
+                  <p class="persona-ruolo">{ruolo(i, r.ruolo)}</p>
+                </div>
+                {r.citazione ? (
+                  <figure class="persona-citazione">
+                    <blockquote><p>“{r.citazione.testo}”</p></blockquote>
+                  </figure>
+                ) : (
+                  <div class="persona-testo">
+                    {/* Solo il primo paragrafo: il secondo parla della Diagnosi, che su questa pagina non c'è */}
+                    {r.testo.slice(0, 1).map((t) => <p>{t}</p>)}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Riporta al form in prima schermata e mette il cursore nel campo email (script qui sotto); senza JavaScript è
+            un'ancora al form */}
+        <div class="contenitore ap-autori-azione">
+          <a class="btn btn-oro" href="#richiedi" data-vai-al-form data-cta="audit-autori-form">
+            <span>{p.autori.pulsante}</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" /></svg>
+          </a>
+        </div>
+      </section>
     </main>
     <PiePagina essenziale />
 
@@ -95,5 +150,17 @@ const avvisi = verificaPerBuild();
   <script>
     import '../../scripts/audit';
     import '../../scripts/statistiche';
+
+    // Il pulsante sotto "Chi ha scritto questa guida": torna al form e mette il cursore nel campo email
+    const email = document.querySelector<HTMLInputElement>('[data-audit] [data-audit-email]');
+    document.querySelectorAll<HTMLAnchorElement>('[data-vai-al-form]').forEach((a) =>
+      a.addEventListener('click', (ev) => {
+        if (!email || email.offsetParent === null) return;
+        ev.preventDefault();
+        const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        email.scrollIntoView({ block: 'center', behavior: ridotto ? 'auto' : 'smooth' });
+        email.focus({ preventScroll: true });
+      }),
+    );
   </script>
 </Base>

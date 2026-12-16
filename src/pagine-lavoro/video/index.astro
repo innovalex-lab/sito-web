@@ -1,0 +1,110 @@
+---
+// Pagina /video (16/12/2026, quarta spec di Federico): ci arriva chi ha chiesto l'Audit delle 18:30, dalla pagina di
+// conferma (/audit/grazie) e dall'email. Il percorso è PDF, poi video, poi Diagnosi. Tre blocchi:
+// 1. prima schermata blu notte: titolo sul lavoro non-legale, sottotitolo (dalla mail al pagamento, Outlook o IMAP, l'AI
+//    propone e tu confermi), il video demo di 2 minuti accanto (sotto su telefono), il pulsante che scende al form;
+// 2. il caso SCLN e la compliance, gli stessi componenti della home (Risultati e Compliance, invariati);
+// 3. il form della Diagnosi della home (cellulare obbligatorio, Cal.com da src/content/calendario.ts), con source
+//    "diagnosi_video".
+// Il video si comporta come nella home (src/scripts/video.ts): parte senza audio quando è visibile per metà, con il
+// pulsante "Attiva l'audio". Intestazione e piè di pagina nella variante essenziale. Testi in src/content/storia.ts (videoPagina).
+import Base from '../../layouts/Base.astro';
+import Intestazione from '../../components/Intestazione.astro';
+import Testo from '../../components/Testo.astro';
+import Risultati from '../../components/sezioni/Risultati.astro';
+import Compliance from '../../components/sezioni/Compliance.astro';
+import Diagnosi from '../../components/sezioni/Diagnosi.astro';
+import PiePagina from '../../components/sezioni/PiePagina.astro';
+import { videoPagina as p, comeFunziona } from '../../content/storia';
+import { leadMagnet } from '../../content/lead-magnet';
+import { verificaPerBuild, produzione } from '../../content/verifica';
+import serifTitolo from '../../fonts/filo/serif-latino.woff2?url';
+import '../../styles/filo.css';
+import '../../styles/sezioni.css';
+import '../../styles/storia.css';
+import '../../styles/griglia.css';
+import '../../styles/conversione.css';
+// Titolo e sottotitolo come la pagina /audit (.ap-titolo, .ap-lead)
+import '../../styles/audit.css';
+import '../../styles/video.css';
+
+const v = comeFunziona.video;
+const avvisi = verificaPerBuild();
+---
+<Base sito fontPropri title={p.title} description={p.descrizione} og percorso="/video">
+  <link slot="head" rel="preload" href={serifTitolo} as="font" type="font/woff2" crossorigin />
+
+  <div class="pagina-filo">
+    <Intestazione essenziale />
+
+    <main id="contenuto">
+      <section class="vp-eroe" aria-labelledby="titolo">
+        <div class="contenitore vp-eroe-interno">
+          <div class="vp-testo">
+            <h1 id="titolo" class="ap-titolo vp-titolo">
+              {p.titolo.map((frase) => <span class="ap-titolo-riga">{frase} </span>)}
+            </h1>
+            <p class="ap-lead"><Testo testo={p.sottotitolo.testo} /></p>
+          </div>
+
+          <figure class="vp-figura">
+            <div class="vp-video">
+              <video
+                controls
+                muted
+                playsinline
+                preload="none"
+                poster={v.copertina}
+                width="1920"
+                height="1080"
+                aria-label={v.titolo}
+                aria-describedby="didascalia-video"
+                data-video-demo
+              >
+                <source src={v.leggero} type="video/mp4" media="(max-width: 767px)" />
+                <source src={v.hd} type="video/mp4" />
+              </video>
+              <button type="button" class="btn btn-oro come-audio" data-video-audio hidden>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM12 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+                <span>{v.audio}</span>
+              </button>
+            </div>
+            <figcaption id="didascalia-video" class="vp-didascalia">{comeFunziona.didascalia}</figcaption>
+          </figure>
+
+          <div class="vp-azione">
+            <a class="btn btn-oro" href="#contatti" data-cta="video-diagnosi">
+              <span>{p.cta.testo}</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </a>
+            <p class="vp-azione-nota">{p.cta.nota}</p>
+            <ul class="eroe-ancora vp-ancora">
+              {p.fiducia.map((f) => <li>{f.testo}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <Risultati />
+      <Compliance />
+      <Diagnosi sorgente={leadMagnet.sorgenti.diagnosiVideo} />
+    </main>
+    <PiePagina essenziale />
+
+    {!produzione && avvisi.length > 0 && (
+      <aside class="avvisi-anteprima" aria-label="Avvisi dell'anteprima">
+        <div class="contenitore">
+          <p><b>Avvisi dell’anteprima ({avvisi.length}).</b> In produzione la build si ferma finché non sono risolti.</p>
+          <ul>
+            {avvisi.map((a) => <li>{a.dove}: {a.problema}</li>)}
+          </ul>
+        </div>
+      </aside>
+    )}
+  </div>
+
+  <script>
+    import '../../scripts/video';
+    import '../../scripts/statistiche';
+  </script>
+</Base>

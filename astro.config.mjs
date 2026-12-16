@@ -5,8 +5,11 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { verificaTesti } from './scripts/verifica-testi.mjs';
+import { pubblicate } from './src/content/pagine-pubblicate.mjs';
 
 const produzione = process.env.VERCEL_ENV === 'production';
+// /video in produzione solo quando Federico la dà per pronta (src/content/pagine-pubblicate.mjs); nelle anteprime sempre
+const conVideo = pubblicate.video || !produzione;
 
 // Controllo dei testi delle pagine pubbliche a fine build: in produzione ferma il deploy, in anteprima avvisa.
 // Lo stato delle funzioni e i dati "da confermare" si controllano già nella pagina (src/content/verifica.ts).
@@ -14,9 +17,10 @@ const verificaContenuti = {
   name: 'verifica-contenuti',
   hooks: {
     'astro:build:done': ({ dir, logger }) => {
-      // Dal 16/12/2026 anche la pagina /audit (audit/index.html), con le regole della home
-      const conRegoleHome = ['index.html', '404.html', 'audit/index.html'];
-      const trovati = ['index.html', 'privacy-policy.html', 'cookie-policy.html', '404.html', 'audit/index.html'].flatMap((nome) => {
+      // Dal 16/12/2026 anche le landing /audit, /audit/grazie e /video, con le regole della home
+      const landing = ['audit/index.html', 'audit/grazie/index.html', ...(conVideo ? ['video/index.html'] : [])];
+      const conRegoleHome = ['index.html', '404.html', ...landing];
+      const trovati = ['index.html', 'privacy-policy.html', 'cookie-policy.html', '404.html', ...landing].flatMap((nome) => {
         const file = fileURLToPath(new URL(nome, dir));
         if (!fs.existsSync(file)) throw new Error(`Verifica contenuti: manca ${nome}`);
         // Home, 404 e /audit anche con le parole vietate dalla fase 11 (scripts/verifica-testi.mjs, regoleHome)
@@ -42,13 +46,15 @@ const paginaDiLavoro = {
   hooks: {
     'astro:config:setup': ({ injectRoute }) => {
       if (!produzione) injectRoute({ pattern: '/anteprima/sistema/index', entrypoint: './src/pagine-lavoro/anteprima/sistema/index.astro' });
+      // La landing /video (16/12/2026): nelle anteprime sempre, in produzione quando è pubblicata (pagine-pubblicate.mjs)
+      if (conVideo) injectRoute({ pattern: '/video/index', entrypoint: './src/pagine-lavoro/video/index.astro' });
     },
   },
 };
 
-// Sitemap: home, pagina /audit (dal 16/12/2026), privacy e cookie, con i loro indirizzi pubblici. Le pagine di lavoro e
+// Sitemap: home, pagine /audit e /video (dal 16/12/2026; /audit/grazie no), privacy e cookie, con i loro indirizzi pubblici. Le pagine di lavoro e
 // la 404 restano fuori.
-const inSitemap = { '/': '/', '/audit': '/audit', '/privacy-policy': '/privacy-policy.html', '/cookie-policy': '/cookie-policy.html' };
+const inSitemap = { '/': '/', '/audit': '/audit', '/video': '/video', '/privacy-policy': '/privacy-policy.html', '/cookie-policy': '/cookie-policy.html' };
 const percorso = (url) => new URL(url).pathname.replace(/(\.html|\/)$/, '') || '/';
 
 export default defineConfig({

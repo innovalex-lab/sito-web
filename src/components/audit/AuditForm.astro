@@ -3,6 +3,7 @@
 // (origine "fascia"), la finestra all'uscita ("uscita") e la pagina /audit ("pagina"); l'origine diventa il campo
 // `source` inviato (src/content/lead-magnet.ts). Invio, errori e conferma: src/scripts/audit.ts.
 // `invito`: dopo l'invio, il link alla Diagnosi (home). Sulla pagina /audit no: lì si scarica il PDF e basta.
+// `grazie`: dopo l'invio si va a questa pagina invece di mostrare la conferma nel form (pagina /audit → /audit/grazie).
 import { audit as a } from '../../content/storia';
 import { leadMagnet } from '../../content/lead-magnet';
 import fs from 'node:fs';
@@ -14,14 +15,16 @@ interface Props {
   invito?: boolean;
   /** Testo nel campo email, se diverso da quello di sempre */
   segnaposto?: string;
+  /** Pagina di conferma: dopo l'invio si va lì */
+  grazie?: string;
 }
-const { origine, pulsante, invito = true, segnaposto } = Astro.props;
+const { origine, pulsante, invito = true, segnaposto, grazie } = Astro.props;
 const id = `audit-${origine}`;
 // Il PDF c'è? Allora la conferma è immediata, con il pulsante per scaricarlo (src/content/lead-magnet.ts)
 const pdfPronto = fs.existsSync(path.join(process.cwd(), 'public', leadMagnet.pdf));
 if (!pdfPronto && origine === 'fascia') console.warn(`[audit] PDF non trovato in public${leadMagnet.pdf}: conferma con invio a mano.`);
 ---
-<div class="audit-area" data-audit data-source={leadMagnet.sorgenti[origine]} data-origine={origine}>
+<div class="audit-area" data-audit data-source={leadMagnet.sorgenti[origine]} data-origine={origine} data-grazie={grazie}>
   <form class="audit-form" novalidate autocomplete="on" data-audit-form>
     <label class="sr-only" for={`${id}-email`}>{a.campo.etichetta}</label>
     <div class="audit-riga">

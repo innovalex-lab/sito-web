@@ -116,7 +116,8 @@ function avvia(area: HTMLElement) {
       estimatedMonthlyHours: calc.estimatedMonthlyHours,
       sourceCta: ultimoCta,
       emailSystem: campo('emailSystem').value,
-      source: leadMagnet.sorgenti.diagnosi,
+      // Sulla pagina /video "diagnosi_video" (data-source, src/components/sezioni/Diagnosi.astro)
+      source: area.dataset.source || leadMagnet.sorgenti.diagnosi,
       timestamp: new Date().toISOString(),
     };
 

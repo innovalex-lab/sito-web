@@ -7,8 +7,8 @@ import fs from 'node:fs';
 export const regole = [
   // Dal 16/12/2026 l'unica eccezione è il title della home, scelto da Federico con il trattino ("INNOVALEX — Tu fai solo
   // l'avvocato..."): lo mostra il browser, non i font del sito, che il trattino lungo non lo hanno.
-  // Dal 16/12/2026 anche il title della pagina /audit, con la stessa forma.
-  { nome: 'trattino lungo', re: /\u2014/g, eccezioni: ['INNOVALEX — Tu fai solo', 'INNOVALEX — L’Audit delle 18:30'] },
+  // Dal 16/12/2026 anche i title delle pagine /audit, /audit/grazie e /video, con la stessa forma.
+  { nome: 'trattino lungo', re: /\u2014/g, eccezioni: ['INNOVALEX — Tu fai solo', 'INNOVALEX — L’Audit delle 18:30', 'INNOVALEX — Grazie, l’Audit', 'INNOVALEX — Come funziona, in 2 minuti'] },
   // Prezzi del prodotto: parole di listino o cifre in euro legate a un periodo o a un utente.
   // Le cifre fittizie dentro le interfacce disegnate (per esempio 2.775 €) non sono prezzi.
   // Dal 29/11 (sessione 10) la prima schermata dice "66.000 € di lavoro che ogni anno non diventa fattura": non scatta

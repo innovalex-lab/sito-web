@@ -25,7 +25,13 @@ export const leadMagnet = {
     uscita: 'lead_magnet_exit_intent',
     pagina: 'lead_magnet_landing',
     diagnosi: 'diagnosi',
+    // Il form della Diagnosi sulla pagina /video (dal 16/12/2026): per /api/lead è una Diagnosi come le altre
+    // (non è tra ORIGINI_AUDIT) e nel task di ClickUp si legge "Source: diagnosi_video"
+    diagnosiVideo: 'diagnosi_video',
   },
+  // Pagina di conferma dopo il form della pagina /audit (src/pages/audit/grazie/index.astro); ?invio=email se l'Audit è
+  // partito davvero per email (sent: true da /api/lead)
+  grazie: '/audit/grazie',
   // Chiavi in localStorage. `mostrataIl`: quando è comparsa l'ultima volta la finestra o la barra (al massimo una volta
   // ogni `frequenzaGiorni`). `convertitoIl`: Diagnosi o Audit già inviati, da questo browser: niente più finestra.
   chiavi: { mostrataIl: 'innovalex_exit_shown_at', convertitoIl: 'innovalex_converted_at' },

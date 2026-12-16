@@ -1,4 +1,5 @@
-// Form dell'Audit delle 18:30 (fascia in fondo alla pagina e finestra all'uscita).
+// Form dell'Audit delle 18:30 (fascia in fondo alla pagina, finestra all'uscita e pagina /audit).
+// Sulla pagina /audit (data-grazie) dopo l'invio si va a /audit/grazie, con ?invio=email se l'Audit è partito davvero.
 // - POST JSON a leadMagnet.endpoint (src/content/lead-magnet.ts): { email, consenso, source, page, timestamp }.
 //   `source` è "lead_magnet_footer" o "lead_magnet_exit_intent": dice da dove converte di più.
 // - Errori accanto al campo; con un errore di rete l'email resta nel form. Doppio invio bloccato, limite di 25 s.
@@ -23,6 +24,9 @@ function avvia(area: HTMLElement) {
   const source = area.dataset.source!;
   let tentato = false;
   let inVolo = false;
+  // Pagina /audit: dopo l'invio si passa alla pagina di conferma (data-grazie), senza riattivare il pulsante
+  const grazie = area.dataset.grazie;
+  let uscita = false;
 
   const segna = (campo: HTMLInputElement, sbagliato: boolean) => {
     const messaggio = document.getElementById(campo.getAttribute('aria-describedby')!)!;
@@ -76,6 +80,11 @@ function avvia(area: HTMLElement) {
       if (!risposta.ok || !dati.ok) throw new Error(dati?.error || 'Richiesta non riuscita');
       evento('Audit richiesto', { origine: source });
       segnaConvertito();
+      if (grazie) {
+        uscita = true;
+        location.assign(dati.sent ? `${grazie}?invio=email` : grazie);
+        return;
+      }
       form.reset();
       form.hidden = true;
       // La conferma dice solo il vero: "inviato" se l'email con l'Audit è partita, altrimenti il PDF da scaricare
@@ -92,6 +101,7 @@ function avvia(area: HTMLElement) {
       erroreRete.hidden = false;
     } finally {
       clearTimeout(limite);
+      if (uscita) return;
       inVolo = false;
       pulsante.disabled = false;
       testoPulsante.textContent = pulsante.dataset.testo!;

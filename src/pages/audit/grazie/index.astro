@@ -1,0 +1,82 @@
+---
+// Pagina /audit/grazie: conferma dopo l'invio del form della pagina /audit (16/12/2026, quarta spec di Federico).
+// Nessun pulsante per scaricare il PDF: l'Audit arriva per email. Due conferme, una sola a vista:
+// - ?invio=email (src/scripts/audit.ts, quando /api/lead risponde sent: true): inviato, arriva tra pochi secondi;
+// - altrimenti: l'Audit parte a mano entro un giorno lavorativo (anche senza JavaScript e per chi apre la pagina da sé).
+// Poi il rilancio verso /video, con la copertina del video, quando /video è pubblicata (src/content/pagine-pubblicate.mjs). Mai indicizzata, fuori dalla sitemap.
+// Testi in src/content/storia.ts (auditGrazie).
+import Base from '../../../layouts/Base.astro';
+import Intestazione from '../../../components/Intestazione.astro';
+import PiePagina from '../../../components/sezioni/PiePagina.astro';
+import { auditGrazie as g, auditPagina, comeFunziona } from '../../../content/storia';
+import { produzione } from '../../../content/verifica';
+import { pubblicate } from '../../../content/pagine-pubblicate.mjs';
+import serifTitolo from '../../../fonts/filo/serif-latino.woff2?url';
+import '../../../styles/filo.css';
+import '../../../styles/sezioni.css';
+import '../../../styles/storia.css';
+import '../../../styles/griglia.css';
+import '../../../styles/conversione.css';
+import '../../../styles/audit.css';
+
+const freccia = 'M5 12h14m-6-6 6 6-6 6';
+// Il rilancio verso /video solo se /video c'è (src/content/pagine-pubblicate.mjs): fino ad allora solo la conferma
+const conVideo = pubblicate.video || !produzione;
+---
+<Base sito anteprima fontPropri title={g.title} description={g.descrizione} percorso="/audit/grazie">
+  <link slot="head" rel="preload" href={serifTitolo} as="font" type="font/woff2" crossorigin />
+
+  <div class="pagina-filo">
+    <Intestazione essenziale />
+
+    <main id="contenuto">
+      <section class="ap-grazie" aria-labelledby="titolo">
+        <div class:list={['contenitore', 'ap-grazie-interno', !conVideo && 'ap-grazie-sola']}>
+          <div class="ap-grazie-testo">
+            {/* Un solo titolo: il testo dell'invio riuscito è nei data-inviato, lo mette lo script qui sotto */}
+            <h1 id="titolo" class="ap-grazie-titolo" data-inviato={g.inviato.titolo}>{g.mano.titolo}</h1>
+            <p class="ap-lead" data-inviato={g.inviato.testo}>{g.mano.testo}</p>
+
+            {conVideo && (
+            <div class="ap-rilancio">
+              <p class="ap-rilancio-testo">{g.rilancio.testo}</p>
+              <a class="btn btn-oro" href="/video" data-cta="audit-grazie-video">
+                <span>{g.rilancio.pulsante}</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d={freccia} /></svg>
+              </a>
+            </div>
+            )}
+          </div>
+
+          {/* La copertina del video porta anche lei a /video: per chi usa la tastiera basta il pulsante */}
+          {conVideo && (
+          <a class="ap-grazie-video" href="/video" tabindex="-1" aria-label={g.rilancio.copertina} data-cta="audit-grazie-copertina">
+            <img src={comeFunziona.video.copertina} width="1920" height="1080" alt="" decoding="async" />
+            <span class="ap-grazie-play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M8 5.5v13a.5.5 0 0 0 .77.42l10.2-6.5a.5.5 0 0 0 0-.84L8.77 5.08A.5.5 0 0 0 8 5.5z" /></svg>
+            </span>
+          </a>
+          )}
+          {/* Finché /video non c'è: accanto alla conferma la guida stampata, come nella prima schermata di /audit */}
+          {!conVideo && (
+            <picture class="ap-grazie-mockup">
+              <source type="image/avif" srcset="/hero/audit-mockup-768.avif 768w, /hero/audit-mockup-1152.avif 1152w" sizes="(min-width: 1024px) 50vw, 100vw" />
+              <source type="image/webp" srcset="/hero/audit-mockup-768.webp 768w, /hero/audit-mockup-1152.webp 1152w" sizes="(min-width: 1024px) 50vw, 100vw" />
+              <img src="/hero/audit-mockup-1152.jpg" width="1152" height="864" alt={auditPagina.mockup} decoding="async" />
+            </picture>
+          )}
+        </div>
+      </section>
+    </main>
+    <PiePagina essenziale />
+  </div>
+
+  <script>
+    import '../../../scripts/statistiche';
+
+    // L'Audit è partito davvero per email: la conferma lo dice
+    if (new URLSearchParams(location.search).get('invio') === 'email') {
+      document.querySelectorAll<HTMLElement>('[data-inviato]').forEach((e) => (e.textContent = e.dataset.inviato!));
+    }
+  </script>
+</Base>
