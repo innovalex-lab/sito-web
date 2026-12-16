@@ -2,14 +2,14 @@
 // Testo con due accorgimenti tipografici, per frasi scritte in src/content/storia.ts:
 // - i nomi di file (scan_0042.pdf, 2026-11-12_015_Diffida_Edilvetta.pdf) si vedono come nomi di file e vanno a capo
 //   solo dove serve, non al trattino della data;
-// - alcune espressioni brevi non si spezzano a fine riga ("non-legali", "(4–20 professionisti)").
+// - alcune espressioni brevi non si spezzano a fine riga ("non-legali", "(1–20 professionisti)").
 interface Props {
   testo: string;
 }
 const { testo } = Astro.props;
-const unire = ['non-legali', '(4–20 professionisti)'];
+const unire = ['non-legali', '(1–20 professionisti)'];
 const pezzi = testo
-  .split(/(\S+\.pdf|non-legali|\(4–20 professionisti\))/)
+  .split(/(\S+\.pdf|non-legali|\(1–20 professionisti\))/)
   .filter(Boolean)
   .map((t) => ({ t, file: t.endsWith('.pdf'), unito: unire.includes(t) }));
 ---
