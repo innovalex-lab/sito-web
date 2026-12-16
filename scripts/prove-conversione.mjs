@@ -192,8 +192,8 @@ for (const w of [375, 768, 1440]) {
     return { titolo: document.querySelector('[data-diagnosi-fatto] .mo-fatto-titolo')?.textContent, inline, riserva: document.querySelector('[data-cal-pagina]')?.href };
   });
   ok('Diagnosi: dopo l’invio la riga del calendario', cal.titolo === 'Richiesta ricevuta. Scegli direttamente giorno e ora per i 20 minuti di Diagnosi:', cal.titolo);
-  ok('Diagnosi: Cal.com caricato solo dopo l’invio, con nome ed email', chiamateCal.length === 1 && chiamateCal[0].endsWith('/embed/embed.js') && cal.inline?.calLink === 'federico-garau-innovalex/innovalex' && cal.inline?.config?.name === 'Avv. Prova Test' && cal.inline?.config?.email === 'prova@studio.it', JSON.stringify({ chiamateCal, inline: cal.inline }));
-  ok('Diagnosi: link di riserva a Cal.com con nome ed email', /^https:\/\/cal\.com\/federico-garau-innovalex\/innovalex\?name=Avv\.\+Prova\+Test&email=prova%40studio\.it$/.test(cal.riserva ?? ''), cal.riserva);
+  ok('Diagnosi: Cal.com caricato solo dopo l’invio, con nome, email e studio', chiamateCal.length === 1 && chiamateCal[0].endsWith('/embed/embed.js') && cal.inline?.calLink === 'federico-garau-innovalex/innovalex' && cal.inline?.config?.name === 'Avv. Prova Test' && cal.inline?.config?.email === 'prova@studio.it' && cal.inline?.config?.['Studio-legale'] === 'Studio Legale Bianchi', JSON.stringify({ chiamateCal, inline: cal.inline }));
+  ok('Diagnosi: link di riserva a Cal.com con nome, email e studio', /^https:\/\/cal\.com\/federico-garau-innovalex\/innovalex\?name=Avv\.\+Prova\+Test&email=prova%40studio\.it&Studio-legale=Studio\+Legale\+Bianchi$/.test(cal.riserva ?? ''), cal.riserva);
   ok('Diagnosi: conversione salvata', await p.evaluate(() => Boolean(localStorage.getItem('innovalex_converted_at'))));
   await ctx.close();
 }
