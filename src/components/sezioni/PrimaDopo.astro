@@ -7,10 +7,21 @@ import { primaDopo as c } from '../../content/storia';
 import Prenota from '../Prenota.astro';
 ---
 <section id="prima-dopo" class="notte prima-dopo" aria-labelledby="t-prima-dopo">
-  <div class="contenitore notte-interno">
-    <div class="testa-sezione">
+  {/* Testata a tutta larghezza (16/12/2026, spec di Federico): titolo e intro a sinistra su blu notte pieno, la foto
+      delle 8:30 a destra che sfuma nel fondo su tutti i lati (src/styles/conversione.css, "Prima e dopo: testata").
+      Sotto i 1024 px la foto diventa una fascia tra il titolo e la tabella. */}
+  <div class="pd-testa">
+    <div class="contenitore pd-testa-interno">
       <h2 id="t-prima-dopo" class="sezione-titolo">{c.titolo}</h2>
+      <p class="pd-intro">{c.intro}</p>
     </div>
+    <picture class="pd-foto">
+      <source type="image/avif" srcset="/studio/studio-830-768.avif 768w, /studio/studio-830-1344.avif 1344w" sizes="(min-width: 1024px) 52vw, 100vw" />
+      <source type="image/webp" srcset="/studio/studio-830-768.webp 768w, /studio/studio-830-1344.webp 1344w" sizes="(min-width: 1024px) 52vw, 100vw" />
+      <img src="/studio/studio-830-1344.jpg" srcset="/studio/studio-830-768.jpg 768w, /studio/studio-830-1344.jpg 1344w" sizes="(min-width: 1024px) 52vw, 100vw" width="1344" height="756" alt={c.foto} loading="lazy" decoding="async" />
+    </picture>
+  </div>
+  <div class="contenitore notte-interno pd-corpo">
     <table class="pd-tabella" role="table">
       <thead role="rowgroup">
         <tr role="row">
