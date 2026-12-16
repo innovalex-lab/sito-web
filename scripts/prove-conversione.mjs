@@ -85,7 +85,17 @@ for (const w of [375, 768, 1440]) {
   ok(`${w}: un solo H1`, (await p.locator('h1').count()) === 1);
   const contr = await p.evaluate(contrasti);
   ok(`${w}: contrasto AA dei testi nelle sezioni nuove`, contr.length === 0, contr.slice(0, 6).join(' | '));
-  const immagini = await p.evaluate(() => [...document.images].filter((i) => !i.closest('dialog') && (!i.complete || i.naturalWidth === 0)).map((i) => i.currentSrc || i.src));
+  // Online le immagini differite partono durante lo scorrimento e possono non aver finito: si aspetta il caricamento
+  // di ognuna (al massimo 10 s), poi si contano quelle mancanti
+  const immagini = await p.evaluate(async () => {
+    const tutte = [...document.images].filter((i) => !i.closest('dialog'));
+    await Promise.all(tutte.filter((i) => !i.complete).map((i) => new Promise((f) => {
+      i.addEventListener('load', f, { once: true });
+      i.addEventListener('error', f, { once: true });
+      setTimeout(f, 10000);
+    })));
+    return tutte.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.currentSrc || i.src);
+  });
   ok(`${w}: immagini caricate (logo, ritratti, SCLN)`, immagini.length === 0, immagini.join(', '));
   ok(`${w}: console pulita`, errori.length === 0, errori.join(' | '));
   await p.close();
@@ -174,14 +184,16 @@ for (const w of [375, 768, 1440]) {
   await p.waitForSelector('[data-diagnosi-fatto]:not([hidden])');
   const d = inviati[0] ?? {};
   ok('Diagnosi: chiavi inviate', d.source === 'diagnosi' && d.emailSystem === 'Gmail / Google Workspace' && d.teamSize === '4–10' && d.name && d.email && d.phone === '+39 333 123 4567' && d.studio === 'Studio Legale Bianchi', JSON.stringify(d));
+  // calcom.ts arriva con un import dinamico: online ci mette un attimo
+  await p.waitForFunction(() => window.Cal?.ns?.innovalex?.q?.length, null, { timeout: 15000 }).catch(() => {});
   const cal = await p.evaluate(() => {
     const q = window.Cal?.ns?.innovalex?.q ?? [];
     const inline = [...q].map((a) => [...a]).find((a) => a[0] === 'inline')?.[1];
     return { titolo: document.querySelector('[data-diagnosi-fatto] .mo-fatto-titolo')?.textContent, inline, riserva: document.querySelector('[data-cal-pagina]')?.href };
   });
   ok('Diagnosi: dopo l’invio la riga del calendario', cal.titolo === 'Richiesta ricevuta. Scegli direttamente giorno e ora per i 20 minuti di Diagnosi:', cal.titolo);
-  ok('Diagnosi: Cal.com caricato solo dopo l’invio, con nome ed email', chiamateCal.length === 1 && chiamateCal[0].endsWith('/embed/embed.js') && cal.inline?.calLink === 'federico-garau-innovalex/innovalex' && cal.inline?.config?.name === 'Avv. Prova Test' && cal.inline?.config?.email === 'prova@studio.it', JSON.stringify({ chiamateCal, inline: cal.inline }));
-  ok('Diagnosi: link di riserva a Cal.com con nome ed email', /^https:\/\/cal\.com\/federico-garau-innovalex\/innovalex\?name=Avv\.\+Prova\+Test&email=prova%40studio\.it$/.test(cal.riserva ?? ''), cal.riserva);
+  ok('Diagnosi: Cal.com caricato solo dopo l’invio, con nome, email e studio', chiamateCal.length === 1 && chiamateCal[0].endsWith('/embed/embed.js') && cal.inline?.calLink === 'federico-garau-innovalex/innovalex' && cal.inline?.config?.name === 'Avv. Prova Test' && cal.inline?.config?.email === 'prova@studio.it' && cal.inline?.config?.['Studio-legale'] === 'Studio Legale Bianchi', JSON.stringify({ chiamateCal, inline: cal.inline }));
+  ok('Diagnosi: link di riserva a Cal.com con nome, email e studio', /^https:\/\/cal\.com\/federico-garau-innovalex\/innovalex\?name=Avv\.\+Prova\+Test&email=prova%40studio\.it&Studio-legale=Studio\+Legale\+Bianchi$/.test(cal.riserva ?? ''), cal.riserva);
   ok('Diagnosi: conversione salvata', await p.evaluate(() => Boolean(localStorage.getItem('innovalex_converted_at'))));
   await ctx.close();
 }

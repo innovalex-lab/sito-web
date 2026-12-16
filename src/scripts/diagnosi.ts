@@ -149,7 +149,7 @@ function avvia(area: HTMLElement) {
       const inline = fatto.querySelector<HTMLElement>('[data-cal-inline]');
       if (inline) {
         area.classList.add('con-calendario');
-        import('./calcom').then((m) => m.mostraCalendario(inline, { nome: payload.name, email: payload.email }));
+        import('./calcom').then((m) => m.mostraCalendario(inline, { nome: payload.name, email: payload.email, studio: payload.studio }));
       }
       form.reset();
       form.hidden = true;

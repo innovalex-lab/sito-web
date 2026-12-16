@@ -41,6 +41,10 @@ export const calendarioIncorporato = {
   calLink: 'federico-garau-innovalex/innovalex',
   config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true', theme: 'light' },
   ui: { theme: 'light', cssVarsPerTheme: { light: { 'cal-brand': '#000000' } }, hideEventTypeDetails: false, layout: 'month_view' },
+  // Identificatore del campo "Studio legale" del modulo di prenotazione su Cal.com: con questo nome come parametro, Cal.com
+  // lo compila con il nome dello studio scritto nel form (16/12/2026 sera, richiesta di Federico). Se il campo su Cal.com
+  // cambia identificatore, va cambiato qui.
+  campoStudio: 'Studio-legale',
   // La stessa pagina di prenotazione sul sito di Cal.com, per il link di riserva sotto il calendario
   pagina: 'https://cal.com/federico-garau-innovalex/innovalex',
 } as const;
