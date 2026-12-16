@@ -15,25 +15,25 @@ const { etichetta } = Astro.props as { etichetta: string };
   <div class="contenitore">
     <article id={c.id} class="df griglia-12" aria-labelledby={`t-${c.id}`}>
       <div class="df-testa">
-        <p class="etichetta" data-aggiunto="2/12">{etichetta}</p>
-        <h2 id={`t-${c.id}`} class="sistema-titolo df-titolo" data-aggiunto="29/11">
+        <p class="etichetta">{etichetta}</p>
+        <h2 id={`t-${c.id}`} class="sistema-titolo df-titolo">
           <span>{c.titoloParti[0]}</span> <span>{c.titoloParti[1]}</span>
         </h2>
-        <p class="sistema-intro df-intro" data-aggiunto="29/11">{c.testo}</p>
+        <p class="sistema-intro df-intro">{c.testo}</p>
       </div>
       <ol class="df-passi">
         {c.passi.map((p, i) => (
           <li class="df-passo">
             <span class="df-numero" aria-hidden="true">{i + 1}</span>
-            <h3 class="df-passo-titolo" data-aggiunto="29/11">{p.nome}</h3>
-            <p class="df-passo-testo" data-aggiunto="29/11">{p.testo}</p>
+            <h3 class="df-passo-titolo">{p.nome}</h3>
+            <p class="df-passo-testo">{p.testo}</p>
           </li>
         ))}
       </ol>
       <div class="df-scena bn-palco">
         <LastraDocumenti />
       </div>
-      <p class="df-chiusura" data-aggiunto="29/11">{c.chiusura.testo}</p>
+      <p class="df-chiusura">{c.chiusura.testo}</p>
     </article>
   </div>
 </div>

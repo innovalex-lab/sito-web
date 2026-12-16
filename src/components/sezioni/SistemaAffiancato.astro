@@ -23,7 +23,7 @@ const Voce = livello === 2 ? 'h3' : 'h4';
 <article id={s.id} class:list={['sistema griglia-12', `sistema-${lato}`, classi]} aria-labelledby={`t-${s.id}`}>
   <div class="sistema-testo">
     <div class="sistema-capo col-1-6">
-      {etichetta && <p class="etichetta" data-aggiunto={etichettaAggiunta}>{s.etichetta}</p>}
+      {etichetta && <p class="etichetta">{s.etichetta}</p>}
       <Titolo id={`t-${s.id}`} class="sistema-titolo">{s.titolo}</Titolo>
       <p class="sistema-intro">{s.testo}</p>
     </div>

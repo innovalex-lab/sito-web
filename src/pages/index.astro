@@ -4,7 +4,8 @@
 // (Documenti, Collaboratori, Redditività), prima e dopo le 18:30, FAQ, form della Diagnosi, Chi siamo, fascia dell'Audit
 // delle 18:30. Dal 16/12/2026 (Federico, dopo la prima versione): caso studio SCLN com'era (logo e citazione) subito dopo
 // il video, poi il calcolatore di nuovo in pagina; Compliance com'era, subito prima del form; Chi siamo com'era, dopo il form.
-// In ogni sezione il pulsante che porta al form (Prenota.astro). Fuori dalla pagina: finestra all'uscita e barra su telefono.
+// Seconda spec del 16/12/2026: testi snelliti, Chi siamo subito prima del form, pulsante per la Diagnosi solo nei punti
+// chiave (intestazione, prima schermata, calcolatore, prima e dopo le 18:30, form). Fuori dalla pagina: finestra all'uscita e barra su telefono.
 // Testi in src/content/storia.ts, stato delle funzioni in src/content/funzioni.ts, lead magnet in src/content/lead-magnet.ts.
 import Base from '../layouts/Base.astro';
 import Intestazione from '../components/Intestazione.astro';
@@ -63,10 +64,10 @@ const jsonLd = JSON.stringify(datiStrutturati(Astro.site!)).replace(/</g, '\\u00
       <Visibilita />
       <PrimaDopo />
       <Faq />
-      {/* Compliance subito prima del form, come prima (Federico, 16/12/2026) */}
       <Compliance />
-      <Diagnosi />
+      {/* Chi siamo subito prima del form (seconda spec del 16/12/2026): volti e storia prima della prenotazione */}
       {chiSiamoInPagina && <ChiSiamo />}
+      <Diagnosi />
       <FasciaAudit />
     </main>
     <PiePagina />
@@ -83,9 +84,10 @@ const jsonLd = JSON.stringify(datiStrutturati(Astro.site!)).replace(/</g, '\\u00
       </aside>
     )}
   </div>
-</Base>
 
-<script>
-  import '../scripts/filo';
-  import '../scripts/statistiche';
-</script>
+  {/* Dentro il layout: fuori finiva dopo </html> (seconda spec del 16/12/2026) */}
+  <script>
+    import '../scripts/filo';
+    import '../scripts/statistiche';
+  </script>
+</Base>

@@ -4,7 +4,7 @@
 // - La richiesta del calcolo dettagliato via email compare dopo il primo intervento, se c'è un risultato.
 // - Invio a /api/roi-lead con gli stessi campi e lo stesso formato di main (api/roi-lead.js non cambia).
 // - Esiti sempre visibili: riuscito, errore con l'email ancora nel campo, doppio invio bloccato.
-import { calcola, formula, testiEsito, type Esito } from '../lib/calcolo';
+import { calcola, euro, formula, testiEsito, type Esito } from '../lib/calcolo';
 import { evento } from './statistiche';
 // Dal 16/12/2026: una richiesta riuscita conta come conversione (niente finestra all'uscita né barra dell'Audit)
 import { segnaConvertito } from './conversione';
@@ -16,6 +16,11 @@ function avvia(radice: HTMLElement) {
   const cursore = (id: string) => radice.querySelector<HTMLInputElement>(`[data-campo="${id}"]`)!;
   const numero = (id: string) => radice.querySelector<HTMLInputElement>(`[data-numero="${id}"]`)!;
   const esito = (id: string) => radice.querySelector<HTMLElement>(`[data-esito="${id}"]`)!;
+  // Dal 16/12/2026 il mensile non è più a schermo: si scrive solo nei campi che ci sono
+  const metti = (id: string, testo: string) => {
+    const el = radice.querySelector<HTMLElement>(`[data-esito="${id}"]`);
+    if (el) el.textContent = testo;
+  };
   const sistemi = [...radice.querySelectorAll<HTMLInputElement>('[data-sistema]')];
   const campi = ['ore', 'tariffa', 'avvocati'];
 
@@ -43,13 +48,11 @@ function avvia(radice: HTMLElement) {
     const t = testiEsito(e);
     ultimo = e;
 
-    esito('annuale').textContent = t.annuale;
-    esito('formula').textContent = formula(e, ore, tariffa, avvocati);
-    esito('stima').textContent = e.sistemi ? stima : 'Seleziona almeno un modulo.';
-    esito('oreMese').textContent = t.oreMese;
-    esito('oreGiorno').textContent = e.sistemi ? t.oreGiorno : 'Seleziona almeno un modulo';
-    esito('mensile').textContent = t.mensile;
-    esito('mensileDettaglio').textContent = t.mensileDettaglio;
+    metti('annuale', t.annuale);
+    metti('formula', formula(e, ore, tariffa, avvocati));
+    metti('stima', e.sistemi ? stima : 'Seleziona almeno un modulo.');
+    metti('oreMese', t.oreMese);
+    metti('oreGiorno', e.sistemi ? t.oreGiorno : 'Seleziona almeno un modulo');
 
     // Per il form della diagnosi (src/scripts/diagnosi.ts): i dati che main passava a /api/lead,
     // nello stesso formato di main, e i sistemi scelti con le etichette corrette.
@@ -139,7 +142,7 @@ function avvia(radice: HTMLElement) {
       modulo_simulato: scelti().map((s) => s.dataset.invio).join(', ') || '-',
       valore_annuale_calcolato: esito('annuale').textContent!.trim(),
       ore_mese_recuperate: `${Math.round(ultimo?.oreMese ?? 0)}h`,
-      risparmio_mensile: esito('mensile').textContent!.trim(),
+      risparmio_mensile: euro(ultimo?.mensile ?? 0),
       source: 'calcolatore_roi',
       timestamp: new Date().toISOString(),
     };

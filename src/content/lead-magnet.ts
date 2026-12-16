@@ -7,15 +7,17 @@
 // 2. L'invio automatico per email: su Vercel, variabile d'ambiente LEAD_MAGNET_PDF_URL con l'indirizzo completo del
 //    PDF. Con la variabile vuota la richiesta arriva comunque (ClickUp e mail a Federico) e l'Audit va mandato a mano.
 //    Per scrivere a indirizzi esterni Resend vuole un mittente su un dominio verificato (RESEND_FROM_EMAIL).
-// 3. Facoltativo: `pdfDiretto` qui sotto mostra anche il link per scaricarlo subito, nella conferma dopo l'invio.
+// 3. Dal 16/12/2026 (seconda spec: conferma immediata) basta il file al percorso `pdf` qui sotto: se c'è al momento della
+//    build, la conferma dice "subito disponibile" e mostra il pulsante per scaricarlo. Se manca, la conferma promette
+//    l'invio via email entro un giorno lavorativo (l'Audit parte a mano) e la build lo segnala.
 
 export const leadMagnet = {
   // Dove si inviano i form dell'Audit. Di default la stessa funzione della Diagnosi (api/lead.js), che li riconosce
   // dal campo `source`. Per usare un altro servizio (n8n, Formspree, un webhook) basta cambiare questo indirizzo:
   // riceve un POST JSON { email, consenso, source, page, timestamp } e deve rispondere { ok: true }.
   endpoint: '/api/lead',
-  // Percorso pubblico del PDF da mostrare nella conferma (per esempio '/audit/innovalex-audit-18-30.pdf'). Vuoto: nessun link.
-  pdfDiretto: '',
+  // Percorso pubblico del PDF, da mettere in public/ con questo nome (src/components/audit/AuditForm.astro).
+  pdf: '/audit/innovalex-audit-18-30.pdf',
   // Origine di ogni form, inviata come `source`: così si vede da dove converte di più.
   sorgenti: { fascia: 'lead_magnet_footer', uscita: 'lead_magnet_exit_intent', diagnosi: 'diagnosi' },
   // Chiavi in localStorage. `mostrataIl`: quando è comparsa l'ultima volta la finestra o la barra (al massimo una volta

@@ -7,8 +7,6 @@
 // Invio a /api/roi-lead con gli stessi campi di main: src/scripts/calcolatore.ts.
 // Fase 11 (02/12/2026): titolo nuovo, moduli con i nomi delle tre sezioni (valori inviati invariati), riga sotto il
 // risultato; il tocco sulla scheda di un modulo non sposta più la pagina (src/scripts/calcolatore.ts).
-// Dal 16/12/2026 (Federico): in ogni sezione il pulsante che porta al form della Diagnosi.
-import Prenota from '../Prenota.astro';
 import { calcolatore as c } from '../../content/storia';
 import { calcola, formula, testiEsito } from '../../lib/calcolo';
 
@@ -27,18 +25,16 @@ const t = testiEsito(iniziale);
   <span id="roi" class="ancora-vecchia" aria-hidden="true"></span>
   <div class="contenitore">
     <div class="calc-testa testa-sezione">
-      <h2 id="t-calcolatore" class="sezione-titolo" data-modificato="2/12">{c.titolo}</h2>
-      <p class="lead testa-intro" data-modificato="1/12">{c.lead}</p>
+      <h2 id="t-calcolatore" class="sezione-titolo">{c.titolo}</h2>
+      <p class="lead testa-intro">{c.lead}</p>
     </div>
 
     <div class="calc-griglia griglia-12" data-calcolatore>
       <div class="calc-campi col-1-6">
-        <p class="calc-nota">{c.nota}</p>
-        <p class="calc-nota calc-ipotesi" data-aggiunto="1/12">{c.ipotesi}</p>
         {c.campi.map((f) => (
           <div class="calc-campo">
             <div class="cc-riga">
-              <label for={`calc-${f.id}`} id={`calc-${f.id}-etichetta`} data-uguale={f.modificato ? undefined : ''} data-modificato={f.modificato || undefined}>{f.etichetta}</label>
+              <label for={`calc-${f.id}`} id={`calc-${f.id}-etichetta`}>{f.etichetta}</label>
               <span class="cc-numero">
                 <input
                   type="number"
@@ -60,7 +56,7 @@ const t = testiEsito(iniziale);
         ))}
 
         <fieldset class="calc-sistemi">
-          <legend data-uguale>{c.legenda}</legend>
+          <legend>{c.legenda}</legend>
           {c.sistemi.map((s) => (
             <label class="cs-voce">
               <input type="checkbox" checked={s.iniziale} data-sistema={s.id} data-quota={s.quota} data-invio={s.invio} data-etichetta-lead={s.etichettaLead} />
@@ -68,42 +64,35 @@ const t = testiEsito(iniziale);
                 <span class="cs-nome">{s.nome}</span>
                 <span class="cs-quota">recupera {conArticolo(s.quota)} delle ore sulla posta</span>
               </span>
-              <span class="cs-testo" data-uguale>{s.testo}</span>
             </label>
           ))}
-          <p class="cs-massimo" data-aggiunto="29/11">Con tutti e tre: {percento(c.massimo)}, il massimo del calcolo.</p>
         </fieldset>
       </div>
 
       <div class="calc-colonna col-7-12">
         <div class="calc-risultato">
-          <p class="cr-etichetta" data-uguale>{c.risultato.etichetta}</p>
-          <p class="cr-voce" id="cr-annuale-etichetta" data-uguale>{c.risultato.annuale}</p>
-          <output class="cr-annuale" id="cr-annuale" aria-labelledby="cr-annuale-etichetta" data-esito="annuale">{t.annuale}</output>
-          <p class="cr-formula" data-esito="formula">{formula(iniziale, c.campi[0].valore, c.campi[1].valore, c.campi[2].valore)}</p>
-          <p class="cr-stima" data-esito="stima">{c.risultato.stima}</p>
-          <dl class="cr-dettagli">
+          <p class="cr-etichetta">{c.risultato.etichetta}</p>
+          <p class="cr-voce" id="cr-ore-etichetta">{c.risultato.oreMese}</p>
+          <output class="cr-annuale" id="cr-ore" aria-labelledby="cr-ore-etichetta" data-esito="oreMese">{t.oreMese}</output>
+          <p class="cr-formula" data-esito="oreGiorno">{t.oreGiorno}</p>
+          <dl class="cr-dettagli cr-dettagli-uno">
             <div>
-              <dt data-modificato="1/12">{c.risultato.oreMese}</dt>
-              <dd class="cr-cifra" data-esito="oreMese">{t.oreMese}</dd>
-              <dd class="cr-sotto" data-esito="oreGiorno">{t.oreGiorno}</dd>
-            </div>
-            <div>
-              <dt data-modificato="1/12">{c.risultato.risparmio}</dt>
-              <dd class="cr-cifra" data-esito="mensile">{t.mensile}</dd>
-              <dd class="cr-sotto" data-esito="mensileDettaglio">{t.mensileDettaglio}</dd>
+              <dt>{c.risultato.annuale}</dt>
+              <dd class="cr-cifra" data-esito="annuale">{t.annuale}</dd>
+              <dd class="cr-sotto" data-esito="formula">{formula(iniziale, c.campi[0].valore, c.campi[1].valore, c.campi[2].valore)}</dd>
             </div>
           </dl>
-          <a class="btn btn-oro cr-pulsante" href="#come-funziona" data-cta="roi-demo" data-uguale>{c.risultato.soluzione}</a>
+          <p class="cr-stima" data-esito="stima">{c.risultato.stima}</p>
+          {/* Dal 16/12/2026 porta alla Diagnosi, per verificare i numeri sui flussi reali (prima tornava al video) */}
+          <a class="btn btn-oro cr-pulsante" href="#contatti" data-cta="calcolatore-diagnosi">{c.risultato.soluzione}</a>
         </div>
-        <p class="cr-base" data-aggiunto="2/12">{c.risultato.base}</p>
 
         <div class="calc-analisi" id="calc-analisi" hidden data-analisi>
           <div data-analisi-modulo>
-            <h3 class="ca-titolo" data-modificato="29/11">{c.analisi.titolo}</h3>
-            <p class="ca-testo" data-modificato="1/12-b">{c.analisi.testo}</p>
+            <h3 class="ca-titolo">{c.analisi.titolo}</h3>
+            <p class="ca-testo">{c.analisi.testo}</p>
             <form class="ca-modulo" novalidate data-analisi-form>
-              <label for="ca-email" data-uguale>{c.analisi.campo}</label>
+              <label for="ca-email">{c.analisi.campo}</label>
               <div class="ca-riga">
                 <input id="ca-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="ca-errore" />
                 <button type="submit" class="btn btn-primario" data-testo={c.analisi.pulsante} data-invio={c.analisi.invio}>{c.analisi.pulsante}</button>
@@ -113,13 +102,12 @@ const t = testiEsito(iniziale);
             <p class="ca-privacy">{c.analisi.privacy} <a href="/privacy-policy.html">{c.analisi.privacyLink}</a>.</p>
           </div>
           <div class="ca-fatto" role="status" hidden data-analisi-fatto>
-            <p class="ca-titolo" data-uguale>{c.analisi.fatto}</p>
-            <p class="ca-testo" data-modificato="29/11">{c.analisi.fattoTesto}</p>
+            <p class="ca-titolo">{c.analisi.fatto}</p>
+            <p class="ca-testo">{c.analisi.fattoTesto}</p>
           </div>
         </div>
       </div>
     </div>
-    <Prenota cta="calcolatore-diagnosi" />
   </div>
 </section>
 

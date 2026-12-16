@@ -16,7 +16,8 @@ export const regole = [
   // Eccezione decisa il 24/11/2026: "Posta in arrivo" è il nome della cartella di Outlook nelle lastre
   // (prima schermata e scena, passo 1), non un annuncio di funzioni future. Si esclude solo la stringa
   // esatta, maiuscola compresa: "posta in arrivo" o "In arrivo" da soli fanno ancora scattare la regola.
-  { nome: '"In arrivo"', re: /\bin arrivo\b/gi, eccezioni: ['Posta in arrivo'] },
+  // Dal 16/12/2026 anche la conferma dell'Audit inviato davvero via email (terza spec di Federico)
+  { nome: '"In arrivo"', re: /\bin arrivo\b/gi, eccezioni: ['Posta in arrivo', 'è in arrivo tra pochi secondi'] },
   { nome: '"agente AI"', re: /\bagent[ei]\s+(AI|IA)\b/gi },
   { nome: '"Germania"', re: /german[iy]a?\b/gi },
   { nome: '"Tavolo Fondatori"', re: /tavolo\s+fondatori/gi },
@@ -37,8 +38,11 @@ export const regoleHome = [
   { nome: '"ore fatturate"', re: /\bore fatturate\b/gi },
   { nome: '"più fatturato"', re: /\bpiù fatturato\b/gi },
   // Dal 16/12/2026 (spec di Federico, nuovo posizionamento): parole da eliminare ovunque nella home
-  // Eccezione: la bio di Federico in Chi siamo parla dei programmi che gli studi hanno già, non di INNOVALEX
-  { nome: '"gestionale"', re: /\bgestional[ei]\b/gi, eccezioni: ['hanno gestionali per le pratiche'] },
+  { nome: '"gestionale"', re: /\bgestional[ei]\b/gi },
+  // Seconda spec del 16/12/2026: si dice Diagnosi
+  { nome: '"discovery"', re: /\bdiscovery\b/gi },
+  // La Diagnosi dura 20 minuti ovunque
+  { nome: '"30 minuti" (la Diagnosi è di 20)', re: /\b(30|trenta) minuti\b/gi },
   { nome: '"timesheet"', re: /\btimesheet\b/gi },
   { nome: '"sotto il tuo controllo"', re: /\bsotto il tuo controllo\b/gi },
   { nome: '"Scopri di più"', re: /\bscopri di più\b/gi },

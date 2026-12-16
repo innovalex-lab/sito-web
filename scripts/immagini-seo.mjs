@@ -12,7 +12,8 @@ import { readFileSync, writeFileSync, statSync } from 'node:fs';
 
 const radice = new URL('..', import.meta.url);
 const dati = (file, tipo) => `data:${tipo};base64,${readFileSync(new URL(file, radice)).toString('base64')}`;
-const foto = dati('public/hero/hero-studio.png', 'image/png');
+// Dal 16/12/2026 la foto della prima schermata nuova (le 18:30), con lo stesso gradiente della pagina
+const foto = dati('public/hero-1830.jpeg', 'image/jpeg');
 const logo = dati('public/brand/innovalex-logo.svg', 'image/svg+xml');
 const favicon = dati('scripts/sorgenti/favicon-1024.png', 'image/png');
 const serif = dati('src/fonts/filo/serif-latino.woff2', 'font/woff2');
@@ -39,14 +40,14 @@ const og = await scatta(
   `<style>
     @font-face { font-family: 'Filo Serif'; font-weight: 380 650; src: url('${serif}') format('woff2'); }
     body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #141a3d; }
-    .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; }
-    .velo { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(20 26 61 / 0.94) 0%, rgb(20 26 61 / 0.88) 45%, rgb(20 26 61 / 0.35) 100%); }
+    .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+    .velo { position: absolute; inset: 0; background: linear-gradient(90deg, #141a3d 0%, #141a3d 45%, rgba(20, 26, 61, 0.85) 60%, rgba(20, 26, 61, 0) 90%); }
     .logo { position: absolute; left: 72px; top: 64px; padding: 14px 20px; border-radius: 4px; background: #fff; }
     .logo img { display: block; width: 250px; height: auto; }
-    h1 { position: absolute; left: 72px; bottom: 72px; width: 820px; font: 600 68px/1.14 'Filo Serif', Georgia, serif; letter-spacing: -0.005em; color: #fff; text-wrap: balance; }
+    h1 { position: absolute; left: 72px; bottom: 72px; width: 620px; font: 600 54px/1.16 'Filo Serif', Georgia, serif; letter-spacing: -0.005em; color: #fff; text-wrap: balance; }
   </style>
   <img class="foto" src="${foto}"><div class="velo"></div><div class="logo"><img src="${logo}"></div>
-  <h1>Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX.</h1>`,
+  <h1>Tu fai solo l’avvocato.<br>Al resto ci pensa<br>INNOVALEX.</h1>`,
   1200,
   630,
   { type: 'jpeg', quality: 84 },

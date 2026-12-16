@@ -24,7 +24,8 @@ export interface Esito {
   oreGiorno: number;
 }
 
-export const MASSIMO = 0.65;
+// Dal 16/12/2026: quote prudenti, al massimo il 35% delle ore sulla posta (src/content/storia.ts, calcolatore)
+export const MASSIMO = 0.35;
 export const GIORNI_ANNO = 220;
 export const MESI = 12;
 
@@ -64,7 +65,8 @@ export function testiEsito(e: Esito) {
   return {
     annuale: euro(e.annuale),
     oreMese: ore1(e.oreMese),
-    oreGiorno: `${ore1(e.oreGiorno)} al giorno restituite a ogni avvocato`,
+    // Dal 16/12/2026 in minuti: "circa 32 minuti al giorno per avvocato" si legge meglio di "0,5 h"
+    oreGiorno: `circa ${Math.round(e.oreGiorno * 60)} minuti al giorno per avvocato`,
     mensile: euro(e.mensile),
     // Il mensile è un dodicesimo dell'annuale: lo dice la riga sotto, rifacibile a mano
     mensileDettaglio: `${euro(e.annuale)} ÷ ${MESI} mesi`,

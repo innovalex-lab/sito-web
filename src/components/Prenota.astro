@@ -12,5 +12,5 @@ interface Props {
 const { cta, scuro = false, class: classe } = Astro.props;
 ---
 <p class:list={['sezione-azione', classe]}>
-  <a class:list={['btn', scuro ? 'btn-oro' : 'btn-primario']} href="#contatti" data-cta={cta} data-aggiunto="4/12">{prenota}</a>
+  <a class:list={['btn', scuro ? 'btn-oro' : 'btn-primario']} href="#contatti" data-cta={cta}>{prenota}</a>
 </p>

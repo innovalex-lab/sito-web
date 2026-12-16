@@ -4,8 +4,8 @@
 // ("L'AI propone, l'avvocato conferma"). Il video (2 min 8 s, con audio) parte da solo senza audio quando è visibile
 // almeno per metà; dal pulsante della prima schermata parte con l'audio (src/scripts/video.ts). Con movimento ridotto
 // non parte da solo. Per sostituire il file basta cambiare i percorsi in src/content/storia.ts (comeFunziona.video).
-import Prenota from '../Prenota.astro';
 import Testo from '../Testo.astro';
+import LastraPannello from '../filo/LastraPannello.astro';
 import { comeFunziona as c } from '../../content/storia';
 
 const v = c.video;
@@ -47,6 +47,11 @@ const v = c.video;
       <figcaption id="didascalia-video" class="come-didascalia">{c.didascalia}</figcaption>
     </figure>
 
+    {/* Dal 16/12/2026 (terza spec): il pannello, prima nella prima schermata, subito sotto il video: mail, pratica, ore */}
+    <div class="come-pannello" data-lastra-entra>
+      <LastraPannello class="lastra-eroe" stato="futura" />
+    </div>
+
     <ol class="come-blocchi">
       {c.blocchi.map((b) => (
         <li class="come-blocco">
@@ -58,7 +63,6 @@ const v = c.video;
     </ol>
 
     <p class="come-principio"><strong>{c.principio.titolo}</strong> {c.principio.testo}</p>
-    <Prenota cta="come-diagnosi" />
   </div>
 </section>
 
