@@ -808,11 +808,13 @@ export const auditPagina = {
 };
 
 // ---------- Pagina /audit/grazie: conferma dopo l'invio dell'Audit (16/12/2026, quarta spec di Federico) ----------
-// Nessun pulsante per scaricare il PDF: l'Audit arriva per email. Due conferme, scelte da src/pages/audit/grazie/index.astro
-// con il parametro ?invio=email che mette src/scripts/audit.ts quando /api/lead risponde sent: true:
-// - inviato: l'email con l'Audit è partita davvero (servono LEAD_MAGNET_PDF_URL e Resend su Vercel);
-// - a mano: l'Audit parte a mano entro un giorno lavorativo (la conferma non promette pochi secondi).
-// Poi il rilancio verso /video. Pagina mai indicizzata.
+// Dalla sera del 16/12 (Federico): nella pagina di conferma direttamente il video, poi il form per fissare la call.
+// Nessun pulsante per scaricare il PDF: l'Audit arriva per email. Sempre al plurale, mai "ti mando".
+// Due conferme, scelte da src/pages/audit/grazie/index.astro con il parametro ?invio=email che mette src/scripts/audit.ts
+// quando /api/lead risponde sent: true:
+// - inviato: l'email con l'Audit è partita davvero (servono LEAD_MAGNET_PDF_URL e Resend su Vercel): "pochi secondi";
+// - ricevuto: l'Audit parte a mano, quindi nessun tempo promesso.
+// Pagina mai indicizzata.
 export const auditGrazie = {
   title: 'INNOVALEX — Grazie, l’Audit delle 18:30 è stato richiesto',
   descrizione: 'Conferma della richiesta dell’Audit delle 18:30 di INNOVALEX.',
@@ -820,15 +822,12 @@ export const auditGrazie = {
     titolo: 'Ti abbiamo inviato l’Audit delle 18:30.',
     testo: 'Arriva tra pochi secondi all’indirizzo che hai indicato. Se non lo vedi, controlla anche le cartelle Spam o Promozioni.',
   },
-  mano: {
-    titolo: 'Grazie. Ti mando l’Audit delle 18:30 via email entro un giorno lavorativo.',
-    testo: 'Arriva all’indirizzo che hai indicato. Se non lo vedi, controlla anche le cartelle Spam o Promozioni.',
+  ricevuto: {
+    titolo: 'Richiesta ricevuta: l’Audit delle 18:30 arriverà nella tua casella email.',
+    testo: 'Se non lo vedi, controlla anche le cartelle Spam o Promozioni.',
   },
-  rilancio: {
-    testo: 'Riconosci già alcune delle 7 attività nella tua giornata? Guarda come INNOVALEX le toglie nella pratica quotidiana di uno studio, in 2 minuti.',
-    pulsante: 'Guarda il video di 2 minuti',
-    copertina: 'Apri il video: come funziona INNOVALEX, da una mail al pagamento',
-  },
+  rilancio: 'Riconosci già alcune delle 7 attività nella tua giornata? Guarda come INNOVALEX le toglie nella pratica quotidiana di uno studio, in 2 minuti.',
+  cta: { testo: 'Prenota la Diagnosi di 20 minuti', nota: 'Gratuita e senza impegno. Parli direttamente con Federico Garau, fondatore.' },
 };
 
 // ---------- Pagina /video: video, caso studio e form della Diagnosi (16/12/2026, quarta spec di Federico) ----------

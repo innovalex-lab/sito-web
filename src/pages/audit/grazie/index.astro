@@ -1,16 +1,19 @@
 ---
-// Pagina /audit/grazie: conferma dopo l'invio del form della pagina /audit (16/12/2026, quarta spec di Federico).
-// Nessun pulsante per scaricare il PDF: l'Audit arriva per email. Due conferme, una sola a vista:
-// - ?invio=email (src/scripts/audit.ts, quando /api/lead risponde sent: true): inviato, arriva tra pochi secondi;
-// - altrimenti: l'Audit parte a mano entro un giorno lavorativo (anche senza JavaScript e per chi apre la pagina da sé).
-// Poi il rilancio verso /video, con la copertina del video, quando /video è pubblicata (src/content/pagine-pubblicate.mjs). Mai indicizzata, fuori dalla sitemap.
-// Testi in src/content/storia.ts (auditGrazie).
+// Pagina /audit/grazie: conferma dopo l'invio del form della pagina /audit (16/12/2026).
+// Dalla sera del 16/12 (Federico): la conferma, direttamente il video di 2 minuti, poi il form della Diagnosi per
+// fissare la call. Nessun pulsante per scaricare il PDF: l'Audit arriva per email. Testi sempre al plurale.
+// - Prima schermata blu notte: a sinistra la conferma (due versioni, src/content/storia.ts, auditGrazie), il rilancio e
+//   il pulsante che scende al form; a destra il video (sotto su telefono), che si comporta come nella home
+//   (src/scripts/video.ts). Stessa impaginazione della pagina /video (src/styles/video.css).
+// - Il form della Diagnosi della home (cellulare obbligatorio, Cal.com da src/content/calendario.ts), con source
+//   "diagnosi_audit_grazie".
+// Mai indicizzata, fuori dalla sitemap.
 import Base from '../../../layouts/Base.astro';
 import Intestazione from '../../../components/Intestazione.astro';
+import Diagnosi from '../../../components/sezioni/Diagnosi.astro';
 import PiePagina from '../../../components/sezioni/PiePagina.astro';
-import { auditGrazie as g, auditPagina, comeFunziona } from '../../../content/storia';
-import { produzione } from '../../../content/verifica';
-import { pubblicate } from '../../../content/pagine-pubblicate.mjs';
+import { auditGrazie as g, comeFunziona } from '../../../content/storia';
+import { leadMagnet } from '../../../content/lead-magnet';
 import serifTitolo from '../../../fonts/filo/serif-latino.woff2?url';
 import '../../../styles/filo.css';
 import '../../../styles/sezioni.css';
@@ -18,10 +21,9 @@ import '../../../styles/storia.css';
 import '../../../styles/griglia.css';
 import '../../../styles/conversione.css';
 import '../../../styles/audit.css';
+import '../../../styles/video.css';
 
-const freccia = 'M5 12h14m-6-6 6 6-6 6';
-// Il rilancio verso /video solo se /video c'è (src/content/pagine-pubblicate.mjs): fino ad allora solo la conferma
-const conVideo = pubblicate.video || !produzione;
+const v = comeFunziona.video;
 ---
 <Base sito anteprima fontPropri title={g.title} description={g.descrizione} percorso="/audit/grazie">
   <link slot="head" rel="preload" href={serifTitolo} as="font" type="font/woff2" crossorigin />
@@ -30,48 +32,57 @@ const conVideo = pubblicate.video || !produzione;
     <Intestazione essenziale />
 
     <main id="contenuto">
-      <section class="ap-grazie" aria-labelledby="titolo">
-        <div class:list={['contenitore', 'ap-grazie-interno', !conVideo && 'ap-grazie-sola']}>
-          <div class="ap-grazie-testo">
+      <section class="vp-eroe" aria-labelledby="titolo">
+        <div class="contenitore vp-eroe-interno">
+          <div class="vp-testo">
             {/* Un solo titolo: il testo dell'invio riuscito è nei data-inviato, lo mette lo script qui sotto */}
-            <h1 id="titolo" class="ap-grazie-titolo" data-inviato={g.inviato.titolo}>{g.mano.titolo}</h1>
-            <p class="ap-lead" data-inviato={g.inviato.testo}>{g.mano.testo}</p>
-
-            {conVideo && (
-            <div class="ap-rilancio">
-              <p class="ap-rilancio-testo">{g.rilancio.testo}</p>
-              <a class="btn btn-oro" href="/video" data-cta="audit-grazie-video">
-                <span>{g.rilancio.pulsante}</span>
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d={freccia} /></svg>
-              </a>
-            </div>
-            )}
+            <h1 id="titolo" class="ap-grazie-titolo" data-inviato={g.inviato.titolo}>{g.ricevuto.titolo}</h1>
+            <p class="ap-lead" data-inviato={g.inviato.testo}>{g.ricevuto.testo}</p>
+            <p class="ap-rilancio-testo ap-grazie-rilancio">{g.rilancio}</p>
           </div>
 
-          {/* La copertina del video porta anche lei a /video: per chi usa la tastiera basta il pulsante */}
-          {conVideo && (
-          <a class="ap-grazie-video" href="/video" tabindex="-1" aria-label={g.rilancio.copertina} data-cta="audit-grazie-copertina">
-            <img src={comeFunziona.video.copertina} width="1920" height="1080" alt="" decoding="async" />
-            <span class="ap-grazie-play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M8 5.5v13a.5.5 0 0 0 .77.42l10.2-6.5a.5.5 0 0 0 0-.84L8.77 5.08A.5.5 0 0 0 8 5.5z" /></svg>
-            </span>
-          </a>
-          )}
-          {/* Finché /video non c'è: accanto alla conferma la guida stampata, come nella prima schermata di /audit */}
-          {!conVideo && (
-            <picture class="ap-grazie-mockup">
-              <source type="image/avif" srcset="/hero/audit-mockup-768.avif 768w, /hero/audit-mockup-1152.avif 1152w" sizes="(min-width: 1024px) 50vw, 100vw" />
-              <source type="image/webp" srcset="/hero/audit-mockup-768.webp 768w, /hero/audit-mockup-1152.webp 1152w" sizes="(min-width: 1024px) 50vw, 100vw" />
-              <img src="/hero/audit-mockup-1152.jpg" width="1152" height="864" alt={auditPagina.mockup} decoding="async" />
-            </picture>
-          )}
+          <figure class="vp-figura">
+            <div class="vp-video">
+              <video
+                controls
+                muted
+                playsinline
+                preload="none"
+                poster={v.copertina}
+                width="1920"
+                height="1080"
+                aria-label={v.titolo}
+                aria-describedby="didascalia-video"
+                data-video-demo
+              >
+                <source src={v.leggero} type="video/mp4" media="(max-width: 767px)" />
+                <source src={v.hd} type="video/mp4" />
+              </video>
+              <button type="button" class="btn btn-oro come-audio" data-video-audio hidden>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM12 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+                <span>{v.audio}</span>
+              </button>
+            </div>
+            <figcaption id="didascalia-video" class="vp-didascalia">{comeFunziona.didascalia}</figcaption>
+          </figure>
+
+          <div class="vp-azione">
+            <a class="btn btn-oro" href="#contatti" data-cta="audit-grazie-diagnosi">
+              <span>{g.cta.testo}</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </a>
+            <p class="vp-azione-nota">{g.cta.nota}</p>
+          </div>
         </div>
       </section>
+
+      <Diagnosi sorgente={leadMagnet.sorgenti.diagnosiGrazie} />
     </main>
     <PiePagina essenziale />
   </div>
 
   <script>
+    import '../../../scripts/video';
     import '../../../scripts/statistiche';
 
     // L'Audit è partito davvero per email: la conferma lo dice

@@ -28,6 +28,8 @@ export const leadMagnet = {
     // Il form della Diagnosi sulla pagina /video (dal 16/12/2026): per /api/lead è una Diagnosi come le altre
     // (non è tra ORIGINI_AUDIT) e nel task di ClickUp si legge "Source: diagnosi_video"
     diagnosiVideo: 'diagnosi_video',
+    // Il form della Diagnosi nella pagina di conferma dell'Audit (/audit/grazie)
+    diagnosiGrazie: 'diagnosi_audit_grazie',
   },
   // Pagina di conferma dopo il form della pagina /audit (src/pages/audit/grazie/index.astro); ?invio=email se l'Audit è
   // partito davvero per email (sent: true da /api/lead)
