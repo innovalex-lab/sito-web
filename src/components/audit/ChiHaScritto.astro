@@ -13,12 +13,19 @@ const srcset = (foto: string, formato: string) => larghezze.map((l) => `/team/${
 const sizes = '(min-width: 560px) 240px, 104px';
 // Ruoli e testo di Federico propri delle landing; la citazione dell'Avv. Cocola è quella approvata
 const ruolo = (i: number) => (i === 0 ? p.autori.federico.ruolo : p.autori.ruoloCocola);
+
+// Titolo e testo sopra i ritratti: di default quelli di /audit ("Chi ha scritto questa guida"); /video passa i suoi
+interface Props {
+  titolo?: string;
+  testo?: string;
+}
+const { titolo = p.autori.titolo, testo = p.autori.testo } = Astro.props;
 ---
 <section class="chi ap-autori" aria-labelledby="t-autori">
   <div class="contenitore chi-interno">
     <div class="chi-testa">
-      <h2 id="t-autori" class="sezione-titolo">{p.autori.titolo}</h2>
-      <p class="lead chi-testo ap-autori-testo">{p.autori.testo}</p>
+      <h2 id="t-autori" class="sezione-titolo">{titolo}</h2>
+      <p class="lead chi-testo ap-autori-testo">{testo}</p>
     </div>
 
     <div class="chi-persone">
