@@ -1,0 +1,747 @@
+/* Home dal 16/12/2026 (spec di Federico, conversione): prima schermata con due pulsanti e barra di fiducia, specchio,
+   video con didascalia e principio di controllo, tre pilastri, prova reale dello studio di Roma, prima e dopo le 18:30,
+   form della Diagnosi a quattro campi, lead magnet (fascia, finestra all'uscita, barra su telefono).
+   Usa solo i token di .pagina-filo (filo.css, storia.css, griglia.css): blu notte, crema, oro. Si carica per ultimo. */
+
+/* ---------- 1. Prima schermata ---------- */
+
+.eroe-titolo {
+  max-width: 12em;
+}
+
+/* Testo, pulsanti e barra di fiducia a sinistra, pannello a destra (da 1024 px); niente più seconda riga */
+@media (min-width: 1024px) {
+  .eroe-interno {
+    grid-template-areas: 'testo scena';
+  }
+}
+
+.eroe-video {
+  gap: 0.55rem;
+}
+
+.eroe-pulsanti .btn {
+  min-height: 3rem;
+}
+
+/* Barra di fiducia subito sotto i pulsanti: una riga sottile sopra, poi le tre voci, ognuna con il filo oro a sinistra */
+.eroe-ancora {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 40rem;
+  margin: 1.75rem 0 0;
+  padding: 1.1rem 0 0;
+  border-top: 1px solid rgb(210 176 114 / 0.35);
+  list-style: none;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.86);
+}
+
+.eroe-ancora li {
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--oro-chiaro);
+}
+
+@media (max-width: 639px) {
+  .eroe-pulsanti .btn {
+    width: 100%;
+  }
+
+  .eroe-ancora {
+    gap: 0.45rem;
+    padding-top: 1rem;
+    font-size: 0.8125rem;
+  }
+}
+
+.unito {
+  white-space: nowrap;
+}
+
+/* ---------- 2. Lo specchio ---------- */
+
+.specchio {
+  padding-block: var(--spacing-sezione);
+  background: #fff;
+}
+
+.specchio-testa .lead {
+  margin-top: var(--spazio-titolo);
+}
+
+.specchio-blocchi {
+  display: grid;
+  gap: 2.25rem;
+  margin: clamp(2.75rem, 6vw, 4.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 1024px) {
+  .specchio-blocchi {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--spazio-colonne);
+  }
+}
+
+.specchio-blocco {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linea-oro);
+}
+
+.specchio-titolo {
+  font-family: var(--font-serif);
+  font-size: var(--text-sottotitolo);
+  font-weight: var(--peso-titoli);
+  line-height: var(--interlinea-titoli);
+  letter-spacing: var(--spaziatura-titoli);
+  font-synthesis: none;
+  color: var(--inchiostro);
+}
+
+.specchio-testo {
+  max-width: var(--misura);
+  margin-top: 0.85rem;
+  font-size: var(--text-corrente, 1rem);
+  line-height: 1.65;
+  color: var(--testo-2);
+}
+
+/* Nomi di file nel testo: si riconoscono come tali */
+.nome-file {
+  padding: 0.05em 0.35em;
+  border-radius: var(--raggio);
+  background: var(--crema);
+  box-shadow: inset 0 0 0 1px var(--linea);
+  color: var(--inchiostro);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  overflow-wrap: normal;
+}
+
+/* ---------- 3. Video e meccanismo ---------- */
+
+.come-figura {
+  margin: 0;
+}
+
+.come-didascalia {
+  max-width: 60rem;
+  margin: 1rem auto 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--testo-2);
+}
+
+.come-principio {
+  max-width: 60rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding: 1.25rem 1.5rem;
+  border-left: 2px solid var(--oro);
+  border-radius: 0 var(--raggio-riquadro) var(--raggio-riquadro) 0;
+  background: #fff;
+  font-size: var(--text-lead);
+  line-height: 1.55;
+  color: var(--testo-2);
+}
+
+.come-principio strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--text-sottotitolo);
+  font-weight: var(--peso-titoli);
+  line-height: var(--interlinea-titoli);
+  font-synthesis: none;
+  color: var(--inchiostro);
+}
+
+.come-blocco-testo {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 4. Tre pilastri ---------- */
+
+.pilastri {
+  background: var(--crema);
+}
+
+.pilastri-testa .lead {
+  margin-top: var(--spazio-titolo);
+}
+
+.pilastro-nome {
+  color: var(--oro-testo);
+  font-size: var(--text-etichetta);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: var(--spaziatura-etichetta);
+  text-transform: uppercase;
+}
+
+.pilastro-smetti {
+  margin-top: 0.85rem;
+  font-size: clamp(1.25rem, 1.15rem + 0.35vw, 1.5rem);
+}
+
+.pilastro-righe li {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 6. Prima e dopo le 18:30 ---------- */
+
+.prima-dopo .sezione-titolo {
+  color: #fff;
+}
+
+.pd-tabella {
+  width: 100%;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.pd-tabella thead th {
+  padding: 0 1.5rem 1rem 0;
+  font-size: var(--text-etichetta);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: var(--spaziatura-etichetta);
+  text-transform: uppercase;
+  vertical-align: bottom;
+}
+
+.pd-tabella thead .pd-prima {
+  color: rgb(255 255 255 / 0.72);
+}
+
+.pd-tabella thead .pd-dopo {
+  padding-left: 1.5rem;
+  color: var(--oro-chiaro);
+}
+
+.pd-tabella tbody tr {
+  border-top: 1px solid rgb(255 255 255 / 0.16);
+}
+
+.pd-ora {
+  width: 7rem;
+  padding: 1.5rem 1.5rem 1.5rem 0;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: var(--peso-cifre);
+  font-synthesis: none;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  color: var(--oro-chiaro);
+  vertical-align: top;
+}
+
+.pd-tabella td {
+  width: calc(50% - 3.5rem);
+  padding: 1.5rem 1.5rem 1.5rem 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  vertical-align: top;
+}
+
+.pd-tabella td.pd-prima {
+  color: rgb(255 255 255 / 0.68);
+}
+
+.pd-tabella td.pd-dopo {
+  padding-left: 1.5rem;
+  border-left: 1px solid rgb(210 176 114 / 0.5);
+  color: #fff;
+}
+
+/* Sotto i 768 px ogni riga diventa una scheda: l'ora, poi le due giornate, ognuna con la sua intestazione */
+@media (max-width: 767px) {
+  .pd-tabella,
+  .pd-tabella tbody,
+  .pd-tabella tr,
+  .pd-tabella th,
+  .pd-tabella td {
+    display: block;
+    width: auto;
+  }
+
+  .pd-tabella thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .pd-tabella tbody tr {
+    padding-block: 1.5rem;
+  }
+
+  .pd-ora {
+    padding: 0 0 0.6rem;
+  }
+
+  .pd-tabella td,
+  .pd-tabella td.pd-dopo {
+    padding: 0;
+  }
+
+  .pd-tabella td::before {
+    content: attr(data-colonna);
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: var(--spaziatura-etichetta);
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.66);
+  }
+
+  .pd-tabella td.pd-dopo {
+    margin-top: 0.9rem;
+    padding: 0.85rem 1rem;
+    border-left: 2px solid var(--oro-chiaro);
+    border-radius: 0 var(--raggio) var(--raggio) 0;
+    background: rgb(255 255 255 / 0.06);
+  }
+
+  .pd-tabella td.pd-dopo::before {
+    color: var(--oro-chiaro);
+  }
+}
+
+/* ---------- 8. Diagnosi ---------- */
+
+.diagnosi-durata {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: var(--text-sottotitolo);
+  font-weight: 500;
+  color: var(--testo-2);
+}
+
+.mo-pulsante {
+  min-height: 3rem;
+}
+
+.mo-sotto {
+  font-size: 0.9375rem;
+}
+
+/* ---------- 9. Lead magnet: fascia, finestra all'uscita, barra su telefono ---------- */
+
+.audit-sezione {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+  background: #fff;
+}
+
+.audit-riquadro {
+  display: grid;
+  gap: 2.25rem;
+  padding: clamp(1.75rem, 5vw, 3.75rem);
+  border-radius: var(--raggio-riquadro);
+  background: var(--profondo);
+  box-shadow: inset 0 0 0 1px var(--oro-chiaro);
+  color: #fff;
+}
+
+@media (max-width: 639px) {
+  /* Su telefono il riquadro va da bordo a bordo, con il filo oro solo sopra e sotto */
+  .audit-riquadro {
+    margin-inline: calc(-1 * var(--spacing-margine));
+    padding-inline: var(--spacing-margine);
+    border-radius: 0;
+    box-shadow: inset 0 1px 0 var(--oro-chiaro), inset 0 -1px 0 var(--oro-chiaro);
+  }
+}
+
+@media (min-width: 1024px) {
+  .audit-riquadro {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+  }
+}
+
+.audit-titolo {
+  margin-top: var(--spazio-etichetta);
+  font-family: var(--font-serif);
+  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.375rem);
+  font-weight: var(--peso-titoli);
+  line-height: var(--interlinea-titoli);
+  letter-spacing: var(--spaziatura-titoli);
+  font-synthesis: none;
+}
+
+.audit-sottotitolo {
+  max-width: 40rem;
+  margin-top: 1rem;
+  font-size: var(--text-lead);
+  line-height: 1.55;
+  color: rgb(255 255 255 / 0.84);
+}
+
+.audit-voci {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.audit-voci li {
+  position: relative;
+  padding-left: 1.5rem;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.92);
+}
+
+.audit-voci li::before {
+  content: '';
+  position: absolute;
+  top: 0.75em;
+  left: 0;
+  width: 0.85rem;
+  height: 1px;
+  background: var(--oro-chiaro);
+}
+
+/* Pulsante per la Diagnosi sotto i tre punti (16/12/2026): a filo, chiaro, per non competere con quello oro dell'Audit */
+.audit-diagnosi {
+  margin: 1.75rem 0 0;
+}
+
+@media (max-width: 639px) {
+  .audit-diagnosi .btn {
+    width: 100%;
+  }
+}
+
+.audit-colonna {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: var(--raggio-riquadro);
+  background: rgb(255 255 255 / 0.04);
+}
+
+.audit-nome {
+  margin-bottom: 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: var(--peso-titoli);
+  font-synthesis: none;
+}
+
+/* Il form, sempre su fondo blu notte: campo bianco, pulsante oro, testi chiari */
+.audit-riga {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.audit-riga input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: var(--raggio);
+  background: #fff;
+  color: var(--inchiostro);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.audit-riga input::placeholder {
+  color: #6b7090;
+  opacity: 1;
+}
+
+.audit-riga input:focus-visible {
+  outline: 3px solid var(--oro-chiaro);
+  outline-offset: 2px;
+}
+
+.audit-riga input[aria-invalid='true'] {
+  border-color: #ffb4a8;
+  box-shadow: 0 0 0 1px #ffb4a8;
+}
+
+.audit-pulsante {
+  flex: 1 0 auto;
+  gap: 0.5rem;
+  min-height: 3rem;
+}
+
+.audit-pulsante:disabled {
+  background: var(--oro-chiaro);
+  border-color: var(--oro-chiaro);
+  color: var(--profondo);
+  opacity: 0.75;
+  cursor: progress;
+}
+
+.audit-consenso {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin-top: 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: rgb(255 255 255 / 0.82);
+  cursor: pointer;
+}
+
+.audit-consenso input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.1rem;
+  accent-color: var(--oro-chiaro);
+}
+
+.audit-consenso a,
+.audit-link {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--oro-chiaro);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.audit-errore {
+  margin-top: 0.5rem;
+  color: #ffb4a8;
+  font-size: 0.875rem;
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.audit-errore-rete {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--raggio);
+  background: rgb(255 180 168 / 0.12);
+}
+
+.audit-area :focus-visible {
+  outline-color: var(--oro-chiaro);
+}
+
+.audit-fatto-titolo {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: var(--peso-titoli);
+  line-height: var(--interlinea-titoli);
+  font-synthesis: none;
+}
+
+.audit-fatto-titolo:focus {
+  outline: none;
+}
+
+.audit-fatto-testo {
+  margin-top: 0.75rem;
+  line-height: 1.55;
+  color: rgb(255 255 255 / 0.84);
+}
+
+/* Finestra all'uscita: <dialog> modale, stessa scatola blu notte con il filo oro */
+html.uscita-aperta {
+  overflow: hidden;
+}
+
+.uscita {
+  width: calc(100% - 2rem);
+  max-width: 36rem;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: var(--raggio-riquadro);
+  background: transparent;
+  color: #fff;
+}
+
+.uscita::backdrop {
+  background: rgb(10 13 31 / 0.72);
+}
+
+.uscita-scatola {
+  position: relative;
+  padding: clamp(1.75rem, 5vw, 2.75rem);
+  border-radius: var(--raggio-riquadro);
+  background: var(--profondo);
+  box-shadow: inset 0 0 0 1px var(--oro-chiaro);
+}
+
+.uscita[open] {
+  animation: uscita-entra 220ms var(--ease) both;
+}
+
+.uscita[open]::backdrop {
+  animation: uscita-sfondo 220ms ease-out both;
+}
+
+@keyframes uscita-entra {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@keyframes uscita-sfondo {
+  from {
+    opacity: 0;
+  }
+}
+
+.uscita-x,
+.barra-audit-x {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--raggio);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.uscita-x {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.uscita-x:hover,
+.barra-audit-x:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.uscita :focus-visible,
+.barra-audit :focus-visible {
+  outline: 3px solid var(--oro-chiaro);
+  outline-offset: 2px;
+}
+
+.uscita .etichetta {
+  padding-right: 2.5rem;
+}
+
+.uscita-titolo {
+  margin-top: var(--spazio-etichetta);
+  padding-right: 1.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  font-weight: var(--peso-titoli);
+  line-height: var(--interlinea-titoli);
+  letter-spacing: var(--spaziatura-titoli);
+  font-synthesis: none;
+}
+
+.uscita-testo {
+  margin: 0.85rem 0 1.5rem;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.84);
+}
+
+.uscita-no {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  margin-top: 0.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgb(255 255 255 / 0.74);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.4);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.uscita-no:hover {
+  color: #fff;
+}
+
+/* Barra su telefono, dopo il 65% della pagina: discreta, in basso, si chiude con la X */
+.barra-audit {
+  position: fixed;
+  right: 0.75rem;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  left: 0.75rem;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.3rem 0.3rem 1rem;
+  border-radius: var(--raggio-riquadro);
+  background: var(--profondo);
+  box-shadow: inset 0 0 0 1px rgb(210 176 114 / 0.6), 0 0.75rem 2rem -0.5rem rgb(0 0 0 / 0.45);
+  color: #fff;
+  animation: barra-sale 240ms var(--ease) both;
+}
+
+.barra-audit[hidden] {
+  display: none;
+}
+
+@keyframes barra-sale {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+.barra-audit-azione {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
+  padding-block: 0.4rem;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: #fff;
+  text-decoration: none;
+}
+
+.barra-audit-domanda {
+  color: rgb(255 255 255 / 0.8);
+}
+
+.barra-audit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--oro-chiaro);
+  font-weight: 650;
+}
+
+@media (min-width: 640px) {
+  .barra-audit {
+    right: auto;
+    max-width: 30rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uscita[open],
+  .uscita[open]::backdrop,
+  .barra-audit {
+    animation: none;
+  }
+}

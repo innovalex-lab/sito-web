@@ -1,5 +1,6 @@
 ---
-// Voci del menu e pulsante (docs/PIANO-STORYLINE.md, Menu). Dal 02/12/2026 (fase 11) le voci delle tre sezioni e Chi siamo.
+// Voci del menu e pulsante. Dal 16/12/2026 (spec di Federico, conversione): quattro voci e il pulsante "Prenota la
+// Diagnosi", sempre visibile, anche su telefono. Le voci compaiono da 1024 px; sotto, il menu a tendina.
 import { menu, menuPulsante } from '../content/storia';
 
 interface Props {
@@ -22,7 +23,7 @@ const pulsante = { ...menuPulsante, href: base + menuPulsante.href };
       </a>
     </div>
 
-    <nav aria-label="Principale" class="hidden xl:block">
+    <nav aria-label="Principale" class="hidden lg:block">
       <ul class="flex items-center gap-6">
         {voci.map((v) => (
           <li>
@@ -39,9 +40,9 @@ const pulsante = { ...menuPulsante, href: base + menuPulsante.href };
     </nav>
 
     <div class="flex items-center gap-2">
-      <a class:list={['btn btn-primario btn-compatto shrink-0', fissa ? 'inline-flex' : 'hidden xl:inline-flex']} href={pulsante.href} data-cta="menu-diagnosi" data-modificato="1/12">{pulsante.nome}</a>
+      <a class:list={['btn btn-primario btn-compatto shrink-0', fissa ? 'inline-flex' : 'hidden lg:inline-flex']} href={pulsante.href} data-cta="menu-diagnosi">{pulsante.nome}</a>
 
-      <details class="menu-mobile xl:hidden" data-menu>
+      <details class="menu-mobile lg:hidden" data-menu>
         <summary>
           <span class="quando-chiuso">Menu</span>
           <span class="quando-aperto">Chiudi</span>
@@ -59,18 +60,6 @@ const pulsante = { ...menuPulsante, href: base + menuPulsante.href };
 </header>
 
 <script>
-  // Home: il pulsante "Prenota" dell'intestazione compare solo da dopo il video in giù (richiesta di Federico,
-  // 04/12/2026: in alto non ci sono pulsanti per la call). Lo nasconde il CSS (.barra-fissa:not(.dopo-video), solo
-  // con JavaScript); se nella pagina il video non c'è resta sempre visibile.
-  const barra = document.querySelector<HTMLElement>('[data-barra].barra-fissa');
-  if (barra) {
-    const video = document.querySelector<HTMLElement>('[data-video-demo]');
-    const aggiorna = () => barra.classList.toggle('dopo-video', !video || video.getBoundingClientRect().bottom < innerHeight * 0.5);
-    addEventListener('scroll', aggiorna, { passive: true });
-    addEventListener('resize', aggiorna);
-    aggiorna();
-  }
-
   // Menu mobile: si chiude con Esc (il fuoco torna sul pulsante) e quando si sceglie una voce.
   for (const menu of document.querySelectorAll<HTMLDetailsElement>('[data-menu]')) {
     const pulsante = menu.querySelector('summary')!;

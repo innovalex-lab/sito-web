@@ -1,0 +1,34 @@
+---
+// 6. Prima e dopo le 18:30 (dal 16/12/2026, spec di Federico): il confronto emotivo, su fondo blu notte.
+// Una tabella vera (lettori di schermo: ora, prima, dopo). Da 768 px tre colonne; sotto, ogni riga diventa una scheda
+// con l'ora in alto e le due giornate una sotto l'altra, ognuna con la sua intestazione (data-colonna).
+import { primaDopo as c } from '../../content/storia';
+// Dal 16/12/2026 (Federico): in ogni sezione il pulsante che porta al form della Diagnosi.
+import Prenota from '../Prenota.astro';
+---
+<section id="prima-dopo" class="notte prima-dopo" aria-labelledby="t-prima-dopo">
+  <div class="contenitore notte-interno">
+    <div class="testa-sezione">
+      <h2 id="t-prima-dopo" class="sezione-titolo">{c.titolo}</h2>
+    </div>
+    <table class="pd-tabella" role="table">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader"><span class="sr-only">Ora</span></th>
+          <th scope="col" role="columnheader" class="pd-prima">{c.colonne[0]}</th>
+          <th scope="col" role="columnheader" class="pd-dopo">{c.colonne[1]}</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {c.righe.map((r) => (
+          <tr role="row">
+            <th scope="row" role="rowheader" class="pd-ora">{r.ora}</th>
+            <td role="cell" class="pd-prima" data-colonna={c.colonne[0]}>{r.prima}</td>
+            <td role="cell" class="pd-dopo" data-colonna={c.colonne[1]}>{r.dopo}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <Prenota cta="prima-dopo-diagnosi" scuro />
+  </div>
+</section>

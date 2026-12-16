@@ -21,6 +21,8 @@ Le funzioni in `api/` girano su Vercel. Le pagine `/contratti`, `/robots.txt` e 
 npm test
 ```
 
-Prove della home (build servita in locale): `node scripts/prove-home.mjs <url> [cartella della build] [produzione]`. Pubblicazione: `docs/PUBBLICAZIONE.md`.
+Prove della home dal 16/12/2026 (build servita in locale): `node scripts/prove-conversione.mjs http://127.0.0.1:4329/` (form della Diagnosi, Audit delle 18:30, finestra all'uscita, barra su telefono, 375/768/1440 px, contrasto, console). `scripts/prove-home.mjs` controlla la struttura di prima del 16/12. Pubblicazione: `docs/PUBBLICAZIONE.md`.
+
+Lead magnet "L'Audit delle 18:30": configurazione e istruzioni per il PDF in `src/content/lead-magnet.ts`. Finestra all'uscita in prova: aggiungi `?uscita=prova` all'indirizzo.
 
 Le prove in `scripts/legacy` controllano il vecchio `index.html`, conservato nella stessa cartella.

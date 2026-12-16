@@ -1,10 +1,11 @@
 ---
-// Home, fase 4: la storyline del sito attuale (index.html sul ramo main) illustrata dalla grafica nuova.
-// Ordine e testi: docs/PIANO-STORYLINE.md. Testi in src/content/storia.ts, stato delle funzioni in src/content/funzioni.ts.
-// Dal 02/12/2026 (fase 11) la struttura a tre pilastri: prima schermata, tre pilastri, problema, come funziona,
-// Collaboratori, Documenti, Redditività, calcolatore, risultati, chi siamo, compliance, FAQ, fascia finale, form.
-// Dal 04/12/2026 (sito finale): prima schermata con il pannello al posto della foto, video demo in Come funziona,
-// calcolatore fuori pagina (calcolatoreInPagina).
+// Home. Dal 16/12/2026 (spec di Federico, conversione): "Tu fai solo l'avvocato. Al resto ci pensa INNOVALEX".
+// Ordine: prima schermata, specchio (il problema), video e meccanismo, i tre pilastri con le loro sezioni di dettaglio
+// (Documenti, Collaboratori, Redditività), prima e dopo le 18:30, FAQ, form della Diagnosi, Chi siamo, fascia dell'Audit
+// delle 18:30. Dal 16/12/2026 (Federico, dopo la prima versione): caso studio SCLN com'era (logo e citazione) subito dopo
+// il video, poi il calcolatore di nuovo in pagina; Compliance com'era, subito prima del form; Chi siamo com'era, dopo il form.
+// In ogni sezione il pulsante che porta al form (Prenota.astro). Fuori dalla pagina: finestra all'uscita e barra su telefono.
+// Testi in src/content/storia.ts, stato delle funzioni in src/content/funzioni.ts, lead magnet in src/content/lead-magnet.ts.
 import Base from '../layouts/Base.astro';
 import Intestazione from '../components/Intestazione.astro';
 import Eroe from '../components/sezioni/Eroe.astro';
@@ -17,10 +18,12 @@ import Visibilita from '../components/sezioni/Visibilita.astro';
 import Sistemi from '../components/sezioni/Sistemi.astro';
 import Risultati from '../components/sezioni/Risultati.astro';
 import Compliance from '../components/sezioni/Compliance.astro';
+import PrimaDopo from '../components/sezioni/PrimaDopo.astro';
 import Faq from '../components/sezioni/Faq.astro';
-import FasciaFinale from '../components/sezioni/FasciaFinale.astro';
 import Diagnosi from '../components/sezioni/Diagnosi.astro';
 import ChiSiamo from '../components/sezioni/ChiSiamo.astro';
+import FasciaAudit from '../components/audit/FasciaAudit.astro';
+import Uscita from '../components/audit/Uscita.astro';
 import { calcolatoreInPagina, chiSiamoInPagina, pagina } from '../content/storia';
 import PiePagina from '../components/sezioni/PiePagina.astro';
 import { datiStrutturati } from '../lib/dati-strutturati';
@@ -30,6 +33,7 @@ import '../styles/filo.css';
 import '../styles/sezioni.css';
 import '../styles/storia.css';
 import '../styles/griglia.css';
+import '../styles/conversione.css';
 
 // Verifica dei contenuti: in produzione ferma la build, in anteprima mostra gli avvisi in fondo alla pagina.
 const avvisi = verificaPerBuild();
@@ -48,22 +52,25 @@ const jsonLd = JSON.stringify(datiStrutturati(Astro.site!)).replace(/</g, '\\u00
 
     <main id="contenuto">
       <Eroe />
-      <Pilastri />
       <Problema />
       <ComeFunziona />
-      <Collaboratori />
-      <Sistemi />
-      <Visibilita />
-      {/* Calcolatore: fuori pagina dal 04/12/2026 (src/content/storia.ts, calcolatoreInPagina); codice e formule invariati */}
-      {calcolatoreInPagina && <Calcolatore />}
       <Risultati />
+      {/* Calcolatore: di nuovo in pagina dal 16/12/2026, subito dopo il caso studio (src/content/storia.ts, calcolatoreInPagina) */}
+      {calcolatoreInPagina && <Calcolatore />}
+      <Pilastri />
+      <Sistemi />
+      <Collaboratori />
+      <Visibilita />
+      <PrimaDopo />
+      <Faq />
+      {/* Compliance subito prima del form, come prima (Federico, 16/12/2026) */}
       <Compliance />
       <Diagnosi />
       {chiSiamoInPagina && <ChiSiamo />}
-      <Faq />
-      <FasciaFinale />
+      <FasciaAudit />
     </main>
     <PiePagina />
+    <Uscita />
 
     {!produzione && avvisi.length > 0 && (
       <aside class="avvisi-anteprima" aria-label="Avvisi dell'anteprima">

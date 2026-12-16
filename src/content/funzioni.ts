@@ -47,6 +47,9 @@ export const funzioni = {
   'invio-proforma': { nome: 'Invio della proforma al cliente', stato: 'attiva', fonte: 'Federico, 02/12/2026' },
   // Solleciti: attivi dal 04/12/2026 (spec del sito finale: sono nel video demo, quindi in produzione).
   solleciti: { nome: 'Solleciti automatici o inviati con un clic, con testi pronti in base ai giorni di ritardo, fermati da Pagata', stato: 'attiva', fonte: 'Federico, 04/12/2026' },
+  // Dal 16/12/2026 (spec di Federico sul nuovo posizionamento): la promessa parte dalla casella email, Outlook o
+  // qualsiasi provider IMAP (Gmail, Google Workspace, webmail). Il pannello laterale resta l'esempio di Outlook.
+  imap: { nome: 'Collegamento di caselle di altri provider via IMAP (Gmail, Google Workspace, webmail)', stato: 'attiva', fonte: 'Federico, spec del 16/12/2026' },
   // Non attive dal 02/12/2026 (fase 11): nessuna frase della pagina può citarle.
   'avvisi-insoluto': { nome: 'Avvisi di insoluto', stato: 'in rilascio', fonte: 'Federico, 02/12/2026' },
   riconciliazione: { nome: 'Riconciliazione bancaria degli incassi', stato: 'in rilascio', fonte: 'Federico, 02/12/2026' },
@@ -197,6 +200,42 @@ export const faqSottotitolo = 'Le domande reali che ogni studio fa, con risposte
 // il 30/11 ancora: le ore stimate sono eventuali.
 // Ogni risposta che cita funzioni le collega in `funzioni`: src/content/verifica.ts le controlla come le frasi della storia.
 export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: string; modificato?: string; domandaModificata?: string; nuova?: boolean }[] = [
+  // Dal 16/12/2026 (spec di Federico, FAQ anti-obiezione): in testa le cinque obiezioni chiave, poi le domande di prima.
+  {
+    d: 'Funziona con la casella email che usiamo già?',
+    r: 'Sì. INNOVALEX parte dalla casella che usi ogni giorno: Outlook e Microsoft 365, PEC comprese, oppure qualsiasi altro provider con accesso IMAP, come Gmail, Google Workspace o la webmail del tuo dominio. Non cambi indirizzo e non cambi abitudini.',
+    funzioni: ['pannello-outlook', 'imap'],
+    aggiunto: '16/12',
+    nuova: true,
+  },
+  {
+    d: 'L’AI invia mail ai clienti da sola?',
+    r: 'No, mai. L’AI legge, riassume e propone: cliente, pratica, scadenze, ore. Tu confermi. Al cliente parte solo quello che decidi tu, con un clic o con una regola che hai attivato tu, come i solleciti di pagamento.',
+    funzioni: ['analisi-mail', 'scadenze-da-mail', 'stima-ore', 'conferma-ore', 'solleciti'],
+    aggiunto: '16/12',
+    nuova: true,
+  },
+  {
+    d: 'Quanto ci vuole per partire? Dobbiamo migrare i dati?',
+    r: 'Nessuna migrazione. INNOVALEX si collega alle caselle che usate già e lavora sulle mail da quel momento in avanti: non si ricopiano archivi e non si cambiano programmi. I tempi di attivazione per il tuo studio li vediamo insieme nella Diagnosi.',
+    funzioni: ['imap', 'pannello-outlook'],
+    aggiunto: '16/12',
+    nuova: true,
+  },
+  {
+    d: 'I dati dei clienti sono al sicuro? E il segreto professionale?',
+    r: 'I dati restano su server in Europa e non vengono usati per addestrare modelli di intelligenza artificiale. Dentro lo studio ognuno vede solo ciò che il suo ruolo consente. Il DPA è disponibile in fase contrattuale.',
+    funzioni: ['server-ue', 'ruoli'],
+    aggiunto: '16/12',
+    nuova: true,
+  },
+  {
+    d: 'Chi c’è dietro INNOVALEX?',
+    r: 'Federico Garau, fondatore, e l’Avv. Francesco Cocola, co-fondatore, con quasi trent’anni di professione. INNOVALEX è nato nel suo studio di Roma, SCLN Legal Network, dove si usa ogni giorno.',
+    funzioni: [],
+    aggiunto: '16/12',
+    nuova: true,
+  },
   {
     d: 'Abbiamo già una segretaria che gestisce email e PEC. Serve comunque?',
     // Sito finale (04/12/2026): risposta nuova di Federico
@@ -205,31 +244,21 @@ export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: str
     modificato: '4/12',
   },
   {
-    d: 'Dobbiamo cambiare gestionale?',
+    // 16/12/2026: senza la parola "gestionale" (spec di Federico)
+    d: 'Dobbiamo abbandonare i programmi che usiamo?',
     r: 'No. INNOVALEX si affianca agli strumenti che usi e ti dà i numeri che mancano. Se vuoi, pratiche, clienti e scadenze li gestisci anche qui.',
     funzioni: ['report', 'pratiche', 'crm', 'scadenze-da-mail'],
     aggiunto: '29/11',
+    domandaModificata: '16/12',
   },
-  // Fase 11 (02/12): due domande nuove dopo la seconda
   {
     d: 'Funziona anche se non lavoriamo a ore?',
-    r: 'Sì. INNOVALEX non chiede di compilare timesheet: il valore del lavoro nasce da mail e appuntamenti. Sugli incarichi a forfait o per fasi vedi quanto lavoro ha richiesto davvero ogni pratica e quanto ti rende ogni cliente.',
+    // 16/12/2026: "fogli ore" al posto di "timesheet"
+    r: 'Sì. INNOVALEX non ti chiede di compilare fogli ore: il valore del lavoro nasce da mail e appuntamenti. Sugli incarichi a forfait o per fasi vedi quanto lavoro ha richiesto davvero ogni pratica e quanto ti rende ogni cliente.',
     funzioni: ['attivita-valore', 'calendario-valore', 'report', 'costo-interno'],
     aggiunto: '2/12',
+    modificato: '16/12',
     nuova: true,
-  },
-  {
-    d: 'Funziona con Gmail?',
-    r: 'Oggi INNOVALEX funziona con Outlook e Microsoft 365, comprese le PEC configurate in Outlook.',
-    funzioni: ['pannello-outlook'],
-    aggiunto: '2/12',
-    nuova: true,
-  },
-  {
-    d: 'Cosa succede se INNOVALEX non soddisfa le aspettative?',
-    r: 'Gli obiettivi vengono definiti prima della firma, non dopo. In discovery stabiliamo insieme cosa significa successo per il tuo studio: quante ore recuperate, quali numeri ricevi, come funziona l’assegnazione ai collaboratori. Se INNOVALEX non raggiunge quegli obiettivi nei primi 30 giorni, interveniamo direttamente sui flussi fino a che non funziona come concordato.',
-    funzioni: [],
-    modificato: '1/12-b',
   },
   {
     // Sito finale (04/12/2026): domanda e risposta nuove di Federico
@@ -239,12 +268,17 @@ export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: str
     aggiunto: '4/12',
     domandaModificata: '4/12',
   },
-  { d: 'L’AI decide al posto dell’avvocato?', r: 'No. L’AI propone, l’avvocato conferma.', funzioni: [] },
   {
     d: 'I collaboratori si sentiranno controllati?',
     r: 'INNOVALEX misura il valore del lavoro, non le persone. Le ore le conferma chi le ha lavorate, e ognuno vede solo ciò che il suo ruolo consente.',
     funzioni: ['attivita-valore', 'ruoli'],
     aggiunto: '29/11',
     nuova: true,
+  },
+  {
+    d: 'Cosa succede se INNOVALEX non soddisfa le aspettative?',
+    r: 'Gli obiettivi vengono definiti prima della firma, non dopo. In discovery stabiliamo insieme cosa significa successo per il tuo studio: quante ore recuperate, quali numeri ricevi, come funziona l’assegnazione ai collaboratori. Se INNOVALEX non raggiunge quegli obiettivi nei primi 30 giorni, interveniamo direttamente sui flussi fino a che non funziona come concordato.',
+    funzioni: [],
+    modificato: '1/12-b',
   },
 ];

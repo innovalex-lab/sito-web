@@ -1,13 +1,10 @@
 ---
-// 9. Analisi gratuita (fino al 25/11/2026 "Diagnosi Operativa"). Dal 02/12/2026 (fase 11) le FAQ sono una sezione
-// loro, prima della fascia finale (Faq.astro); qui resta il form, in fondo alla pagina. Testi e campi del form dal sito attuale
-// (index.html su main, dopo 58e6b05). I nomi interni (file, classi, data-diagnosi, data-cta) restano quelli di prima.
-// Il form invia a /api/lead con lo stesso formato di main (src/scripts/diagnosi.ts; api/lead.js non cambia).
-// Etichette sempre visibili, errori accanto al campo, consenso privacy non preselezionato.
-// Dopo l'invio: la conferma del piano al posto del form. Con un errore il form resta compilato.
-// Dal 04/12/2026 (sito finale): campi visibili Nome, Studio, Email, Telefono (facoltativo), Dimensione dello studio
-// e il consenso; sotto il pulsante, cosa succede dopo. Ruolo, priorità, volume di mail e strumenti non si chiedono più:
-// partono vuoti, con le stesse chiavi (src/scripts/diagnosi.ts), e api/lead.js non li richiede.
+// 8. Form della Diagnosi di 20 minuti (dal 16/12/2026, spec di Federico, CRO). Quattro campi: nome e cognome, email
+// dello studio, professionisti in studio, sistema email; poi il consenso privacy, non preselezionato.
+// Escono studio e telefono. Invio a /api/lead (src/scripts/diagnosi.ts), con source "diagnosi".
+// Etichette sempre visibili, errori accanto al campo, fuoco sul primo sbagliato. Dopo l'invio la conferma prende il
+// posto del form; con un errore il form resta compilato. I nomi interni (data-diagnosi, #contatti) restano quelli.
+import Testo from '../Testo.astro';
 import { diagnosi as d } from '../../content/storia';
 
 const f = d.form;
@@ -16,41 +13,38 @@ const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
 <section id="contatti" class="chiusura diagnosi" aria-labelledby="t-chiusura">
   <div class="contenitore chiusura-interno diagnosi-interno griglia-12">
     <div class="diagnosi-testo col-1-5">
-      <h2 id="t-chiusura" class="sezione-titolo" data-modificato="1/12">{d.titolo[0]}<br />{d.titolo[1]}</h2>
-      <p class="chiusura-testo" data-aggiunto="1/12">{d.gratuita}</p>
-      <p class="chiusura-testo" data-uguale>{d.testo[0]}</p>
-      <p class="chiusura-testo" data-modificato="1/12">{d.testo[1]}</p>
+      <h2 id="t-chiusura" class="sezione-titolo"><Testo testo={d.titolo} /> <span class="diagnosi-durata">{d.titoloSotto}</span></h2>
+      <p class="chiusura-testo">{d.testo}</p>
     </div>
 
     <div class="modulo-area col-7-12" data-diagnosi>
       <form id="lead-form" class="modulo" novalidate autocomplete="on" data-diagnosi-form>
         <div class="mo-griglia">
           <div class="mo-campo">
-            <label for="name" data-uguale>{f.nome.etichetta}</label>
+            <label for="name">{f.nome.etichetta}</label>
             <input {...campo('name')} name="name" type="text" autocomplete="name" placeholder={f.nome.segnaposto} required />
             <p class="mo-errore" id="err-name" hidden>{f.nome.errore}</p>
           </div>
           <div class="mo-campo">
-            <label for="studio" data-uguale>{f.studio.etichetta}</label>
-            <input {...campo('studio')} name="studio" type="text" autocomplete="organization" required />
-            <p class="mo-errore" id="err-studio" hidden>{f.studio.errore}</p>
-          </div>
-          <div class="mo-campo">
-            <label for="email" data-uguale>{f.email.etichetta}</label>
+            <label for="email">{f.email.etichetta}</label>
             <input {...campo('email')} name="email" type="email" autocomplete="email" inputmode="email" placeholder={f.email.segnaposto} required />
             <p class="mo-errore" id="err-email" hidden>{f.email.errore}</p>
           </div>
           <div class="mo-campo">
-            <label for="phone">{f.telefono.etichetta} <span class="mo-facoltativo">{f.telefono.facoltativo}</span></label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder={f.telefono.segnaposto} />
-          </div>
-          <div class="mo-campo mo-largo">
-            <label for="teamSize" data-modificato="4/12">{f.persone.etichetta}</label>
+            <label for="teamSize">{f.persone.etichetta}</label>
             <select {...campo('teamSize')} name="teamSize" required>
               <option value="">{f.persone.vuoto}</option>
               {f.persone.opzioni.map((o) => <option value={o}>{o}</option>)}
             </select>
             <p class="mo-errore" id="err-teamSize" hidden>{f.persone.errore}</p>
+          </div>
+          <div class="mo-campo">
+            <label for="emailSystem">{f.sistema.etichetta}</label>
+            <select {...campo('emailSystem')} name="emailSystem" required>
+              <option value="">{f.sistema.vuoto}</option>
+              {f.sistema.opzioni.map((o) => <option value={o}>{o}</option>)}
+            </select>
+            <p class="mo-errore" id="err-emailSystem" hidden>{f.sistema.errore}</p>
           </div>
 
           <div class="mo-campo mo-largo mo-consenso">
@@ -63,21 +57,20 @@ const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
         </div>
 
         <div class="mo-invio">
-          <button type="submit" class="btn btn-primario" data-testo={f.pulsante} data-invio={f.invio} data-modificato="1/12">{f.pulsante}</button>
-          <p class="mo-sotto" data-modificato="4/12"><strong>{f.sotto.titolo}</strong> {f.sotto.testo}</p>
+          <button type="submit" class="btn btn-primario mo-pulsante" data-testo={f.pulsante} data-invio={f.invio}>{f.pulsante}</button>
+          <p class="mo-sotto">{f.sotto}</p>
         </div>
-        <p class="mo-esito mo-esito-errore" role="alert" hidden data-diagnosi-errore data-uguale>{f.errore}</p>
+        <p class="mo-esito mo-esito-errore" role="alert" hidden data-diagnosi-errore>{f.errore}</p>
       </form>
 
       <div class="mo-fatto" hidden data-diagnosi-fatto>
-        <p class="mo-fatto-titolo" tabindex="-1" data-uguale>{f.riuscito}</p>
+        <p class="mo-fatto-titolo" tabindex="-1">{f.riuscito}</p>
         <ul class="mo-fatto-passi">
-          {f.dopo.map((t) => <li data-uguale>{t}</li>)}
+          {f.dopo.map((t) => <li>{t}</li>)}
         </ul>
       </div>
     </div>
   </div>
-
 </section>
 
 <script>

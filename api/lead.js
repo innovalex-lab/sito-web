@@ -1,16 +1,41 @@
+// Richieste dal sito: Diagnosi di 20 minuti e Audit delle 18:30 (dal 16/12/2026). Stesso schema per tutte:
+// task su ClickUp, mail di avviso a Federico con Resend, e se ClickUp non risponde la mail di riserva.
+// Il campo `source` dice da dove arriva la richiesta:
+//   "diagnosi" (o assente, per le richieste di prima)  -> obbligatori nome ed email
+//   "lead_magnet_footer" | "lead_magnet_exit_intent"   -> obbligatoria solo l'email
+// Variabili d'ambiente (Vercel):
+//   CLICKUP_TOKEN, CLICKUP_LIST_ID, CLICKUP_STATUS           Diagnosi (come prima)
+//   CLICKUP_LEAD_MAGNET_LIST_ID, CLICKUP_LEAD_MAGNET_STATUS  Audit: lista e stato propri (facoltativi, se no come sopra)
+//   RESEND_API_KEY, RESEND_FROM_EMAIL, ROI_LEAD_NOTIFY_EMAIL avvisi a Federico (come prima)
+//   LEAD_MAGNET_PDF_URL                                      indirizzo del PDF dell'Audit: se c'è, parte anche la mail
+//                                                            con il link a chi l'ha chiesto (serve un RESEND_FROM_EMAIL
+//                                                            su un dominio verificato in Resend)
+const SORGENTI_AUDIT = ['lead_magnet_footer', 'lead_magnet_exit_intent'];
+const pulisci = (v, max = 300) => String(v ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);
+const emailValida = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
   }
 
+  let body;
+  try {
+    body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+  } catch {
+    return res.status(400).json({ ok: false, error: 'Invalid JSON' });
+  }
+
+  const source = pulisci(body.source, 60) || 'diagnosi';
+  const audit = SORGENTI_AUDIT.includes(source);
+
   const token = process.env.CLICKUP_TOKEN;
-  const listId = process.env.CLICKUP_LIST_ID;
-  const status = process.env.CLICKUP_STATUS;
+  const listId = audit ? (process.env.CLICKUP_LEAD_MAGNET_LIST_ID || process.env.CLICKUP_LIST_ID) : process.env.CLICKUP_LIST_ID;
+  const status = audit ? process.env.CLICKUP_LEAD_MAGNET_STATUS : process.env.CLICKUP_STATUS;
   const resendKey = process.env.RESEND_API_KEY;
   const notifyEmail = process.env.ROI_LEAD_NOTIFY_EMAIL || 'federico.garau@innovalexai.it';
   const resendFrom = process.env.RESEND_FROM_EMAIL || 'INNOVALEX <onboarding@resend.dev>';
 
-  const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
   const {
     name,
     studio,
@@ -28,21 +53,35 @@ module.exports = async (req, res) => {
     estimatedAnnualValue,
     estimatedMonthlyHours,
     sourceCta,
+    emailSystem,
+    page,
     timestamp
   } = body;
 
-  if (!name || !studio || !email) {
+  if (!email || !emailValida(String(email).trim()) || (!audit && !name)) {
     return res.status(400).json({ ok: false, error: 'Missing required fields' });
   }
 
-  const taskName = `Lead | ${studio} | ${name}`;
-  const description = [
-    `Nome: ${name}`,
-    `Studio: ${studio}`,
+  // Per l'oggetto della mail e il nome del task: lo studio se c'è (richieste di prima), altrimenti l'email
+  const chi = audit ? pulisci(email) : `${pulisci(studio) || pulisci(email)} | ${pulisci(name)}`;
+  const taskName = audit ? `Audit 18:30 | ${chi}` : `Lead | ${chi}`;
+  const description = (audit ? [
+    `Richiesta: Audit delle 18:30`,
     `Email: ${email}`,
+    `Origine: ${source === 'lead_magnet_footer' ? 'fascia in fondo alla pagina' : 'finestra all\'uscita'} (${source})`,
+    `Pagina: ${page || '-'}`,
+    `Consenso privacy: ${body.consenso ? 'sì' : '-'}`,
+    `Invio automatico del PDF: ${process.env.LEAD_MAGNET_PDF_URL ? 'sì' : 'no, da mandare a mano'}`,
+    `Timestamp: ${timestamp || new Date().toISOString()}`
+  ] : [
+    `Richiesta: Diagnosi di 20 minuti`,
+    `Nome: ${name}`,
+    `Studio: ${studio || '-'}`,
+    `Email: ${email}`,
+    `Professionisti in studio: ${teamSize || '-'}`,
+    `Sistema email: ${emailSystem || '-'}`,
     `Telefono: ${phone || '-'}`,
     `Ruolo: ${role || '-'}`,
-    `Persone nello studio: ${teamSize || '-'}`,
     `Email/PEC medie al giorno: ${dailyEmailVolume || '-'}`,
     `Strumenti in uso oggi: ${currentTools || '-'}`,
     `Problema più urgente: ${urgentProblem || '-'}`,
@@ -53,10 +92,13 @@ module.exports = async (req, res) => {
     `Valore annuale stimato: ${estimatedAnnualValue || '-'}`,
     `Ore mensili stimate: ${estimatedMonthlyHours || '-'}`,
     `Source CTA: ${sourceCta || '-'}`,
+    `Source: ${source}`,
     `Timestamp: ${timestamp || new Date().toISOString()}`
-  ].join('\n');
+  ]).join('\n');
 
-  const basePayload = { name: taskName, description };
+  const prefisso = audit ? '[Audit 18:30]' : '[Diagnosi]';
+  // La Diagnosi resta com'era su ClickUp; l'Audit ha i suoi tag, come le richieste del calcolatore (api/roi-lead.js)
+  const basePayload = audit ? { name: taskName, description, tags: ['lead-magnet', source] } : { name: taskName, description };
   const payloadWithStatus = status ? { ...basePayload, status } : basePayload;
 
   const createTask = async (payload) => {
@@ -80,7 +122,7 @@ module.exports = async (req, res) => {
     }
 
     const text = [
-      `${subjectPrefix}: ${studio} | ${name}`,
+      `${subjectPrefix}: ${chi}`,
       '',
       description,
       errorDetails ? '' : null,
@@ -98,13 +140,48 @@ module.exports = async (req, res) => {
         body: JSON.stringify({
           from: resendFrom,
           to: [notifyEmail],
-          subject: `${subjectPrefix} ${studio} | ${name}`.replace(/[\r\n]+/g, ' ').slice(0, 200),
+          subject: `${subjectPrefix} ${chi}`.replace(/[\r\n]+/g, ' ').slice(0, 200),
           text
         }),
         signal: AbortSignal.timeout(3000)
       });
       const data = await resendRes.json().catch(() => ({}));
       return { ok: resendRes.ok, data };
+    } catch (error) {
+      return { ok: false, error: String(error) };
+    }
+  };
+
+  // Audit: la mail con il link al PDF a chi l'ha chiesto, solo se il PDF è configurato. Un errore qui non fa fallire
+  // la richiesta: resta il task e l'avviso a Federico, che può mandarlo a mano.
+  const sendAudit = async () => {
+    const pdf = process.env.LEAD_MAGNET_PDF_URL;
+    if (!audit || !pdf || !resendKey) return { ok: false, skipped: true };
+    try {
+      const resendRes = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          from: resendFrom,
+          to: [String(email).trim()],
+          reply_to: notifyEmail,
+          subject: 'L’Audit delle 18:30 di INNOVALEX',
+          text: [
+            'Buongiorno,',
+            '',
+            'ecco L’Audit delle 18:30: come uno studio legale di Roma (9 avvocati, 5.850 email al mese) ha tolto il lavoro di segreteria partendo dalla mail.',
+            '',
+            pdf,
+            '',
+            'Se vuoi guardare i flussi del tuo studio, rispondi a questa mail: fissiamo una Diagnosi di 20 minuti.',
+            '',
+            'Federico Garau',
+            'Fondatore, INNOVALEX'
+          ].join('\n')
+        }),
+        signal: AbortSignal.timeout(3000)
+      });
+      return { ok: resendRes.ok, data: await resendRes.json().catch(() => ({})) };
     } catch (error) {
       return { ok: false, error: String(error) };
     }
@@ -127,32 +204,36 @@ module.exports = async (req, res) => {
     }
 
     if (clickupRes.ok) {
-      const notification = await sendNotification('[Diagnosi]');
+      const [notification, inviato] = await Promise.all([sendNotification(prefisso), sendAudit()]);
       if (!notification.ok) {
-        console.error('Diagnosi notification error:', notification.data || notification.error);
+        console.error(`${prefisso} notification error:`, notification.data || notification.error);
+      }
+      if (audit && !inviato.ok && !inviato.skipped) {
+        console.error('Audit email error:', inviato.data || inviato.error);
       }
 
       return res.status(200).json({
         ok: true,
         taskId: data.id,
         taskUrl: data.url || null,
-        notified: notification.ok
+        notified: notification.ok,
+        ...(audit ? { sent: inviato.ok } : {})
       });
     }
 
-    console.error('Diagnosi ClickUp error:', data);
+    console.error(`${prefisso} ClickUp error:`, data);
     clickupError = JSON.stringify(data);
   } catch (error) {
-    console.error('Diagnosi server error:', error);
+    console.error(`${prefisso} server error:`, error);
     clickupError = String(error);
   }
 
-  const fallback = await sendNotification('[Diagnosi Fallback]', clickupError);
+  const [fallback, inviatoRiserva] = await Promise.all([sendNotification(`${prefisso.slice(0, -1)} Fallback]`, clickupError), sendAudit()]);
   if (fallback.ok) {
-    return res.status(200).json({ ok: true, fallback: 'email' });
+    return res.status(200).json({ ok: true, fallback: 'email', ...(audit ? { sent: inviatoRiserva.ok } : {}) });
   }
 
-  console.error('Diagnosi fallback notification error:', fallback.data || fallback.error);
+  console.error(`${prefisso} fallback notification error:`, fallback.data || fallback.error);
   return res.status(500).json({
     ok: false,
     error: 'ClickUp and fallback notification failed'
