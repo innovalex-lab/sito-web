@@ -14,9 +14,17 @@ const esiti = [];
 const ok = (nome, vero, dettaglio = '') => esiti.push({ nome, vero: Boolean(vero), dettaglio });
 const browser = await chromium.launch();
 
-// Ogni invio a /api/lead resta nel browser: si registra il corpo e si risponde ok
+// Ogni invio a /api/lead resta nel browser: si registra il corpo e si risponde ok. Come l'API vera dal 17/12/2026, un
+// indirizzo @tafmail.com (dominio che non riceve mail) è rifiutato con error "email_non_raggiungibile" e non si registra.
+const NON_RAGGIUNGIBILE = 'Questo indirizzo non riceve email: controlla che sia scritto giusto.';
+const rifiutaDominio = async (r) => {
+  if (!/@tafmail\.com$/.test(JSON.parse(r.request().postData() || '{}').email ?? '')) return false;
+  await r.fulfill({ status: 400, contentType: 'application/json', body: '{"ok":false,"error":"email_non_raggiungibile"}' });
+  return true;
+};
 async function intercetta(pagina, inviati, stato = 200) {
   await pagina.route('**/api/lead', async (r) => {
+    if (await rifiutaDominio(r)) return;
     inviati.push(JSON.parse(r.request().postData() || '{}'));
     await r.fulfill({ status: stato, contentType: 'application/json', body: JSON.stringify(stato === 200 ? { ok: true } : { ok: false }) });
   });
@@ -181,6 +189,12 @@ for (const w of [375, 768, 1440]) {
   await p.fill('#phone', '+39 333 123 4567');
   await p.selectOption('#emailSystem', 'Gmail / Google Workspace');
   await p.check('#consenso');
+  await p.fill('#email', 'avv.marino@tafmail.com');
+  await p.click('#lead-form button[type="submit"]');
+  await p.waitForFunction(() => document.querySelector('#err-email') && !document.querySelector('#err-email').hidden && document.activeElement?.id === 'email');
+  ok('Diagnosi: indirizzo che non riceve mail, messaggio sotto l’email e dati nel form', (await p.textContent('#err-email')).trim() === NON_RAGGIUNGIBILE && (await p.inputValue('#firstName')) === 'Prova' && (await p.isHidden('[data-diagnosi-errore]')));
+  await p.fill('#email', 'prova@studio.it');
+  ok('Diagnosi: corretto l’indirizzo torna il messaggio solito', (await p.isHidden('#err-email')) && (await p.textContent('#err-email')).trim() !== NON_RAGGIUNGIBILE);
   await p.click('#lead-form button[type="submit"]');
   await p.waitForSelector('[data-diagnosi-fatto]:not([hidden])');
   const d = inviati[0] ?? {};
@@ -205,8 +219,9 @@ for (const w of [375, 768, 1440]) {
   const p = await ctx.newPage();
   const inviati = [];
   await p.route('**/api/roi-lead', async (r) => {
+    if (await rifiutaDominio(r)) return;
     inviati.push(JSON.parse(r.request().postData() || '{}'));
-    await r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+    await r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true,"sent":true}' });
   });
   await p.goto(url);
   await p.locator('[data-campo="ore"]').fill('3');
@@ -216,9 +231,15 @@ for (const w of [375, 768, 1440]) {
   ok('Calcolo: senza nome e cognome non parte, fuoco sul nome', inviati.length === 0 && (await p.isVisible('#ca-errore')) && (await p.evaluate(() => document.activeElement.id)) === 'ca-nome');
   await p.fill('#ca-nome', 'Sara');
   await p.fill('#ca-cognome', 'Gialli');
+  await p.fill('#ca-email', 'avv.marino@tafmail.com');
+  await p.click('[data-analisi-form] button[type="submit"]');
+  await p.waitForFunction(() => document.activeElement?.id === 'ca-email' && !document.querySelector('#ca-errore').hidden);
+  ok('Calcolo: indirizzo che non riceve mail, messaggio e fuoco sull’email', inviati.length === 0 && (await p.textContent('#ca-errore')).trim() === NON_RAGGIUNGIBILE && (await p.getAttribute('#ca-email', 'aria-invalid')) === 'true');
+  await p.fill('#ca-email', 'calcolo@studio.it');
   await p.click('[data-analisi-form] button[type="submit"]');
   await p.waitForSelector('[data-analisi-fatto]:not([hidden])');
   ok('Calcolo: nome, cognome ed email inviati', inviati[0]?.firstName === 'Sara' && inviati[0]?.lastName === 'Gialli' && inviati[0]?.email === 'calcolo@studio.it', JSON.stringify(inviati[0]));
+  ok('Calcolo: con l’invio automatico la conferma dice che il calcolo è partito', (await p.textContent('[data-analisi-fatto] [data-inviato]')).startsWith('Ti abbiamo inviato il calcolo dettagliato'));
   await ctx.close();
 }
 
@@ -235,8 +256,13 @@ for (const w of [375, 768, 1440]) {
   ok('Audit fascia: fuoco sul nome', await p.evaluate(() => document.activeElement?.hasAttribute('data-audit-nome')));
   await f.locator('[data-audit-nome]').fill('Anna');
   await f.locator('[data-audit-cognome]').fill('Verdi');
-  await f.locator('input[type="email"]').fill('audit@studio.it');
+  await f.locator('input[type="email"]').fill('avv.marino@tafmail.com');
   await f.locator('input[type="checkbox"]').check();
+  await f.locator('button[type="submit"]').click();
+  const errEmail = f.locator('input[type="email"]').evaluate((e) => e.getAttribute('aria-describedby'));
+  await p.waitForFunction((id) => !document.getElementById(id).hidden, await errEmail);
+  ok('Audit fascia: indirizzo che non riceve mail, messaggio e fuoco sull’email', inviati.length === 0 && (await p.textContent(`#${await errEmail}`)).trim() === NON_RAGGIUNGIBILE && (await p.evaluate(() => document.activeElement?.hasAttribute('data-audit-email'))) && (await f.locator('[data-audit-errore]').isHidden()));
+  await f.locator('input[type="email"]').fill('audit@studio.it');
   await f.locator('button[type="submit"]').click();
   await p.waitForSelector('#audit [data-audit-fatto]:not([hidden])');
   ok('Audit fascia: source lead_magnet_footer, nome e cognome', inviati[0]?.source === 'lead_magnet_footer' && inviati[0]?.email === 'audit@studio.it' && inviati[0]?.firstName === 'Anna' && inviati[0]?.lastName === 'Verdi' && inviati[0]?.name === 'Anna Verdi', JSON.stringify(inviati[0]));

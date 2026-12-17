@@ -9,7 +9,7 @@
 
 import { evento } from './statistiche';
 import { segnaConvertito } from './conversione';
-import { leadMagnet } from '../content/lead-magnet';
+import { leadMagnet, erroreEmailNonRaggiungibile } from '../content/lead-magnet';
 import { linkCalendario } from '../content/calendario';
 
 let ultimoCta = 'direct';
@@ -48,8 +48,11 @@ function avvia(area: HTMLElement) {
   let tentato = false;
   let inVolo = false;
 
-  function segna(id: string, sbagliato: boolean) {
+  function segna(id: string, sbagliato: boolean, testo?: string) {
     const messaggio = form.querySelector<HTMLElement>(`#err-${id}`)!;
+    // Il messaggio dell'indirizzo che non riceve mail sostituisce per un momento quello solito, che poi torna
+    messaggio.dataset.testo ??= messaggio.textContent ?? '';
+    messaggio.textContent = testo ?? messaggio.dataset.testo;
     messaggio.hidden = !sbagliato;
     const b = form.querySelector<HTMLElement>(`#${id}`)!;
     if (sbagliato) b.setAttribute('aria-invalid', 'true');
@@ -160,8 +163,11 @@ function avvia(area: HTMLElement) {
       fatto.querySelector<HTMLElement>('[tabindex="-1"]')!.focus();
     } catch (e) {
       console.warn('Richiesta di diagnosi non inviata:', e);
-      // I dati restano nel form: basta premere di nuovo.
-      erroreRete.hidden = false;
+      // I dati restano nel form: basta premere di nuovo, o correggere l'email se il suo dominio non riceve mail.
+      if ((e as Error).message === 'email_non_raggiungibile') {
+        segna('email', true, erroreEmailNonRaggiungibile);
+        campo('email').focus();
+      } else erroreRete.hidden = false;
     } finally {
       clearTimeout(limite);
       inVolo = false;

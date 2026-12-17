@@ -8,6 +8,7 @@ import { calcola, euro, formula, testiEsito, type Esito } from '../lib/calcolo';
 import { evento } from './statistiche';
 // Dal 16/12/2026: una richiesta riuscita conta come conversione (niente finestra all'uscita né barra dell'Audit)
 import { segnaConvertito } from './conversione';
+import { erroreEmailNonRaggiungibile } from '../content/lead-magnet';
 
 const radice = document.querySelector<HTMLElement>('[data-calcolatore]');
 if (radice) avvia(radice);
@@ -180,13 +181,22 @@ function avvia(radice: HTMLElement) {
       inviata = true;
       evento('Calcolo richiesto');
       segnaConvertito();
+      // Con l'invio automatico (Brevo, dal 17/12/2026) la conferma dice che il calcolo è già partito
+      if (dati.sent) {
+        const testo = fatto.querySelector<HTMLElement>('[data-inviato]');
+        if (testo) testo.textContent = testo.dataset.inviato!;
+      }
       form.reset();
       modulo.hidden = true;
       fatto.hidden = false;
     } catch (e) {
       console.warn('Richiesta del calcolo dettagliato non inviata:', e);
-      // L'email resta nel campo: basta premere di nuovo.
-      mostraErrore(errore.dataset.erroreRete!);
+      // L'email resta nel campo: basta premere di nuovo, o correggerla se il suo dominio non riceve mail.
+      if ((e as Error).message === 'email_non_raggiungibile') {
+        email.setAttribute('aria-invalid', 'true');
+        mostraErrore(erroreEmailNonRaggiungibile);
+        email.focus();
+      } else mostraErrore(errore.dataset.erroreRete!);
     } finally {
       clearTimeout(limite);
       inVolo = false;

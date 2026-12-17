@@ -131,7 +131,11 @@ const browserChecks = async (browser) => {
   await slow.context.close();
 };
 
-const callApi = async (fetchStub, env = {}, body = { name: 'Nome', studio: 'Studio', email: 'a@example.com', phone: '333' }) => {
+// Il DNS non si interroga nelle prove: irraggiungibili solo gli indirizzi @tafmail.com (api/_email.js, emailRaggiungibile)
+const posta = require('../../api/_email.js');
+const callApi = async (fetchStub, env = {}, body = { name: 'Nome', studio: 'Studio', email: 'a@example.com', phone: '333' }, api = 'lead') => {
+  const savedDns = posta.emailRaggiungibile;
+  posta.emailRaggiungibile = async (e) => !String(e).endsWith('@tafmail.com');
   const names = ['CLICKUP_TOKEN', 'CLICKUP_LIST_ID', 'CLICKUP_STATUS', 'RESEND_API_KEY', 'RESEND_FROM_EMAIL', 'ROI_LEAD_NOTIFY_EMAIL',
     'BREVO_API_KEY', 'BREVO_LIST_AUDIT', 'BREVO_LIST_DIAGNOSI', 'BREVO_SENDER_EMAIL', 'BREVO_SENDER_NAME', 'BREVO_REPLY_TO', 'LEAD_MAGNET_PDF_URL'];
   const savedEnv = Object.fromEntries(names.map((key) => [key, process.env[key]]));
@@ -154,8 +158,9 @@ const callApi = async (fetchStub, env = {}, body = { name: 'Nome', studio: 'Stud
     json(payload) { result.body = payload; return this; }
   };
   try {
-    await require('../../api/lead.js')({ method: 'POST', body }, res);
+    await require(`../../api/${api}.js`)({ method: 'POST', body }, res);
   } finally {
+    posta.emailRaggiungibile = savedDns;
     global.fetch = savedFetch;
     console.error = savedError;
     names.forEach((key) => {
@@ -208,7 +213,67 @@ const apiChecks = async () => {
   r = await callApi(() => { throw new Error('non deve chiamare'); }, {}, { name: 'Solo nome' });
   assert.strictEqual(r.status, 400);
   assert.strictEqual(r.requests.length, 0);
+
+  // Dal 17/12/2026: dominio che non riceve mail, e Audit senza nome
+  r = await callApi(() => { throw new Error('non deve chiamare'); }, {}, { firstName: 'Avv', lastName: 'Marino', email: 'avv.marino@tafmail.com', source: 'lead_magnet_footer' });
+  assert.deepStrictEqual([r.status, r.body.error, r.requests.length], [400, 'email_non_raggiungibile', 0]);
+  r = await callApi(() => { throw new Error('non deve chiamare'); }, {}, { email: 'a@example.com', source: 'lead_magnet_footer' });
+  assert.deepStrictEqual([r.status, r.requests.length], [400, 0]);
   await brevoChecks();
+  await calcoloChecks();
+};
+
+// Calcolo dettagliato (api/roi-lead.js, dal 17/12/2026): lista 5, mail con il PDF, nome e cognome obbligatori
+const richiestaCalcolo = {
+  firstName: 'sara', lastName: 'Gialli', email: 's@example.com',
+  ore_giorno: '1.5', tariffa_oraria: '150', numero_avvocati: '5',
+  modulo_simulato: 'VISIBILITÀ ECONOMICA, ORDINE OPERATIVO, GOVERNANCE OPERATIVA',
+  valore_annuale_calcolato: '86.625 €', ore_mese_recuperate: '48h', risparmio_mensile: '7.219 €', source: 'calcolatore_roi'
+};
+const calcoloChecks = async () => {
+  const ok = (q) => (q.url.includes('clickup') ? reply(200, { id: 'task-r' }) : reply(201, { id: 1, messageId: 'm' }));
+  let r = await callApi(ok, conBrevo, richiestaCalcolo, 'roi-lead');
+  assert.deepStrictEqual([r.status, r.body.ok, r.body.taskId, r.body.notified, r.body.sent], [200, true, 'task-r', true, true]);
+  assert.deepStrictEqual(r.requests.find((q) => isBrevo(q, '/contacts')).body,
+    { email: 's@example.com', attributes: { NOME: 'Sara', COGNOME: 'Gialli' }, listIds: [5], updateEnabled: true });
+  const mail = r.requests.find((q) => isBrevo(q, '/smtp/email') && q.body.to[0].email === 's@example.com');
+  assert.strictEqual(mail.body.subject, 'Sara, il calcolo per il tuo studio');
+  assert.match(mail.body.htmlContent, /48,1 h/);
+  assert.match(mail.body.htmlContent, /86\.625\s€/);
+  assert.match(mail.body.htmlContent, /Documenti e scadenze/);
+  assert.match(mail.body.textContent, /1,5 h al giorno × 220 giorni × 5 avvocati × 35% × 150\s€\/h = 86\.625\s€/);
+  assert.strictEqual(mail.body.attachment.length, 1);
+  assert.strictEqual(Buffer.from(mail.body.attachment[0].content, 'base64').subarray(0, 5).toString(), '%PDF-');
+  assert.match(mail.body.attachment[0].name, /\.pdf$/);
+  const avviso = r.requests.find((q) => isBrevo(q, '/smtp/email') && q.body.to[0].email === 'federico.garau@innovalexai.it');
+  assert.ok(avviso.body.subject.startsWith('[ROI Lead] sara Gialli | s@example.com'));
+  assert.deepStrictEqual(avviso.body.replyTo, { email: 's@example.com', name: 'sara Gialli' });
+  const task = r.requests.find((q) => q.url.includes('clickup')).body;
+  assert.match(task.description, /Nome: sara\nCognome: Gialli/);
+  assert.match(task.description, /Invio automatico del calcolo con il PDF: sì, con Brevo/);
+
+  // Senza nome o cognome, o con un dominio che non riceve mail: niente
+  for (const body of [{ ...richiestaCalcolo, firstName: '' }, { ...richiestaCalcolo, lastName: ' ' }]) {
+    r = await callApi(() => { throw new Error('non deve chiamare'); }, conBrevo, body, 'roi-lead');
+    assert.deepStrictEqual([r.status, r.requests.length], [400, 0]);
+  }
+  r = await callApi(() => { throw new Error('non deve chiamare'); }, conBrevo, { ...richiestaCalcolo, email: 'avv.marino@tafmail.com' }, 'roi-lead');
+  assert.deepStrictEqual([r.status, r.body.error, r.requests.length], [400, 'email_non_raggiungibile', 0]);
+
+  // Moduli mancanti: niente calcolo né PDF, ma la richiesta arriva (contatto e avviso)
+  r = await callApi(ok, conBrevo, { ...richiestaCalcolo, modulo_simulato: '-' }, 'roi-lead');
+  assert.deepStrictEqual([r.body.ok, r.body.sent], [true, false]);
+  assert.strictEqual(r.requests.filter((q) => isBrevo(q, '/smtp/email')).length, 1, 'solo l\'avviso');
+
+  // Senza Brevo: avviso con Resend come prima, calcolo da mandare a mano
+  r = await callApi((q) => (isMail(q) ? reply(200, { id: 'm' }) : reply(200, { id: 'task-s' })), {}, richiestaCalcolo, 'roi-lead');
+  assert.deepStrictEqual([r.body.ok, r.body.notified, r.body.sent, r.mails.length], [true, true, false, 1]);
+  assert.match(r.mails[0].body.text, /Invio automatico del calcolo con il PDF: no, da mandare a mano/);
+
+  // ClickUp giù e avviso fallito, ma contatto su Brevo e calcolo inviato
+  r = await callApi((q) => (q.url.includes('clickup') || (isBrevo(q, '/smtp/email') && q.body.to[0].email === 'federico.garau@innovalexai.it')
+    ? reply(500, { err: 'giu' }) : reply(201, { id: 1 })), conBrevo, richiestaCalcolo, 'roi-lead');
+  assert.deepStrictEqual(r.body, { ok: true, fallback: 'brevo', sent: true });
 };
 
 // Brevo (dal 17/12/2026, api/_email.js): liste 3 (Audit) e 4 (Diagnosi), mail 1 dell'Audit, avvisi a Federico

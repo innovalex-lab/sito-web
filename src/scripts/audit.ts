@@ -6,7 +6,7 @@
 // - Errori accanto al campo; con un errore di rete l'email resta nel form. Doppio invio bloccato, limite di 25 s.
 // - Dopo l'invio: la conferma al posto del form, il fuoco sulla conferma, e da questo browser la finestra all'uscita
 //   non compare più (src/scripts/conversione.ts).
-import { leadMagnet } from '../content/lead-magnet';
+import { leadMagnet, erroreEmailNonRaggiungibile } from '../content/lead-magnet';
 import { evento } from './statistiche';
 import { segnaConvertito } from './conversione';
 
@@ -31,8 +31,11 @@ function avvia(area: HTMLElement) {
   const grazie = area.dataset.grazie;
   let uscita = false;
 
-  const segna = (campo: HTMLInputElement, sbagliato: boolean) => {
+  const segna = (campo: HTMLInputElement, sbagliato: boolean, testo?: string) => {
     const messaggio = document.getElementById(campo.getAttribute('aria-describedby')!)!;
+    // Il messaggio dell'indirizzo che non riceve mail sostituisce per un momento quello solito, che poi torna
+    messaggio.dataset.testo ??= messaggio.textContent ?? '';
+    messaggio.textContent = testo ?? messaggio.dataset.testo;
     messaggio.hidden = !sbagliato;
     if (sbagliato) campo.setAttribute('aria-invalid', 'true');
     else campo.removeAttribute('aria-invalid');
@@ -109,7 +112,10 @@ function avvia(area: HTMLElement) {
       stato.querySelector<HTMLElement>('[tabindex="-1"]')!.focus();
     } catch (e) {
       console.warn('Richiesta dell’Audit non inviata:', e);
-      erroreRete.hidden = false;
+      if ((e as Error).message === 'email_non_raggiungibile') {
+        segna(email, true, erroreEmailNonRaggiungibile);
+        email.focus();
+      } else erroreRete.hidden = false;
     } finally {
       clearTimeout(limite);
       if (uscita) return;

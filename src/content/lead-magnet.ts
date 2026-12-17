@@ -11,6 +11,11 @@
 //    build, la conferma dice "subito disponibile" e mostra il pulsante per scaricarlo. Se manca, la conferma promette
 //    l'invio via email entro un giorno lavorativo (l'Audit parte a mano) e la build lo segnala.
 
+// Dal 17/12/2026: /api/lead e /api/roi-lead rifiutano gli indirizzi il cui dominio non riceve mail (api/_email.js,
+// emailRaggiungibile) con error "email_non_raggiungibile". Questo è il messaggio sotto il campo email, in tutti i form
+// (src/scripts/audit.ts, diagnosi.ts, calcolatore.ts).
+export const erroreEmailNonRaggiungibile = 'Questo indirizzo non riceve email: controlla che sia scritto giusto.';
+
 export const leadMagnet = {
   // Dove si inviano i form dell'Audit. Di default la stessa funzione della Diagnosi (api/lead.js), che li riconosce
   // dal campo `source`. Per usare un altro servizio (n8n, Formspree, un webhook) basta cambiare questo indirizzo:

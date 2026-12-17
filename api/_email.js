@@ -7,12 +7,16 @@
 //   - lista 3 "Audit 18:30": chi chiede l'Audit. L'ingresso in lista fa partire il flusso delle mail successive
 //     (automazione su Brevo); chi entra nella lista 4 esce dal flusso;
 //   - lista 4 "Diagnosi": chi compila il form della Diagnosi (home, /audit/grazie, /video).
+//   - lista 5 "Calcolo": chi chiede il calcolo dettagliato al calcolatore (api/roi-lead.js), che riceve subito la mail
+//     con il calcolo e il PDF personalizzato (api/_calcolo.js).
 // La prima mail dell'Audit (il PDF) parte da qui, subito, e non da Brevo: così la conferma sul sito dice il vero
 // ("ti abbiamo inviato l'Audit") solo se Brevo l'ha accettata.
 // Variabili d'ambiente (Vercel): BREVO_API_KEY (obbligatoria; senza, niente Brevo e tutto come prima). Facoltative:
-// BREVO_LIST_AUDIT (3), BREVO_LIST_DIAGNOSI (4), BREVO_SENDER_EMAIL (federico@mail.innovalexai.it),
+// BREVO_LIST_AUDIT (3), BREVO_LIST_DIAGNOSI (4), BREVO_LIST_CALCOLO (5), BREVO_SENDER_EMAIL (federico@mail.innovalexai.it),
 // BREVO_SENDER_NAME (INNOVALEX), BREVO_REPLY_TO (info@innovalexai.it, alias della casella Google di Federico).
 // Testi sempre al plurale (INNOVALEX, "ti abbiamo inviato"), mai in prima persona singolare.
+
+const dns = require('node:dns').promises;
 
 const BREVO = 'https://api.brevo.com/v3';
 const SITO = 'https://www.innovalexai.it';
@@ -21,7 +25,8 @@ const impostazioni = () => ({
   chiave: process.env.BREVO_API_KEY,
   liste: {
     audit: Number(process.env.BREVO_LIST_AUDIT || 3),
-    diagnosi: Number(process.env.BREVO_LIST_DIAGNOSI || 4)
+    diagnosi: Number(process.env.BREVO_LIST_DIAGNOSI || 4),
+    calcolo: Number(process.env.BREVO_LIST_CALCOLO || 5)
   },
   mittente: {
     name: process.env.BREVO_SENDER_NAME || 'INNOVALEX',
@@ -73,7 +78,8 @@ const salvaContatto = async ({ email, nome, cognome, lista }) => {
   }
 };
 
-const mandaMail = async ({ a, nome, oggetto, html: corpoHtml, testo, etichette, risposte }) => {
+// allegati: [{ name, content }] con content in base64 (il PDF del calcolo, api/_calcolo.js)
+const mandaMail = async ({ a, nome, oggetto, html: corpoHtml, testo, etichette, risposte, allegati }) => {
   const { mittente, risposte: rispostePredefinite } = impostazioni();
   try {
     return await chiamaBrevo('/smtp/email', {
@@ -83,8 +89,9 @@ const mandaMail = async ({ a, nome, oggetto, html: corpoHtml, testo, etichette, 
       subject: oggetto.replace(/[\r\n]+/g, ' ').slice(0, 200),
       htmlContent: corpoHtml,
       textContent: testo,
-      ...(etichette ? { tags: etichette } : {})
-    });
+      ...(etichette ? { tags: etichette } : {}),
+      ...(allegati ? { attachment: allegati } : {})
+    }, allegati ? 8000 : 4000);
   } catch (error) {
     return { ok: false, error: String(error) };
   }
@@ -161,4 +168,30 @@ ${pulsante(video, 'Guarda il video di 2 minuti')}
   return { oggetto, html: corpoHtml, testo };
 };
 
-module.exports = { brevoAttivo, nomeProprio, salvaContatto, mandaMail, mailAudit };
+// ---------- L'indirizzo può ricevere mail? ----------
+// Dal 17/12/2026: una richiesta con avv.marino@tafmail.com (dominio in vendita, che nel DNS dichiara di non ricevere
+// mail) è arrivata e non si poteva ricontattare. Prima di accettare un form si guarda il DNS del dominio:
+//   - il dominio non esiste, o dichiara "nessuna mail" (MX nullo, RFC 7505), o non ha né MX né indirizzo: no;
+//   - in ogni altro caso, anche se il DNS non risponde in tempo: sì (meglio una richiesta in più che una persa).
+const RISPOSTA_DNS_MS = 2500;
+const entroTempo = (promessa) => Promise.race([promessa, new Promise((_, no) => setTimeout(() => no(Object.assign(new Error('tempo'), { code: 'TEMPO' })), RISPOSTA_DNS_MS))]);
+const emailRaggiungibile = async (indirizzo) => {
+  const dominio = String(indirizzo).trim().split('@').pop().toLowerCase().replace(/\.$/, '');
+  if (!dominio || !dominio.includes('.')) return false;
+  try {
+    const mx = await entroTempo(dns.resolveMx(dominio));
+    return mx.some((r) => r.exchange && r.exchange !== '.');
+  } catch (e) {
+    if (e.code === 'ENOTFOUND') return false;
+    if (e.code !== 'ENODATA') return true;
+  }
+  // Senza MX vale l'indirizzo del dominio (RFC 5321)
+  try {
+    const a = await entroTempo(dns.resolve(dominio));
+    return a.length > 0;
+  } catch (e) {
+    return !(e.code === 'ENOTFOUND' || e.code === 'ENODATA');
+  }
+};
+
+module.exports = { emailRaggiungibile, brevoAttivo, nomeProprio, salvaContatto, mandaMail, mailAudit };

@@ -255,6 +255,8 @@ export const calcolatore = {
     emailNonValida: 'Inserisci un indirizzo email valido.',
     fatto: 'Perfetto.',
     fattoTesto: 'Riceverai il calcolo dettagliato entro 24 ore.',
+    // Dal 17/12/2026, quando /api/roi-lead risponde sent: true (Brevo, calcolo e PDF già partiti)
+    fattoInviato: 'Ti abbiamo inviato il calcolo dettagliato, con il PDF per il tuo studio: arriva tra pochi secondi. Se non lo vedi, controlla anche Spam o Promozioni.',
   },
 };
 
