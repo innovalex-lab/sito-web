@@ -92,12 +92,23 @@ const t = testiEsito(iniziale);
             <h3 class="ca-titolo">{c.analisi.titolo}</h3>
             <p class="ca-testo">{c.analisi.testo}</p>
             <form class="ca-modulo" novalidate data-analisi-form>
+              {/* Nome e cognome dal 17/12/2026, come in tutti i form */}
+              <div class="ca-nomi">
+                <div>
+                  <label for="ca-nome">{c.analisi.nome}</label>
+                  <input id="ca-nome" name="firstName" type="text" autocomplete="given-name" required aria-describedby="ca-errore" />
+                </div>
+                <div>
+                  <label for="ca-cognome">{c.analisi.cognome}</label>
+                  <input id="ca-cognome" name="lastName" type="text" autocomplete="family-name" required aria-describedby="ca-errore" />
+                </div>
+              </div>
               <label for="ca-email">{c.analisi.campo}</label>
               <div class="ca-riga">
                 <input id="ca-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="ca-errore" />
                 <button type="submit" class="btn btn-primario" data-testo={c.analisi.pulsante} data-invio={c.analisi.invio}>{c.analisi.pulsante}</button>
               </div>
-              <p id="ca-errore" class="ca-errore" role="alert" hidden data-errore-rete={c.analisi.errore} data-errore-email={c.analisi.emailNonValida}></p>
+              <p id="ca-errore" class="ca-errore" role="alert" hidden data-errore-rete={c.analisi.errore} data-errore-email={c.analisi.emailNonValida} data-errore-nome={c.analisi.nomeMancante}></p>
             </form>
             <p class="ca-privacy">{c.analisi.privacy} <a href="/privacy-policy.html">{c.analisi.privacyLink}</a>.</p>
           </div>

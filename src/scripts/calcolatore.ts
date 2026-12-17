@@ -29,6 +29,8 @@ function avvia(radice: HTMLElement) {
   const form = analisi.querySelector<HTMLFormElement>('[data-analisi-form]')!;
   const fatto = analisi.querySelector<HTMLElement>('[data-analisi-fatto]')!;
   const email = form.querySelector<HTMLInputElement>('input[type="email"]')!;
+  const nome = form.querySelector<HTMLInputElement>('#ca-nome')!;
+  const cognome = form.querySelector<HTMLInputElement>('#ca-cognome')!;
   const pulsante = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const errore = form.querySelector<HTMLElement>('#ca-errore')!;
   const stima = esito('stima').textContent ?? '';
@@ -122,7 +124,16 @@ function avvia(radice: HTMLElement) {
     ev.preventDefault();
     if (inVolo) return; // doppio clic o Invio ripetuto
     errore.hidden = true;
-    email.removeAttribute('aria-invalid');
+    for (const c of [nome, cognome, email]) c.removeAttribute('aria-invalid');
+
+    // Nome e cognome obbligatori (dal 17/12/2026): il fuoco va al primo che manca
+    const mancante = [nome, cognome].find((c) => c.value.trim() === '');
+    if (mancante) {
+      for (const c of [nome, cognome]) if (c.value.trim() === '') c.setAttribute('aria-invalid', 'true');
+      mostraErrore(errore.dataset.erroreNome!);
+      mancante.focus();
+      return;
+    }
 
     const indirizzo = email.value.trim();
     if (!/\S+@\S+\.\S+/.test(indirizzo)) {
@@ -135,6 +146,8 @@ function avvia(radice: HTMLElement) {
     // Stessi campi e formato di main: valori dei cursori come testo, euro come mostrati a schermo,
     // ore al mese intere seguite da "h" (come main, anche se a schermo ora hanno un decimale).
     const payload = {
+      firstName: nome.value.trim(),
+      lastName: cognome.value.trim(),
       email: indirizzo,
       ore_giorno: cursore('ore').value,
       tariffa_oraria: cursore('tariffa').value,

@@ -159,14 +159,15 @@ for (const w of [375, 768, 1440]) {
   await p.route('https://app.cal.com/**', (r) => (chiamateCal.push(r.request().url()), r.fulfill({ contentType: 'text/javascript', body: '' })));
   await p.goto(url);
   const campi = await p.$$eval('#lead-form :is(input, select)', (c) => c.map((x) => x.name));
-  ok('Diagnosi: sei campi (con studio e cellulare) più il consenso', campi.join(',') === 'name,studio,email,phone,teamSize,emailSystem,consenso', campi.join(','));
+  ok('Diagnosi: sette campi (nome e cognome separati, studio, cellulare) più il consenso', campi.join(',') === 'firstName,lastName,studio,email,phone,teamSize,emailSystem,consenso', campi.join(','));
   ok('Diagnosi: opzioni dei professionisti', (await p.$$eval('#teamSize option', (o) => o.map((x) => x.value).filter(Boolean).join('|'))) === '1–3|4–10|11–20|20+');
   ok('Diagnosi: opzioni del sistema email', (await p.$$eval('#emailSystem option', (o) => o.map((x) => x.value).filter(Boolean).join('|'))) === 'Outlook / Microsoft 365|Gmail / Google Workspace|Altro IMAP / Webmail');
   await p.click('#lead-form button[type="submit"]');
-  ok('Diagnosi: errori con il form vuoto', (await p.locator('#lead-form .mo-errore:visible').count()) === 7 && inviati.length === 0);
+  ok('Diagnosi: errori con il form vuoto', (await p.locator('#lead-form .mo-errore:visible').count()) === 8 && inviati.length === 0);
   ok('Diagnosi: nessuna chiamata a Cal.com prima dell’invio', chiamateCal.length === 0, chiamateCal.join(' '));
-  ok('Diagnosi: fuoco sul primo campo sbagliato', (await p.evaluate(() => document.activeElement.id)) === 'name');
-  await p.fill('#name', 'Avv. Prova Test');
+  ok('Diagnosi: fuoco sul primo campo sbagliato', (await p.evaluate(() => document.activeElement.id)) === 'firstName');
+  await p.fill('#firstName', 'Prova');
+  await p.fill('#lastName', 'Test');
   await p.fill('#email', 'prova@studio.it');
   await p.fill('#phone', '12');
   await p.selectOption('#teamSize', '4–10');
@@ -183,7 +184,7 @@ for (const w of [375, 768, 1440]) {
   await p.click('#lead-form button[type="submit"]');
   await p.waitForSelector('[data-diagnosi-fatto]:not([hidden])');
   const d = inviati[0] ?? {};
-  ok('Diagnosi: chiavi inviate', d.source === 'diagnosi' && d.emailSystem === 'Gmail / Google Workspace' && d.teamSize === '4–10' && d.name && d.email && d.phone === '+39 333 123 4567' && d.studio === 'Studio Legale Bianchi', JSON.stringify(d));
+  ok('Diagnosi: chiavi inviate', d.source === 'diagnosi' && d.emailSystem === 'Gmail / Google Workspace' && d.teamSize === '4–10' && d.name === 'Prova Test' && d.firstName === 'Prova' && d.lastName === 'Test' && d.email && d.phone === '+39 333 123 4567' && d.studio === 'Studio Legale Bianchi', JSON.stringify(d));
   // calcom.ts arriva con un import dinamico: online ci mette un attimo
   await p.waitForFunction(() => window.Cal?.ns?.innovalex?.q?.length, null, { timeout: 15000 }).catch(() => {});
   const cal = await p.evaluate(() => {
@@ -192,9 +193,32 @@ for (const w of [375, 768, 1440]) {
     return { titolo: document.querySelector('[data-diagnosi-fatto] .mo-fatto-titolo')?.textContent, inline, riserva: document.querySelector('[data-cal-pagina]')?.href };
   });
   ok('Diagnosi: dopo l’invio la riga del calendario', cal.titolo === 'Richiesta ricevuta. Scegli direttamente giorno e ora per i 20 minuti di Diagnosi:', cal.titolo);
-  ok('Diagnosi: Cal.com caricato solo dopo l’invio, con nome, email e studio', chiamateCal.length === 1 && chiamateCal[0].endsWith('/embed/embed.js') && cal.inline?.calLink === 'federico-garau-innovalex/innovalex' && cal.inline?.config?.name === 'Avv. Prova Test' && cal.inline?.config?.email === 'prova@studio.it' && cal.inline?.config?.['Studio-legale'] === 'Studio Legale Bianchi', JSON.stringify({ chiamateCal, inline: cal.inline }));
-  ok('Diagnosi: link di riserva a Cal.com con nome, email e studio', /^https:\/\/cal\.com\/federico-garau-innovalex\/innovalex\?name=Avv\.\+Prova\+Test&email=prova%40studio\.it&Studio-legale=Studio\+Legale\+Bianchi$/.test(cal.riserva ?? ''), cal.riserva);
+  ok('Diagnosi: Cal.com caricato solo dopo l’invio, con nome, email e studio', chiamateCal.length === 1 && chiamateCal[0].endsWith('/embed/embed.js') && cal.inline?.calLink === 'federico-garau-innovalex/innovalex' && cal.inline?.config?.name === 'Prova Test' && cal.inline?.config?.email === 'prova@studio.it' && cal.inline?.config?.['Studio-legale'] === 'Studio Legale Bianchi', JSON.stringify({ chiamateCal, inline: cal.inline }));
+  ok('Diagnosi: link di riserva a Cal.com con nome, email e studio', /^https:\/\/cal\.com\/federico-garau-innovalex\/innovalex\?name=Prova\+Test&email=prova%40studio\.it&Studio-legale=Studio\+Legale\+Bianchi$/.test(cal.riserva ?? ''), cal.riserva);
   ok('Diagnosi: conversione salvata', await p.evaluate(() => Boolean(localStorage.getItem('innovalex_converted_at'))));
+  await ctx.close();
+}
+
+// ---------- Calcolo dettagliato (calcolatore): nome e cognome obbligatori dal 17/12/2026 ----------
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const p = await ctx.newPage();
+  const inviati = [];
+  await p.route('**/api/roi-lead', async (r) => {
+    inviati.push(JSON.parse(r.request().postData() || '{}'));
+    await r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+  });
+  await p.goto(url);
+  await p.locator('[data-campo="ore"]').fill('3');
+  await p.waitForSelector('[data-analisi]:not([hidden])');
+  await p.fill('#ca-email', 'calcolo@studio.it');
+  await p.click('[data-analisi-form] button[type="submit"]');
+  ok('Calcolo: senza nome e cognome non parte, fuoco sul nome', inviati.length === 0 && (await p.isVisible('#ca-errore')) && (await p.evaluate(() => document.activeElement.id)) === 'ca-nome');
+  await p.fill('#ca-nome', 'Sara');
+  await p.fill('#ca-cognome', 'Gialli');
+  await p.click('[data-analisi-form] button[type="submit"]');
+  await p.waitForSelector('[data-analisi-fatto]:not([hidden])');
+  ok('Calcolo: nome, cognome ed email inviati', inviati[0]?.firstName === 'Sara' && inviati[0]?.lastName === 'Gialli' && inviati[0]?.email === 'calcolo@studio.it', JSON.stringify(inviati[0]));
   await ctx.close();
 }
 
@@ -207,12 +231,15 @@ for (const w of [375, 768, 1440]) {
   await p.goto(url);
   const f = p.locator('#audit');
   await f.locator('button[type="submit"]').click();
-  ok('Audit fascia: errori senza email e consenso', (await f.locator('.audit-errore:visible').count()) === 2 && inviati.length === 0);
+  ok('Audit fascia: errori senza nome, cognome, email e consenso', (await f.locator('.audit-errore:visible').count()) === 4 && inviati.length === 0);
+  ok('Audit fascia: fuoco sul nome', await p.evaluate(() => document.activeElement?.hasAttribute('data-audit-nome')));
+  await f.locator('[data-audit-nome]').fill('Anna');
+  await f.locator('[data-audit-cognome]').fill('Verdi');
   await f.locator('input[type="email"]').fill('audit@studio.it');
   await f.locator('input[type="checkbox"]').check();
   await f.locator('button[type="submit"]').click();
   await p.waitForSelector('#audit [data-audit-fatto]:not([hidden])');
-  ok('Audit fascia: source lead_magnet_footer', inviati[0]?.source === 'lead_magnet_footer' && inviati[0]?.email === 'audit@studio.it', JSON.stringify(inviati[0]));
+  ok('Audit fascia: source lead_magnet_footer, nome e cognome', inviati[0]?.source === 'lead_magnet_footer' && inviati[0]?.email === 'audit@studio.it' && inviati[0]?.firstName === 'Anna' && inviati[0]?.lastName === 'Verdi' && inviati[0]?.name === 'Anna Verdi', JSON.stringify(inviati[0]));
   ok('Audit fascia: invito alla Diagnosi nella conferma', await p.locator('#audit [data-audit-fatto] a[href="#contatti"]').isVisible());
   ok('Audit fascia: senza invio automatico niente "inviato"', !(await p.locator('#audit [data-stato="inviato"]').isVisible()) && (await p.locator('#audit [data-stato="pdf"], #audit [data-stato="mano"]').filter({ visible: true }).count()) === 1);
   await ctx.close();
@@ -222,6 +249,8 @@ for (const w of [375, 768, 1440]) {
   const p2 = await ctx2.newPage();
   await intercetta(p2, [], 500);
   await p2.goto(url);
+  await p2.fill('#audit [data-audit-nome]', 'Anna');
+  await p2.fill('#audit [data-audit-cognome]', 'Verdi');
   await p2.fill('#audit input[type="email"]', 'audit@studio.it');
   await p2.check('#audit input[type="checkbox"]');
   await p2.click('#audit button[type="submit"]');
@@ -236,6 +265,8 @@ for (const w of [375, 768, 1440]) {
   const p = await ctx.newPage();
   await p.route('**/api/lead', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true,"sent":true}' }));
   await p.goto(url);
+  await p.fill('#audit [data-audit-nome]', 'Anna');
+  await p.fill('#audit [data-audit-cognome]', 'Verdi');
   await p.fill('#audit input[type="email"]', 'audit@studio.it');
   await p.check('#audit input[type="checkbox"]');
   await p.click('#audit button[type="submit"]');
@@ -264,7 +295,7 @@ const aperta = (p) => p.evaluate(() => document.querySelector('[data-uscita]').o
   const attr = await p.evaluate(() => { const d = document.querySelector('[data-uscita]'); return [d.getAttribute('role'), d.getAttribute('aria-modal')]; });
   ok('Uscita: role="dialog" e aria-modal', attr[0] === 'dialog' && attr[1] === 'true');
   ok('Uscita: data salvata', await p.evaluate(() => Boolean(localStorage.getItem('innovalex_exit_shown_at'))));
-  ok('Uscita: fuoco sull’email', await p.evaluate(() => document.activeElement?.type === 'email' && document.activeElement.closest('dialog')));
+  ok('Uscita: fuoco sul nome', await p.evaluate(() => document.activeElement?.hasAttribute('data-audit-nome') && document.activeElement.closest('dialog')));
   for (let i = 0; i < 8; i++) await p.keyboard.press('Tab');
   ok('Uscita: il fuoco resta dentro', await p.evaluate(() => Boolean(document.activeElement.closest('dialog'))));
   await p.keyboard.press('Escape');
@@ -287,11 +318,13 @@ const aperta = (p) => p.evaluate(() => document.querySelector('[data-uscita]').o
   // Invio dalla finestra
   await p.evaluate(() => localStorage.removeItem('innovalex_exit_shown_at'));
   await esci(p);
+  await p.fill('[data-uscita] [data-audit-nome]', 'Luca');
+  await p.fill('[data-uscita] [data-audit-cognome]', 'Neri');
   await p.fill('[data-uscita] input[type="email"]', 'uscita@studio.it');
   await p.check('[data-uscita] input[type="checkbox"]');
   await p.click('[data-uscita] button[type="submit"]');
   await p.waitForSelector('[data-uscita] [data-audit-fatto]:not([hidden])');
-  ok('Uscita: source lead_magnet_exit_intent', inviati[0]?.source === 'lead_magnet_exit_intent', JSON.stringify(inviati[0]));
+  ok('Uscita: source lead_magnet_exit_intent', inviati[0]?.source === 'lead_magnet_exit_intent' && inviati[0]?.name === 'Luca Neri', JSON.stringify(inviati[0]));
   await p.click('[data-uscita] [data-audit-fatto] a[href="#contatti"]');
   ok('Uscita: l’invito alla Diagnosi chiude la finestra', !(await aperta(p)));
 

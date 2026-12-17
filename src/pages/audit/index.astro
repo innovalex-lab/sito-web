@@ -113,8 +113,9 @@ const avvisi = verificaPerBuild();
     import '../../scripts/audit';
     import '../../scripts/statistiche';
 
-    // Il pulsante sotto "Chi ha scritto questa guida": torna al form e mette il cursore nel campo email
-    const email = document.querySelector<HTMLInputElement>('[data-audit] [data-audit-email]');
+    // Il pulsante sotto "Chi ha scritto questa guida": torna al form e mette il cursore nel primo campo (dal 17/12/2026
+    // il nome; prima l'email)
+    const email = document.querySelector<HTMLInputElement>('[data-audit] [data-audit-nome]');
     document.querySelectorAll<HTMLAnchorElement>('[data-vai-al-form]').forEach((a) =>
       a.addEventListener('click', (ev) => {
         if (!email || email.offsetParent === null) return;

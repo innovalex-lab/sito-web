@@ -242,10 +242,14 @@ export const calcolatore = {
   analisi: {
     titolo: 'Vuoi il calcolo dettagliato per il tuo studio?',
     testo: 'Ti mandiamo il calcolo per il tuo studio, con il dettaglio modulo per modulo.',
+    // Dal 17/12/2026 (Federico) anche nome e cognome, due campi, come in tutti i form
+    nome: 'Nome',
+    cognome: 'Cognome',
+    nomeMancante: 'Scrivi nome e cognome.',
     campo: 'La tua email professionale',
     pulsante: 'Ricevi il calcolo dettagliato',
     invio: 'Invio in corso',
-    privacy: 'Usiamo la tua email per inviarti il calcolo dettagliato e per ricontattarti su questo calcolo.',
+    privacy: 'Usiamo nome, cognome ed email per inviarti il calcolo dettagliato e per ricontattarti su questo calcolo.',
     privacyLink: 'Privacy Policy',
     errore: 'Invio non riuscito. Riprova tra pochi minuti.',
     emailNonValida: 'Inserisci un indirizzo email valido.',
@@ -644,7 +648,9 @@ export const diagnosi = {
   titoloSotto: '(Diagnosi di 20 minuti)',
   testo: 'Gratuita, riservata e senza impegno. Guardiamo insieme i tuoi flussi reali di email, collaboratori e pratiche per capire se INNOVALEX fa al caso del tuo studio.',
   form: {
-    nome: { etichetta: 'Nome e cognome', segnaposto: 'Avv. Mario Rossi', errore: 'Scrivi nome e cognome.' },
+    // Dal 17/12/2026 (Federico) nome e cognome in due campi, in tutti i form: per personalizzare le email
+    nome: { etichetta: 'Nome', segnaposto: 'Mario', errore: 'Scrivi il tuo nome.' },
+    cognome: { etichetta: 'Cognome', segnaposto: 'Rossi', errore: 'Scrivi il tuo cognome.' },
     // Dal 16/12/2026 sera (richiesta di Federico) anche il nome dello studio, obbligatorio: chiave studio di /api/lead
     studio: { etichetta: 'Nome studio legale', segnaposto: 'Studio Legale Rossi', errore: 'Scrivi il nome dello studio legale.' },
     email: { etichetta: 'Email dello studio', segnaposto: 'nome@studio.it', errore: 'Inserisci un indirizzo email valido.' },
@@ -720,7 +726,12 @@ export const audit = {
     azione: 'Scarica l’Audit delle 18:30',
     chiudi: 'Chiudi l’avviso',
   },
-  campo: { etichetta: 'La tua email di studio', segnaposto: 'Inserisci la tua email di studio', errore: 'Inserisci un indirizzo email valido.' },
+  // Segnaposto corto dal 17/12/2026: con nome e cognome sopra, nella finestra all'uscita quello lungo si tagliava
+  campo: { etichetta: 'La tua email di studio', segnaposto: 'La tua email di studio', errore: 'Inserisci un indirizzo email valido.' },
+  // Dal 17/12/2026 (Federico) anche nome e cognome, in due campi, prima dell'email: per personalizzare le email
+  // (campoNome e non nome: `nome` è già il nome della guida, sopra)
+  campoNome: { etichetta: 'Nome', segnaposto: 'Nome', errore: 'Scrivi il tuo nome.' },
+  campoCognome: { etichetta: 'Cognome', segnaposto: 'Cognome', errore: 'Scrivi il tuo cognome.' },
   consenso: { prima: 'Ho letto la', link: 'Privacy Policy', dopo: 'e voglio ricevere l’Audit via email.', errore: 'Serve il consenso per inviarti l’Audit.' },
   invio: 'Invio in corso',
   errore: 'Invio non riuscito. Riprova tra pochi minuti.',
@@ -767,7 +778,8 @@ export const auditPagina = {
   // Anteprima del link (public/og-audit.jpg)
   og: { immagine: '/og-audit.jpg?v=20261216', alt: 'L’Audit delle 18:30, la guida stampata di INNOVALEX sulla scrivania di uno studio legale.' },
   form: {
-    nota: 'Gratuito, in PDF. Ti serve solo l’email dello studio.',
+    // Dal 17/12/2026 il form chiede anche nome e cognome: non più "ti serve solo l’email"
+    nota: 'Gratuito, in PDF: nome, cognome ed email dello studio.',
     // Più corto di quello della home: accanto al pulsante, da 1024 a 1440 px, quello lungo si tagliava
     segnaposto: 'La tua email di studio',
     pulsante: 'Ricevi l’Audit delle 18:30',

@@ -815,6 +815,34 @@
   margin-top: 1.25rem;
 }
 
+/* Nome e cognome (dal 17/12/2026): affiancati sopra l'email, uno sotto l'altro sul telefono stretto */
+.ca-nomi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.ca-nomi input {
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.45rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #8a8ea6;
+  border-radius: var(--raggio);
+  background: #fff;
+  color: var(--inchiostro);
+  font: inherit;
+}
+
+.ca-nomi input:hover {
+  border-color: var(--inchiostro);
+}
+
+.ca-nomi input[aria-invalid='true'] {
+  border-color: #b42318;
+}
+
 .ca-modulo label {
   display: block;
   font-size: 0.9375rem;

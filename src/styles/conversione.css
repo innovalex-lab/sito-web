@@ -601,12 +601,31 @@
 }
 
 /* Il form, sempre su fondo blu notte: campo bianco, pulsante oro, testi chiari */
+/* Nome e cognome (dal 17/12/2026): due campi affiancati sopra l'email, uno sotto l'altro solo se lo spazio non basta */
+.audit-nomi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.audit-campo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.audit-campo .audit-errore {
+  margin-top: 0.35rem;
+}
+
 .audit-riga {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
 }
 
+.audit-nomi input,
 .audit-riga input {
   flex: 1 1 14rem;
   min-width: 0;
@@ -620,16 +639,24 @@
   font-size: 1rem;
 }
 
+/* Nella colonna di nome e cognome l'altezza è quella del campo, non la base flessibile della riga dell'email */
+.audit-campo input {
+  flex: 0 0 auto;
+}
+
+.audit-nomi input::placeholder,
 .audit-riga input::placeholder {
   color: #6b7090;
   opacity: 1;
 }
 
+.audit-nomi input:focus-visible,
 .audit-riga input:focus-visible {
   outline: 3px solid var(--oro-chiaro);
   outline-offset: 2px;
 }
 
+.audit-nomi input[aria-invalid='true'],
 .audit-riga input[aria-invalid='true'] {
   border-color: #ffb4a8;
   box-shadow: 0 0 0 1px #ffb4a8;

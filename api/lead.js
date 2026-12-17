@@ -4,6 +4,8 @@
 //   "diagnosi" (o assente, per le richieste di prima)  -> obbligatori nome ed email
 //   "lead_magnet_footer" | "lead_magnet_exit_intent"   -> obbligatoria solo l'email
 //   "lead_magnet_landing"                              -> idem, dal form della pagina /audit (dal 16/12/2026)
+// Dal 17/12/2026 tutti i form mandano anche firstName e lastName (nome e cognome, due campi) e name con i due insieme.
+// Restano facoltativi qui, per le pagine ancora aperte con i form di prima.
 // Variabili d'ambiente (Vercel):
 //   CLICKUP_TOKEN, CLICKUP_LIST_ID, CLICKUP_STATUS           Diagnosi (come prima)
 //   CLICKUP_LEAD_MAGNET_LIST_ID, CLICKUP_LEAD_MAGNET_STATUS  Audit: lista e stato propri (facoltativi, se no come sopra)
@@ -43,7 +45,8 @@ module.exports = async (req, res) => {
   const resendFrom = process.env.RESEND_FROM_EMAIL || 'INNOVALEX <onboarding@resend.dev>';
 
   const {
-    name,
+    firstName,
+    lastName,
     studio,
     email,
     phone,
@@ -63,16 +66,20 @@ module.exports = async (req, res) => {
     page,
     timestamp
   } = body;
+  // Nome e cognome insieme: dai due campi, o dal campo unico delle richieste di prima
+  const name = pulisci([firstName, lastName].map((v) => pulisci(v, 100)).filter(Boolean).join(' ')) || pulisci(body.name);
 
   if (!email || !emailValida(String(email).trim()) || (!audit && !name)) {
     return res.status(400).json({ ok: false, error: 'Missing required fields' });
   }
 
   // Per l'oggetto della mail e il nome del task: lo studio se c'è (richieste di prima), altrimenti l'email
-  const chi = audit ? pulisci(email) : `${pulisci(studio) || pulisci(email)} | ${pulisci(name)}`;
+  const chi = audit ? [name, pulisci(email)].filter(Boolean).join(' | ') : `${pulisci(studio) || pulisci(email)} | ${name}`;
   const taskName = audit ? `Audit 18:30 | ${chi}` : `Lead | ${chi}`;
   const description = (audit ? [
     `Richiesta: Audit delle 18:30`,
+    `Nome: ${pulisci(firstName) || '-'}`,
+    `Cognome: ${pulisci(lastName) || '-'}`,
     `Email: ${email}`,
     `Origine: ${ORIGINI_AUDIT[source]} (${source})`,
     `Pagina: ${page || '-'}`,
@@ -81,7 +88,8 @@ module.exports = async (req, res) => {
     `Timestamp: ${timestamp || new Date().toISOString()}`
   ] : [
     `Richiesta: Diagnosi di 20 minuti`,
-    `Nome: ${name}`,
+    `Nome: ${pulisci(firstName) || name}`,
+    `Cognome: ${pulisci(lastName) || '-'}`,
     `Studio: ${studio || '-'}`,
     `Email: ${email}`,
     `Cellulare: ${phone || '-'}`,

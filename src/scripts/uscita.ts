@@ -34,7 +34,8 @@ if (finestra) {
     ripristinaFuoco = true;
     finestra.showModal();
     document.documentElement.classList.add('uscita-aperta');
-    finestra.querySelector<HTMLInputElement>('input[type="email"]')?.focus();
+    // Il fuoco sul primo campo: dal 17/12/2026 il nome (prima l'email)
+    finestra.querySelector<HTMLInputElement>('[data-audit-nome]')?.focus();
     evento('Audit mostrato', { origine: leadMagnet.sorgenti.uscita });
   };
 
@@ -131,10 +132,10 @@ if (barra) {
 
   barra.querySelector('[data-barra-chiudi]')!.addEventListener('click', nascondiPerSempre);
 
-  // Porta al form dell'Audit in fondo alla pagina e mette il fuoco sull'email
+  // Porta al form dell'Audit in fondo alla pagina e mette il fuoco sul primo campo (il nome, dal 17/12/2026)
   vai.addEventListener('click', () => {
     nascondiPerSempre();
-    setTimeout(() => document.querySelector<HTMLInputElement>('#audit input[type="email"]')?.focus({ preventScroll: true }), 400);
+    setTimeout(() => document.querySelector<HTMLInputElement>('#audit [data-audit-nome]')?.focus({ preventScroll: true }), 400);
   });
 
   document.addEventListener('innovalex:convertito', nascondiPerSempre);
