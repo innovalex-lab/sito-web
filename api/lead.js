@@ -4,10 +4,10 @@
 // Diagnosi), all'Audit parte subito la mail con il PDF, e gli avvisi a Federico partono da Brevo invece che da Resend.
 // Il campo `source` dice da dove arriva la richiesta:
 //   "diagnosi" (o assente, per le richieste di prima)  -> obbligatori nome ed email
-//   "lead_magnet_footer" | "lead_magnet_exit_intent"   -> obbligatoria solo l'email
+//   "lead_magnet_footer" | "lead_magnet_exit_intent"   -> obbligatori nome ed email (dal 17/12/2026; prima solo l'email)
 //   "lead_magnet_landing"                              -> idem, dal form della pagina /audit (dal 16/12/2026)
 // Dal 17/12/2026 tutti i form mandano anche firstName e lastName (nome e cognome, due campi) e name con i due insieme.
-// Restano facoltativi qui, per le pagine ancora aperte con i form di prima.
+// Serve almeno il nome (i due campi, o il campo unico delle richieste di prima); l'email deve poter ricevere mail.
 // Variabili d'ambiente (Vercel):
 //   CLICKUP_TOKEN, CLICKUP_LIST_ID, CLICKUP_STATUS           Diagnosi (come prima)
 //   CLICKUP_LEAD_MAGNET_LIST_ID, CLICKUP_LEAD_MAGNET_STATUS  Audit: lista e stato propri (facoltativi, se no come sopra)
@@ -21,7 +21,8 @@ const ORIGINI_AUDIT = {
   lead_magnet_exit_intent: 'finestra all\'uscita',
   lead_magnet_landing: 'pagina /audit'
 };
-const { brevoAttivo, salvaContatto, mandaMail, mailAudit } = require('./_email.js');
+const posta = require('./_email.js');
+const { brevoAttivo, salvaContatto, mandaMail, mailAudit } = posta;
 
 const pulisci = (v, max = 300) => String(v ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);
 const emailValida = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
@@ -73,8 +74,13 @@ module.exports = async (req, res) => {
   // Nome e cognome insieme: dai due campi, o dal campo unico delle richieste di prima
   const name = pulisci([firstName, lastName].map((v) => pulisci(v, 100)).filter(Boolean).join(' ')) || pulisci(body.name);
 
-  if (!email || !emailValida(String(email).trim()) || (!audit && !name)) {
+  // Dal 17/12/2026 il nome serve anche per l'Audit (tutti i form chiedono nome e cognome)
+  if (!email || !emailValida(String(email).trim()) || !name) {
     return res.status(400).json({ ok: false, error: 'Missing required fields' });
+  }
+  // L'indirizzo deve poter ricevere mail (api/_email.js): se no, il form lo dice e si può correggere subito
+  if (!(await posta.emailRaggiungibile(String(email).trim()))) {
+    return res.status(400).json({ ok: false, error: 'email_non_raggiungibile' });
   }
 
   // Brevo parte subito, insieme a ClickUp: contatto nella lista del flusso e, per l'Audit, la mail con il PDF.
