@@ -4,9 +4,9 @@
 // DOVE METTERE IL PDF DEFINITIVO
 // 1. Il file: in public/audit/ (per esempio public/audit/innovalex-audit-18-30.pdf). Sarà online a
 //    https://www.innovalexai.it/audit/innovalex-audit-18-30.pdf
-// 2. L'invio automatico per email: su Vercel, variabile d'ambiente LEAD_MAGNET_PDF_URL con l'indirizzo completo del
-//    PDF. Con la variabile vuota la richiesta arriva comunque (ClickUp e mail a Federico) e l'Audit va mandato a mano.
-//    Per scrivere a indirizzi esterni Resend vuole un mittente su un dominio verificato (RESEND_FROM_EMAIL).
+// 2. L'invio automatico per email (dal 17/12/2026): con Brevo, da api/_email.js, se su Vercel c'è BREVO_API_KEY. La mail
+//    porta al PDF a questo indirizzo (LEAD_MAGNET_PDF_URL solo per usarne un altro). Senza la chiave la richiesta
+//    arriva comunque (ClickUp e mail a Federico) e l'Audit va mandato a mano.
 // 3. Dal 16/12/2026 (seconda spec: conferma immediata) basta il file al percorso `pdf` qui sotto: se c'è al momento della
 //    build, la conferma dice "subito disponibile" e mostra il pulsante per scaricarlo. Se manca, la conferma promette
 //    l'invio via email entro un giorno lavorativo (l'Audit parte a mano) e la build lo segnala.

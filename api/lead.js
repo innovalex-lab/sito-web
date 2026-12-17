@@ -1,5 +1,7 @@
 // Richieste dal sito: Diagnosi di 20 minuti e Audit delle 18:30 (dal 16/12/2026). Stesso schema per tutte:
-// task su ClickUp, mail di avviso a Federico con Resend, e se ClickUp non risponde la mail di riserva.
+// task su ClickUp, mail di avviso a Federico, e se ClickUp non risponde la mail di riserva.
+// Dal 17/12/2026 anche Brevo (api/_email.js), se c'è BREVO_API_KEY: il contatto va nella lista del suo flusso (Audit o
+// Diagnosi), all'Audit parte subito la mail con il PDF, e gli avvisi a Federico partono da Brevo invece che da Resend.
 // Il campo `source` dice da dove arriva la richiesta:
 //   "diagnosi" (o assente, per le richieste di prima)  -> obbligatori nome ed email
 //   "lead_magnet_footer" | "lead_magnet_exit_intent"   -> obbligatoria solo l'email
@@ -9,16 +11,18 @@
 // Variabili d'ambiente (Vercel):
 //   CLICKUP_TOKEN, CLICKUP_LIST_ID, CLICKUP_STATUS           Diagnosi (come prima)
 //   CLICKUP_LEAD_MAGNET_LIST_ID, CLICKUP_LEAD_MAGNET_STATUS  Audit: lista e stato propri (facoltativi, se no come sopra)
-//   RESEND_API_KEY, RESEND_FROM_EMAIL, ROI_LEAD_NOTIFY_EMAIL avvisi a Federico (come prima)
-//   LEAD_MAGNET_PDF_URL                                      indirizzo del PDF dell'Audit: se c'è, parte anche la mail
-//                                                            con il link a chi l'ha chiesto (serve un RESEND_FROM_EMAIL
-//                                                            su un dominio verificato in Resend)
+//   BREVO_API_KEY (e le facoltative in api/_email.js)        liste dei flussi, mail dell'Audit, avvisi a Federico
+//   ROI_LEAD_NOTIFY_EMAIL                                    a chi vanno gli avvisi (federico.garau@innovalexai.it)
+//   RESEND_API_KEY, RESEND_FROM_EMAIL                        avvisi con Resend, solo se manca BREVO_API_KEY (come prima)
+//   LEAD_MAGNET_PDF_URL                                      facoltativa: un altro indirizzo per il PDF dell'Audit
 // Origini dell'Audit e come si leggono nel task e nella mail (le stesse di src/content/lead-magnet.ts, sorgenti)
 const ORIGINI_AUDIT = {
   lead_magnet_footer: 'fascia in fondo alla home',
   lead_magnet_exit_intent: 'finestra all\'uscita',
   lead_magnet_landing: 'pagina /audit'
 };
+const { brevoAttivo, salvaContatto, mandaMail, mailAudit } = require('./_email.js');
+
 const pulisci = (v, max = 300) => String(v ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);
 const emailValida = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
@@ -73,6 +77,22 @@ module.exports = async (req, res) => {
     return res.status(400).json({ ok: false, error: 'Missing required fields' });
   }
 
+  // Brevo parte subito, insieme a ClickUp: contatto nella lista del flusso e, per l'Audit, la mail con il PDF.
+  // Un errore qui non fa fallire la richiesta: resta il task e l'avviso a Federico, che può mandare l'Audit a mano.
+  const primoNome = pulisci(firstName, 100) || pulisci(body.name, 100).split(' ')[0];
+  const brevo = brevoAttivo() ? (async () => {
+    const mail = audit ? mailAudit({ nome: primoNome }) : null;
+    const [contatto, inviato] = await Promise.all([
+      salvaContatto({ email, nome: primoNome, cognome: pulisci(lastName, 100), lista: audit ? 'audit' : 'diagnosi' }),
+      mail
+        ? mandaMail({ a: String(email).trim(), nome: name, oggetto: mail.oggetto, html: mail.html, testo: mail.testo, etichette: ['audit-1830', 'mail-1'] })
+        : { ok: false, skipped: true }
+    ]);
+    if (!contatto.ok) console.error('Brevo contact error:', contatto.data || contatto.error);
+    if (mail && !inviato.ok) console.error('Audit email error:', inviato.data || inviato.error);
+    return { contatto, inviato };
+  })() : Promise.resolve(null);
+
   // Per l'oggetto della mail e il nome del task: lo studio se c'è (richieste di prima), altrimenti l'email
   const chi = audit ? [name, pulisci(email)].filter(Boolean).join(' | ') : `${pulisci(studio) || pulisci(email)} | ${name}`;
   const taskName = audit ? `Audit 18:30 | ${chi}` : `Lead | ${chi}`;
@@ -84,7 +104,7 @@ module.exports = async (req, res) => {
     `Origine: ${ORIGINI_AUDIT[source]} (${source})`,
     `Pagina: ${page || '-'}`,
     `Consenso privacy: ${body.consenso ? 'sì' : '-'}`,
-    `Invio automatico del PDF: ${process.env.LEAD_MAGNET_PDF_URL ? 'sì' : 'no, da mandare a mano'}`,
+    `Invio automatico del PDF: ${brevoAttivo() ? 'sì, con Brevo (se non arriva, l\'errore è nei log di Vercel)' : 'no, da mandare a mano'}`,
     `Timestamp: ${timestamp || new Date().toISOString()}`
   ] : [
     `Richiesta: Diagnosi di 20 minuti`,
@@ -131,8 +151,8 @@ module.exports = async (req, res) => {
   };
 
   const sendNotification = async (subjectPrefix, errorDetails = null) => {
-    if (!resendKey) {
-      return { ok: false, skipped: true, error: 'Missing Resend API key' };
+    if (!brevoAttivo() && !resendKey) {
+      return { ok: false, skipped: true, error: 'Missing Brevo and Resend API keys' };
     }
 
     const text = [
@@ -142,6 +162,21 @@ module.exports = async (req, res) => {
       errorDetails ? '' : null,
       errorDetails ? `Errore ClickUp: ${errorDetails}` : null
     ].filter((line) => line !== null).join('\n');
+    const subject = `${subjectPrefix} ${chi}`.replace(/[\r\n]+/g, ' ').slice(0, 200);
+
+    // Con Brevo: rispondendo all'avviso si scrive direttamente a chi ha inviato il form
+    if (brevoAttivo()) {
+      const indirizzo = String(email).trim();
+      const r = await mandaMail({
+        a: notifyEmail,
+        oggetto: subject,
+        html: `<pre style="font:14px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;white-space:pre-wrap">${text.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])}</pre>`,
+        testo: text,
+        etichette: ['avviso'],
+        risposte: { email: indirizzo, ...(name ? { name } : {}) }
+      });
+      if (r.ok || !resendKey) return r;
+    }
 
     // Gli errori restano qui: una mail fallita non deve far sembrare fallito un task già creato.
     try {
@@ -154,48 +189,13 @@ module.exports = async (req, res) => {
         body: JSON.stringify({
           from: resendFrom,
           to: [notifyEmail],
-          subject: `${subjectPrefix} ${chi}`.replace(/[\r\n]+/g, ' ').slice(0, 200),
+          subject,
           text
         }),
         signal: AbortSignal.timeout(3000)
       });
       const data = await resendRes.json().catch(() => ({}));
       return { ok: resendRes.ok, data };
-    } catch (error) {
-      return { ok: false, error: String(error) };
-    }
-  };
-
-  // Audit: la mail con il link al PDF a chi l'ha chiesto, solo se il PDF è configurato. Un errore qui non fa fallire
-  // la richiesta: resta il task e l'avviso a Federico, che può mandarlo a mano.
-  const sendAudit = async () => {
-    const pdf = process.env.LEAD_MAGNET_PDF_URL;
-    if (!audit || !pdf || !resendKey) return { ok: false, skipped: true };
-    try {
-      const resendRes = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          from: resendFrom,
-          to: [String(email).trim()],
-          reply_to: notifyEmail,
-          subject: 'L’Audit delle 18:30 di INNOVALEX',
-          text: [
-            'Buongiorno,',
-            '',
-            'ecco L’Audit delle 18:30: come uno studio legale di Roma (9 avvocati, 5.850 email al mese) ha tolto il lavoro di segreteria partendo dalla mail.',
-            '',
-            pdf,
-            '',
-            'Se vuoi guardare i flussi del tuo studio, rispondi a questa mail: fissiamo una Diagnosi di 20 minuti.',
-            '',
-            'Federico Garau',
-            'Fondatore, INNOVALEX'
-          ].join('\n')
-        }),
-        signal: AbortSignal.timeout(3000)
-      });
-      return { ok: resendRes.ok, data: await resendRes.json().catch(() => ({})) };
     } catch (error) {
       return { ok: false, error: String(error) };
     }
@@ -218,12 +218,9 @@ module.exports = async (req, res) => {
     }
 
     if (clickupRes.ok) {
-      const [notification, inviato] = await Promise.all([sendNotification(prefisso), sendAudit()]);
+      const [notification, esito] = await Promise.all([sendNotification(prefisso), brevo]);
       if (!notification.ok) {
         console.error(`${prefisso} notification error:`, notification.data || notification.error);
-      }
-      if (audit && !inviato.ok && !inviato.skipped) {
-        console.error('Audit email error:', inviato.data || inviato.error);
       }
 
       return res.status(200).json({
@@ -231,7 +228,7 @@ module.exports = async (req, res) => {
         taskId: data.id,
         taskUrl: data.url || null,
         notified: notification.ok,
-        ...(audit ? { sent: inviato.ok } : {})
+        ...(audit ? { sent: Boolean(esito?.inviato.ok) } : {})
       });
     }
 
@@ -242,12 +239,17 @@ module.exports = async (req, res) => {
     clickupError = String(error);
   }
 
-  const [fallback, inviatoRiserva] = await Promise.all([sendNotification(`${prefisso.slice(0, -1)} Fallback]`, clickupError), sendAudit()]);
+  const [fallback, esito] = await Promise.all([sendNotification(`${prefisso.slice(0, -1)} Fallback]`, clickupError), brevo]);
+  const sent = audit ? { sent: Boolean(esito?.inviato.ok) } : {};
   if (fallback.ok) {
-    return res.status(200).json({ ok: true, fallback: 'email', ...(audit ? { sent: inviatoRiserva.ok } : {}) });
+    return res.status(200).json({ ok: true, fallback: 'email', ...sent });
   }
 
   console.error(`${prefisso} fallback notification error:`, fallback.data || fallback.error);
+  // Né ClickUp né l'avviso, ma il contatto è su Brevo: la richiesta non è persa
+  if (esito?.contatto.ok) {
+    return res.status(200).json({ ok: true, fallback: 'brevo', ...sent });
+  }
   return res.status(500).json({
     ok: false,
     error: 'ClickUp and fallback notification failed'

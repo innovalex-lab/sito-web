@@ -1,0 +1,164 @@
+// Mail del sito con Brevo (dal 17/12/2026, Federico): contatti nelle liste dei flussi e mail che partono subito.
+// Il prefisso _ tiene questo file fuori dalle funzioni di Vercel: lo usano api/lead.js e i suoi test.
+//
+// Su Brevo (account di Federico):
+//   - dominio mittente mail.innovalexai.it, autenticato (codice, DKIM brevo1 e brevo2 nel DNS su Hostinger);
+//   - attributi dei contatti NOME e COGNOME;
+//   - lista 3 "Audit 18:30": chi chiede l'Audit. L'ingresso in lista fa partire il flusso delle mail successive
+//     (automazione su Brevo); chi entra nella lista 4 esce dal flusso;
+//   - lista 4 "Diagnosi": chi compila il form della Diagnosi (home, /audit/grazie, /video).
+// La prima mail dell'Audit (il PDF) parte da qui, subito, e non da Brevo: così la conferma sul sito dice il vero
+// ("ti abbiamo inviato l'Audit") solo se Brevo l'ha accettata.
+// Variabili d'ambiente (Vercel): BREVO_API_KEY (obbligatoria; senza, niente Brevo e tutto come prima). Facoltative:
+// BREVO_LIST_AUDIT (3), BREVO_LIST_DIAGNOSI (4), BREVO_SENDER_EMAIL (federico@mail.innovalexai.it),
+// BREVO_SENDER_NAME (INNOVALEX), BREVO_REPLY_TO (info@innovalexai.it, alias della casella Google di Federico).
+// Testi sempre al plurale (INNOVALEX, "ti abbiamo inviato"), mai in prima persona singolare.
+
+const BREVO = 'https://api.brevo.com/v3';
+const SITO = 'https://www.innovalexai.it';
+
+const impostazioni = () => ({
+  chiave: process.env.BREVO_API_KEY,
+  liste: {
+    audit: Number(process.env.BREVO_LIST_AUDIT || 3),
+    diagnosi: Number(process.env.BREVO_LIST_DIAGNOSI || 4)
+  },
+  mittente: {
+    name: process.env.BREVO_SENDER_NAME || 'INNOVALEX',
+    email: process.env.BREVO_SENDER_EMAIL || 'federico@mail.innovalexai.it'
+  },
+  risposte: { name: 'INNOVALEX', email: process.env.BREVO_REPLY_TO || 'info@innovalexai.it' },
+  pdf: process.env.LEAD_MAGNET_PDF_URL || `${SITO}/audit/innovalex-audit-18-30.pdf`
+});
+
+const brevoAttivo = () => Boolean(process.env.BREVO_API_KEY);
+
+// "mario" o "MARIO" diventano "Mario"; i nomi scritti con le maiuscole giuste ("De Luca", "McKenzie") restano così
+const nomeProprio = (v) => {
+  const s = String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, 100);
+  if (!s || (s !== s.toLowerCase() && s !== s.toUpperCase())) return s;
+  return s.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, (_, prima, lettera) => prima + lettera.toUpperCase());
+};
+
+const html = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+const chiamaBrevo = async (percorso, dati, ms = 4000) => {
+  const risposta = await fetch(`${BREVO}${percorso}`, {
+    method: 'POST',
+    headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(dati),
+    signal: AbortSignal.timeout(ms)
+  });
+  const testo = await risposta.text().catch(() => '');
+  let corpo = {};
+  try { corpo = testo ? JSON.parse(testo) : {}; } catch { corpo = { testo }; }
+  return { ok: risposta.ok, status: risposta.status, data: corpo };
+};
+
+// Crea o aggiorna il contatto e lo mette nella lista. I nomi vuoti non cancellano quelli già salvati.
+const salvaContatto = async ({ email, nome, cognome, lista }) => {
+  const { liste } = impostazioni();
+  const attributi = {};
+  if (nome) attributi.NOME = nomeProprio(nome);
+  if (cognome) attributi.COGNOME = nomeProprio(cognome);
+  try {
+    return await chiamaBrevo('/contacts', {
+      email: String(email).trim().toLowerCase(),
+      attributes: attributi,
+      listIds: [liste[lista]],
+      updateEnabled: true
+    });
+  } catch (error) {
+    return { ok: false, error: String(error) };
+  }
+};
+
+const mandaMail = async ({ a, nome, oggetto, html: corpoHtml, testo, etichette, risposte }) => {
+  const { mittente, risposte: rispostePredefinite } = impostazioni();
+  try {
+    return await chiamaBrevo('/smtp/email', {
+      sender: mittente,
+      to: [nome ? { email: a, name: nome } : { email: a }],
+      replyTo: risposte || rispostePredefinite,
+      subject: oggetto.replace(/[\r\n]+/g, ' ').slice(0, 200),
+      htmlContent: corpoHtml,
+      textContent: testo,
+      ...(etichette ? { tags: etichette } : {})
+    });
+  } catch (error) {
+    return { ok: false, error: String(error) };
+  }
+};
+
+// ---------- Mail 1 dell'Audit: il PDF, subito ----------
+// Le istruzioni sono quelle del PDF (public/audit/innovalex-audit-18-30.pdf): 7 scene, 0-1-2 punti, totale su 14,
+// conto annuo a pagina 6, "5 punti o più" e il video a pagina 7.
+const mailAudit = ({ nome }) => {
+  const { pdf } = impostazioni();
+  const video = `${SITO}/video?utm_source=brevo&utm_medium=email&utm_campaign=audit-1830&utm_content=mail-1`;
+  const n = nomeProprio(nome);
+  const oggetto = n ? `${n}, ecco L’Audit delle 18:30` : 'Ecco L’Audit delle 18:30';
+  const anteprima = '7 scene, un punteggio su 14, un conto in euro. Bastano 10 minuti.';
+  const saluto = n ? `Buongiorno ${n},` : 'Buongiorno,';
+
+  const testo = [
+    saluto,
+    '',
+    'ecco L’Audit delle 18:30 che hai chiesto su innovalexai.it.',
+    '',
+    `Scarica L’Audit (PDF, 7 pagine): ${pdf}`,
+    '',
+    'Come usarlo, in 10 minuti:',
+    '1. leggi le 7 scene della giornata di studio;',
+    '2. per ognuna segna quanto pesa da te: 0, 1 o 2;',
+    '3. somma i punti e fai il conto di pagina 6: quanto ti costano in un anno.',
+    '',
+    'Se arrivi a 5 punti o più, non è un problema di buona volontà: è il modo in cui il lavoro entra in studio. In 2 minuti ti facciamo vedere la giornata di un avvocato che esce alle 18:30:',
+    video,
+    '',
+    'Se ti va, rispondi a questa mail con il tuo punteggio. Le risposte le legge Federico Garau, il fondatore.',
+    '',
+    'Il team di INNOVALEX',
+    'Tu fai solo l’avvocato.',
+    '',
+    '--',
+    'Ricevi questa mail perché hai chiesto L’Audit delle 18:30 su innovalexai.it. Nei prossimi giorni ti scriviamo altre 4 mail brevi su come usarlo; ognuna ha il link per non riceverne più.',
+    'INNOVALEX · www.innovalexai.it'
+  ].join('\n');
+
+  const p = 'margin:0 0 16px;font-size:16px;line-height:1.55;color:#1a1a1a';
+  const pulsante = (href, etichetta) =>
+    `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 22px"><tr><td style="background:#000000;border-radius:6px"><a href="${html(href)}" style="display:inline-block;padding:13px 22px;font-size:16px;font-weight:600;color:#ffffff;text-decoration:none">${etichetta}</a></td></tr></table>`;
+
+  const corpoHtml = `<!DOCTYPE html>
+<html lang="it">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${html(oggetto)}</title></head>
+<body style="margin:0;padding:0;background:#ffffff">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${html(anteprima)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:28px 20px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<tr><td>
+<p style="${p}">${html(saluto)}</p>
+<p style="${p}">ecco L’Audit delle 18:30 che hai chiesto su innovalexai.it.</p>
+${pulsante(pdf, 'Scarica L’Audit (PDF, 7 pagine)')}
+<p style="${p};margin-bottom:8px">Come usarlo, in 10 minuti:</p>
+<ol style="margin:0 0 16px;padding-left:22px;font-size:16px;line-height:1.55;color:#1a1a1a">
+<li>leggi le 7 scene della giornata di studio;</li>
+<li>per ognuna segna quanto pesa da te: 0, 1 o 2;</li>
+<li>somma i punti e fai il conto di pagina 6: quanto ti costano in un anno.</li>
+</ol>
+<p style="${p}">Se arrivi a 5 punti o più, non è un problema di buona volontà: è il modo in cui il lavoro entra in studio. In 2 minuti ti facciamo vedere la giornata di un avvocato che esce alle 18:30.</p>
+${pulsante(video, 'Guarda il video di 2 minuti')}
+<p style="${p}">Se ti va, rispondi a questa mail con il tuo punteggio. Le risposte le legge Federico Garau, il fondatore.</p>
+<p style="${p};margin-bottom:28px">Il team di INNOVALEX<br><span style="color:#555555">Tu fai solo l’avvocato.</span></p>
+<p style="margin:0;padding-top:16px;border-top:1px solid #e5e5e5;font-size:12px;line-height:1.5;color:#777777">Ricevi questa mail perché hai chiesto L’Audit delle 18:30 su innovalexai.it. Nei prossimi giorni ti scriviamo altre 4 mail brevi su come usarlo; ognuna ha il link per non riceverne più.<br>INNOVALEX · <a href="${SITO}" style="color:#777777">www.innovalexai.it</a></p>
+</td></tr>
+</table>
+</td></tr></table>
+</body>
+</html>`;
+
+  return { oggetto, html: corpoHtml, testo };
+};
+
+module.exports = { brevoAttivo, nomeProprio, salvaContatto, mandaMail, mailAudit };

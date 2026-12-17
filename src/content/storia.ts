@@ -732,13 +732,13 @@ export const audit = {
   // (campoNome e non nome: `nome` è già il nome della guida, sopra)
   campoNome: { etichetta: 'Nome', segnaposto: 'Nome', errore: 'Scrivi il tuo nome.' },
   campoCognome: { etichetta: 'Cognome', segnaposto: 'Cognome', errore: 'Scrivi il tuo cognome.' },
-  consenso: { prima: 'Ho letto la', link: 'Privacy Policy', dopo: 'e voglio ricevere l’Audit via email.', errore: 'Serve il consenso per inviarti l’Audit.' },
+  consenso: { prima: 'Ho letto la', link: 'Privacy Policy', dopo: 'e voglio ricevere l’Audit via email, con 4 mail brevi su come usarlo.', errore: 'Serve il consenso per inviarti l’Audit.' },
   invio: 'Invio in corso',
   errore: 'Invio non riuscito. Riprova tra pochi minuti.',
   // Finché il PDF non c'è e l'invio automatico non è attivo (src/content/lead-magnet.ts), l'Audit parte a mano:
   // la conferma non promette un arrivo immediato.
   // Tre conferme (16/12/2026, terza spec). La scelta la fa src/scripts/audit.ts dalla risposta di /api/lead:
-  // - inviato: l'email con l'Audit è partita davvero (sent: true; servono LEAD_MAGNET_PDF_URL e Resend su Vercel)
+  // - inviato: l'email con l'Audit è partita davvero (sent: true; serve BREVO_API_KEY su Vercel, api/_email.js)
   // - pdf: il PDF è in public/ (src/content/lead-magnet.ts), conferma immediata con il pulsante per scaricarlo
   // - a mano: nessuno dei due, l'Audit parte a mano
   riuscitoInviato: 'Fatto! Ti abbiamo inviato l’Audit delle 18:30 via email: è in arrivo tra pochi secondi.',
@@ -833,7 +833,7 @@ export const auditPagina = {
 // Nessun pulsante per scaricare il PDF: l'Audit arriva per email. Sempre al plurale, mai "ti mando".
 // Due conferme, scelte da src/pages/audit/grazie/index.astro con il parametro ?invio=email che mette src/scripts/audit.ts
 // quando /api/lead risponde sent: true:
-// - inviato: l'email con l'Audit è partita davvero (servono LEAD_MAGNET_PDF_URL e Resend su Vercel): "pochi secondi";
+// - inviato: l'email con l'Audit è partita davvero (serve BREVO_API_KEY su Vercel, api/_email.js): "pochi secondi";
 // - ricevuto: l'Audit parte a mano, quindi nessun tempo promesso.
 // Pagina mai indicizzata.
 export const auditGrazie = {
