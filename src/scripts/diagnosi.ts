@@ -1,5 +1,5 @@
 // Form della Diagnosi di 20 minuti.
-// - Dal 16/12/2026 (spec di Federico, CRO) i campi sono Nome e cognome, Nome studio legale, Email dello studio,
+// - Dal 16/12/2026 (spec di Federico, CRO) i campi sono Nome, Cognome (due campi dal 17/12/2026), Nome studio legale, Email dello studio,
 //   Cellulare, Professionisti in studio, Sistema email e il consenso privacy. Errori accanto al campo, fuoco sul primo.
 // - POST a /api/lead con le chiavi di prima (studio, ruolo, priorità, volume di mail e strumenti partono
 //   vuoti) più emailSystem e source ("diagnosi"). Il server richiede nome ed email.
@@ -29,9 +29,9 @@ function avvia(area: HTMLElement) {
   const consenso = form.querySelector<HTMLInputElement>('#consenso')!;
   const campo = (id: string) => form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(`#${id}`)!;
 
-  // Obbligatori: nome, studio, email, cellulare, professionisti e sistema email; poi il consenso.
+  // Obbligatori: nome, cognome, studio, email, cellulare, professionisti e sistema email; poi il consenso.
   // Cellulare: da 9 a 15 cifre, con spazi, punti, trattini, parentesi e un + iniziale ammessi (+39 333 123 4567).
-  const testi = ['name', 'studio', 'email', 'phone', 'teamSize', 'emailSystem'];
+  const testi = ['firstName', 'lastName', 'studio', 'email', 'phone', 'teamSize', 'emailSystem'];
   const telefonoValido = (v: string) => /^\+?[\d\s.()\-\/]+$/.test(v.trim()) && (v.match(/\d/g) ?? []).length >= 9 && (v.match(/\d/g) ?? []).length <= 15;
   const regole: { id: string; valido: () => boolean; fuoco: () => HTMLElement }[] = [
     ...testi.map((id) => ({
@@ -43,7 +43,7 @@ function avvia(area: HTMLElement) {
     { id: 'consenso', valido: () => consenso.checked, fuoco: () => consenso },
   ];
   // Ordine visivo del form: il fuoco va al primo campo sbagliato dall'alto.
-  const ordine = ['name', 'studio', 'email', 'phone', 'teamSize', 'emailSystem', 'consenso'];
+  const ordine = ['firstName', 'lastName', 'studio', 'email', 'phone', 'teamSize', 'emailSystem', 'consenso'];
 
   let tentato = false;
   let inVolo = false;
@@ -99,7 +99,10 @@ function avvia(area: HTMLElement) {
     const calc = datiCalcolatore();
     // Le chiavi di prima, nello stesso ordine, più emailSystem e source. Studio e cellulare dal form (16/12/2026).
     const payload = {
-      name: campo('name').value.trim(),
+      // name: nome e cognome insieme, come prima (ClickUp, mail, Cal.com); firstName e lastName per le email
+      name: `${campo('firstName').value.trim()} ${campo('lastName').value.trim()}`,
+      firstName: campo('firstName').value.trim(),
+      lastName: campo('lastName').value.trim(),
       studio: campo('studio').value.trim(),
       email: campo('email').value.trim(),
       phone: campo('phone').value.trim(),

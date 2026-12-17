@@ -16,6 +16,8 @@ module.exports = async (req, res) => {
 
   const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
   const {
+    firstName,
+    lastName,
     email,
     ore_giorno,
     tariffa_oraria,
@@ -33,8 +35,13 @@ module.exports = async (req, res) => {
   }
 
   const createdAt = timestamp || new Date().toISOString();
-  const taskName = `[ROI Lead] ${email}`;
+  // Nome e cognome dal 17/12/2026 (due campi); facoltativi qui per le pagine ancora aperte con il form di prima
+  const pulisci = (v) => String(v ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, 100);
+  const nome = [pulisci(firstName), pulisci(lastName)].filter(Boolean).join(' ');
+  const taskName = nome ? `[ROI Lead] ${nome} | ${email}` : `[ROI Lead] ${email}`;
   const description = [
+    `Nome: ${pulisci(firstName) || '-'}`,
+    `Cognome: ${pulisci(lastName) || '-'}`,
     `Email: ${email}`,
     `Ore/giorno perse: ${ore_giorno || '-'}`,
     `Tariffa oraria: ${tariffa_oraria ? `€${tariffa_oraria}` : '-'}`,
@@ -73,8 +80,10 @@ module.exports = async (req, res) => {
     }
 
     const text = [
-      `${subjectPrefix}: ${email}`,
+      `${subjectPrefix}: ${nome || email}`,
       '',
+      `Nome: ${pulisci(firstName) || '-'}`,
+      `Cognome: ${pulisci(lastName) || '-'}`,
       `Email: ${email}`,
       `Ore/giorno perse: ${ore_giorno || '-'}`,
       `Tariffa oraria: ${tariffa_oraria ? `€${tariffa_oraria}` : '-'}`,

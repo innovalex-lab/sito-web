@@ -1,6 +1,7 @@
 // Form dell'Audit delle 18:30 (fascia in fondo alla pagina, finestra all'uscita e pagina /audit).
 // Sulla pagina /audit (data-grazie) dopo l'invio si va a /audit/grazie, con ?invio=email se l'Audit è partito davvero.
-// - POST JSON a leadMagnet.endpoint (src/content/lead-magnet.ts): { email, consenso, source, page, timestamp }.
+// - POST JSON a leadMagnet.endpoint (src/content/lead-magnet.ts): { firstName, lastName, name, email, consenso, source,
+//   page, timestamp }. Nome e cognome, obbligatori, dal 17/12/2026 (name: i due insieme).
 //   `source` è "lead_magnet_footer" o "lead_magnet_exit_intent": dice da dove converte di più.
 // - Errori accanto al campo; con un errore di rete l'email resta nel form. Doppio invio bloccato, limite di 25 s.
 // - Dopo l'invio: la conferma al posto del form, il fuoco sulla conferma, e da questo browser la finestra all'uscita
@@ -16,6 +17,8 @@ for (const area of document.querySelectorAll<HTMLElement>('[data-audit]')) avvia
 function avvia(area: HTMLElement) {
   const form = area.querySelector<HTMLFormElement>('[data-audit-form]')!;
   const fatto = area.querySelector<HTMLElement>('[data-audit-fatto]')!;
+  const nome = form.querySelector<HTMLInputElement>('[data-audit-nome]')!;
+  const cognome = form.querySelector<HTMLInputElement>('[data-audit-cognome]')!;
   const email = form.querySelector<HTMLInputElement>('[data-audit-email]')!;
   const consenso = form.querySelector<HTMLInputElement>('[data-audit-consenso]')!;
   const pulsante = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
@@ -35,11 +38,16 @@ function avvia(area: HTMLElement) {
     else campo.removeAttribute('aria-invalid');
   };
 
+  // Controlla tutti i campi e restituisce il primo sbagliato, nell'ordine in cui si vedono
   const controlla = () => {
-    const emailOk = emailValida(email.value);
-    segna(email, !emailOk);
-    segna(consenso, !consenso.checked);
-    return !emailOk ? email : !consenso.checked ? consenso : null;
+    const sbagliati = [
+      [nome, nome.value.trim() === ''],
+      [cognome, cognome.value.trim() === ''],
+      [email, !emailValida(email.value)],
+      [consenso, !consenso.checked],
+    ] as const;
+    for (const [campo, errato] of sbagliati) segna(campo, errato);
+    return sbagliati.find(([, errato]) => errato)?.[0] ?? null;
   };
 
   form.addEventListener('input', () => tentato && controlla());
@@ -68,6 +76,9 @@ function avvia(area: HTMLElement) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          firstName: nome.value.trim(),
+          lastName: cognome.value.trim(),
+          name: `${nome.value.trim()} ${cognome.value.trim()}`,
           email: email.value.trim(),
           consenso: true,
           source,
