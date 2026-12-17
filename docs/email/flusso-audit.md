@@ -5,6 +5,7 @@ Mittente `INNOVALEX <federico@mail.innovalexai.it>`, risposte a `info@innovalexa
 - **Mail 1, subito:** parte dal sito (`api/_email.js`, `mailAudit`) quando il contatto entra nella lista 3.
 - **Mail 2-5:** automazione su Brevo.
   - Ingresso: contatto aggiunto alla lista 3 «Audit 18:30».
+  - Condizione subito dopo l'ingresso: attributo CONSENSO_EMAIL = sì. Il sito lo scrive solo per chi spunta la casella facoltativa «Acconsento a ricevere analisi personalizzate, casi studio e consigli via email». Chi non la spunta riceve solo la mail 1 (l'Audit).
   - Uscita: il contatto è nella lista 4 «Diagnosi», cioè ha compilato il form della Diagnosi.
   - Ogni mail ha il link di disiscrizione di Brevo.
 - **Variabili:**

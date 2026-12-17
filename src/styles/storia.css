@@ -843,6 +843,52 @@
   border-color: #b42318;
 }
 
+/* Nome dello studio (dal 17/12/2026): a tutta riga, sotto nome e cognome */
+.ca-studio {
+  margin-bottom: 0.85rem;
+}
+
+.ca-studio input {
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.45rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #8a8ea6;
+  border-radius: var(--raggio);
+  background: #fff;
+  color: var(--inchiostro);
+  font: inherit;
+}
+
+.ca-studio input:hover {
+  border-color: var(--inchiostro);
+}
+
+.ca-studio input[aria-invalid='true'] {
+  border-color: #b42318;
+}
+
+/* Casella facoltativa per le email (dal 17/12/2026) */
+.ca-modulo .ca-consenso-email {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin-top: 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--testo-2);
+  cursor: pointer;
+}
+
+.ca-consenso-email input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.1rem;
+  accent-color: var(--inchiostro);
+}
+
 .ca-modulo label {
   display: block;
   font-size: 0.9375rem;

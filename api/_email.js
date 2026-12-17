@@ -3,7 +3,9 @@
 //
 // Su Brevo (account di Federico):
 //   - dominio mittente mail.innovalexai.it, autenticato (codice, DKIM brevo1 e brevo2 nel DNS su Hostinger);
-//   - attributi dei contatti NOME e COGNOME;
+//   - attributi dei contatti NOME e COGNOME; dal 17/12/2026 anche STUDIO (testo) e CONSENSO_EMAIL (booleano: sì solo
+//     per chi spunta la casella facoltativa dei form; i flussi di mail successivi partono solo per loro). Se Brevo non
+//     conosce ancora STUDIO o CONSENSO_EMAIL, il contatto si salva lo stesso con NOME e COGNOME (e un errore nei log);
 //   - lista 3 "Audit 18:30": chi chiede l'Audit. L'ingresso in lista fa partire il flusso delle mail successive
 //     (automazione su Brevo); chi entra nella lista 4 esce dal flusso;
 //   - lista 4 "Diagnosi": chi compila il form della Diagnosi (home, /audit/grazie, /video).
@@ -60,19 +62,29 @@ const chiamaBrevo = async (percorso, dati, ms = 4000) => {
   return { ok: risposta.ok, status: risposta.status, data: corpo };
 };
 
-// Crea o aggiorna il contatto e lo mette nella lista. I nomi vuoti non cancellano quelli già salvati.
-const salvaContatto = async ({ email, nome, cognome, lista }) => {
+// Crea o aggiorna il contatto e lo mette nella lista. I valori vuoti non cancellano quelli già salvati, e il consenso
+// alle email si scrive solo quando c'è (una richiesta senza la casella non toglie un consenso dato prima: per toglierlo
+// c'è il link di disiscrizione in ogni mail).
+const salvaContatto = async ({ email, nome, cognome, studio, consensoEmail, lista }) => {
   const { liste } = impostazioni();
   const attributi = {};
   if (nome) attributi.NOME = nomeProprio(nome);
   if (cognome) attributi.COGNOME = nomeProprio(cognome);
+  const altri = {};
+  if (studio) altri.STUDIO = String(studio).trim().slice(0, 150);
+  if (consensoEmail) altri.CONSENSO_EMAIL = true;
+  const salva = (a) => chiamaBrevo('/contacts', {
+    email: String(email).trim().toLowerCase(),
+    attributes: a,
+    listIds: [liste[lista]],
+    updateEnabled: true
+  });
   try {
-    return await chiamaBrevo('/contacts', {
-      email: String(email).trim().toLowerCase(),
-      attributes: attributi,
-      listIds: [liste[lista]],
-      updateEnabled: true
-    });
+    const r = await salva({ ...attributi, ...altri });
+    if (r.ok || r.status !== 400 || !Object.keys(altri).length) return r;
+    // Attributi non ancora creati su Brevo: il contatto non si perde
+    console.error('Brevo: attributi STUDIO/CONSENSO_EMAIL rifiutati, contatto salvato senza:', r.data);
+    return await salva(attributi);
   } catch (error) {
     return { ok: false, error: String(error) };
   }
@@ -100,13 +112,17 @@ const mandaMail = async ({ a, nome, oggetto, html: corpoHtml, testo, etichette, 
 // ---------- Mail 1 dell'Audit: il PDF, subito ----------
 // Le istruzioni sono quelle del PDF (public/audit/innovalex-audit-18-30.pdf): 7 scene, 0-1-2 punti, totale su 14,
 // conto annuo a pagina 6, "5 punti o più" e il video a pagina 7.
-const mailAudit = ({ nome }) => {
+// consensoEmail: chi ha spuntato la casella facoltativa riceve dopo le altre mail del flusso, e il piè lo dice
+const mailAudit = ({ nome, consensoEmail = false }) => {
   const { pdf } = impostazioni();
   const video = `${SITO}/video?utm_source=brevo&utm_medium=email&utm_campaign=audit-1830&utm_content=mail-1`;
   const n = nomeProprio(nome);
   const oggetto = n ? `${n}, ecco L’Audit delle 18:30` : 'Ecco L’Audit delle 18:30';
   const anteprima = '7 scene, un punteggio su 14, un conto in euro. Bastano 10 minuti.';
   const saluto = n ? `Buongiorno ${n},` : 'Buongiorno,';
+  const piede = consensoEmail
+    ? 'Ricevi questa mail perché hai chiesto L’Audit delle 18:30 su innovalexai.it. Hai scelto di ricevere anche analisi, casi studio e consigli via email: ogni mail ha il link per non riceverne più.'
+    : 'Ricevi questa mail perché hai chiesto L’Audit delle 18:30 su innovalexai.it.';
 
   const testo = [
     saluto,
@@ -129,7 +145,7 @@ const mailAudit = ({ nome }) => {
     'Tu fai solo l’avvocato.',
     '',
     '--',
-    'Ricevi questa mail perché hai chiesto L’Audit delle 18:30 su innovalexai.it. Nei prossimi giorni ti scriviamo altre 4 mail brevi su come usarlo; ognuna ha il link per non riceverne più.',
+    piede,
     'INNOVALEX · www.innovalexai.it'
   ].join('\n');
 
@@ -158,7 +174,7 @@ ${pulsante(pdf, 'Scarica L’Audit (PDF, 7 pagine)')}
 ${pulsante(video, 'Guarda il video di 2 minuti')}
 <p style="${p}">Se ti va, rispondi a questa mail con il tuo punteggio. Le risposte le legge Federico Garau, il fondatore.</p>
 <p style="${p};margin-bottom:28px">Il team di INNOVALEX<br><span style="color:#555555">Tu fai solo l’avvocato.</span></p>
-<p style="margin:0;padding-top:16px;border-top:1px solid #e5e5e5;font-size:12px;line-height:1.5;color:#777777">Ricevi questa mail perché hai chiesto L’Audit delle 18:30 su innovalexai.it. Nei prossimi giorni ti scriviamo altre 4 mail brevi su come usarlo; ognuna ha il link per non riceverne più.<br>INNOVALEX · <a href="${SITO}" style="color:#777777">www.innovalexai.it</a></p>
+<p style="margin:0;padding-top:16px;border-top:1px solid #e5e5e5;font-size:12px;line-height:1.5;color:#777777">${html(piede)}<br>INNOVALEX · <a href="${SITO}" style="color:#777777">www.innovalexai.it</a></p>
 </td></tr>
 </table>
 </td></tr></table>

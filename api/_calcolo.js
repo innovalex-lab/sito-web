@@ -69,8 +69,8 @@ const GRIGIO = rgb(0.42, 0.43, 0.47);
 const CARTA = rgb(0xf6 / 255, 0xf7 / 255, 0xf9 / 255);
 const FILO = rgb(0.86, 0.87, 0.9);
 
-/** Il PDF personalizzato, come Uint8Array. `nome`: nome e cognome di chi l'ha chiesto. */
-const pdfCalcolo = async (c, { nome, data = new Date() } = {}) => {
+/** Il PDF personalizzato, come Uint8Array. `nome`: nome e cognome di chi l'ha chiesto; `studio`: il nome dello studio. */
+const pdfCalcolo = async (c, { nome, studio, data = new Date() } = {}) => {
   const doc = await PDFDocument.create();
   doc.setTitle('Il calcolo di INNOVALEX per il tuo studio');
   doc.setAuthor('INNOVALEX');
@@ -117,7 +117,8 @@ const pdfCalcolo = async (c, { nome, data = new Date() } = {}) => {
   y -= lh + 16;
 
   scrivi('Il calcolo per il tuo studio', M, y, { font: bold, size: 24, color: INCHIOSTRO });
-  y -= 20;
+  y -= 22;
+  if (studio) { for (const r of aCapo(studio, bold, 14, L)) { page.drawText(r, { x: M, y, font: bold, size: 14, color: ORO }); y -= 18; } }
   if (nome) { scrivi(`Preparato per ${nome}`, M, y, { size: 11, color: GRIGIO }); y -= 16; }
   page.drawRectangle({ x: M, y: y - 4, width: 48, height: 2.5, color: ORO_CHIARO });
   y -= 26;
@@ -220,7 +221,7 @@ const pdfCalcolo = async (c, { nome, data = new Date() } = {}) => {
 // ---------- Mail ----------
 const html = (v) => String(v).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 
-const mailCalcolo = (c, { nome }) => {
+const mailCalcolo = (c, { nome, studio }) => {
   const oggetto = nome ? `${nome}, il calcolo per il tuo studio` : 'Il calcolo per il tuo studio';
   const anteprima = `${ore1(c.oreMese)} al mese restituite allo studio, modulo per modulo. In allegato il PDF.`;
   const saluto = nome ? `Buongiorno ${nome},` : 'Buongiorno,';
@@ -228,7 +229,7 @@ const mailCalcolo = (c, { nome }) => {
   const testo = [
     saluto,
     '',
-    'ecco il calcolo che hai chiesto sul sito di INNOVALEX. In allegato trovi il PDF, da tenere o da girare ai colleghi.',
+    `ecco il calcolo che hai chiesto sul sito di INNOVALEX${studio ? ` per ${studio}` : ''}. In allegato trovi il PDF, da tenere o da girare ai colleghi.`,
     '',
     `I tuoi numeri: ${fNum.format(c.ore)} h al giorno sulla posta per avvocato, ${euro(c.tariffa)} l’ora, ${c.avvocati} avvocati.`,
     '',
@@ -266,7 +267,7 @@ const mailCalcolo = (c, { nome }) => {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
 <tr><td>
 <p style="${p}">${html(saluto)}</p>
-<p style="${p}">ecco il calcolo che hai chiesto sul sito di INNOVALEX. In allegato trovi il PDF, da tenere o da girare ai colleghi.</p>
+<p style="${p}">ecco il calcolo che hai chiesto sul sito di INNOVALEX${studio ? ` per <b>${html(studio)}</b>` : ''}. In allegato trovi il PDF, da tenere o da girare ai colleghi.</p>
 <p style="${p};color:#555555;font-size:14px">I tuoi numeri: ${html(fNum.format(c.ore))} h al giorno sulla posta per avvocato, ${html(euro(c.tariffa))} l’ora, ${c.avvocati} avvocati.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 22px;background:#f6f7f9;border-radius:6px"><tr><td style="padding:18px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>

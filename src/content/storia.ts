@@ -242,14 +242,18 @@ export const calcolatore = {
   analisi: {
     titolo: 'Vuoi il calcolo dettagliato per il tuo studio?',
     testo: 'Ti mandiamo il calcolo per il tuo studio, con il dettaglio modulo per modulo.',
-    // Dal 17/12/2026 (Federico) anche nome e cognome, due campi, come in tutti i form
+    // Dal 17/12/2026 (Federico) anche nome e cognome, due campi, come in tutti i form, e il nome dello studio legale
+    // (per personalizzare il PDF e la mail del calcolo)
     nome: 'Nome',
     cognome: 'Cognome',
     nomeMancante: 'Scrivi nome e cognome.',
+    studio: 'Nome studio legale',
+    studioSegnaposto: 'Studio Legale Rossi',
+    studioMancante: 'Scrivi il nome dello studio legale.',
     campo: 'La tua email professionale',
     pulsante: 'Ricevi il calcolo dettagliato',
     invio: 'Invio in corso',
-    privacy: 'Usiamo nome, cognome ed email per inviarti il calcolo dettagliato e per ricontattarti su questo calcolo.',
+    privacy: 'Usiamo nome, cognome, studio ed email per inviarti il calcolo dettagliato e per ricontattarti su questo calcolo.',
     privacyLink: 'Privacy Policy',
     errore: 'Invio non riuscito. Riprova tra pochi minuti.',
     emailNonValida: 'Inserisci un indirizzo email valido.',
@@ -699,6 +703,14 @@ export const diagnosi = {
   },
 };
 
+// ---------- Casella facoltativa per le email (dal 17/12/2026, Federico) ----------
+// In tutti i form (Audit, Diagnosi, calcolo dettagliato), sotto il consenso obbligatorio, mai preselezionata e mai
+// obbligatoria: senza, la richiesta parte lo stesso. Inviata come consensoEmail; su Brevo diventa l'attributo
+// CONSENSO_EMAIL, e i flussi di mail successivi (automazioni su Brevo) partono solo per chi l'ha spuntata.
+export const consensoEmail = {
+  testo: 'Acconsento a ricevere analisi personalizzate, casi studio e consigli via email.',
+};
+
 // ---------- Lead magnet: "L'Audit delle 18:30" (16/12/2026, spec di Federico) ----------
 // Due punti di raccolta: la fascia in fondo alla pagina e la finestra all'uscita (con la barra su telefono).
 // Indirizzo di invio, PDF e chiavi: src/content/lead-magnet.ts.
@@ -734,7 +746,7 @@ export const audit = {
   // (campoNome e non nome: `nome` è già il nome della guida, sopra)
   campoNome: { etichetta: 'Nome', segnaposto: 'Nome', errore: 'Scrivi il tuo nome.' },
   campoCognome: { etichetta: 'Cognome', segnaposto: 'Cognome', errore: 'Scrivi il tuo cognome.' },
-  consenso: { prima: 'Ho letto la', link: 'Privacy Policy', dopo: 'e voglio ricevere l’Audit via email, con 4 mail brevi su come usarlo.', errore: 'Serve il consenso per inviarti l’Audit.' },
+  consenso: { prima: 'Ho letto la', link: 'Privacy Policy', dopo: 'e voglio ricevere l’Audit via email.', errore: 'Serve il consenso per inviarti l’Audit.' },
   invio: 'Invio in corso',
   errore: 'Invio non riuscito. Riprova tra pochi minuti.',
   // Finché il PDF non c'è e l'invio automatico non è attivo (src/content/lead-magnet.ts), l'Audit parte a mano:

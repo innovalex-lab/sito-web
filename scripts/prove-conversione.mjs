@@ -167,7 +167,8 @@ for (const w of [375, 768, 1440]) {
   await p.route('https://app.cal.com/**', (r) => (chiamateCal.push(r.request().url()), r.fulfill({ contentType: 'text/javascript', body: '' })));
   await p.goto(url);
   const campi = await p.$$eval('#lead-form :is(input, select)', (c) => c.map((x) => x.name));
-  ok('Diagnosi: sette campi (nome e cognome separati, studio, cellulare) più il consenso', campi.join(',') === 'firstName,lastName,studio,email,phone,teamSize,emailSystem,consenso', campi.join(','));
+  ok('Diagnosi: sette campi (nome e cognome separati, studio, cellulare) più il consenso e la casella facoltativa per le email', campi.join(',') === 'firstName,lastName,studio,email,phone,teamSize,emailSystem,consenso,consensoEmail', campi.join(','));
+  ok('Diagnosi: casella per le email non spuntata e non obbligatoria', !(await p.isChecked('#consensoEmail')) && !(await p.getAttribute('#consensoEmail', 'required')) && (await p.textContent('label:has(#consensoEmail)')).trim() === 'Acconsento a ricevere analisi personalizzate, casi studio e consigli via email.');
   ok('Diagnosi: opzioni dei professionisti', (await p.$$eval('#teamSize option', (o) => o.map((x) => x.value).filter(Boolean).join('|'))) === '1–3|4–10|11–20|20+');
   ok('Diagnosi: opzioni del sistema email', (await p.$$eval('#emailSystem option', (o) => o.map((x) => x.value).filter(Boolean).join('|'))) === 'Outlook / Microsoft 365|Gmail / Google Workspace|Altro IMAP / Webmail');
   await p.click('#lead-form button[type="submit"]');
@@ -194,11 +195,12 @@ for (const w of [375, 768, 1440]) {
   await p.waitForFunction(() => document.querySelector('#err-email') && !document.querySelector('#err-email').hidden && document.activeElement?.id === 'email');
   ok('Diagnosi: indirizzo che non riceve mail, messaggio sotto l’email e dati nel form', (await p.textContent('#err-email')).trim() === NON_RAGGIUNGIBILE && (await p.inputValue('#firstName')) === 'Prova' && (await p.isHidden('[data-diagnosi-errore]')));
   await p.fill('#email', 'prova@studio.it');
+  await p.check('#consensoEmail');
   ok('Diagnosi: corretto l’indirizzo torna il messaggio solito', (await p.isHidden('#err-email')) && (await p.textContent('#err-email')).trim() !== NON_RAGGIUNGIBILE);
   await p.click('#lead-form button[type="submit"]');
   await p.waitForSelector('[data-diagnosi-fatto]:not([hidden])');
   const d = inviati[0] ?? {};
-  ok('Diagnosi: chiavi inviate', d.source === 'diagnosi' && d.emailSystem === 'Gmail / Google Workspace' && d.teamSize === '4–10' && d.name === 'Prova Test' && d.firstName === 'Prova' && d.lastName === 'Test' && d.email && d.phone === '+39 333 123 4567' && d.studio === 'Studio Legale Bianchi', JSON.stringify(d));
+  ok('Diagnosi: chiavi inviate', d.source === 'diagnosi' && d.emailSystem === 'Gmail / Google Workspace' && d.teamSize === '4–10' && d.name === 'Prova Test' && d.firstName === 'Prova' && d.lastName === 'Test' && d.email && d.phone === '+39 333 123 4567' && d.studio === 'Studio Legale Bianchi' && d.consensoEmail === true, JSON.stringify(d));
   // calcom.ts arriva con un import dinamico: online ci mette un attimo
   await p.waitForFunction(() => window.Cal?.ns?.innovalex?.q?.length, null, { timeout: 15000 }).catch(() => {});
   const cal = await p.evaluate(() => {
@@ -231,6 +233,10 @@ for (const w of [375, 768, 1440]) {
   ok('Calcolo: senza nome e cognome non parte, fuoco sul nome', inviati.length === 0 && (await p.isVisible('#ca-errore')) && (await p.evaluate(() => document.activeElement.id)) === 'ca-nome');
   await p.fill('#ca-nome', 'Sara');
   await p.fill('#ca-cognome', 'Gialli');
+  await p.click('[data-analisi-form] button[type="submit"]');
+  ok('Calcolo: senza nome dello studio non parte, fuoco sullo studio', inviati.length === 0 && (await p.textContent('#ca-errore')).trim() === 'Scrivi il nome dello studio legale.' && (await p.evaluate(() => document.activeElement.id)) === 'ca-studio');
+  await p.fill('#ca-studio', 'Studio Legale Gialli');
+  ok('Calcolo: casella per le email non spuntata e non obbligatoria', !(await p.isChecked('[data-analisi-form] input[name="consensoEmail"]')) && !(await p.getAttribute('[data-analisi-form] input[name="consensoEmail"]', 'required')));
   await p.fill('#ca-email', 'avv.marino@tafmail.com');
   await p.click('[data-analisi-form] button[type="submit"]');
   await p.waitForFunction(() => document.activeElement?.id === 'ca-email' && !document.querySelector('#ca-errore').hidden);
@@ -238,7 +244,7 @@ for (const w of [375, 768, 1440]) {
   await p.fill('#ca-email', 'calcolo@studio.it');
   await p.click('[data-analisi-form] button[type="submit"]');
   await p.waitForSelector('[data-analisi-fatto]:not([hidden])');
-  ok('Calcolo: nome, cognome ed email inviati', inviati[0]?.firstName === 'Sara' && inviati[0]?.lastName === 'Gialli' && inviati[0]?.email === 'calcolo@studio.it', JSON.stringify(inviati[0]));
+  ok('Calcolo: nome, cognome ed email inviati', inviati[0]?.firstName === 'Sara' && inviati[0]?.lastName === 'Gialli' && inviati[0]?.email === 'calcolo@studio.it' && inviati[0]?.studio === 'Studio Legale Gialli' && inviati[0]?.consensoEmail === false, JSON.stringify(inviati[0]));
   ok('Calcolo: con l’invio automatico la conferma dice che il calcolo è partito', (await p.textContent('[data-analisi-fatto] [data-inviato]')).startsWith('Ti abbiamo inviato il calcolo dettagliato'));
   await ctx.close();
 }
@@ -257,7 +263,7 @@ for (const w of [375, 768, 1440]) {
   await f.locator('[data-audit-nome]').fill('Anna');
   await f.locator('[data-audit-cognome]').fill('Verdi');
   await f.locator('input[type="email"]').fill('avv.marino@tafmail.com');
-  await f.locator('input[type="checkbox"]').check();
+  await f.locator('[data-audit-consenso]').check();
   await f.locator('button[type="submit"]').click();
   const errEmail = f.locator('input[type="email"]').evaluate((e) => e.getAttribute('aria-describedby'));
   await p.waitForFunction((id) => !document.getElementById(id).hidden, await errEmail);
@@ -265,7 +271,7 @@ for (const w of [375, 768, 1440]) {
   await f.locator('input[type="email"]').fill('audit@studio.it');
   await f.locator('button[type="submit"]').click();
   await p.waitForSelector('#audit [data-audit-fatto]:not([hidden])');
-  ok('Audit fascia: source lead_magnet_footer, nome e cognome', inviati[0]?.source === 'lead_magnet_footer' && inviati[0]?.email === 'audit@studio.it' && inviati[0]?.firstName === 'Anna' && inviati[0]?.lastName === 'Verdi' && inviati[0]?.name === 'Anna Verdi', JSON.stringify(inviati[0]));
+  ok('Audit fascia: source lead_magnet_footer, nome e cognome, senza la casella per le email', inviati[0]?.source === 'lead_magnet_footer' && inviati[0]?.email === 'audit@studio.it' && inviati[0]?.firstName === 'Anna' && inviati[0]?.lastName === 'Verdi' && inviati[0]?.name === 'Anna Verdi' && inviati[0]?.consensoEmail === false, JSON.stringify(inviati[0]));
   ok('Audit fascia: invito alla Diagnosi nella conferma', await p.locator('#audit [data-audit-fatto] a[href="#contatti"]').isVisible());
   ok('Audit fascia: senza invio automatico niente "inviato"', !(await p.locator('#audit [data-stato="inviato"]').isVisible()) && (await p.locator('#audit [data-stato="pdf"], #audit [data-stato="mano"]').filter({ visible: true }).count()) === 1);
   await ctx.close();
@@ -278,7 +284,7 @@ for (const w of [375, 768, 1440]) {
   await p2.fill('#audit [data-audit-nome]', 'Anna');
   await p2.fill('#audit [data-audit-cognome]', 'Verdi');
   await p2.fill('#audit input[type="email"]', 'audit@studio.it');
-  await p2.check('#audit input[type="checkbox"]');
+  await p2.check('#audit [data-audit-consenso]');
   await p2.click('#audit button[type="submit"]');
   await p2.waitForSelector('#audit [data-audit-errore]:not([hidden])');
   ok('Audit fascia: errore del server visibile, email conservata', (await p2.inputValue('#audit input[type="email"]')) === 'audit@studio.it');
@@ -294,7 +300,7 @@ for (const w of [375, 768, 1440]) {
   await p.fill('#audit [data-audit-nome]', 'Anna');
   await p.fill('#audit [data-audit-cognome]', 'Verdi');
   await p.fill('#audit input[type="email"]', 'audit@studio.it');
-  await p.check('#audit input[type="checkbox"]');
+  await p.check('#audit [data-audit-consenso]');
   await p.click('#audit button[type="submit"]');
   await p.waitForSelector('#audit [data-stato="inviato"]:not([hidden])');
   ok('Audit: conferma "in arrivo tra pochi secondi" solo con sent: true', (await p.innerText('#audit [data-stato="inviato"]')).includes('in arrivo tra pochi secondi'));
@@ -347,7 +353,7 @@ const aperta = (p) => p.evaluate(() => document.querySelector('[data-uscita]').o
   await p.fill('[data-uscita] [data-audit-nome]', 'Luca');
   await p.fill('[data-uscita] [data-audit-cognome]', 'Neri');
   await p.fill('[data-uscita] input[type="email"]', 'uscita@studio.it');
-  await p.check('[data-uscita] input[type="checkbox"]');
+  await p.check('[data-uscita] [data-audit-consenso]');
   await p.click('[data-uscita] button[type="submit"]');
   await p.waitForSelector('[data-uscita] [data-audit-fatto]:not([hidden])');
   ok('Uscita: source lead_magnet_exit_intent', inviati[0]?.source === 'lead_magnet_exit_intent' && inviati[0]?.name === 'Luca Neri', JSON.stringify(inviati[0]));

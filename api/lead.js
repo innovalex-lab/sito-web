@@ -85,11 +85,14 @@ module.exports = async (req, res) => {
 
   // Brevo parte subito, insieme a ClickUp: contatto nella lista del flusso e, per l'Audit, la mail con il PDF.
   // Un errore qui non fa fallire la richiesta: resta il task e l'avviso a Federico, che può mandare l'Audit a mano.
+  // Casella facoltativa per le email (dal 17/12/2026): solo un sì esplicito
+  const consensoEmail = body.consensoEmail === true;
+  const lineaConsensoEmail = `Consenso a ricevere analisi, casi studio e consigli via email: ${consensoEmail ? 'sì' : 'no'}`;
   const primoNome = pulisci(firstName, 100) || pulisci(body.name, 100).split(' ')[0];
   const brevo = brevoAttivo() ? (async () => {
-    const mail = audit ? mailAudit({ nome: primoNome }) : null;
+    const mail = audit ? mailAudit({ nome: primoNome, consensoEmail }) : null;
     const [contatto, inviato] = await Promise.all([
-      salvaContatto({ email, nome: primoNome, cognome: pulisci(lastName, 100), lista: audit ? 'audit' : 'diagnosi' }),
+      salvaContatto({ email, nome: primoNome, cognome: pulisci(lastName, 100), studio: pulisci(studio, 150), consensoEmail, lista: audit ? 'audit' : 'diagnosi' }),
       mail
         ? mandaMail({ a: String(email).trim(), nome: name, oggetto: mail.oggetto, html: mail.html, testo: mail.testo, etichette: ['audit-1830', 'mail-1'] })
         : { ok: false, skipped: true }
@@ -110,6 +113,7 @@ module.exports = async (req, res) => {
     `Origine: ${ORIGINI_AUDIT[source]} (${source})`,
     `Pagina: ${page || '-'}`,
     `Consenso privacy: ${body.consenso ? 'sì' : '-'}`,
+    lineaConsensoEmail,
     `Invio automatico del PDF: ${brevoAttivo() ? 'sì, con Brevo (se non arriva, l\'errore è nei log di Vercel)' : 'no, da mandare a mano'}`,
     `Timestamp: ${timestamp || new Date().toISOString()}`
   ] : [
@@ -121,6 +125,7 @@ module.exports = async (req, res) => {
     `Cellulare: ${phone || '-'}`,
     `Professionisti in studio: ${teamSize || '-'}`,
     `Sistema email: ${emailSystem || '-'}`,
+    lineaConsensoEmail,
     `Ruolo: ${role || '-'}`,
     `Email/PEC medie al giorno: ${dailyEmailVolume || '-'}`,
     `Strumenti in uso oggi: ${currentTools || '-'}`,

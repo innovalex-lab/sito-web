@@ -225,7 +225,7 @@ const apiChecks = async () => {
 
 // Calcolo dettagliato (api/roi-lead.js, dal 17/12/2026): lista 5, mail con il PDF, nome e cognome obbligatori
 const richiestaCalcolo = {
-  firstName: 'sara', lastName: 'Gialli', email: 's@example.com',
+  firstName: 'sara', lastName: 'Gialli', studio: 'Studio Legale Gialli', email: 's@example.com', consensoEmail: true,
   ore_giorno: '1.5', tariffa_oraria: '150', numero_avvocati: '5',
   modulo_simulato: 'VISIBILITÀ ECONOMICA, ORDINE OPERATIVO, GOVERNANCE OPERATIVA',
   valore_annuale_calcolato: '86.625 €', ore_mese_recuperate: '48h', risparmio_mensile: '7.219 €', source: 'calcolatore_roi'
@@ -235,25 +235,27 @@ const calcoloChecks = async () => {
   let r = await callApi(ok, conBrevo, richiestaCalcolo, 'roi-lead');
   assert.deepStrictEqual([r.status, r.body.ok, r.body.taskId, r.body.notified, r.body.sent], [200, true, 'task-r', true, true]);
   assert.deepStrictEqual(r.requests.find((q) => isBrevo(q, '/contacts')).body,
-    { email: 's@example.com', attributes: { NOME: 'Sara', COGNOME: 'Gialli' }, listIds: [5], updateEnabled: true });
+    { email: 's@example.com', attributes: { NOME: 'Sara', COGNOME: 'Gialli', STUDIO: 'Studio Legale Gialli', CONSENSO_EMAIL: true }, listIds: [5], updateEnabled: true });
   const mail = r.requests.find((q) => isBrevo(q, '/smtp/email') && q.body.to[0].email === 's@example.com');
   assert.strictEqual(mail.body.subject, 'Sara, il calcolo per il tuo studio');
   assert.match(mail.body.htmlContent, /48,1 h/);
   assert.match(mail.body.htmlContent, /86\.625\s€/);
   assert.match(mail.body.htmlContent, /Documenti e scadenze/);
+  assert.match(mail.body.htmlContent, /per <b>Studio Legale Gialli<\/b>/);
   assert.match(mail.body.textContent, /1,5 h al giorno × 220 giorni × 5 avvocati × 35% × 150\s€\/h = 86\.625\s€/);
   assert.strictEqual(mail.body.attachment.length, 1);
   assert.strictEqual(Buffer.from(mail.body.attachment[0].content, 'base64').subarray(0, 5).toString(), '%PDF-');
-  assert.match(mail.body.attachment[0].name, /\.pdf$/);
+  assert.strictEqual(mail.body.attachment[0].name, 'INNOVALEX - Calcolo - Studio Legale Gialli.pdf');
   const avviso = r.requests.find((q) => isBrevo(q, '/smtp/email') && q.body.to[0].email === 'federico.garau@innovalexai.it');
-  assert.ok(avviso.body.subject.startsWith('[ROI Lead] sara Gialli | s@example.com'));
+  assert.ok(avviso.body.subject.startsWith('[ROI Lead] Studio Legale Gialli | sara Gialli | s@example.com'), avviso.body.subject);
   assert.deepStrictEqual(avviso.body.replyTo, { email: 's@example.com', name: 'sara Gialli' });
   const task = r.requests.find((q) => q.url.includes('clickup')).body;
-  assert.match(task.description, /Nome: sara\nCognome: Gialli/);
+  assert.match(task.description, /Nome: sara\nCognome: Gialli\nStudio: Studio Legale Gialli/);
+  assert.match(task.description, /Consenso a ricevere analisi, casi studio e consigli via email: sì/);
   assert.match(task.description, /Invio automatico del calcolo con il PDF: sì, con Brevo/);
 
   // Senza nome o cognome, o con un dominio che non riceve mail: niente
-  for (const body of [{ ...richiestaCalcolo, firstName: '' }, { ...richiestaCalcolo, lastName: ' ' }]) {
+  for (const body of [{ ...richiestaCalcolo, firstName: '' }, { ...richiestaCalcolo, lastName: ' ' }, { ...richiestaCalcolo, studio: '' }]) {
     r = await callApi(() => { throw new Error('non deve chiamare'); }, conBrevo, body, 'roi-lead');
     assert.deepStrictEqual([r.status, r.requests.length], [400, 0]);
   }
@@ -307,6 +309,28 @@ const brevoChecks = async () => {
   assert.match(avviso.body.textContent, /Invio automatico del PDF: sì, con Brevo/);
   assert.match(r.requests.find((q) => q.url.includes('clickup')).body.description, /Invio automatico del PDF: sì, con Brevo/);
 
+  assert.match(mail1.body.textContent, /hai chiesto L’Audit delle 18:30 su innovalexai\.it\.\nINNOVALEX/, 'senza la casella: niente promessa di altre mail');
+  assert.match(r.requests.find((q) => q.url.includes('clickup')).body.description, /Consenso a ricevere analisi, casi studio e consigli via email: no/);
+
+  // Con la casella facoltativa: CONSENSO_EMAIL su Brevo, il piè della mail lo dice
+  r = await callApi(ok, conBrevo, { ...richiestaAudit, consensoEmail: true });
+  assert.deepStrictEqual(r.requests.find((q) => isBrevo(q, '/contacts')).body.attributes, { NOME: 'Anna', COGNOME: 'Verdi', CONSENSO_EMAIL: true });
+  assert.match(r.requests.find((q) => q.body.to?.[0].email === 'Anna@Example.com').body.textContent, /Hai scelto di ricevere anche analisi, casi studio e consigli via email/);
+  assert.match(r.requests.find((q) => q.url.includes('clickup')).body.description, /Consenso a ricevere analisi, casi studio e consigli via email: sì/);
+  // Solo un sì vero: "true" come testo non vale
+  r = await callApi(ok, conBrevo, { ...richiestaAudit, consensoEmail: 'true' });
+  assert.ok(!('CONSENSO_EMAIL' in r.requests.find((q) => isBrevo(q, '/contacts')).body.attributes));
+
+  // Attributi non ancora creati su Brevo (400): il contatto si salva di nuovo con NOME e COGNOME
+  let tentativi = 0;
+  r = await callApi((q) => {
+    if (isBrevo(q, '/contacts') && tentativi++ === 0) return reply(400, { code: 'invalid_parameter', message: 'Attribute not found' });
+    return ok(q);
+  }, conBrevo, { ...richiestaAudit, consensoEmail: true });
+  const salvataggi = r.requests.filter((q) => isBrevo(q, '/contacts'));
+  assert.deepStrictEqual(salvataggi.map((q) => q.body.attributes), [{ NOME: 'Anna', COGNOME: 'Verdi', CONSENSO_EMAIL: true }, { NOME: 'Anna', COGNOME: 'Verdi' }]);
+  assert.deepStrictEqual([r.body.ok, r.body.sent], [true, true]);
+
   // Nome con le maiuscole giuste: resta com'è. Nome con caratteri HTML: niente HTML nella mail.
   r = await callApi(ok, conBrevo, { ...richiestaAudit, firstName: 'Maria Grazia', lastName: 'De Luca' });
   assert.deepStrictEqual(r.requests.find((q) => isBrevo(q, '/contacts')).body.attributes, { NOME: 'Maria Grazia', COGNOME: 'De Luca' });
@@ -317,6 +341,7 @@ const brevoChecks = async () => {
   r = await callApi(ok, conBrevo, { firstName: 'Luca', lastName: 'Neri', studio: 'Studio Neri', email: 'l@example.com', phone: '333', source: 'diagnosi' });
   assert.deepStrictEqual([r.body.ok, r.body.notified, 'sent' in r.body], [true, true, false]);
   assert.deepStrictEqual(r.requests.find((q) => isBrevo(q, '/contacts')).body.listIds, [4]);
+  assert.deepStrictEqual(r.requests.find((q) => isBrevo(q, '/contacts')).body.attributes, { NOME: 'Luca', COGNOME: 'Neri', STUDIO: 'Studio Neri' });
   const inviiDiagnosi = r.requests.filter((q) => isBrevo(q, '/smtp/email'));
   assert.deepStrictEqual(inviiDiagnosi.map((q) => q.body.to[0].email), ['federico.garau@innovalexai.it']);
   assert.ok(inviiDiagnosi[0].body.subject.startsWith('[Diagnosi] Studio Neri | Luca Neri'));
