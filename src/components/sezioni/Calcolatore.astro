@@ -7,7 +7,7 @@
 // Invio a /api/roi-lead con gli stessi campi di main: src/scripts/calcolatore.ts.
 // Fase 11 (02/12/2026): titolo nuovo, moduli con i nomi delle tre sezioni (valori inviati invariati), riga sotto il
 // risultato; il tocco sulla scheda di un modulo non sposta più la pagina (src/scripts/calcolatore.ts).
-import { calcolatore as c } from '../../content/storia';
+import { calcolatore as c, consensoEmail } from '../../content/storia';
 import { calcola, formula, testiEsito } from '../../lib/calcolo';
 
 const iniziale = calcola({
@@ -103,12 +103,21 @@ const t = testiEsito(iniziale);
                   <input id="ca-cognome" name="lastName" type="text" autocomplete="family-name" required aria-describedby="ca-errore" />
                 </div>
               </div>
+              <div class="ca-studio">
+                <label for="ca-studio">{c.analisi.studio}</label>
+                <input id="ca-studio" name="studio" type="text" autocomplete="organization" placeholder={c.analisi.studioSegnaposto} required aria-describedby="ca-errore" />
+              </div>
               <label for="ca-email">{c.analisi.campo}</label>
               <div class="ca-riga">
                 <input id="ca-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="ca-errore" />
                 <button type="submit" class="btn btn-primario" data-testo={c.analisi.pulsante} data-invio={c.analisi.invio}>{c.analisi.pulsante}</button>
               </div>
-              <p id="ca-errore" class="ca-errore" role="alert" hidden data-errore-rete={c.analisi.errore} data-errore-email={c.analisi.emailNonValida} data-errore-nome={c.analisi.nomeMancante}></p>
+              <p id="ca-errore" class="ca-errore" role="alert" hidden data-errore-rete={c.analisi.errore} data-errore-email={c.analisi.emailNonValida} data-errore-nome={c.analisi.nomeMancante} data-errore-studio={c.analisi.studioMancante}></p>
+              {/* Facoltativa (dal 17/12/2026, src/content/storia.ts, consensoEmail) */}
+              <label class="ca-consenso-email">
+                <input type="checkbox" name="consensoEmail" />
+                <span>{consensoEmail.testo}</span>
+              </label>
             </form>
             <p class="ca-privacy">{c.analisi.privacy} <a href="/privacy-policy.html">{c.analisi.privacyLink}</a>.</p>
           </div>

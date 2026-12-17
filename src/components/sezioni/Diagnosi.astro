@@ -5,7 +5,7 @@
 // Etichette sempre visibili, errori accanto al campo, fuoco sul primo sbagliato. Dopo l'invio la conferma prende il
 // posto del form; con un errore il form resta compilato. I nomi interni (data-diagnosi, #contatti) restano quelli.
 import Testo from '../Testo.astro';
-import { diagnosi as d } from '../../content/storia';
+import { diagnosi as d, consensoEmail } from '../../content/storia';
 // Calendario Cal.com (src/content/calendario.ts): con l'indirizzo pieno, dopo l'invio la conferma propone di scegliere
 // subito giorno e ora; vuoto, resta la conferma di prima.
 import { calendario, calendarioIncorporato, linkCalendario } from '../../content/calendario';
@@ -78,6 +78,11 @@ const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
               <span>{f.consenso.prima} <a href="/privacy-policy.html" target="_blank" rel="noopener">{f.consenso.link}</a> {f.consenso.dopo}</span>
             </label>
             <p class="mo-errore" id="err-consenso" hidden>{f.consenso.errore}</p>
+            {/* Facoltativa (dal 17/12/2026, src/content/storia.ts, consensoEmail) */}
+            <label class="mo-opzione">
+              <input type="checkbox" id="consensoEmail" name="consensoEmail" />
+              <span>{consensoEmail.testo}</span>
+            </label>
           </div>
         </div>
 

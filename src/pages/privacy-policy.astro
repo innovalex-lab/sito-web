@@ -3,7 +3,9 @@
 // I campi sono quelli inviati da src/scripts/diagnosi.ts, src/scripts/audit.ts e src/scripts/calcolatore.ts: se cambiano lì,
 // cambiano qui. 16/12/2026: form della Diagnosi a quattro campi, richiesta dell'Audit delle 18:30. Resend non è tra i
 // fornitori finché non è attivo (nota del 30/11: Federico non ha un account); se si attiva, va aggiunto qui.
-// 17/12/2026: Brevo per le mail (api/_email.js): l'Audit e le 4 mail che lo seguono, liste Audit e Diagnosi.
+// 17/12/2026: Brevo per le mail (api/_email.js): l'Audit, il calcolo dettagliato, liste Audit, Diagnosi e Calcolo.
+// 17/12/2026 sera: casella facoltativa in tutti i form per analisi, casi studio e consigli via email (storia.ts,
+// consensoEmail); le mail dopo l'Audit solo con quella. Nome dello studio anche nel calcolo dettagliato.
 // 16/12/2026 sera: Cal.com, calendario incorporato dopo l'invio della Diagnosi sulle landing (src/scripts/calcom.ts).
 import Pagina from '../layouts/Pagina.astro';
 const email = 'federico.garau@innovalexai.it';
@@ -31,6 +33,7 @@ const email = 'federico.garau@innovalexai.it';
       <li>Il pulsante del sito da cui sei arrivato al form, la data e l’ora dell’invio.</li>
       <li>Nelle pagine che lo prevedono, dopo l’invio del form compare il calendario di Cal.com per scegliere giorno e ora della Diagnosi, con nome ed email già compilati. Se prenoti, Cal.com riceve anche i dati della prenotazione.</li>
     </ul>
+    <p><b>In tutti i form</b>, se la spunti, la casella facoltativa con cui accetti di ricevere analisi personalizzate, casi studio e consigli via email.</p>
     <p><b>Richiesta dell’Audit delle 18:30.</b></p>
     <ul>
       <li>Nome, cognome ed email che scrivi tu.</li>
@@ -38,7 +41,7 @@ const email = 'federico.garau@innovalexai.it';
     </ul>
     <p><b>Richiesta del calcolo dettagliato.</b></p>
     <ul>
-      <li>Nome, cognome ed email che scrivi tu.</li>
+      <li>Nome, cognome, nome dello studio legale ed email che scrivi tu.</li>
       <li>I valori del calcolatore: ore al giorno, tariffa oraria, numero di avvocati, sistemi scelti, valore annuale, ore al mese recuperate e risparmio mensile.</li>
       <li>L’origine della richiesta (il calcolatore del sito), la data e l’ora dell’invio.</li>
     </ul>
@@ -52,7 +55,8 @@ const email = 'federico.garau@innovalexai.it';
     <h2>3. Perché li trattiamo e su quale base giuridica</h2>
     <ul>
       <li><b>Ricontattarti per la Diagnosi gratuita e prepararla.</b> Base giuridica: il consenso che dai con la casella del form (art. 6, par. 1, lett. a, GDPR) e le misure precontrattuali che chiedi (lett. b).</li>
-      <li><b>Inviarti l’Audit delle 18:30 e, nei giorni dopo, 4 mail brevi su come usarlo, e ricontattarti al riguardo.</b> Base giuridica: il consenso che dai con la casella del form (lett. a). Ogni mail ha il link per non riceverne più.</li>
+      <li><b>Inviarti l’Audit delle 18:30 e ricontattarti al riguardo.</b> Base giuridica: il consenso che dai con la casella del form (lett. a).</li>
+      <li><b>Inviarti analisi personalizzate, casi studio e consigli via email,</b> solo se spunti la casella facoltativa del form. Base giuridica: il tuo consenso (lett. a). Senza, la tua richiesta va avanti lo stesso. Ogni mail ha il link per non riceverne più.</li>
       <li><b>Inviarti il calcolo dettagliato e ricontattarti su questo calcolo.</b> Base giuridica: le misure precontrattuali che chiedi (lett. b).</li>
       <li><b>Far funzionare e proteggere il sito.</b> Base giuridica: il legittimo interesse alla sicurezza e alla continuità del servizio (lett. f).</li>
       <li><b>Misurare le visite in forma aggregata.</b> Base giuridica: il legittimo interesse a capire quali parti del sito sono utili (lett. f).</li>
@@ -68,7 +72,7 @@ const email = 'federico.garau@innovalexai.it';
       <li><b>Vercel:</b> hosting del sito, funzioni che ricevono i form, statistiche delle visite.</li>
       <li><b>ClickUp:</b> gestione dei contatti e delle richieste.</li>
       <li><b>Cal.com:</b> calendario per fissare giorno e ora della Diagnosi.</li>
-      <li><b>Brevo:</b> invio delle email (l’Audit e le mail che lo seguono, il calcolo dettagliato con il suo PDF, gli avvisi interni sulle richieste) e liste dei contatti.</li>
+      <li><b>Brevo:</b> invio delle email (l’Audit, il calcolo dettagliato con il suo PDF, le analisi, i casi studio e i consigli se li hai scelti, gli avvisi interni sulle richieste) e liste dei contatti.</li>
     </ul>
     <p>Brevo ha sede in Francia, nell’Unione europea. Vercel, ClickUp e Cal.com hanno sede negli Stati Uniti e possono trattare dati fuori dallo Spazio economico europeo. Il trasferimento avviene con le garanzie degli artt. 44 e seguenti del GDPR: decisioni di adeguatezza o clausole contrattuali tipo.</p>
   </section>

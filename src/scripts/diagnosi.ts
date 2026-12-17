@@ -122,6 +122,8 @@ function avvia(area: HTMLElement) {
       estimatedMonthlyHours: calc.estimatedMonthlyHours,
       sourceCta: ultimoCta,
       emailSystem: campo('emailSystem').value,
+      // Casella facoltativa per le email (dal 17/12/2026)
+      consensoEmail: Boolean(form.querySelector<HTMLInputElement>('#consensoEmail')?.checked),
       // Sulla pagina /video "diagnosi_video" (data-source, src/components/sezioni/Diagnosi.astro)
       source: area.dataset.source || leadMagnet.sorgenti.diagnosi,
       timestamp: new Date().toISOString(),

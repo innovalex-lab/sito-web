@@ -21,6 +21,8 @@ function avvia(area: HTMLElement) {
   const cognome = form.querySelector<HTMLInputElement>('[data-audit-cognome]')!;
   const email = form.querySelector<HTMLInputElement>('[data-audit-email]')!;
   const consenso = form.querySelector<HTMLInputElement>('[data-audit-consenso]')!;
+  // Facoltativa: le mail dopo l'Audit (dal 17/12/2026)
+  const consensoEmail = form.querySelector<HTMLInputElement>('[data-audit-consenso-email]');
   const pulsante = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const testoPulsante = pulsante.querySelector<HTMLElement>('[data-audit-testo]')!;
   const erroreRete = form.querySelector<HTMLElement>('[data-audit-errore]')!;
@@ -84,6 +86,7 @@ function avvia(area: HTMLElement) {
           name: `${nome.value.trim()} ${cognome.value.trim()}`,
           email: email.value.trim(),
           consenso: true,
+          consensoEmail: Boolean(consensoEmail?.checked),
           source,
           page: location.pathname,
           timestamp: new Date().toISOString(),

@@ -32,6 +32,8 @@ function avvia(radice: HTMLElement) {
   const email = form.querySelector<HTMLInputElement>('input[type="email"]')!;
   const nome = form.querySelector<HTMLInputElement>('#ca-nome')!;
   const cognome = form.querySelector<HTMLInputElement>('#ca-cognome')!;
+  const studio = form.querySelector<HTMLInputElement>('#ca-studio')!;
+  const consensoEmail = form.querySelector<HTMLInputElement>('input[name="consensoEmail"]');
   const pulsante = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const errore = form.querySelector<HTMLElement>('#ca-errore')!;
   const stima = esito('stima').textContent ?? '';
@@ -125,7 +127,7 @@ function avvia(radice: HTMLElement) {
     ev.preventDefault();
     if (inVolo) return; // doppio clic o Invio ripetuto
     errore.hidden = true;
-    for (const c of [nome, cognome, email]) c.removeAttribute('aria-invalid');
+    for (const c of [nome, cognome, studio, email]) c.removeAttribute('aria-invalid');
 
     // Nome e cognome obbligatori (dal 17/12/2026): il fuoco va al primo che manca
     const mancante = [nome, cognome].find((c) => c.value.trim() === '');
@@ -133,6 +135,13 @@ function avvia(radice: HTMLElement) {
       for (const c of [nome, cognome]) if (c.value.trim() === '') c.setAttribute('aria-invalid', 'true');
       mostraErrore(errore.dataset.erroreNome!);
       mancante.focus();
+      return;
+    }
+    // Nome dello studio obbligatorio (dal 17/12/2026): personalizza il PDF e la mail del calcolo
+    if (studio.value.trim() === '') {
+      studio.setAttribute('aria-invalid', 'true');
+      mostraErrore(errore.dataset.erroreStudio!);
+      studio.focus();
       return;
     }
 
@@ -149,7 +158,9 @@ function avvia(radice: HTMLElement) {
     const payload = {
       firstName: nome.value.trim(),
       lastName: cognome.value.trim(),
+      studio: studio.value.trim(),
       email: indirizzo,
+      consensoEmail: Boolean(consensoEmail?.checked),
       ore_giorno: cursore('ore').value,
       tariffa_oraria: cursore('tariffa').value,
       numero_avvocati: cursore('avvocati').value,

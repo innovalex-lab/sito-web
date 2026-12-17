@@ -687,6 +687,11 @@
   cursor: pointer;
 }
 
+/* La casella facoltativa per le email, subito sotto il consenso (dal 17/12/2026) */
+.audit-consenso-email {
+  margin-top: 0.5rem;
+}
+
 .audit-consenso input {
   flex: none;
   width: 1.125rem;

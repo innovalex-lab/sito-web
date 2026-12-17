@@ -4,7 +4,7 @@
 // `source` inviato (src/content/lead-magnet.ts). Invio, errori e conferma: src/scripts/audit.ts.
 // `invito`: dopo l'invio, il link alla Diagnosi (home). Sulla pagina /audit no: lì si scarica il PDF e basta.
 // `grazie`: dopo l'invio si va a questa pagina invece di mostrare la conferma nel form (pagina /audit → /audit/grazie).
-import { audit as a } from '../../content/storia';
+import { audit as a, consensoEmail } from '../../content/storia';
 import { leadMagnet } from '../../content/lead-magnet';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -62,6 +62,11 @@ if (!pdfPronto && origine === 'fascia') console.warn(`[audit] PDF non trovato in
       <span>{a.consenso.prima} <a href="/privacy-policy.html" target="_blank" rel="noopener">{a.consenso.link}</a> {a.consenso.dopo}</span>
     </label>
     <p class="audit-errore" id={`${id}-err-consenso`} hidden>{a.consenso.errore}</p>
+    {/* Facoltativa (dal 17/12/2026): le mail dopo l'Audit partono solo con questa (src/content/storia.ts, consensoEmail) */}
+    <label class="audit-consenso audit-consenso-email">
+      <input type="checkbox" name="consensoEmail" data-audit-consenso-email />
+      <span>{consensoEmail.testo}</span>
+    </label>
     <p class="audit-errore audit-errore-rete" role="alert" hidden data-audit-errore>{a.errore}</p>
   </form>
 

@@ -12,6 +12,8 @@ const { calcolaDettaglio, pdfCalcolo, mailCalcolo } = require('./_calcolo.js');
 
 const pulisci = (v, max = 100) => String(v ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);
 const emailValida = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+// "INNOVALEX - Calcolo - Studio Legale Rossi.pdf": solo caratteri sicuri nei nomi dei file
+const nomeFile = (studio) => `INNOVALEX - Calcolo - ${studio.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w .&'-]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 60) || 'il tuo studio'}.pdf`;
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
@@ -45,9 +47,13 @@ module.exports = async (req, res) => {
   } = body;
   const firstName = pulisci(body.firstName);
   const lastName = pulisci(body.lastName);
+  const studio = pulisci(body.studio, 150);
   const email = pulisci(body.email, 254);
+  // Casella facoltativa per le email (dal 17/12/2026): solo un sì esplicito
+  const consensoEmail = body.consensoEmail === true;
 
-  if (!firstName || !lastName || !emailValida(email)) {
+  // Nome dello studio obbligatorio dal 17/12/2026 (personalizza PDF e mail)
+  if (!firstName || !lastName || !studio || !emailValida(email)) {
     return res.status(400).json({ ok: false, error: 'Missing required fields' });
   }
   if (!(await posta.emailRaggiungibile(email))) {
@@ -64,8 +70,8 @@ module.exports = async (req, res) => {
   const brevo = posta.brevoAttivo() ? (async () => {
     const invia = async () => {
       if (!calcolo) return { ok: false, skipped: true };
-      const pdf = await pdfCalcolo(calcolo, { nome: `${primoNome} ${posta.nomeProprio(lastName)}` });
-      const mail = mailCalcolo(calcolo, { nome: primoNome });
+      const pdf = await pdfCalcolo(calcolo, { nome: `${primoNome} ${posta.nomeProprio(lastName)}`, studio });
+      const mail = mailCalcolo(calcolo, { nome: primoNome, studio });
       return posta.mandaMail({
         a: email,
         nome,
@@ -73,11 +79,11 @@ module.exports = async (req, res) => {
         html: mail.html,
         testo: mail.testo,
         etichette: ['calcolo'],
-        allegati: [{ name: 'INNOVALEX - Il calcolo per il tuo studio.pdf', content: Buffer.from(pdf).toString('base64') }]
+        allegati: [{ name: nomeFile(studio), content: Buffer.from(pdf).toString('base64') }]
       });
     };
     const [contatto, inviato] = await Promise.all([
-      posta.salvaContatto({ email, nome: firstName, cognome: lastName, lista: 'calcolo' }),
+      posta.salvaContatto({ email, nome: firstName, cognome: lastName, studio, consensoEmail, lista: 'calcolo' }),
       invia().catch((error) => ({ ok: false, error: String(error) }))
     ]);
     if (!contatto.ok) console.error('Brevo contact error:', contatto.data || contatto.error);
@@ -89,6 +95,7 @@ module.exports = async (req, res) => {
   const righe = [
     `Nome: ${firstName}`,
     `Cognome: ${lastName}`,
+    `Studio: ${studio}`,
     `Email: ${email}`,
     `Ore/giorno perse: ${ore_giorno || '-'}`,
     `Tariffa oraria: ${tariffa_oraria ? `€${tariffa_oraria}` : '-'}`,
@@ -98,11 +105,12 @@ module.exports = async (req, res) => {
     `Ore/mese recuperate: ${ore_mese_recuperate || '-'}`,
     `Risparmio mensile: ${risparmio_mensile || '-'}`,
     `Fonte: ${source === 'calcolatore_roi' ? 'Calcolatore ROI sito' : (source || '-')}`,
+    `Consenso a ricevere analisi, casi studio e consigli via email: ${consensoEmail ? 'sì' : 'no'}`,
     `Invio automatico del calcolo con il PDF: ${automatico ? 'sì, con Brevo (se non arriva, l\'errore è nei log di Vercel)' : 'no, da mandare a mano'}`,
     `Data: ${createdAt}`
   ];
   const description = righe.join('\n');
-  const taskName = `[ROI Lead] ${nome} | ${email}`;
+  const taskName = `[ROI Lead] ${studio} | ${nome} | ${email}`;
   const basePayload = { name: taskName, description, tags: ['roi-lead', 'da-contattare'] };
   const payloadWithStatus = status ? { ...basePayload, status } : basePayload;
 
@@ -125,7 +133,7 @@ module.exports = async (req, res) => {
       errorDetails ? '' : null,
       errorDetails ? `Errore ClickUp: ${errorDetails}` : null
     ].filter((line) => line !== null).join('\n');
-    const subject = `${subjectPrefix} ${nome} | ${email}`.slice(0, 200);
+    const subject = `${subjectPrefix} ${studio} | ${nome} | ${email}`.slice(0, 200);
 
     // Con Brevo: rispondendo all'avviso si scrive direttamente a chi ha chiesto il calcolo
     if (posta.brevoAttivo()) {
