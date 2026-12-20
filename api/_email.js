@@ -110,6 +110,7 @@ const mandaMail = async ({ a, nome, oggetto, html: corpoHtml, testo, etichette, 
 };
 
 // ---------- Mail 1 dell'Audit: il PDF, subito ----------
+// NON PIÙ USATA dal 20/12/2026: la manda il flusso costruito su Brevo (api/lead.js). Resta come riferimento del testo.
 // Le istruzioni sono quelle del PDF (public/audit/innovalex-audit-18-30.pdf): 7 scene, 0-1-2 punti, totale su 14,
 // conto annuo a pagina 6, "5 punti o più" e il video a pagina 7.
 // consensoEmail: chi ha spuntato la casella facoltativa riceve dopo le altre mail del flusso, e il piè lo dice

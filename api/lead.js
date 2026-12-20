@@ -1,7 +1,8 @@
 // Richieste dal sito: Diagnosi di 20 minuti e Audit delle 18:30 (dal 16/12/2026). Stesso schema per tutte:
 // task su ClickUp, mail di avviso a Federico, e se ClickUp non risponde la mail di riserva.
 // Dal 17/12/2026 anche Brevo (api/_email.js), se c'è BREVO_API_KEY: il contatto va nella lista del suo flusso (Audit o
-// Diagnosi), all'Audit parte subito la mail con il PDF, e gli avvisi a Federico partono da Brevo invece che da Resend.
+// Diagnosi) e gli avvisi a Federico partono da Brevo invece che da Resend. Dal 20/12/2026 il sito non manda più la mail
+// dell'Audit: la manda il flusso costruito su Brevo quando il contatto entra nella lista Audit (prima arrivavano due mail).
 // Il campo `source` dice da dove arriva la richiesta:
 //   "diagnosi" (o assente, per le richieste di prima)  -> obbligatori nome ed email
 //   "lead_magnet_footer" | "lead_magnet_exit_intent"   -> obbligatori nome ed email (dal 17/12/2026; prima solo l'email)
@@ -22,7 +23,7 @@ const ORIGINI_AUDIT = {
   lead_magnet_landing: 'pagina /audit'
 };
 const posta = require('./_email.js');
-const { brevoAttivo, salvaContatto, mandaMail, mailAudit } = posta;
+const { brevoAttivo, salvaContatto, mandaMail } = posta;
 
 const pulisci = (v, max = 300) => String(v ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);
 const emailValida = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
@@ -83,23 +84,17 @@ module.exports = async (req, res) => {
     return res.status(400).json({ ok: false, error: 'email_non_raggiungibile' });
   }
 
-  // Brevo parte subito, insieme a ClickUp: contatto nella lista del flusso e, per l'Audit, la mail con il PDF.
+  // Brevo parte subito, insieme a ClickUp: contatto nella lista del flusso. La mail con l'Audit la manda il flusso di Brevo
+  // (dal 20/12/2026), quindi "inviato" vuol dire contatto entrato nella lista Audit.
   // Un errore qui non fa fallire la richiesta: resta il task e l'avviso a Federico, che può mandare l'Audit a mano.
   // Casella facoltativa per le email (dal 17/12/2026): solo un sì esplicito
   const consensoEmail = body.consensoEmail === true;
   const lineaConsensoEmail = `Consenso a ricevere analisi, casi studio e consigli via email: ${consensoEmail ? 'sì' : 'no'}`;
   const primoNome = pulisci(firstName, 100) || pulisci(body.name, 100).split(' ')[0];
   const brevo = brevoAttivo() ? (async () => {
-    const mail = audit ? mailAudit({ nome: primoNome, consensoEmail }) : null;
-    const [contatto, inviato] = await Promise.all([
-      salvaContatto({ email, nome: primoNome, cognome: pulisci(lastName, 100), studio: pulisci(studio, 150), consensoEmail, lista: audit ? 'audit' : 'diagnosi' }),
-      mail
-        ? mandaMail({ a: String(email).trim(), nome: name, oggetto: mail.oggetto, html: mail.html, testo: mail.testo, etichette: ['audit-1830', 'mail-1'] })
-        : { ok: false, skipped: true }
-    ]);
+    const contatto = await salvaContatto({ email, nome: primoNome, cognome: pulisci(lastName, 100), studio: pulisci(studio, 150), consensoEmail, lista: audit ? 'audit' : 'diagnosi' });
     if (!contatto.ok) console.error('Brevo contact error:', contatto.data || contatto.error);
-    if (mail && !inviato.ok) console.error('Audit email error:', inviato.data || inviato.error);
-    return { contatto, inviato };
+    return { contatto, inviato: { ok: audit && Boolean(contatto.ok) } };
   })() : Promise.resolve(null);
 
   // Per l'oggetto della mail e il nome del task: lo studio se c'è (richieste di prima), altrimenti l'email
@@ -114,7 +109,7 @@ module.exports = async (req, res) => {
     `Pagina: ${page || '-'}`,
     `Consenso privacy: ${body.consenso ? 'sì' : '-'}`,
     lineaConsensoEmail,
-    `Invio automatico del PDF: ${brevoAttivo() ? 'sì, con Brevo (se non arriva, l\'errore è nei log di Vercel)' : 'no, da mandare a mano'}`,
+    `Invio automatico dell'Audit: ${brevoAttivo() ? 'sì, dal flusso Brevo della lista Audit (se il contatto non entra nella lista, l\'errore è nei log di Vercel)' : 'no, da mandare a mano'}`,
     `Timestamp: ${timestamp || new Date().toISOString()}`
   ] : [
     `Richiesta: Diagnosi di 20 minuti`,
