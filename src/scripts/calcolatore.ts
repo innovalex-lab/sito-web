@@ -48,9 +48,9 @@ function avvia(radice: HTMLElement) {
   function aggiorna() {
     const ore = parseFloat(cursore('ore').value) || 0;
     const tariffa = parseFloat(cursore('tariffa').value) || 0;
-    const avvocati = parseFloat(cursore('avvocati').value) || 0;
+    const avvocati = parseFloat(cursore('avvocati').value) || 1;
     const e = calcola({ ore, tariffa, avvocati, quote: scelti().map((s) => Number(s.dataset.quota)) });
-    const t = testiEsito(e);
+    const t = testiEsito(e, avvocati);
     ultimo = e;
 
     metti('annuale', t.annuale);

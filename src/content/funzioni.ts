@@ -169,15 +169,14 @@ export const casoScln = {
     { valore: '44', etichetta: 'clienti', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
     { valore: '9', etichetta: 'avvocati', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
   ] as { valore: string; etichetta: string; stato: StatoDato; fonte: string }[],
-  // Risultati misurati: i sei dati più forti tra quelli che reggono (archivio, documenti, scadenze, collaboratori).
+  // Risultati misurati: in evidenza 7.211 allegati archiviati e 1.578 email della sera e del weekend; eliminata 88 assegnazioni.
   misurati: [
+    { valore: '7.211', etichetta: 'allegati archiviati', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN', evidenza: true },
+    { valore: '1.578', etichetta: 'email della sera e del weekend, già in ordine al mattino', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN', evidenza: true },
     { valore: '19.035', etichetta: 'email archiviate in PDF', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
     { valore: '14.914', etichetta: 'email lette, riassunte e classificate', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
-    { valore: '7.211', etichetta: 'allegati archiviati', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
-    { valore: '1.578', etichetta: 'email della sera e del weekend, già in ordine al mattino', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
     { valore: '290', etichetta: 'scadenze messe in calendario', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
-    { valore: '88', etichetta: 'assegnazioni ai collaboratori', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
-  ] as { valore: string; etichetta: string; stato: StatoDato; fonte: string }[],
+  ] as { valore: string; etichetta: string; stato: StatoDato; fonte: string; evidenza?: boolean }[],
   // Già pubblicata sul sito attuale (caso studio SCLN, "Voce dal progetto").
   citazione: {
     testo: 'Il valore non è stato aggiungere un altro software. È stato avere un’infrastruttura che segue il modo in cui lo studio lavora davvero.',

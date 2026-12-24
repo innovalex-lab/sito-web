@@ -360,6 +360,10 @@
   background: var(--color-avorio);
 }
 
+.come-sottotitolo-extra {
+  margin-top: 0.75rem;
+}
+
 .come-figura {
   margin: 0;
 }

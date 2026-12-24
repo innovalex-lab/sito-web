@@ -2179,11 +2179,23 @@
 }
 
 .risultati .caso-blocco .caso-numeri {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
   margin-top: 1.75rem;
   padding: 1.5rem 1.75rem;
   border: 1px solid var(--border-oro-subtle);
   border-radius: var(--radius-md);
   background: var(--color-antracite);
+}
+
+.risultati .caso-blocco .caso-numeri .caso-dato-primo {
+  grid-column: 1 / -1;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-on-dark);
+}
+
+.risultati .caso-blocco .caso-numeri .caso-dato-primo dd:not(.avviso-anteprima) {
+  font-size: clamp(2.25rem, 1.8rem + 1.4vw, 3rem);
 }
 
 .risultati .caso-blocco .caso-numeri dd:not(.avviso-anteprima) {
@@ -2967,15 +2979,28 @@
 }
 
 .risultati .caso-fascia-misurati .caso-numeri {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
   margin-top: 0.5rem;
+}
+
+.caso-fascia-misurati .caso-misurato-evidenza {
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--border-on-light);
+  border-top: 2px solid var(--color-porpora);
+  border-radius: var(--radius-md);
+  background: var(--color-bianco);
 }
 
 .caso-fascia-misurati dd:not(.avviso-anteprima) {
   font-family: var(--font-mono);
-  font-size: clamp(1.65rem, 1.4rem + 1.1vw, 2.35rem);
+  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2.15rem);
   font-weight: 500;
+  color: var(--text-on-light);
+}
+
+.caso-fascia-misurati .caso-misurato-evidenza dd:not(.avviso-anteprima) {
+  font-size: clamp(2rem, 1.6rem + 1.3vw, 2.75rem);
   color: var(--color-porpora);
 }
 
@@ -2985,20 +3010,22 @@
 
 @media (min-width: 640px) {
   .risultati .caso-fascia-misurati .caso-numeri {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.75rem var(--spazio-colonne);
+  }
+
+  .caso-fascia-misurati .caso-misurato-evidenza {
+    grid-column: span 3;
+  }
+
+  .caso-fascia-misurati .caso-numeri > div:not(.caso-misurato-evidenza) {
+    grid-column: span 2;
   }
 }
 
 @media (min-width: 768px) {
   .caso-fascia-uso .caso-uso {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: var(--spazio-colonne);
-  }
-}
-
-@media (min-width: 1024px) {
-  .risultati .caso-fascia-misurati .caso-numeri {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
     column-gap: var(--spazio-colonne);
   }
 }

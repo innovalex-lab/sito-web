@@ -94,7 +94,7 @@ export const eroe = {
   titolo: 'Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX.',
   sottotitolo: {
     testo:
-      'Un unico software che automatizza il lavoro ripetitivo dello studio legale, dalla mail al pagamento, partendo direttamente dalla tua casella email. Così entri la mattina sereno e alle 18:30 puoi chiudere davvero.',
+      'Un’unica piattaforma per gestire tutto lo studio legale. Dentro c’è tutto quello che serve per farlo funzionare, e il lavoro manuale e ripetitivo si fa da solo. Così entri la mattina sereno e alle 18:30 chiudi davvero.',
     funzioni: ['pannello-outlook', 'imap', 'archiviazione', 'scadenze-da-mail', 'cartella-lavoro', 'carichi-team', 'proforma', 'solleciti', 'pagamento-registrato'] as IdFunzione[],
   },
   video: { testo: 'Guarda come funziona (2 min)', href: '#come-funziona' },
@@ -201,7 +201,7 @@ export const calcolatore = {
   campi: [
     { id: 'ore', etichetta: 'Ore/giorno sulla posta, per avvocato', min: 0.5, max: 6, passo: 0.5, valore: 1.5, unita: 'h', modificato: '1/12' },
     { id: 'tariffa', etichetta: 'Tariffa oraria media', min: 100, max: 300, passo: 10, valore: 150, unita: '€', modificato: '' },
-    { id: 'avvocati', etichetta: 'Numero avvocati', min: 3, max: 20, passo: 1, valore: 5, unita: '', modificato: '' },
+    { id: 'avvocati', etichetta: 'Numero avvocati', min: 1, max: 20, passo: 1, valore: 5, unita: '', modificato: '' },
   ],
   legenda: 'Modulo INNOVALEX da simulare',
   // Ordine dal 29/11 (sessione 11): Visibilità Economica, Ordine Operativo, Governance Operativa (su main era Ordine primo).
@@ -306,13 +306,14 @@ export const comeFunziona = {
   // restano nel repo (src/components/filo); quella del pannello è ora nella prima schermata.
   // Dal 16/12/2026 (spec di Federico): la sezione del meccanismo, "Dalla mail al pagamento", email-agnostica.
   etichetta: 'Come funziona',
-  titoloMeccanismo: 'Dalla mail al pagamento.',
+  titoloMeccanismo: 'Come avere una segretaria e un praticante in più. In un’unica piattaforma.',
+  premessa: 'Tiene in ordine lo studio come una segretaria. Prepara il lavoro come un praticante che sa già dove mettere le mani.',
   sottotitolo: 'Parte dalla casella che usi già, Outlook o provider IMAP. Niente migrazioni, niente abitudini nuove.',
   // "Una pratica reale" no: il video è girato sullo studio di prova, con dati fittizi (Rossi Srl c. Edilvetta).
   didascalia: 'Una pratica di prova, dalla mail alla proforma, in 2 minuti.',
   principio: {
-    titolo: 'L’AI propone, l’avvocato conferma.',
-    testo: 'Nulla parte verso clienti o scadenze senza la tua approvazione.',
+    titolo: 'Automatico dove vuoi tu.',
+    testo: 'Decidi tu cosa parte da solo e cosa aspetta il tuo ok.',
     funzioni: ['scadenze-da-mail', 'conferma-ore', 'pannello-outlook'] as IdFunzione[],
   },
   video: {
@@ -628,7 +629,7 @@ export const primaDopo = {
     {
       ora: '8:30',
       prima: 'Apri la posta con l’ansia di cosa è arrivato nella notte.',
-      dopo: 'Entri lucido: le mail della notte sono già lette, archiviate e classificate.',
+      dopo: 'Entri lucido: le mail della notte sono già lette, riassunte e classificate.',
       funzioni: ['analisi-mail', 'archiviazione'] as IdFunzione[],
     },
     {

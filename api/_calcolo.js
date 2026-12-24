@@ -42,19 +42,20 @@ const calcolaDettaglio = (body) => {
 
   const o = entro(ore, 0.5, 6);
   const t = entro(tariffa, 100, 300);
-  const a = Math.round(entro(avvocati, 3, 20));
+  const a = Math.round(entro(avvocati, 1, 20));
   const quota = Math.min(Math.round(moduli.reduce((s, m) => s + m.quota, 0) * 100) / 100, MASSIMO);
   const righe = moduli.map((m) => {
     const oreAnno = o * GIORNI_ANNO * a * m.quota;
     return { ...m, oreMese: oreAnno / MESI, annuale: oreAnno * t };
   });
   const oreAnno = o * GIORNI_ANNO * a * quota;
+  const etichettaAvvocati = a === 1 ? 'avvocato' : 'avvocati';
   return {
     ore: o, tariffa: t, avvocati: a, quota, righe,
     oreMese: oreAnno / MESI,
     annuale: oreAnno * t,
     minutiGiorno: Math.round(o * quota * 60),
-    formula: `${fNum.format(o)} h al giorno × ${GIORNI_ANNO} giorni × ${a} avvocati × ${Math.round(quota * 100)}% × ${euro(t)}/h`
+    formula: `${fNum.format(o)} h al giorno × ${GIORNI_ANNO} giorni × ${a} ${etichettaAvvocati} × ${Math.round(quota * 100)}% × ${euro(t)}/h`
   };
 };
 
@@ -148,7 +149,7 @@ const pdfCalcolo = async (c, { nome, studio, data = new Date() } = {}) => {
   const risultati = [
     [ore1(c.oreMese), 'ore restituite al tuo studio', 'ogni mese'],
     [euro(c.annuale), 'valore del tempo recuperabile', 'in un anno'],
-    [`${c.minutiGiorno} minuti`, 'al giorno', 'per ogni avvocato']
+    [`${c.minutiGiorno} minuti`, 'al giorno', c.avvocati === 1 ? 'restituiti allo studio' : 'per ogni avvocato']
   ];
   risultati.forEach(([valore, r1, r2], i) => {
     const x = M + 16 + i * cw;
@@ -232,11 +233,11 @@ const mailCalcolo = (c, { nome, studio }) => {
     '',
     `ecco il calcolo che hai chiesto sul sito di INNOVALEX${studio ? ` per ${studio}` : ''}. In allegato trovi il PDF, da tenere o da girare ai colleghi.`,
     '',
-    `I tuoi numeri: ${fNum.format(c.ore)} h al giorno sulla posta per avvocato, ${euro(c.tariffa)} l’ora, ${c.avvocati} avvocati.`,
+    `I tuoi numeri: ${fNum.format(c.ore)} h al giorno sulla posta${c.avvocati === 1 ? '' : ' per avvocato'}, ${euro(c.tariffa)} l’ora, ${c.avvocati} ${c.avvocati === 1 ? 'avvocato' : 'avvocati'}.`,
     '',
     `Ore restituite al tuo studio ogni mese: ${ore1(c.oreMese)}`,
     `Valore del tempo recuperabile in un anno: ${euro(c.annuale)}`,
-    `Per ogni avvocato: circa ${c.minutiGiorno} minuti al giorno`,
+    c.avvocati === 1 ? `Tempo recuperato: circa ${c.minutiGiorno} minuti al giorno` : `Per ogni avvocato: circa ${c.minutiGiorno} minuti al giorno`,
     '',
     'Modulo per modulo:',
     ...c.righe.map((r) => `- ${r.nome} (${Math.round(r.quota * 100)}%): ${ore1(r.oreMese)} al mese, ${euro(r.annuale)} in un anno`),
@@ -269,12 +270,12 @@ const mailCalcolo = (c, { nome, studio }) => {
 <tr><td>
 <p style="${p}">${html(saluto)}</p>
 <p style="${p}">ecco il calcolo che hai chiesto sul sito di INNOVALEX${studio ? ` per <b>${html(studio)}</b>` : ''}. In allegato trovi il PDF, da tenere o da girare ai colleghi.</p>
-<p style="${p};color:#555555;font-size:14px">I tuoi numeri: ${html(fNum.format(c.ore))} h al giorno sulla posta per avvocato, ${html(euro(c.tariffa))} l’ora, ${c.avvocati} avvocati.</p>
+<p style="${p};color:#555555;font-size:14px">I tuoi numeri: ${html(fNum.format(c.ore))} h al giorno sulla posta${c.avvocati === 1 ? '' : ' per avvocato'}, ${html(euro(c.tariffa))} l’ora, ${c.avvocati} ${c.avvocati === 1 ? 'avvocato' : 'avvocati'}.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 22px;background:#faf7f2;border:1px solid #e5dfd5;border-radius:6px"><tr><td style="padding:18px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
 ${numero(ore1(c.oreMese), 'ore restituite al tuo studio ogni mese')}
 ${numero(euro(c.annuale), 'valore del tempo recuperabile in un anno')}
-${numero(`${c.minutiGiorno} min`, 'al giorno, per ogni avvocato')}
+${numero(`${c.minutiGiorno} min`, c.avvocati === 1 ? 'al giorno, restituiti allo studio' : 'al giorno, per ogni avvocato')}
 </tr></table>
 </td></tr></table>
 <p style="${p};margin-bottom:6px;font-weight:600">Modulo per modulo</p>

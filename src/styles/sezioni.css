@@ -10,7 +10,7 @@
 }
 
 @media (max-width: 479px) {
-  .barra-fissa .logo-barra {
+  [data-barra] .logo-barra {
     width: 146px;
     height: 24px;
   }
@@ -20,8 +20,11 @@
     font-size: 0.8125rem;
   }
 
-  .barra-fissa .menu-mobile > summary {
-    padding-inline: 0.75rem;
+  [data-barra] .menu-mobile > summary {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.85rem;
+    white-space: nowrap;
   }
 }
 
