@@ -94,7 +94,7 @@ export const eroe = {
   titolo: 'Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX.',
   sottotitolo: {
     testo:
-      'Un’unica piattaforma per gestire tutto lo studio legale. Dentro c’è tutto quello che serve per farlo funzionare, e il lavoro manuale e ripetitivo si fa da solo. Così entri la mattina sereno e alle 18:30 chiudi davvero.',
+      'Un’unica piattaforma, tutto lo studio legale sotto controllo. Dalla mail al pagamento, il lavoro manuale e ripetitivo si fa da solo. Così entri la mattina sereno e alle 18:30 chiudi davvero.',
     funzioni: ['pannello-outlook', 'imap', 'archiviazione', 'scadenze-da-mail', 'cartella-lavoro', 'carichi-team', 'proforma', 'solleciti', 'pagamento-registrato'] as IdFunzione[],
   },
   video: { testo: 'Guarda come funziona (2 min)', href: '#come-funziona' },
