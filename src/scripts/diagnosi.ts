@@ -29,21 +29,25 @@ function avvia(area: HTMLElement) {
   const consenso = form.querySelector<HTMLInputElement>('#consenso')!;
   const campo = (id: string) => form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(`#${id}`)!;
 
-  // Obbligatori: nome, cognome, studio, email, cellulare, professionisti e sistema email; poi il consenso.
+  // Obbligatori: nome, cognome, studio, email e consenso. Cellulare facoltativo (validato solo se compilato).
   // Cellulare: da 9 a 15 cifre, con spazi, punti, trattini, parentesi e un + iniziale ammessi (+39 333 123 4567).
-  const testi = ['firstName', 'lastName', 'studio', 'email', 'phone', 'teamSize', 'emailSystem'];
+  const testi = ['firstName', 'lastName', 'studio', 'email', 'phone'];
   const telefonoValido = (v: string) => /^\+?[\d\s.()\-\/]+$/.test(v.trim()) && (v.match(/\d/g) ?? []).length >= 9 && (v.match(/\d/g) ?? []).length <= 15;
   const regole: { id: string; valido: () => boolean; fuoco: () => HTMLElement }[] = [
     ...testi.map((id) => ({
       id,
       valido: () =>
-        id === 'email' ? /\S+@\S+\.\S+/.test(campo(id).value) : id === 'phone' ? telefonoValido(campo(id).value) : campo(id).value.trim() !== '',
+        id === 'email'
+          ? /\S+@\S+\.\S+/.test(campo(id).value)
+          : id === 'phone'
+            ? campo(id).value.trim() === '' || telefonoValido(campo(id).value)
+            : campo(id).value.trim() !== '',
       fuoco: () => campo(id) as HTMLElement,
     })),
     { id: 'consenso', valido: () => consenso.checked, fuoco: () => consenso },
   ];
   // Ordine visivo del form: il fuoco va al primo campo sbagliato dall'alto.
-  const ordine = ['firstName', 'lastName', 'studio', 'email', 'phone', 'teamSize', 'emailSystem', 'consenso'];
+  const ordine = ['firstName', 'lastName', 'studio', 'email', 'phone', 'consenso'];
 
   let tentato = false;
   let inVolo = false;
@@ -110,7 +114,7 @@ function avvia(area: HTMLElement) {
       email: campo('email').value.trim(),
       phone: campo('phone').value.trim(),
       role: '',
-      teamSize: campo('teamSize').value,
+      teamSize: '',
       dailyEmailVolume: '',
       currentTools: '',
       urgentProblem: '',
@@ -121,7 +125,7 @@ function avvia(area: HTMLElement) {
       estimatedAnnualValue: calc.estimatedAnnualValue,
       estimatedMonthlyHours: calc.estimatedMonthlyHours,
       sourceCta: ultimoCta,
-      emailSystem: campo('emailSystem').value,
+      emailSystem: '',
       // Casella facoltativa per le email (dal 17/12/2026)
       consensoEmail: Boolean(form.querySelector<HTMLInputElement>('#consensoEmail')?.checked),
       // Sulla pagina /video "diagnosi_video" (data-source, src/components/sezioni/Diagnosi.astro)

@@ -51,9 +51,9 @@ export const funzioni = {
   // qualsiasi provider IMAP (Gmail, Google Workspace, webmail). Il pannello laterale resta l'esempio di Outlook.
   imap: { nome: 'Collegamento di caselle di altri provider via IMAP (Gmail, Google Workspace, webmail)', stato: 'attiva', fonte: 'Federico, spec del 16/12/2026' },
   // Dal 24/12/2026 (sezione #confronto-piani): funzioni incluse nella piattaforma unica
-  'analisi-contratti': { nome: 'Analisi contratti e scrittura atti con il contesto reale della pratica', stato: 'attiva', fonte: 'Federico, 24/12/2026' },
-  'ricerca-sentenze': { nome: 'Ricerca rapida su atti e sentenze dentro il flusso di lavoro', stato: 'attiva', fonte: 'Federico, 24/12/2026' },
-  'firma-pct': { nome: 'Firma elettronica e flussi PCT integrati nello studio', stato: 'attiva', fonte: 'Federico, 24/12/2026' },
+  'analisi-contratti': { nome: 'Analisi contratti con il contesto reale della pratica', stato: 'attiva', fonte: 'Federico, 24/12/2026' },
+  'ricerca-sentenze': { nome: 'Ricerca rapida su atti e sentenze dentro il flusso di lavoro', stato: 'in rilascio', fonte: 'Federico, 24/12/2026' },
+  'firma-pct': { nome: 'Firma elettronica integrata nello studio', stato: 'attiva', fonte: 'Federico, 24/12/2026' },
   'app-mobile': { nome: 'App mobile moderna e assistente personale sempre presente', stato: 'attiva', fonte: 'Federico, 24/12/2026' },
   'migrazione-dati': { nome: 'Migrazione dati e avviamento gestiti dal team INNOVALEX', stato: 'attiva', fonte: 'Federico, 24/12/2026' },
   // Non attive dal 02/12/2026 (fase 11): nessuna frase della pagina può citarle.
@@ -148,7 +148,7 @@ export const persone: Persona[] = [
   },
   {
     nome: 'Avv. Francesco Cocola',
-    ruolo: 'Co-fondatore, SCLN Legal Network (Studi Legali dell’Anno 2026, Sole 24 Ore)',
+    ruolo: 'Partner · Studio pilota dove INNOVALEX è nato (SCLN Legal Network, Studi Legali dell’Anno 2026, Sole 24 Ore)',
     foto: 'francesco-cocola',
     testo: [],
     // Dal 26/11/2026 la sua citazione al posto della riga di prima ("Segue ogni fase dello sviluppo ed è il primo a usarlo nel suo studio.").
@@ -188,7 +188,7 @@ export const casoScln = {
     testo: 'Il valore non è stato aggiungere un altro software. È stato avere un’infrastruttura che segue il modo in cui lo studio lavora davvero.',
     // Firma dal 29/11 (sessione 10, decisione di Federico): "Avv. Francesco Cocola, co-fondatore di INNOVALEX, SCLN Legal Network".
     autore: 'Avv. Francesco Cocola',
-    ente: 'co-fondatore di INNOVALEX, SCLN Legal Network (Studi Legali dell’Anno 2026, Sole 24 Ore)',
+    ente: 'Partner · Studio pilota dove INNOVALEX è nato, SCLN Legal Network (Studi Legali dell’Anno 2026, Sole 24 Ore)',
     stato: 'confermato' as StatoDato,
     fonte: 'sito attuale',
   },
@@ -222,7 +222,7 @@ export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: str
   },
   {
     d: 'Quanto ci vuole per partire? Dobbiamo migrare i dati?',
-    r: 'Parti subito dalla tua casella email senza blocchi e senza cambiare indirizzo. E se hai uno storico pregresso da importare, alla migrazione dei tuoi dati ci pensiamo noi. I tempi per il tuo studio li vediamo nella Diagnosi.',
+    r: 'Parti subito dalla tua casella email senza blocchi e senza cambiare indirizzo. Se hai uno storico da importare, lo gestiamo insieme in fase di avviamento, definendo tempi e modalità nella Diagnosi.',
     funzioni: ['imap', 'pannello-outlook', 'migrazione-dati'],
     aggiunto: '16/12',
     nuova: true,
@@ -236,7 +236,7 @@ export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: str
   },
   {
     d: 'Chi c’è dietro INNOVALEX?',
-    r: 'Federico Garau, fondatore, e l’Avv. Francesco Cocola, co-fondatore, con quasi trent’anni di professione. INNOVALEX è nato nel suo studio di Roma, SCLN Legal Network, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore, dove si usa ogni giorno.',
+    r: 'Federico Garau, fondatore, insieme allo studio pilota partner dove INNOVALEX è nato: SCLN Legal Network dell’Avv. Francesco Cocola a Roma (quasi trent’anni di professione), tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore.',
     funzioni: [],
     aggiunto: '16/12',
     nuova: true,
@@ -249,12 +249,12 @@ export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: str
     modificato: '4/12',
   },
   {
-    // 16/12/2026: senza la parola "gestionale" (spec di Federico)
-    d: 'Dobbiamo abbandonare i programmi che usiamo?',
-    r: 'No. INNOVALEX si affianca agli strumenti che usi e ti dà i numeri che mancano.',
+    // 16/12/2026: senza la parola "gestionale" (spec di Federico); 24/12/2026: allineata al posizionamento piattaforma unica
+    d: 'Dobbiamo abbandonare subito tutti i programmi che usiamo?',
+    r: 'No, parti senza traumi dalla tua casella email. INNOVALEX nasce per sostituire gli abbonamenti separati in un’unica piattaforma, ma decidi tu il ritmo: puoi affiancarlo all’inizio e dismettere gli altri strumenti man mano che sposti i flussi dello studio.',
     funzioni: ['report', 'pratiche', 'crm', 'scadenze-da-mail'],
     aggiunto: '29/11',
-    domandaModificata: '16/12',
+    domandaModificata: '24/12',
   },
   {
     d: 'Funziona anche se non lavoriamo a ore?',

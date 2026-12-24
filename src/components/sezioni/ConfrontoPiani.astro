@@ -44,7 +44,15 @@ const { tabella: t, piani: p } = cp;
                     <svg class="cp-icona cp-icona-si" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
                       <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.25 8.5 6.4 11.65 12.75 4.75" />
                     </svg>
-                    <span>{r.innovalex}</span>
+                    <span>
+                      {r.innovalex}
+                      {r.inArrivo && (
+                        <span class="cp-arrivo-riga">
+                          <span class="cp-arrivo-badge">In arrivo</span>
+                          <span class="cp-arrivo-voce">{r.inArrivo}</span>
+                        </span>
+                      )}
+                    </span>
                   </span>
                 </td>
               </tr>
@@ -91,6 +99,17 @@ const { tabella: t, piani: p } = cp;
             >
               {c.cta}
             </a>
+          </li>
+        ))}
+      </ul>
+
+      <ul class="cp-garanzia" aria-label="Garanzie di libertà contrattuale e dati">
+        {p.garanzia.map((g) => (
+          <li class="cp-garanzia-voce">
+            <svg class="cp-garanzia-icona" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.25 8.5 6.4 11.65 12.75 4.75" />
+            </svg>
+            <span>{g}</span>
           </li>
         ))}
       </ul>

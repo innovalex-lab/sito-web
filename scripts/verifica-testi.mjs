@@ -15,8 +15,8 @@ export const regole = [
   // (prima schermata e scena, passo 1), non un annuncio di funzioni future. Si esclude solo la stringa
   // esatta, maiuscola compresa: "posta in arrivo" o "In arrivo" da soli fanno ancora scattare la regola.
   // Dal 16/12/2026 anche la conferma dell'Audit inviato davvero via email (terza spec di Federico)
-  // Dal 24/12/2026 anche la riga 8 della tabella comparativa ("notifiche in tempo reale (in arrivo)")
-  { nome: '"In arrivo"', re: /\bin arrivo\b/gi, eccezioni: ['Posta in arrivo', 'è in arrivo tra pochi secondi', 'notifiche in tempo reale (in arrivo)'] },
+  // Dal 24/12/2026 etichette trasparenti "In arrivo" sui moduli in sviluppo nella tabella comparativa e nel sottotitolo prezzi
+  { nome: '"In arrivo"', re: /\bin arrivo\b/gi, eccezioni: ['Posta in arrivo', 'è in arrivo tra pochi secondi', 'In arrivo', 'moduli in arrivo'] },
   { nome: '"agente AI"', re: /\bagent[ei]\s+(AI|IA)\b/gi },
   { nome: '"Germania"', re: /german[iy]a?\b/gi },
   { nome: '"Tavolo Fondatori"', re: /tavolo\s+fondatori/gi },

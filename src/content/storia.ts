@@ -63,7 +63,7 @@ export const prenota = 'Prenota una Diagnosi di 20 min';
 // Dalla sera del 16/12/2026 (Federico) niente nome dell’Avv. Cocola nella descrizione: "Nato dentro uno studio legale".
 // Il trattino lungo è ammesso solo qui (scripts/verifica-testi.mjs): il title lo legge il browser, non i font del sito.
 export const pagina = {
-  title: 'INNOVALEX — Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX',
+  title: 'INNOVALEX — Tu fai solo l’avvocato, al resto ci pensa INNOVALEX',
   descrizione: {
     testo:
       'Un’unica piattaforma per gestire tutto lo studio legale, dalla mail al pagamento, partendo dalla tua casella email. Nato dentro SCLN, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore.',
@@ -92,7 +92,7 @@ export const eroe = {
   // Testo alternativo della foto delle 18:30 (16/12/2026)
   foto: 'Un avvocato rientra a casa alle 18:30, accolto dalla moglie sulla porta.',
   etichetta: 'PER AVVOCATI E STUDI LEGALI · DA 1 A 20 PROFESSIONISTI',
-  titolo: 'Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX.',
+  titolo: 'Tu fai solo l’avvocato, al resto ci pensa INNOVALEX.',
   sottotitolo: {
     testo:
       'Un’unica piattaforma, tutto lo studio legale sotto controllo. Dalla mail al pagamento, il lavoro manuale e ripetitivo si fa da solo. Così entri la mattina sereno e alle 18:30 chiudi davvero.',
@@ -103,7 +103,7 @@ export const eroe = {
   // La barra di fiducia: dati di src/content/funzioni.ts (casoScln), confermati.
   fiducia: [
     { testo: 'Nato dentro SCLN, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore' },
-    { testo: 'In un solo studio attivo: 19.035 email archiviate · 14.914 classificate · 7.211 allegati · ~5.850 email/mese · 1.578 di sera e weekend' },
+    { testo: 'In un solo studio attivo (da luglio a dicembre): 19.035 email archiviate · 14.914 classificate · 7.211 allegati · ~5.850 email/mese · 1.578 di sera e weekend' },
     { testo: 'Server EU e GDPR by design', funzioni: ['server-ue'] as IdFunzione[] },
   ],
 };
@@ -309,7 +309,7 @@ export const comeFunziona = {
   etichetta: 'Come funziona',
   titoloMeccanismo: 'Come avere una segretaria e un praticante in più. In un’unica piattaforma.',
   premessa: 'Tiene in ordine lo studio come una segretaria. Prepara il lavoro come un praticante che sa già dove mettere le mani.',
-  sottotitolo: 'Parte subito dalla casella che usi già, Outlook o provider IMAP, senza blocchi. E se hai uno storico pregresso, alla migrazione dei tuoi dati ci pensiamo noi.',
+  sottotitolo: 'Parte subito dalla casella che usi già, Outlook o provider IMAP, senza blocchi e senza cambiare abitudini.',
   // "Una pratica reale" no: il video è girato sullo studio di prova, con dati fittizi (Rossi Srl c. Edilvetta).
   didascalia: 'Una pratica di prova, dalla mail alla proforma, in 2 minuti.',
   principio: {
@@ -604,7 +604,7 @@ export const risultati = {
   blocchi: {
     contesto: {
       titolo: 'Il contesto',
-      testo: 'Lo studio del co-fondatore Avv. Francesco Cocola a Roma, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore, dove INNOVALEX è nato.',
+      testo: 'SCLN Legal Network dell’Avv. Francesco Cocola a Roma, studio pilota partner dove INNOVALEX è nato, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore.',
     },
     uso: {
       titolo: 'Cosa usano ogni giorno',
@@ -616,7 +616,7 @@ export const risultati = {
     },
     // I numeri sono in src/content/funzioni.ts (casoScln.misurati), dal 16 luglio al 4 dicembre 2026. Il titolo non è
     // a vista (solo per i lettori di schermo); il periodo non si scrive in pagina (Federico, 04/12 sera).
-    misurati: { titolo: 'Risultati misurati' },
+    misurati: { titolo: 'Risultati misurati', periodo: 'Dati misurati in studio (da luglio a dicembre)' },
   },
 };
 
@@ -677,7 +677,7 @@ export const diagnosi = {
     studio: { etichetta: 'Nome studio legale', segnaposto: 'Studio Legale Rossi', errore: 'Scrivi il nome dello studio legale.' },
     email: { etichetta: 'Email dello studio', segnaposto: 'nome@studio.it', errore: 'Inserisci un indirizzo email valido.' },
     // Dal 16/12/2026 (richiesta di Federico) anche il cellulare, obbligatorio: va nella chiave phone di /api/lead
-    telefono: { etichetta: 'Cellulare', segnaposto: '333 123 4567', errore: 'Inserisci un numero di cellulare valido.' },
+    telefono: { etichetta: 'Cellulare (facoltativo)', segnaposto: '333 123 4567', errore: 'Inserisci un numero di cellulare valido.' },
     persone: {
       etichetta: 'Professionisti in studio',
       vuoto: 'Seleziona',
@@ -851,7 +851,7 @@ export const auditPagina = {
       testo:
         'Progetto piattaforme e flussi automatizzati per studi professionali. Ho costruito INNOVALEX per dare agli studi legali un unico software concreto dove il tuo assistente personale propone e l’avvocato mantiene sempre il controllo.',
     },
-    ruoloCocola: 'Co-fondatore, SCLN Legal Network (Studi Legali dell’Anno 2026, Sole 24 Ore)',
+    ruoloCocola: 'Partner · Studio pilota dove INNOVALEX è nato (SCLN Legal Network, Studi Legali dell’Anno 2026, Sole 24 Ore)',
     pulsante: 'Ricevi l’Audit delle 18:30',
   },
   // Dopo l'invio il form porta a /audit/grazie (auditGrazie, qui sotto). Il piè di pagina ha l'email di Federico
@@ -906,7 +906,7 @@ export const videoPagina = {
   },
   fiducia: [
     { testo: 'Nato dentro SCLN, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore' },
-    { testo: 'In un solo studio attivo: 19.035 email archiviate · 14.914 classificate · 7.211 allegati · ~5.850 email/mese · 1.578 di sera e weekend' },
+    { testo: 'In un solo studio attivo (da luglio a dicembre): 19.035 email archiviate · 14.914 classificate · 7.211 allegati · ~5.850 email/mese · 1.578 di sera e weekend' },
     { testo: 'Server EU, GDPR by design, AI Act e Legge 132/2025', funzioni: ['server-ue'] as IdFunzione[] },
   ],
 };
@@ -925,7 +925,7 @@ export const chiSiamo = {
 };
 
 export const piede = {
-  testo: ['Un’unica piattaforma, tutto lo studio legale sotto controllo.', 'Costruito sull’email che già usi. Alla migrazione dei tuoi dati, ci pensiamo noi.'],
+  testo: ['Un’unica piattaforma, tutto lo studio legale sotto controllo.', 'Costruito sull’email che già usi. Progettato per non cambiare il modo in cui lavori.'],
   compliance: 'Server EU, GDPR by design, DPA disponibile in fase contrattuale.',
 };
 
@@ -961,19 +961,22 @@ export const confrontoPiani = {
       {
         ambito: 'Analisi contratti e scrittura atti',
         separati: 'Strumenti esterni scollegati dai fascicoli dello studio',
-        innovalex: 'Incluso: analisi contratti e scrittura atti con il contesto reale della pratica',
+        innovalex: 'Incluso: analisi contratti con il contesto reale della pratica',
+        inArrivo: 'Scrittura atti',
         funzioni: ['analisi-contratti'] as IdFunzione[],
       },
       {
         ambito: 'Ricerca atti e sentenze',
         separati: 'Banche dati esterne con abbonamenti aggiuntivi',
-        innovalex: 'Incluso: ricerca rapida su atti e sentenze dentro il tuo flusso di lavoro',
-        funzioni: ['ricerca-sentenze'] as IdFunzione[],
+        innovalex: 'Ricerca rapida su atti e sentenze dentro il tuo flusso di lavoro',
+        inArrivo: 'Sentenze',
+        funzioni: [] as IdFunzione[],
       },
       {
         ambito: 'Firma elettronica e PCT',
         separati: 'Licenze separate, portali diversi e passaggi manuali',
-        innovalex: 'Incluso: firma elettronica e flussi PCT integrati nello studio',
+        innovalex: 'Incluso: firma elettronica integrata nello studio',
+        inArrivo: 'Flussi PCT',
         funzioni: ['firma-pct'] as IdFunzione[],
       },
       {
@@ -985,7 +988,8 @@ export const confrontoPiani = {
       {
         ambito: 'App mobile e assistente personale',
         separati: 'Nessun assistente sui tuoi fascicoli, accesso scomodo fuori studio',
-        innovalex: 'App mobile moderna e veloce, notifiche in tempo reale (in arrivo) e assistente personale sempre presente per aiuti veloci',
+        innovalex: 'App mobile moderna e veloce e assistente personale sempre presente per aiuti veloci',
+        inArrivo: 'Notifiche in tempo reale',
         funzioni: ['app-mobile'] as IdFunzione[],
       },
       {
@@ -1005,7 +1009,7 @@ export const confrontoPiani = {
     eyebrow: 'INVESTIMENTO TRASPARENTE',
     titolo: 'Un unico canone per dimensione dello studio.',
     sottotitolo:
-      'Tutto incluso nella tabella sopra, senza moduli nascosti. Nessun vincolo prima di verificare i tuoi flussi reali.',
+      'Incluso nel canone: anche i moduli in arrivo, senza aumenti di prezzo per gli studi che entrano ora.',
     carte: [
       {
         id: 'piccolo',
@@ -1049,12 +1053,17 @@ export const confrontoPiani = {
         evidenziata: false,
       },
     ],
+    garanzia: [
+      'Niente vincoli annuali né disdette a 6 mesi: resti perché INNOVALEX ti fa guadagnare tempo ogni giorno.',
+      'I tuoi dati restano sempre tuoi, esportabili in qualsiasi momento in un formato leggibile.',
+    ],
     setup: {
       avviamentoTitolo: 'Avviamento e setup:',
       avviamentoTesto:
-        'A partire da 480 € + IVA (una tantum), valutato in sede di Diagnosi in base al numero di caselle email da collegare e configurare.',
-      migrazioneTitolo: 'Zero pensiero sullo storico:',
-      migrazioneTesto: 'Alla migrazione dei tuoi dati, ci pensiamo noi.',
+        'A partire da 480 € + IVA (una tantum), definito in sede di Diagnosi in base al numero di caselle email e alla dimensione degli archivi da collegare.',
+      migrazioneTitolo: 'Storico e importazione dati:',
+      migrazioneTesto:
+        'L’importazione dello storico standard è inclusa nell’avviamento; per archivi molto estesi o frammentati definiamo insieme un piano dedicato trasparente prima di partire.',
       funzioni: ['migrazione-dati'] as IdFunzione[],
     },
   },

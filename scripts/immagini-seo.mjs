@@ -44,15 +44,15 @@ const ogHome = await scatta(
     .velo { position: absolute; inset: 0; background: linear-gradient(105deg, #121214 0%, #260009 34%, rgba(97, 0, 23, 0.90) 54%, rgba(97, 0, 23, 0.30) 74%, rgba(97, 0, 23, 0) 92%); }
     .logo { position: absolute; left: 72px; top: 64px; }
     .logo img { display: block; width: 320px; height: auto; }
-    .eyebrow { position: absolute; left: 72px; bottom: 268px; font: 500 16px/1.4 ui-monospace, Menlo, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #D4A037; }
+    .eyebrow { position: absolute; left: 72px; bottom: 268px; font: 500 16px/1.4 ui-monospace, Menlo, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #E2B44B; }
     h1 { position: absolute; left: 72px; bottom: 72px; width: 640px; font: 600 54px/1.12 'Inter Variable', system-ui, sans-serif; letter-spacing: -0.025em; color: #FAF7F2; }
-    h1 .lex { color: #D4A037; }
+    h1 .lex { color: #E2B44B; }
   </style>
   <img class="foto" src="${fotoHero}">
   <div class="velo"></div>
   <div class="logo"><img src="${logoScuro}"></div>
   <p class="eyebrow">UN UNICO SOFTWARE PER LO STUDIO LEGALE</p>
-  <h1>Tu fai solo l’avvocato.<br>Al resto ci pensa<br>INNOVA<span class="lex">LEX</span>.</h1>`,
+  <h1>Tu fai solo l’avvocato,<br>al resto ci pensa<br>INNOVA<span class="lex">LEX</span>.</h1>`,
   1200,
   630,
   { type: 'jpeg', quality: 86 },

@@ -23,8 +23,8 @@ interface Props {
 }
 
 const {
-  title = 'INNOVALEX — Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX',
-  description = 'Un unico software per tutto lo studio legale, dalla mail al pagamento, partendo dalla tua casella email. Nato dentro uno studio legale.',
+  title = 'INNOVALEX — Tu fai solo l’avvocato, al resto ci pensa INNOVALEX',
+  description = 'Un’unica piattaforma per gestire tutto lo studio legale, dalla mail al pagamento, partendo dalla tua casella email. Nato dentro SCLN, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore.',
   anteprima = false,
   sito = false,
   og = false,
@@ -38,8 +38,8 @@ const {
 const isProduction = process.env.VERCEL_ENV === 'production';
 const canonical = new URL(percorso, Astro.site);
 const indicizzabile = isProduction && !anteprima && !errore;
-const immagineOg = new URL(ogImmagine ?? '/og-innovalex.jpg?v=20261224', Astro.site);
-const altOg = ogAlt ?? 'Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX.';
+const immagineOg = new URL(ogImmagine ?? '/og-innovalex.jpg?v=20261224c', Astro.site);
+const altOg = ogAlt ?? 'Tu fai solo l’avvocato, al resto ci pensa INNOVALEX.';
 const classiBody = anteprima || sito
   ? 'bg-avorio font-sans text-corpo text-inchiostro antialiased'
   : 'bg-avorio font-sans text-inchiostro antialiased';

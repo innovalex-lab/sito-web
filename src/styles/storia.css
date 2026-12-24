@@ -2986,6 +2986,16 @@
   border-top: 1px solid var(--border-on-light);
 }
 
+.caso-periodo {
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-porpora);
+}
+
 .risultati .caso-fascia-misurati .caso-numeri {
   grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;

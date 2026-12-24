@@ -53,24 +53,8 @@ const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
           </div>
           <div class="mo-campo">
             <label for="phone">{f.telefono.etichetta}</label>
-            <input {...campo('phone')} name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder={f.telefono.segnaposto} required />
+            <input {...campo('phone')} name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder={f.telefono.segnaposto} />
             <p class="mo-errore" id="err-phone" hidden>{f.telefono.errore}</p>
-          </div>
-          <div class="mo-campo">
-            <label for="teamSize">{f.persone.etichetta}</label>
-            <select {...campo('teamSize')} name="teamSize" required>
-              <option value="">{f.persone.vuoto}</option>
-              {f.persone.opzioni.map((o) => <option value={o}>{o}</option>)}
-            </select>
-            <p class="mo-errore" id="err-teamSize" hidden>{f.persone.errore}</p>
-          </div>
-          <div class="mo-campo">
-            <label for="emailSystem">{f.sistema.etichetta}</label>
-            <select {...campo('emailSystem')} name="emailSystem" required>
-              <option value="">{f.sistema.vuoto}</option>
-              {f.sistema.opzioni.map((o) => <option value={o}>{o}</option>)}
-            </select>
-            <p class="mo-errore" id="err-emailSystem" hidden>{f.sistema.errore}</p>
           </div>
 
           <div class="mo-campo mo-largo mo-consenso">
