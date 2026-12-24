@@ -101,7 +101,7 @@ export const eroe = {
   diagnosi: { testo: 'Prenota una Diagnosi di 20 min', href: '#contatti' },
   // La barra di fiducia: dati di src/content/funzioni.ts (casoScln), confermati.
   fiducia: [
-    { testo: 'Co-fondato con l’Avv. Francesco Cocola (quasi 30 anni di professione)' },
+    { testo: 'Nato dentro SCLN, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore' },
     { testo: 'In uso ogni giorno a Roma: 9 avvocati · 89 pratiche · ~5.850 email/mese' },
     { testo: 'Server EU e GDPR by design', funzioni: ['server-ue'] as IdFunzione[] },
   ],
@@ -598,6 +598,7 @@ export const compliance = {
 export const risultati = {
   titolo: 'Non una demo. Uno studio reale, con numeri reali, su flussi reali.',
   cliente: 'SCLN Legal Network',
+  riconoscimento: 'Tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore',
   casoTitolo: 'Il sistema che usiamo ogni giorno, prima di proporlo a te.',
   blocchi: {
     contesto: {

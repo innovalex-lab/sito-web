@@ -2166,6 +2166,14 @@
 .caso-cliente {
 }
 
+.caso-riconoscimento {
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--testo-2);
+}
+
 .risultati .caso-titolo {
   margin-top: var(--spazio-etichetta);
   font-size: var(--text-sottotitolo);
