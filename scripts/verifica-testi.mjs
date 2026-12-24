@@ -9,16 +9,14 @@ export const regole = [
   // l'avvocato..."): lo mostra il browser, non i font del sito, che il trattino lungo non lo hanno.
   // Dal 16/12/2026 anche i title delle pagine /audit, /audit/grazie e /video, con la stessa forma.
   { nome: 'trattino lungo', re: /\u2014/g, eccezioni: ['INNOVALEX — Tu fai solo', 'INNOVALEX — L’Audit delle 18:30', 'INNOVALEX — Grazie, l’Audit', 'INNOVALEX — Come funziona, in 2 minuti'] },
-  // Prezzi del prodotto: parole di listino o cifre in euro legate a un periodo o a un utente.
-  // Le cifre fittizie dentro le interfacce disegnate (per esempio 2.775 €) non sono prezzi.
-  // Dal 29/11 (sessione 10) la prima schermata dice "66.000 € di lavoro che ogni anno non diventa fattura": non scatta
-  // la regola, quindi l'eccezione per "€66.000 /anno" non serve più.
-  { nome: 'prezzo', re: /\b(prezz[oi]|listino|canone|abbonament[oi]|a partire da)\b|€\s?\d[\d.,]*\s?(\/|al|a|per)\s?(mese|anno|utente|licenza)|\d[\d.,]*\s?€\s?(\/|al|a|per)\s?(mese|anno|utente|licenza)/gi },
+  // Dal 24/12/2026 la sezione #confronto-piani espone in modo trasparente canoni, confronto abbonamenti e setup:
+  // il vecchio divieto "prezzo" è stato rimosso perché i piani e prezzi trasparenti sono parte del sito.
   // Eccezione decisa il 24/11/2026: "Posta in arrivo" è il nome della cartella di Outlook nelle lastre
   // (prima schermata e scena, passo 1), non un annuncio di funzioni future. Si esclude solo la stringa
   // esatta, maiuscola compresa: "posta in arrivo" o "In arrivo" da soli fanno ancora scattare la regola.
   // Dal 16/12/2026 anche la conferma dell'Audit inviato davvero via email (terza spec di Federico)
-  { nome: '"In arrivo"', re: /\bin arrivo\b/gi, eccezioni: ['Posta in arrivo', 'è in arrivo tra pochi secondi'] },
+  // Dal 24/12/2026 anche la riga 8 della tabella comparativa ("notifiche in tempo reale (in arrivo)")
+  { nome: '"In arrivo"', re: /\bin arrivo\b/gi, eccezioni: ['Posta in arrivo', 'è in arrivo tra pochi secondi', 'notifiche in tempo reale (in arrivo)'] },
   { nome: '"agente AI"', re: /\bagent[ei]\s+(AI|IA)\b/gi },
   { nome: '"Germania"', re: /german[iy]a?\b/gi },
   { nome: '"Tavolo Fondatori"', re: /tavolo\s+fondatori/gi },

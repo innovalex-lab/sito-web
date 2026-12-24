@@ -1181,3 +1181,504 @@ html.uscita-aperta {
     position: static;
   }
 }
+
+/* ---------- 6 ter. Confronto strumenti separati vs INNOVALEX + Piani & Prezzi (#confronto-piani) ---------- */
+
+.cp-tabella-fascia {
+  padding-block: var(--spacing-sezione);
+  background: var(--color-avorio);
+  color: var(--text-on-light);
+}
+
+.cp-testa {
+  max-width: 48rem;
+}
+
+.cp-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cp-eyebrow-chiaro {
+  color: var(--color-porpora);
+}
+
+.cp-eyebrow-scuro {
+  color: var(--color-oro);
+}
+
+.cp-titolo {
+  margin-top: 0.9rem;
+  color: var(--text-on-light);
+}
+
+.cp-sottotitolo {
+  max-width: 62ch;
+  margin-top: 1.15rem;
+  color: var(--text-on-light-muted);
+}
+
+.cp-tabella-wrap {
+  margin-top: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.cp-tabella {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  background: var(--color-bianco);
+  border: 1px solid var(--border-on-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 10px 30px -18px rgba(18, 18, 20, 0.18);
+}
+
+.cp-tabella thead th {
+  padding: 1.25rem 1.35rem;
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  vertical-align: bottom;
+}
+
+.cp-col-ambito {
+  width: 26%;
+  background: #f5f0e8;
+  border-bottom: 1px solid var(--border-on-light);
+}
+
+.cp-col-separati {
+  width: 34%;
+  background: var(--color-bianco);
+  border-left: 1px solid var(--border-on-light);
+  border-bottom: 1px solid var(--border-on-light);
+  color: var(--text-on-light-muted);
+}
+
+.cp-col-innovalex {
+  width: 40%;
+  background: var(--color-porpora);
+  border-top: 3px solid var(--color-oro);
+  border-left: 1px solid rgba(250, 247, 242, 0.14);
+  color: var(--color-avorio);
+}
+
+.cp-tabella tbody th,
+.cp-tabella tbody td {
+  padding: 1.1rem 1.35rem;
+  border-top: 1px solid var(--border-on-light);
+  font-size: 0.96875rem;
+  line-height: 1.5;
+  vertical-align: top;
+}
+
+.cp-ambito {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-on-light);
+  background: #faf7f2;
+}
+
+.cp-separati {
+  background: var(--color-bianco);
+  border-left: 1px solid var(--border-on-light);
+  color: var(--text-on-light-muted);
+}
+
+.cp-innovalex {
+  background: #fffdf9;
+  border-left: 2px solid rgba(97, 0, 23, 0.22);
+  color: var(--text-on-light);
+  font-weight: 500;
+}
+
+.cp-cella {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.cp-icona {
+  flex: none;
+  margin-top: 0.2rem;
+}
+
+.cp-icona-no {
+  color: #71717a;
+}
+
+.cp-icona-si {
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0.18rem;
+  border-radius: 999px;
+  background: rgba(97, 0, 23, 0.1);
+  color: var(--color-porpora);
+}
+
+/* Riga di chiusura comparativa su Nero Antracite */
+.cp-chiusura th,
+.cp-chiusura td {
+  padding: 1.35rem 1.35rem;
+  background: var(--color-antracite);
+  border-top: 2px solid var(--color-oro);
+  vertical-align: top;
+}
+
+.cp-chiusura-etichetta {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-oro);
+}
+
+.cp-chiusura-separati {
+  border-left: 1px solid var(--border-on-dark);
+  font-size: 0.96875rem;
+  line-height: 1.5;
+  color: rgba(250, 247, 242, 0.78);
+}
+
+.cp-chiusura-innovalex {
+  border-left: 1px solid rgba(226, 180, 75, 0.35);
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-avorio);
+}
+
+/* Mobile (< 768 px): ogni riga diventa una mini-card impilata, zero scroll orizzontale */
+@media (max-width: 767px) {
+  .cp-tabella,
+  .cp-tabella tbody,
+  .cp-tabella tfoot,
+  .cp-tabella tr,
+  .cp-tabella th,
+  .cp-tabella td {
+    display: block;
+    width: 100%;
+  }
+
+  .cp-tabella {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .cp-tabella thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .cp-tabella tbody {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .cp-tabella tbody tr {
+    border: 1px solid var(--border-on-light);
+    border-radius: var(--radius-md);
+    background: var(--color-bianco);
+    overflow: hidden;
+  }
+
+  .cp-tabella tbody th,
+  .cp-tabella tbody td {
+    padding: 0.9rem 1rem;
+    border-left: 0;
+  }
+
+  .cp-ambito {
+    border-top: 0;
+    border-bottom: 1px solid var(--border-on-light);
+    background: #f5f0e8;
+    font-size: 1.0625rem;
+  }
+
+  .cp-separati {
+    border-top: 0;
+    background: var(--color-bianco);
+  }
+
+  .cp-innovalex {
+    border-top: 1px solid rgba(97, 0, 23, 0.14);
+    border-left: 3px solid var(--color-porpora);
+    background: #fffdf9;
+  }
+
+  .cp-tabella tbody td::before,
+  .cp-tabella tfoot td::before {
+    content: attr(data-colonna);
+    display: block;
+    margin-bottom: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .cp-separati::before {
+    color: var(--text-on-light-muted);
+  }
+
+  .cp-innovalex::before {
+    color: var(--color-porpora);
+  }
+
+  .cp-tabella tfoot {
+    margin-top: 1rem;
+  }
+
+  .cp-chiusura {
+    border-radius: var(--radius-md);
+    border-top: 3px solid var(--color-oro);
+    background: var(--color-antracite);
+    overflow: hidden;
+  }
+
+  .cp-chiusura th,
+  .cp-chiusura td {
+    padding: 0.95rem 1rem;
+    border-top: 0;
+    border-left: 0;
+  }
+
+  .cp-chiusura-etichetta {
+    padding-bottom: 0.4rem;
+  }
+
+  .cp-chiusura-separati {
+    border-top: 1px solid var(--border-on-dark);
+  }
+
+  .cp-chiusura-separati::before {
+    color: rgba(250, 247, 242, 0.68);
+  }
+
+  .cp-chiusura-innovalex {
+    border-top: 1px solid rgba(226, 180, 75, 0.3);
+    background: rgba(97, 0, 23, 0.28);
+  }
+
+  .cp-chiusura-innovalex::before {
+    color: var(--color-oro);
+  }
+}
+
+/* Parte B: Fasce di investimento trasparenti su Nero Antracite (#121214) con lieve bagliore Porpora (#610017) */
+.cp-piani-fascia {
+  padding-block: clamp(4.25rem, 3rem + 6vw, 7rem);
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 0%, rgba(97, 0, 23, 0.22) 0%, rgba(97, 0, 23, 0) 70%),
+    var(--color-antracite);
+  color: var(--text-on-dark);
+}
+
+.cp-piani-testa {
+  max-width: 46rem;
+}
+
+.cp-piani-titolo {
+  margin-top: 0.9rem;
+  color: var(--color-avorio);
+}
+
+.cp-piani-sottotitolo {
+  max-width: 58ch;
+  margin-top: 1rem;
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: rgba(250, 247, 242, 0.78);
+}
+
+.cp-griglia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin: clamp(2.25rem, 5vw, 3.25rem) 0 0;
+  padding: 0;
+  list-style: none;
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .cp-griglia {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .cp-griglia {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.cp-carta {
+  display: flex;
+  flex-direction: column;
+  padding: 1.65rem 1.5rem;
+  border: 1px solid var(--border-on-dark);
+  border-radius: var(--radius-md);
+  background: var(--color-antracite-soft);
+}
+
+.cp-carta-evidenza {
+  border: 1.5px solid var(--color-oro);
+  background:
+    linear-gradient(180deg, rgba(226, 180, 75, 0.08) 0%, rgba(28, 28, 32, 0) 42%),
+    var(--color-antracite-soft);
+  box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.7);
+}
+
+.cp-carta-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 1.5rem;
+}
+
+.cp-fascia {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(250, 247, 242, 0.76);
+}
+
+.cp-carta-evidenza .cp-fascia {
+  color: var(--color-oro);
+}
+
+.cp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-oro);
+  color: var(--color-antracite);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cp-carta-nome {
+  margin-top: 1rem;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-avorio);
+}
+
+.cp-prezzo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-top: 1.15rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-on-dark);
+}
+
+.cp-prezzo-valore {
+  font-family: var(--font-mono);
+  font-size: clamp(1.75rem, 1.45rem + 0.75vw, 2.125rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-avorio);
+}
+
+.cp-carta-evidenza .cp-prezzo-valore {
+  color: var(--color-oro);
+}
+
+.cp-prezzo-testuale .cp-prezzo-valore {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 1.35rem + 0.4vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.cp-prezzo-periodo {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: rgba(250, 247, 242, 0.74);
+}
+
+.cp-nota {
+  margin-top: 1.1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.58;
+  color: rgba(250, 247, 242, 0.8);
+}
+
+.cp-cta {
+  margin-top: auto;
+  width: 100%;
+}
+
+.cp-btn-scuro {
+  background: transparent;
+  border-color: rgba(250, 247, 242, 0.32);
+  color: var(--color-avorio);
+}
+
+.cp-btn-scuro:hover {
+  background: rgba(250, 247, 242, 0.08);
+  border-color: var(--color-oro);
+  color: var(--color-avorio);
+}
+
+/* Fascia inferiore Setup e Migrazione (#260009 + bordo sinistro 3px #E2B44B) */
+.cp-setup {
+  display: grid;
+  gap: 1rem 2rem;
+  margin-top: 1.75rem;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid rgba(226, 180, 75, 0.25);
+  border-left: 3px solid var(--color-oro);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--color-porpora-deep);
+}
+
+@media (min-width: 768px) {
+  .cp-setup {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.cp-setup-voce {
+  font-size: 0.96875rem;
+  line-height: 1.58;
+  color: rgba(250, 247, 242, 0.88);
+}
+
+.cp-setup-voce strong {
+  color: var(--color-oro);
+  font-weight: 600;
+}

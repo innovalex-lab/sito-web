@@ -15,11 +15,11 @@ export type StatoDato = 'confermato' | 'da confermare';
 
 export const funzioni = {
   'pannello-outlook': { nome: 'Pannello in Outlook: cliente, pratica, assegnazione, ore', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
-  'analisi-mail': { nome: 'Analisi AI di ogni mail: tipo, urgenza, cliente', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
+  'analisi-mail': { nome: 'Analisi dell’assistente personale su ogni mail: tipo, urgenza, cliente', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   'scadenze-da-mail': { nome: 'Scadenze trovate nelle mail, proposte e confermate dal pannello', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   archiviazione: { nome: 'Archiviazione di mail e allegati in PDF per cliente e pratica', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   'nomi-progressivi': { nome: 'Nomi dei file con numerazione progressiva per pratica', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
-  'cartella-lavoro': { nome: 'Cartella di lavoro con riepilogo AI e avviso al collaboratore', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
+  'cartella-lavoro': { nome: 'Cartella di lavoro con riepilogo dell’assistente personale e avviso al collaboratore', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   report: { nome: 'Riepilogo attività per cliente e pratica', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   pratiche: { nome: 'Pratiche in lista e in pipeline con scheda', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   ruoli: { nome: 'Ruoli e permessi', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
@@ -42,7 +42,7 @@ export const funzioni = {
   'costo-interno': { nome: 'Costo orario interno di soci e collaboratori', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   'valore-persona': { nome: 'Valore e costo per persona', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   // Dal 29/11/2026 (fase 4, sessione 12: il filo del fatturato). Attive per Federico:
-  'stima-ore': { nome: 'Stima AI delle ore delle attività incluse nel Riepilogo attività senza ore scritte a mano', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
+  'stima-ore': { nome: 'Stima dell’assistente personale sulle ore delle attività incluse nel Riepilogo attività senza ore scritte a mano', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   'conferma-ore': { nome: 'Revisione e conferma delle ore stimate prima di generare il Riepilogo attività o la proforma', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
   'invio-proforma': { nome: 'Invio della proforma al cliente', stato: 'attiva', fonte: 'Federico, 02/12/2026' },
   // Solleciti: attivi dal 04/12/2026 (spec del sito finale: sono nel video demo, quindi in produzione).
@@ -50,6 +50,12 @@ export const funzioni = {
   // Dal 16/12/2026 (spec di Federico sul nuovo posizionamento): la promessa parte dalla casella email, Outlook o
   // qualsiasi provider IMAP (Gmail, Google Workspace, webmail). Il pannello laterale resta l'esempio di Outlook.
   imap: { nome: 'Collegamento di caselle di altri provider via IMAP (Gmail, Google Workspace, webmail)', stato: 'attiva', fonte: 'Federico, spec del 16/12/2026' },
+  // Dal 24/12/2026 (sezione #confronto-piani): funzioni incluse nella piattaforma unica
+  'analisi-contratti': { nome: 'Analisi contratti e scrittura atti con il contesto reale della pratica', stato: 'attiva', fonte: 'Federico, 24/12/2026' },
+  'ricerca-sentenze': { nome: 'Ricerca rapida su atti e sentenze dentro il flusso di lavoro', stato: 'attiva', fonte: 'Federico, 24/12/2026' },
+  'firma-pct': { nome: 'Firma elettronica e flussi PCT integrati nello studio', stato: 'attiva', fonte: 'Federico, 24/12/2026' },
+  'app-mobile': { nome: 'App mobile moderna e assistente personale sempre presente', stato: 'attiva', fonte: 'Federico, 24/12/2026' },
+  'migrazione-dati': { nome: 'Migrazione dati e avviamento gestiti dal team INNOVALEX', stato: 'attiva', fonte: 'Federico, 24/12/2026' },
   // Non attive dal 02/12/2026 (fase 11): nessuna frase della pagina può citarle.
   'avvisi-insoluto': { nome: 'Avvisi di insoluto', stato: 'in rilascio', fonte: 'Federico, 02/12/2026' },
   riconciliazione: { nome: 'Riconciliazione bancaria degli incassi', stato: 'in rilascio', fonte: 'Federico, 02/12/2026' },
@@ -142,7 +148,7 @@ export const persone: Persona[] = [
   },
   {
     nome: 'Avv. Francesco Cocola',
-    ruolo: 'Co-fondatore',
+    ruolo: 'Co-fondatore, SCLN Legal Network (Studi Legali dell’Anno 2026, Sole 24 Ore)',
     foto: 'francesco-cocola',
     testo: [],
     // Dal 26/11/2026 la sua citazione al posto della riga di prima ("Segue ogni fase dello sviluppo ed è il primo a usarlo nel suo studio.").
@@ -182,7 +188,7 @@ export const casoScln = {
     testo: 'Il valore non è stato aggiungere un altro software. È stato avere un’infrastruttura che segue il modo in cui lo studio lavora davvero.',
     // Firma dal 29/11 (sessione 10, decisione di Federico): "Avv. Francesco Cocola, co-fondatore di INNOVALEX, SCLN Legal Network".
     autore: 'Avv. Francesco Cocola',
-    ente: 'co-fondatore di INNOVALEX, SCLN Legal Network',
+    ente: 'co-fondatore di INNOVALEX, SCLN Legal Network (Studi Legali dell’Anno 2026, Sole 24 Ore)',
     stato: 'confermato' as StatoDato,
     fonte: 'sito attuale',
   },
@@ -208,29 +214,29 @@ export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: str
     nuova: true,
   },
   {
-    d: 'L’AI invia mail ai clienti da sola?',
-    r: 'No, mai. L’AI legge e propone, tu confermi. Al cliente parte solo quello che decidi tu, con un clic o con una regola che hai attivato tu, come i solleciti.',
+    d: 'Il mio assistente personale invia mail ai clienti da solo?',
+    r: 'No, mai. Il tuo assistente personale legge e propone, tu confermi. Al cliente parte solo quello che decidi tu, con un clic o con una regola che hai attivato tu, come i solleciti.',
     funzioni: ['analisi-mail', 'scadenze-da-mail', 'stima-ore', 'conferma-ore', 'solleciti'],
     aggiunto: '16/12',
     nuova: true,
   },
   {
     d: 'Quanto ci vuole per partire? Dobbiamo migrare i dati?',
-    r: 'Nessuna migrazione. INNOVALEX si collega alle caselle che usate già e lavora da quel momento in avanti. I tempi per il tuo studio li vediamo nella Diagnosi.',
-    funzioni: ['imap', 'pannello-outlook'],
+    r: 'Parti subito dalla tua casella email senza blocchi e senza cambiare indirizzo. E se hai uno storico pregresso da importare, alla migrazione dei tuoi dati ci pensiamo noi. I tempi per il tuo studio li vediamo nella Diagnosi.',
+    funzioni: ['imap', 'pannello-outlook', 'migrazione-dati'],
     aggiunto: '16/12',
     nuova: true,
   },
   {
     d: 'I dati dei clienti sono al sicuro? E il segreto professionale?',
-    r: 'I dati restano su server in Europa e non vengono usati per addestrare modelli di intelligenza artificiale. Dentro lo studio ognuno vede solo ciò che il suo ruolo consente. Il DPA è disponibile in fase contrattuale.',
+    r: 'I dati restano su server in Europa e non vengono mai usati per addestrare modelli esterni. Dentro lo studio ognuno vede solo ciò che il suo ruolo consente. Il DPA è disponibile in fase contrattuale.',
     funzioni: ['server-ue', 'ruoli'],
     aggiunto: '16/12',
     nuova: true,
   },
   {
     d: 'Chi c’è dietro INNOVALEX?',
-    r: 'Federico Garau, fondatore, e l’Avv. Francesco Cocola, co-fondatore, con quasi trent’anni di professione. INNOVALEX è nato nel suo studio di Roma, SCLN Legal Network, dove si usa ogni giorno.',
+    r: 'Federico Garau, fondatore, e l’Avv. Francesco Cocola, co-fondatore, con quasi trent’anni di professione. INNOVALEX è nato nel suo studio di Roma, SCLN Legal Network, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore, dove si usa ogni giorno.',
     funzioni: [],
     aggiunto: '16/12',
     nuova: true,

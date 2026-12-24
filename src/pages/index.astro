@@ -1,7 +1,7 @@
 ---
-// Home — rebranding sartoriale italiano (Porpora #610017, Antracite #121214, Avorio Caldo #FAF7F2, Oro Ambra #D4A037).
+// Home — rebranding sartoriale italiano (Porpora #610017, Antracite #121214, Avorio Caldo #FAF7F2, Oro Ambra #E2B44B).
 // Ordine sezioni: Eroe -> Problema -> Manifesto -> ComeFunziona -> Risultati (SCLN) -> Calcolatore -> Pilastri
-// -> Documenti (Sistemi) -> Collaboratori -> Redditività (Visibilita) -> PrimaDopo -> FAQ -> Compliance
+// -> Documenti (Sistemi) -> Collaboratori -> Redditività (Visibilita) -> PrimaDopo -> ConfrontoPiani -> FAQ -> Compliance
 // -> ChiSiamo -> Diagnosi -> FasciaAudit -> PiePagina + Uscita.
 import Base from '../layouts/Base.astro';
 import Intestazione from '../components/Intestazione.astro';
@@ -17,6 +17,7 @@ import Sistemi from '../components/sezioni/Sistemi.astro';
 import Risultati from '../components/sezioni/Risultati.astro';
 import Compliance from '../components/sezioni/Compliance.astro';
 import PrimaDopo from '../components/sezioni/PrimaDopo.astro';
+import ConfrontoPiani from '../components/sezioni/ConfrontoPiani.astro';
 import Faq from '../components/sezioni/Faq.astro';
 import Diagnosi from '../components/sezioni/Diagnosi.astro';
 import ChiSiamo from '../components/sezioni/ChiSiamo.astro';
@@ -58,6 +59,7 @@ const jsonLd = JSON.stringify(datiStrutturati(Astro.site!)).replace(/</g, '\\u00
       <Collaboratori />
       <Visibilita />
       <PrimaDopo />
+      <ConfrontoPiani />
       <Faq />
       <Compliance />
       {chiSiamoInPagina && <ChiSiamo />}

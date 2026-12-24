@@ -18,8 +18,8 @@
   --color-antracite-soft: #1C1C20;  /* Card e superfici elevate su sfondo scuro */
   --color-avorio: #FAF7F2;          /* Avorio Caldo - superfici operative chiare e testi su scuro */
   --color-bianco: #FFFFFF;          /* Card UI, mockup e tabelle su Avorio Caldo */
-  --color-oro: #D4A037;             /* Oro Ambra - accenti, LEX nel logo, CTA su scuro, filetti */
-  --color-oro-hover: #E0AE46;       /* Hover CTA oro su sfondo scuro */
+  --color-oro: #E2B44B;             /* Oro Ambra - accenti, LEX nel logo, CTA su scuro, filetti */
+  --color-oro-hover: #ECC363;       /* Hover CTA oro su sfondo scuro */
 
   /* === TESTI & BORDI === */
   --text-on-light: #121214;
@@ -28,7 +28,7 @@
   --text-on-dark-muted: rgba(250, 247, 242, 0.72);
   --border-on-light: rgba(18, 18, 20, 0.10);
   --border-on-dark: rgba(250, 247, 242, 0.12);
-  --border-oro-subtle: rgba(212, 160, 55, 0.35);
+  --border-oro-subtle: rgba(226, 180, 75, 0.35);
 
   /* === GRADIENTI FIRMA === */
   --gradient-hero: linear-gradient(105deg, #121214 0%, #260009 38%, #610017 100%);
@@ -60,13 +60,13 @@
   --color-antracite-soft: #1C1C20;
   --color-avorio: #FAF7F2;
   --color-bianco: #FFFFFF;
-  --color-oro: #D4A037;
-  --color-oro-hover: #E0AE46;
+  --color-oro: #E2B44B;
+  --color-oro-hover: #ECC363;
 
   /* Alias semantici per compatibilità con i componenti esistenti */
   --color-inchiostro: #121214;
   --color-profondo: #121214;
-  --color-oro-chiaro: #D4A037;
+  --color-oro-chiaro: #E2B44B;
   --color-oro-scuro: #8B6514;
   --color-crema: #FAF7F2;
   --color-carta: #F3EEE6;

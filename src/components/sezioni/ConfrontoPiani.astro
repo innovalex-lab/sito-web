@@ -1,0 +1,108 @@
+---
+// 6 ter. Confronto strumenti separati vs INNOVALEX + Fasce di investimento trasparenti (#confronto-piani).
+// Parte A: tabella comparativa su Avorio Caldo (#FAF7F2), con scheda impilata su mobile (< 768 px).
+// Parte B: 4 fasce di investimento trasparenti su Nero Antracite (#121214) + box Setup e Migrazione (#260009).
+import { confrontoPiani as cp } from '../../content/storia';
+
+const { tabella: t, piani: p } = cp;
+---
+<section id="confronto-piani" class="confronto-piani" aria-labelledby="t-confronto-piani">
+  {/* Parte A: Tabella comparativa su Avorio Caldo */}
+  <div class="cp-tabella-fascia">
+    <div class="contenitore">
+      <div class="cp-testa">
+        <p class="cp-eyebrow cp-eyebrow-chiaro">{t.eyebrow}</p>
+        <h2 id="t-confronto-piani" class="sezione-titolo cp-titolo">{t.titolo}</h2>
+        <p class="lead cp-sottotitolo">{t.sottotitolo}</p>
+      </div>
+
+      <div class="cp-tabella-wrap">
+        <table class="cp-tabella" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader" class="cp-col-ambito">
+                <span class="sr-only">{t.colonnaAttivita}</span>
+              </th>
+              <th scope="col" role="columnheader" class="cp-col-separati">{t.colonnaSeparati}</th>
+              <th scope="col" role="columnheader" class="cp-col-innovalex">{t.colonnaInnovalex}</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            {t.righe.map((r) => (
+              <tr role="row">
+                <th scope="row" role="rowheader" class="cp-ambito">{r.ambito}</th>
+                <td role="cell" class="cp-separati" data-colonna={t.colonnaSeparati}>
+                  <span class="cp-cella">
+                    <svg class="cp-icona cp-icona-no" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                      <path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" d="M4.25 4.25 11.75 11.75M11.75 4.25 4.25 11.75" />
+                    </svg>
+                    <span>{r.separati}</span>
+                  </span>
+                </td>
+                <td role="cell" class="cp-innovalex" data-colonna={t.colonnaInnovalex}>
+                  <span class="cp-cella">
+                    <svg class="cp-icona cp-icona-si" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.25 8.5 6.4 11.65 12.75 4.75" />
+                    </svg>
+                    <span>{r.innovalex}</span>
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot role="rowgroup">
+            <tr role="row" class="cp-chiusura">
+              <th scope="row" role="rowheader" class="cp-chiusura-etichetta">{t.chiusura.etichetta}</th>
+              <td role="cell" class="cp-chiusura-separati" data-colonna={t.colonnaSeparati}>{t.chiusura.separati}</td>
+              <td role="cell" class="cp-chiusura-innovalex" data-colonna={t.colonnaInnovalex}>{t.chiusura.innovalex}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  {/* Parte B: Fasce di investimento trasparenti su Nero Antracite */}
+  <div class="cp-piani-fascia" aria-labelledby="t-piani">
+    <div class="contenitore">
+      <div class="cp-piani-testa">
+        <p class="cp-eyebrow cp-eyebrow-scuro">{p.eyebrow}</p>
+        <h3 id="t-piani" class="sezione-titolo cp-piani-titolo">{p.titolo}</h3>
+        <p class="cp-piani-sottotitolo">{p.sottotitolo}</p>
+      </div>
+
+      <ul class="cp-griglia">
+        {p.carte.map((c) => (
+          <li class:list={['cp-carta', c.evidenziata && 'cp-carta-evidenza']}>
+            <div class="cp-carta-meta">
+              <span class="cp-fascia">{c.fascia}</span>
+              {c.badge && <span class="cp-badge">{c.badge}</span>}
+            </div>
+            <h4 class="cp-carta-nome">{c.nome}</h4>
+            <p class:list={['cp-prezzo', !c.periodo && 'cp-prezzo-testuale']}>
+              <span class="cp-prezzo-valore">{c.prezzo}</span>
+              {c.periodo && <span class="cp-prezzo-periodo">{c.periodo}</span>}
+            </p>
+            <p class="cp-nota">{c.nota}</p>
+            <a
+              class:list={['btn cp-cta', c.evidenziata ? 'btn-oro' : 'cp-btn-scuro']}
+              href="#contatti"
+              data-cta={`piani-${c.id}`}
+            >
+              {c.cta}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="cp-setup">
+        <p class="cp-setup-voce">
+          <strong>{p.setup.avviamentoTitolo}</strong> {p.setup.avviamentoTesto}
+        </p>
+        <p class="cp-setup-voce">
+          <strong>{p.setup.migrazioneTitolo}</strong> {p.setup.migrazioneTesto}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
