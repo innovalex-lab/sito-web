@@ -1,21 +1,31 @@
 ---
-// 1. Prima schermata. Dal 16/12/2026 (spec di Federico, nuovo posizionamento): soprattitolo sul target, H1 "Tu fai solo
-// l'avvocato", sottotitolo con il meccanismo, due pulsanti gerarchici e la barra di fiducia subito sotto.
-// - "Guarda come funziona (2 min)" (pieno oro) scende al video e lo avvia con l'audio (src/scripts/video.ts,
-//   data-guarda-video). Senza JavaScript resta un'ancora che porta al video.
-// - "Prenota una Diagnosi di 20 min" (a filo) scende al form.
-// Dal 16/12/2026 (terza spec): la foto delle 18:30 (public/hero-1830.jpeg, versioni leggere in public/hero/) al posto
-// del pannello, che passa sotto il video in Come funziona. Da 1024 px la foto copre la sezione, a destra, sotto un
-// gradiente blu notte che tiene il testo su fondo pieno; sotto i 1024 px è un riquadro sotto i pulsanti, senza testo sopra.
+// 1. Prima schermata: gradiente Antracite -> Porpora sfumato sulla foto delle 18:30.
+// Titolo Urbanist SemiBold con INNOVA in Avorio Caldo (#FAF7F2) e LEX in Oro Ambra (#D4A037).
 import Testo from '../Testo.astro';
 import { eroe as c } from '../../content/storia';
+
+const righe = c.titolo.split(/(?<=\.) /);
 ---
 <section id="home" class="eroe" aria-labelledby="titolo">
   <div class="contenitore eroe-interno">
     <div class="eroe-testo">
       <p class="eroe-sopra"><Testo testo={c.etichetta} /></p>
-      {/* Due frasi, due righe da 1024 px: il titolo va a capo dopo "l’avvocato." (src/styles/conversione.css) */}
-      <h1 id="titolo" class="eroe-titolo">{c.titolo.split(/(?<=\.) /).map((frase) => <span class="eroe-titolo-riga">{frase} </span>)}</h1>
+      <h1 id="titolo" class="eroe-titolo">
+        {righe.map((frase) => {
+          const parti = frase.split(/(INNOVALEX)/);
+          return (
+            <span class="eroe-titolo-riga">
+              {parti.map((parte) =>
+                parte === 'INNOVALEX' ? (
+                  <Fragment>INNOVA<span class="eroe-lex">LEX</span></Fragment>
+                ) : (
+                  parte
+                ),
+              )}{' '}
+            </span>
+          );
+        })}
+      </h1>
       <p class="eroe-lead">{c.sottotitolo.testo}</p>
       <p class="eroe-pulsanti">
         <a class="btn btn-oro eroe-video" href={c.video.href} data-guarda-video data-cta="eroe-video">
@@ -33,6 +43,5 @@ import { eroe as c } from '../../content/storia';
         {c.fiducia.map((v) => <li>{v.testo}</li>)}
       </ul>
     </div>
-
   </div>
 </section>

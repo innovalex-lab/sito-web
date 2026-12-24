@@ -55,18 +55,20 @@ export const ore1 = (v: number) => `${formatoOre.format(v)} h`;
 
 const numero = (v: number) => new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1 }).format(v);
 
-/** Il calcolo dichiarato, rifacibile a mano: "2 h al giorno × 220 giorni × 5 avvocati × 50% × 150 €/h". */
+/** Il calcolo dichiarato, rifacibile a mano: "1,5 h al giorno × 220 giorni × 1 avvocato × 35% × 150 €/h". */
 export function formula(e: Esito, ore: number, tariffa: number, avvocati: number) {
-  return `${numero(ore)} h al giorno × ${GIORNI_ANNO} giorni × ${avvocati} avvocati × ${Math.round(e.quota * 100)}% × ${euro(tariffa)}/h`;
+  const etichettaAvvocati = avvocati === 1 ? 'avvocato' : 'avvocati';
+  return `${numero(ore)} h al giorno × ${GIORNI_ANNO} giorni × ${avvocati} ${etichettaAvvocati} × ${Math.round(e.quota * 100)}% × ${euro(tariffa)}/h`;
 }
 
 /** I testi del risultato, uguali nella pagina costruita e nello script. */
-export function testiEsito(e: Esito) {
+export function testiEsito(e: Esito, avvocati = 5) {
+  const minuti = Math.round(e.oreGiorno * 60);
   return {
     annuale: euro(e.annuale),
     oreMese: ore1(e.oreMese),
-    // Dal 16/12/2026 in minuti: "circa 32 minuti al giorno per avvocato" si legge meglio di "0,5 h"
-    oreGiorno: `circa ${Math.round(e.oreGiorno * 60)} minuti al giorno per avvocato`,
+    // Con 1 avvocato al singolare ("circa 32 minuti al giorno"), con più avvocati "per avvocato"
+    oreGiorno: avvocati === 1 ? `circa ${minuti} minuti al giorno` : `circa ${minuti} minuti al giorno per avvocato`,
     mensile: euro(e.mensile),
     // Il mensile è un dodicesimo dell'annuale: lo dice la riga sotto, rifacibile a mano
     mensileDettaglio: `${euro(e.annuale)} ÷ ${MESI} mesi`,

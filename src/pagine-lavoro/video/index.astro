@@ -20,7 +20,6 @@ import PiePagina from '../../components/sezioni/PiePagina.astro';
 import { videoPagina as p, comeFunziona } from '../../content/storia';
 import { leadMagnet } from '../../content/lead-magnet';
 import { verificaPerBuild, produzione } from '../../content/verifica';
-import serifTitolo from '../../fonts/filo/serif-latino.woff2?url';
 import '../../styles/filo.css';
 import '../../styles/sezioni.css';
 import '../../styles/storia.css';
@@ -33,8 +32,7 @@ import '../../styles/video.css';
 const v = comeFunziona.video;
 const avvisi = verificaPerBuild();
 ---
-<Base sito fontPropri title={p.title} description={p.descrizione} og percorso="/video">
-  <link slot="head" rel="preload" href={serifTitolo} as="font" type="font/woff2" crossorigin />
+<Base sito title={p.title} description={p.descrizione} og percorso="/video">
 
   <div class="pagina-filo">
     <Intestazione essenziale />

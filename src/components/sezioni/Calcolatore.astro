@@ -19,7 +19,7 @@ const iniziale = calcola({
 const percento = (q: number) => `${Math.round(q * 100)}%`;
 // "l'8%", "il 50%": l'articolo segue il suono del numero
 const conArticolo = (q: number) => (/^(8|11)/.test(String(Math.round(q * 100))) ? `l’${percento(q)}` : `il ${percento(q)}`);
-const t = testiEsito(iniziale);
+const t = testiEsito(iniziale, c.campi[2].valore);
 ---
 <section id="calcolatore" class="calcolatore" aria-labelledby="t-calcolatore">
   <span id="roi" class="ancora-vecchia" aria-hidden="true"></span>

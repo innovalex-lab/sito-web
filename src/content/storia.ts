@@ -65,7 +65,7 @@ export const pagina = {
   title: 'INNOVALEX — Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX',
   descrizione: {
     testo:
-      'Dalla mail al pagamento, partendo dalla tua casella email. Per avvocati e studi legali. Nato dentro uno studio legale.',
+      'Un unico software per tutto lo studio legale, dalla mail al pagamento, partendo dalla tua casella email. Nato dentro uno studio legale.',
     funzioni: ['pannello-outlook', 'imap', 'proforma', 'solleciti', 'pagamento-registrato'] as IdFunzione[],
   },
 };
@@ -90,11 +90,11 @@ const funzioniEroe: IdFunzione[] = ['pannello-outlook', 'archiviazione', 'scaden
 export const eroe = {
   // Testo alternativo della foto delle 18:30 (16/12/2026)
   foto: 'Un avvocato rientra a casa alle 18:30, accolto dalla moglie sulla porta.',
-  etichetta: 'Per avvocati e studi legali (1–20 professionisti)',
+  etichetta: 'PER AVVOCATI E STUDI LEGALI · DA 1 A 20 PROFESSIONISTI',
   titolo: 'Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX.',
   sottotitolo: {
     testo:
-      'La piattaforma completa che gestisce tutto lo studio, dalla mail al pagamento, partendo direttamente dalla tua casella email. Così entri la mattina sereno e alle 18:30 puoi chiudere davvero.',
+      'Un’unica piattaforma per gestire tutto lo studio legale. Dentro c’è tutto quello che serve per farlo funzionare, e il lavoro manuale e ripetitivo si fa da solo. Così entri la mattina sereno e alle 18:30 chiudi davvero.',
     funzioni: ['pannello-outlook', 'imap', 'archiviazione', 'scadenze-da-mail', 'cartella-lavoro', 'carichi-team', 'proforma', 'solleciti', 'pagamento-registrato'] as IdFunzione[],
   },
   video: { testo: 'Guarda come funziona (2 min)', href: '#come-funziona' },
@@ -116,27 +116,26 @@ export const eroe = {
 export const pilastri = {
   etichetta: 'I 3 pilastri',
   titolo: 'Tre pesi che smetti di portare da solo.',
-  link: 'Vedi il dettaglio',
   carte: [
     {
       id: 'documenti',
+      numero: '01',
       titolo: 'Documenti e scadenze',
       smetti: 'Smetti di cercare allegati e di inseguire termini nascosti nei testi.',
-      href: '#documenti',
       funzioni: ['archiviazione', 'nomi-progressivi', 'analisi-documenti'] as IdFunzione[],
     },
     {
       id: 'collaboratori',
+      numero: '02',
       titolo: 'Collaboratori e pratiche',
       smetti: 'Smetti di fare il centralino: nessuno ti chiede più a che punto è una pratica.',
-      href: '#collaboratori',
       funzioni: ['pannello-outlook', 'cartella-lavoro', 'pratiche', 'carichi-team'] as IdFunzione[],
     },
     {
       id: 'redditivita',
+      numero: '03',
       titolo: 'Redditività',
       smetti: 'Smetti di ricostruire a fine mese il lavoro fatto e di rincorrere i pagamenti.',
-      href: '#redditivita',
       funzioni: ['report', 'attivita-valore', 'valore-persona', 'costo-interno'] as IdFunzione[],
     },
   ],
@@ -167,6 +166,19 @@ export const problema = {
   ],
 };
 
+// ---------- 2 bis. Manifesto (rebranding 2026) ----------
+export const manifesto = {
+  eyebrow: 'PERCHÉ ESISTE INNOVALEX',
+  titolo: 'Non hai scelto questo mestiere per rinominare allegati alle 20:30.',
+  paragrafi: [
+    'La burocrazia digitale non ruba solo ore alle tue giornate: a lungo andare spegne la passione e l’orgoglio di fare l’avvocato.',
+    'Ti trasforma in un centralino tra collaboratori, PEC sparse, fogli Excel e parcelle inseguite a fine mese.',
+    'INNOVALEX nasce dentro uno studio legale vero con un solo scopo: toglierti dalle mani tutto il lavoro manuale e ripetitivo, dall’archiviazione al sollecito di pagamento, per restituirti la lucidità in studio di giorno e la tua vita dopo le 18:30.',
+  ],
+  chiusura: 'Tu fai solo l’avvocato. E la sera, solo te stesso.',
+  foto: 'Un avvocato nel suo studio guarda fuori dalla finestra con lucidità, il portatile chiuso sulla scrivania accanto al caffè.',
+};
+
 // ---------- 3. Calcolatore ----------
 // Campi e intervalli identici a main. Dal 29/11 (sessione 10, decisione di Federico) il calcolo è prudente:
 // Ordine Operativo 50%, Visibilità Economica 8%, Governance Operativa 7%, al massimo 65%; 5 avvocati di partenza.
@@ -189,7 +201,7 @@ export const calcolatore = {
   campi: [
     { id: 'ore', etichetta: 'Ore/giorno sulla posta, per avvocato', min: 0.5, max: 6, passo: 0.5, valore: 1.5, unita: 'h', modificato: '1/12' },
     { id: 'tariffa', etichetta: 'Tariffa oraria media', min: 100, max: 300, passo: 10, valore: 150, unita: '€', modificato: '' },
-    { id: 'avvocati', etichetta: 'Numero avvocati', min: 3, max: 20, passo: 1, valore: 5, unita: '', modificato: '' },
+    { id: 'avvocati', etichetta: 'Numero avvocati', min: 1, max: 20, passo: 1, valore: 5, unita: '', modificato: '' },
   ],
   legenda: 'Modulo INNOVALEX da simulare',
   // Ordine dal 29/11 (sessione 11): Visibilità Economica, Ordine Operativo, Governance Operativa (su main era Ordine primo).
@@ -275,7 +287,7 @@ export const comeFunziona = {
   titolo: ['Non cambi il modo in cui lavori.', 'INNOVALEX si integra nel tuo Studio.'],
   testo: [
     'La tua email contiene già tutto quello che ti serve per gestire lo Studio.',
-    'INNOVALEX parte da lì: integra un’Infrastruttura Operativa in quello che usi già ogni giorno, la tua casella email.',
+    'INNOVALEX parte da lì: un unico software per tutto lo studio legale dentro quello che usi già ogni giorno, la tua casella email.',
   ],
   pannello: {
     titolo: 'Il tuo centro di comando, dentro la tua email.',
@@ -294,13 +306,14 @@ export const comeFunziona = {
   // restano nel repo (src/components/filo); quella del pannello è ora nella prima schermata.
   // Dal 16/12/2026 (spec di Federico): la sezione del meccanismo, "Dalla mail al pagamento", email-agnostica.
   etichetta: 'Come funziona',
-  titoloMeccanismo: 'Dalla mail al pagamento.',
+  titoloMeccanismo: 'Come avere una segretaria e un praticante in più. In un’unica piattaforma.',
+  premessa: 'Tiene in ordine lo studio come una segretaria. Prepara il lavoro come un praticante che sa già dove mettere le mani.',
   sottotitolo: 'Parte dalla casella che usi già, Outlook o provider IMAP. Niente migrazioni, niente abitudini nuove.',
   // "Una pratica reale" no: il video è girato sullo studio di prova, con dati fittizi (Rossi Srl c. Edilvetta).
   didascalia: 'Una pratica di prova, dalla mail alla proforma, in 2 minuti.',
   principio: {
-    titolo: 'L’AI propone, l’avvocato conferma.',
-    testo: 'Nulla parte verso clienti o scadenze senza la tua approvazione.',
+    titolo: 'Automatico dove vuoi tu.',
+    testo: 'Decidi tu cosa parte da solo e cosa aspetta il tuo ok.',
     funzioni: ['scadenze-da-mail', 'conferma-ore', 'pannello-outlook'] as IdFunzione[],
   },
   video: {
@@ -570,7 +583,7 @@ export const compliance = {
     {
       // Da far rileggere all'Avv. Cocola prima della pubblicazione (piano, sezione 7).
       nome: 'AI Act e Legge 132/2025',
-      testo: 'L’Infrastruttura Operativa di INNOVALEX è progettata in coerenza con i principi di trasparenza, supervisione umana e responsabilità previsti dal quadro normativo italiano ed europeo.',
+      testo: 'INNOVALEX è progettato in coerenza con i principi di trasparenza, supervisione umana e responsabilità previsti dal quadro normativo italiano ed europeo.',
       funzioni: [],
     },
   ] satisfies Voce[],
@@ -616,7 +629,7 @@ export const primaDopo = {
     {
       ora: '8:30',
       prima: 'Apri la posta con l’ansia di cosa è arrivato nella notte.',
-      dopo: 'Entri lucido: le mail della notte sono già lette, archiviate e classificate.',
+      dopo: 'Entri lucido: le mail della notte sono già lette, riassunte e classificate.',
       funzioni: ['analisi-mail', 'archiviazione'] as IdFunzione[],
     },
     {
@@ -650,6 +663,7 @@ export const primaDopo = {
 // Dal 16/12/2026 (spec di Federico, CRO): Diagnosi di 20 minuti, cinque campi più il consenso (il cellulare aggiunto
 // lo stesso giorno). Esce lo studio. Invio a /api/lead con le chiavi di prima più emailSystem e source (src/scripts/diagnosi.ts).
 export const diagnosi = {
+  ponte: 'Riprenditi il mestiere per cui hai scelto di fare l’avvocato. Bastano 20 minuti sui flussi reali del tuo studio.',
   titolo: 'Scopri quante ore non-legali puoi liberare nel tuo studio',
   titoloSotto: '(Diagnosi di 20 minuti)',
   testo: 'Gratuita, riservata e senza impegno. Guardiamo insieme i tuoi flussi reali di email, collaboratori e pratiche per capire se INNOVALEX fa al caso del tuo studio.',
@@ -790,7 +804,7 @@ export const auditPagina = {
   // Prima schermata: il mockup di Federico, la guida stampata sulla scrivania (public/audit-mockup.jpeg)
   mockup: 'La guida stampata L’Audit delle 18:30 sulla scrivania in noce di uno studio legale, accanto a penna stilografica e occhiali.',
   // Anteprima del link (public/og-audit.jpg)
-  og: { immagine: '/og-audit.jpg?v=20261216', alt: 'L’Audit delle 18:30, la guida stampata di INNOVALEX sulla scrivania di uno studio legale.' },
+  og: { immagine: '/og-audit.jpg?v=20261224b', alt: 'L’Audit delle 18:30, la guida stampata di INNOVALEX sulla scrivania di uno studio legale.' },
   form: {
     // Dal 17/12/2026 il form chiede anche nome e cognome: non più "ti serve solo l’email"
     nota: 'Gratuito, in PDF: nome, cognome ed email dello studio.',
@@ -833,7 +847,7 @@ export const auditPagina = {
     federico: {
       ruolo: 'Fondatore, imprenditore digitale e AI engineer',
       testo:
-        'Progetto sistemi e architetture di intelligenza artificiale applicate ai flussi di lavoro. Ho costruito INNOVALEX per dare agli studi legali un’infrastruttura concreta dove l’AI propone e l’avvocato mantiene sempre il controllo.',
+        'Progetto sistemi e architetture di intelligenza artificiale applicate ai flussi di lavoro. Ho costruito INNOVALEX per dare agli studi legali un unico software concreto dove l’AI propone e l’avvocato mantiene sempre il controllo.',
     },
     ruoloCocola: 'Co-fondatore, quasi trent’anni di professione',
     pulsante: 'Ricevi l’Audit delle 18:30',
@@ -909,6 +923,6 @@ export const chiSiamo = {
 };
 
 export const piede = {
-  testo: ['L’Infrastruttura Operativa per Studi Legali italiani.', 'Costruita sull’email che già usi. Progettata per non cambiare il modo in cui lavori.'],
+  testo: ['Un unico software per tutto lo studio legale.', 'Costruito sull’email che già usi. Progettato per non cambiare il modo in cui lavori.'],
   compliance: 'Server EU, GDPR by design, DPA disponibile in fase contrattuale.',
 };

@@ -1,24 +1,23 @@
-/* Home dal 16/12/2026 (spec di Federico, conversione): prima schermata con due pulsanti e barra di fiducia, specchio,
-   video con didascalia e principio di controllo, tre pilastri, prova reale dello studio di Roma, prima e dopo le 18:30,
-   form della Diagnosi a quattro campi, lead magnet (fascia, finestra all'uscita, barra su telefono).
-   Usa solo i token di .pagina-filo (filo.css, storia.css, griglia.css): blu notte, crema, oro. Si carica per ultimo. */
+/* Home: rebranding sartoriale italiano — Porpora, Antracite, Avorio Caldo, Oro Ambra. Si carica per ultimo. */
 
 /* ---------- 1. Prima schermata ---------- */
 
 .eroe-titolo {
   max-width: 12em;
+  color: var(--color-avorio);
 }
 
-/* Dal 16/12/2026 (terza spec) la foto delle 18:30 al posto del pannello.
-   Sotto i 1024 px: riquadro sotto i pulsanti, nessun testo sopra i volti. Da 1024 px: la foto copre la sezione, ancorata
-   a destra, e il gradiente tiene testo, pulsanti e barra di fiducia su blu notte pieno (0-45%), poi sfuma (60-90%). */
+.eroe-lex {
+  color: var(--color-oro);
+}
+
 .eroe-foto {
   display: block;
   margin-top: 2rem;
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  border-radius: var(--raggio-riquadro);
-  background: var(--profondo);
+  border-radius: var(--radius-md);
+  background: var(--color-porpora-deep);
 }
 
 .eroe-foto img {
@@ -45,13 +44,10 @@
     grid-template-areas: 'testo';
   }
 
-  /* Dal 16/12/2026 colonna più larga: il titolo sta su due righe invece di quattro (richiesta di Federico) */
   .eroe-testo {
-    max-width: min(50rem, 56vw);
+    max-width: min(50rem, 58vw);
   }
 
-  /* Una frase per riga; la misura segue lo schermo così la seconda riga finisce sempre verso metà sezione,
-     prima dei volti nella foto */
   .eroe-titolo {
     max-width: none;
     font-size: min(3.75rem, 4.1vw);
@@ -64,6 +60,7 @@
 
   .eroe-lead {
     max-width: min(36rem, 100%);
+    color: rgba(250, 247, 242, 0.88);
   }
 
   .eroe-foto {
@@ -83,10 +80,16 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, #141a3d 0%, #141a3d 45%, rgba(20, 26, 61, 0.85) 60%, rgba(20, 26, 61, 0) 90%);
+    background: linear-gradient(
+      105deg,
+      #121214 0%,
+      #260009 34%,
+      rgba(97, 0, 23, 0.9) 52%,
+      rgba(97, 0, 23, 0.35) 72%,
+      rgba(97, 0, 23, 0) 92%
+    );
   }
 }
-
 
 .eroe-video {
   gap: 0.55rem;
@@ -96,23 +99,23 @@
   min-height: 3rem;
 }
 
-/* Barra di fiducia subito sotto i pulsanti: una riga sottile sopra, poi le tre voci, ognuna con il filo oro a sinistra */
+/* Barra di fiducia subito sotto i pulsanti */
 .eroe-ancora {
   display: grid;
   gap: 0.5rem;
   max-width: 40rem;
   margin: 1.75rem 0 0;
   padding: 1.1rem 0 0;
-  border-top: 1px solid rgb(210 176 114 / 0.35);
+  border-top: 1px solid var(--border-oro-subtle);
   list-style: none;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: rgb(255 255 255 / 0.86);
+  color: rgba(250, 247, 242, 0.86);
 }
 
 .eroe-ancora li {
   padding-left: 0.75rem;
-  border-left: 1px solid var(--oro-chiaro);
+  border-left: 2px solid var(--color-oro);
 }
 
 @media (max-width: 639px) {
@@ -131,11 +134,11 @@
   white-space: nowrap;
 }
 
-/* ---------- 2. Lo specchio ---------- */
+/* ---------- 2. Lo specchio (Avorio Caldo con card bianche e numeri Porpora) ---------- */
 
 .specchio {
   padding-block: var(--spacing-sezione);
-  background: #fff;
+  background: var(--color-avorio);
 }
 
 .specchio-testa .lead {
@@ -144,8 +147,8 @@
 
 .specchio-blocchi {
   display: grid;
-  gap: 2.25rem;
-  margin: clamp(2.75rem, 6vw, 4.5rem) 0 0;
+  gap: 1.5rem;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -158,18 +161,30 @@
 }
 
 .specchio-blocco {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--linea-oro);
+  padding: 1.75rem;
+  border: 1px solid var(--border-on-light);
+  border-top: 2px solid var(--color-porpora);
+  border-radius: var(--radius-md);
+  background: var(--color-bianco);
+}
+
+.specchio-num {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--color-porpora);
 }
 
 .specchio-titolo {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: var(--text-sottotitolo);
   font-weight: var(--peso-titoli);
   line-height: var(--interlinea-titoli);
   letter-spacing: var(--spaziatura-titoli);
-  font-synthesis: none;
-  color: var(--inchiostro);
+  color: var(--text-on-light);
 }
 
 .specchio-testo {
@@ -177,22 +192,177 @@
   margin-top: 0.85rem;
   font-size: var(--text-corrente, 1rem);
   line-height: 1.65;
-  color: var(--testo-2);
+  color: var(--text-on-light-muted);
 }
 
-/* Nomi di file nel testo: si riconoscono come tali */
+/* ---------- 2 bis. Manifesto: split layout editoriale asimmetrico su Nero Antracite (#121214) ---------- */
+
+.manifesto {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 65% 75% at 72% 45%, rgba(97, 0, 23, 0.14) 0%, rgba(97, 0, 23, 0) 70%),
+    var(--color-antracite);
+  color: var(--text-on-dark);
+}
+
+.manifesto-interno {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(4.25rem, 3rem + 6vw, 7.5rem) clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.manifesto-blocco {
+  max-width: 46rem;
+  padding-left: clamp(1.25rem, 3vw, 2.25rem);
+  border-left: 2px solid var(--color-oro);
+}
+
+.manifesto-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-oro);
+}
+
+.manifesto-titolo {
+  margin-top: 1rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.875rem, 1.35rem + 1.6vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--color-avorio);
+  text-wrap: balance;
+}
+
+.manifesto-corpo {
+  max-width: 58ch;
+  margin-top: 1.65rem;
+  display: grid;
+  gap: 1.1rem;
+  font-family: var(--font-body);
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  line-height: 1.68;
+  color: rgba(250, 247, 242, 0.84);
+}
+
+.manifesto-chiusura {
+  margin-top: 1.85rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.5625rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--color-oro);
+}
+
+/* Mobile: fotografia editoriale sotto il testo, fusa morbidamente sopra e sotto nel #121214 */
+.manifesto-foto {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--color-antracite);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.45) 12%, #000 28%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.45) 12%, #000 28%, #000 80%, transparent 100%);
+}
+
+.manifesto-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .manifesto-foto {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Desktop: split editoriale asimmetrico (~55% testo a sinistra, ~45% foto a destra fusa nel #121214) */
+@media (min-width: 1024px) {
+  .manifesto {
+    display: flex;
+    align-items: center;
+    min-height: clamp(36rem, 46vw, 45rem);
+  }
+
+  .manifesto-interno {
+    width: 100%;
+    padding-block: clamp(5rem, 7vw, 7.5rem);
+  }
+
+  .manifesto-blocco {
+    max-width: min(55%, 42rem);
+  }
+
+  .manifesto-foto {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 50%;
+    z-index: 0;
+    width: auto;
+    aspect-ratio: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .manifesto-foto img {
+    object-position: 54% center;
+  }
+
+  .manifesto-foto::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        #121214 0%,
+        rgba(18, 18, 20, 0.94) 14%,
+        rgba(18, 18, 20, 0.58) 32%,
+        rgba(18, 18, 20, 0.14) 52%,
+        rgba(18, 18, 20, 0) 70%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(18, 18, 20, 0.45) 0%,
+        rgba(18, 18, 20, 0) 16%,
+        rgba(18, 18, 20, 0) 84%,
+        rgba(18, 18, 20, 0.5) 100%
+      );
+  }
+}
+
+/* Nomi di file nel testo: IBM Plex Mono */
 .nome-file {
-  padding: 0.05em 0.35em;
-  border-radius: var(--raggio);
-  background: var(--crema);
-  box-shadow: inset 0 0 0 1px var(--linea);
-  color: var(--inchiostro);
-  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 0.88em;
+  padding: 0.08em 0.4em;
+  border-radius: var(--radius-sm);
+  background: var(--color-avorio);
+  box-shadow: inset 0 0 0 1px var(--border-on-light);
+  color: var(--color-porpora);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
   overflow-wrap: normal;
 }
 
-/* ---------- 3. Video e meccanismo ---------- */
+/* ---------- 3. Video e meccanismo (Avorio Caldo) ---------- */
+
+.come {
+  background: var(--color-avorio);
+}
+
+.come-sottotitolo-extra {
+  margin-top: 0.75rem;
+}
 
 .come-figura {
   margin: 0;
@@ -204,69 +374,79 @@
   font-size: 0.9375rem;
   line-height: 1.5;
   text-align: center;
-  color: var(--testo-2);
+  color: var(--text-on-light-muted);
 }
 
 .come-principio {
   max-width: 60rem;
   margin-top: clamp(2.5rem, 5vw, 3.5rem);
-  padding: 1.25rem 1.5rem;
-  border-left: 2px solid var(--oro);
-  border-radius: 0 var(--raggio-riquadro) var(--raggio-riquadro) 0;
-  background: #fff;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--border-on-light);
+  border-left: 3px solid var(--color-porpora);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--color-bianco);
   font-size: var(--text-lead);
   line-height: 1.55;
-  color: var(--testo-2);
+  color: var(--text-on-light-muted);
 }
 
 .come-principio strong {
   display: block;
-  font-family: var(--font-serif);
+  margin-bottom: 0.25rem;
+  font-family: var(--font-heading);
   font-size: var(--text-sottotitolo);
-  font-weight: var(--peso-titoli);
+  font-weight: 600;
   line-height: var(--interlinea-titoli);
-  font-synthesis: none;
-  color: var(--inchiostro);
+  color: var(--text-on-light);
 }
 
 .come-blocco-testo {
   overflow-wrap: anywhere;
 }
 
-/* ---------- 4. Tre pilastri ---------- */
+/* ---------- 4. Tre pilastri (blocchi editoriali statici, senza link né stati cliccabili) ---------- */
 
 .pilastri {
-  background: var(--crema);
+  background: var(--color-avorio);
 }
 
 .pilastri-testa .lead {
   margin-top: var(--spazio-titolo);
 }
 
-.pilastro-nome {
-  color: var(--oro-testo);
-  font-size: var(--text-etichetta);
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: var(--spaziatura-etichetta);
-  text-transform: uppercase;
+.pilastri-carte {
+  align-items: stretch;
 }
 
-.pilastro-smetti {
+.pilastro-num {
+  display: block;
+  margin-bottom: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--color-porpora);
+}
+
+.pilastro-desc {
   margin-top: 0.85rem;
-  font-size: clamp(1.25rem, 1.15rem + 0.35vw, 1.5rem);
+  font-family: var(--font-body);
+  font-size: var(--text-corrente, 1rem);
+  line-height: 1.65;
+  color: var(--text-on-light-muted);
 }
 
-/* ---------- 6. Prima e dopo le 18:30 ---------- */
+/* ---------- 6. Prima e dopo le 18:30 (Gradiente Porpora Profondo: stacca da Redditività Antracite) ---------- */
+
+.prima-dopo {
+  background: linear-gradient(135deg, #260009 0%, #610017 100%);
+  color: var(--text-on-dark);
+}
 
 .prima-dopo .sezione-titolo {
-  color: #fff;
+  color: var(--color-avorio);
 }
 
-/* Prima e dopo: testata (16/12/2026, spec di Federico). La foto delle 8:30 non è mai un riquadro: niente bordi, angoli
-   o ombre. Una maschera la fa svanire nel blu notte della sezione (#141a3d, var(--profondo)) a sinistra, in alto e in
-   basso, quindi dove finisce si vede solo il fondo, senza linee di stacco. Una velatura blu leggera porta i toni caldi
-   della foto verso quelli della pagina, come nella prima schermata. */
 .pd-testa {
   position: relative;
   display: flex;
@@ -279,7 +459,7 @@
   margin-top: 1.25rem;
   font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
   line-height: 1.6;
-  color: rgb(255 255 255 / 0.82);
+  color: rgba(250, 247, 242, 0.84);
 }
 
 .pd-foto {
@@ -288,7 +468,6 @@
   width: 100%;
   margin-top: clamp(1.5rem, 5vw, 2.5rem);
   aspect-ratio: 4 / 3;
-  /* Sopra e sotto svanisce nel fondo: in alto sotto l'intro, in basso dove inizia la tabella */
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 0.3) 10%, rgb(0 0 0 / 0.75) 22%, #000 32%, #000 66%, rgb(0 0 0 / 0.6) 82%, transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 0.3) 10%, rgb(0 0 0 / 0.75) 22%, #000 32%, #000 66%, rgb(0 0 0 / 0.6) 82%, transparent 100%);
 }
@@ -298,7 +477,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* L'avvocato è a circa il 60% della foto: su telefono resta al centro, con il caffè ancora dentro */
   object-position: 58% center;
 }
 
@@ -306,7 +484,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: rgb(20 26 61 / 0.18);
+  background: rgba(38, 0, 9, 0.22);
 }
 
 /* La tabella parte subito sotto la foto, che in basso è già blu notte */
@@ -380,8 +558,9 @@
 
 .pd-tabella thead th {
   padding: 0 1.5rem 1rem 0;
+  font-family: var(--font-mono);
   font-size: var(--text-etichetta);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
   letter-spacing: var(--spaziatura-etichetta);
   text-transform: uppercase;
@@ -389,28 +568,27 @@
 }
 
 .pd-tabella thead .pd-prima {
-  color: rgb(255 255 255 / 0.72);
+  color: var(--text-on-dark-muted);
 }
 
 .pd-tabella thead .pd-dopo {
   padding-left: 1.5rem;
-  color: var(--oro-chiaro);
+  color: var(--color-oro);
 }
 
 .pd-tabella tbody tr {
-  border-top: 1px solid rgb(255 255 255 / 0.16);
+  border-top: 1px solid var(--border-on-dark);
 }
 
 .pd-ora {
   width: 7rem;
   padding: 1.5rem 1.5rem 1.5rem 0;
-  font-family: var(--font-serif);
-  font-size: 1.375rem;
-  font-weight: var(--peso-cifre);
-  font-synthesis: none;
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   line-height: 1.3;
-  color: var(--oro-chiaro);
+  color: var(--color-oro);
   vertical-align: top;
 }
 
@@ -423,13 +601,13 @@
 }
 
 .pd-tabella td.pd-prima {
-  color: rgb(255 255 255 / 0.68);
+  color: var(--text-on-dark-muted);
 }
 
 .pd-tabella td.pd-dopo {
   padding-left: 1.5rem;
-  border-left: 1px solid rgb(210 176 114 / 0.5);
-  color: #fff;
+  border-left: 1px solid rgba(212, 160, 55, 0.5);
+  color: var(--color-avorio);
 }
 
 /* Sotto i 768 px ogni riga diventa una scheda: l'ora, poi le due giornate, ognuna con la sua intestazione */
@@ -489,7 +667,19 @@
   }
 }
 
-/* ---------- 8. Diagnosi ---------- */
+/* ---------- 8. Diagnosi (ponte emotivo in apertura + form ad alto contrasto) ---------- */
+
+.diagnosi-ponte {
+  max-width: 34ch;
+  margin-bottom: 1.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-oro);
+  font-family: var(--font-heading);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-porpora);
+}
 
 .diagnosi-durata {
   display: block;
@@ -511,26 +701,25 @@
 
 .audit-sezione {
   padding-block: clamp(3.5rem, 8vw, 6rem);
-  background: #fff;
+  background: var(--color-avorio);
 }
 
 .audit-riquadro {
   display: grid;
   gap: 2.25rem;
   padding: clamp(1.75rem, 5vw, 3.75rem);
-  border-radius: var(--raggio-riquadro);
-  background: var(--profondo);
-  box-shadow: inset 0 0 0 1px var(--oro-chiaro);
-  color: #fff;
+  border-radius: var(--radius-lg);
+  background: var(--gradient-closing);
+  box-shadow: inset 0 0 0 1px var(--color-oro);
+  color: var(--text-on-dark);
 }
 
 @media (max-width: 639px) {
-  /* Su telefono il riquadro va da bordo a bordo, con il filo oro solo sopra e sotto */
   .audit-riquadro {
     margin-inline: calc(-1 * var(--spacing-margine));
     padding-inline: var(--spacing-margine);
     border-radius: 0;
-    box-shadow: inset 0 1px 0 var(--oro-chiaro), inset 0 -1px 0 var(--oro-chiaro);
+    box-shadow: inset 0 1px 0 var(--color-oro), inset 0 -1px 0 var(--color-oro);
   }
 }
 
@@ -646,7 +835,7 @@
 
 .audit-nomi input::placeholder,
 .audit-riga input::placeholder {
-  color: #6b7090;
+  color: #71717a;
   opacity: 1;
 }
 
@@ -766,15 +955,15 @@ html.uscita-aperta {
 }
 
 .uscita::backdrop {
-  background: rgb(10 13 31 / 0.72);
+  background: rgba(18, 18, 20, 0.78);
 }
 
 .uscita-scatola {
   position: relative;
   padding: clamp(1.75rem, 5vw, 2.75rem);
-  border-radius: var(--raggio-riquadro);
-  background: var(--profondo);
-  box-shadow: inset 0 0 0 1px var(--oro-chiaro);
+  border-radius: var(--radius-lg);
+  background: var(--gradient-closing);
+  box-shadow: inset 0 0 0 1px var(--color-oro);
 }
 
 .uscita[open] {
@@ -883,10 +1072,10 @@ html.uscita-aperta {
   align-items: center;
   gap: 0.25rem;
   padding: 0.3rem 0.3rem 0.3rem 1rem;
-  border-radius: var(--raggio-riquadro);
-  background: var(--profondo);
-  box-shadow: inset 0 0 0 1px rgb(210 176 114 / 0.6), 0 0.75rem 2rem -0.5rem rgb(0 0 0 / 0.45);
-  color: #fff;
+  border-radius: var(--radius-md);
+  background: var(--gradient-closing);
+  box-shadow: inset 0 0 0 1px rgba(212, 160, 55, 0.65), 0 0.75rem 2rem -0.5rem rgb(0 0 0 / 0.5);
+  color: var(--text-on-dark);
   animation: barra-sale 240ms var(--ease) both;
 }
 

@@ -26,9 +26,9 @@ const b = c.blocchi;
           <section class="caso-blocco" aria-labelledby="t-caso-contesto">
             <h4 id="t-caso-contesto" class="caso-blocco-titolo">{b.contesto.titolo}</h4>
             <p class="caso-testo">{b.contesto.testo}</p>
-            <dl class="caso-numeri">
-              {casoScln.numeri.map((n) => (
-                <div>
+            <dl class="caso-numeri caso-numeri-contesto">
+              {casoScln.numeri.map((n, i) => (
+                <div class:list={[i === 0 && 'caso-dato-primo']}>
                   <dt>{n.etichetta}</dt>
                   <dd>{n.valore}</dd>
                   {!produzione && n.stato !== 'confermato' && <dd class="avviso-anteprima">Da confermare</dd>}
@@ -53,7 +53,7 @@ const b = c.blocchi;
           {/* Senza titolo né periodo a vista (Federico, 04/12 sera): solo i numeri */}
           <dl class="caso-numeri">
             {casoScln.misurati.map((n) => (
-              <div>
+              <div class:list={[n.evidenza && 'caso-misurato-evidenza']}>
                 <dt>{n.etichetta}</dt>
                 <dd>{n.valore}</dd>
                 {!produzione && n.stato !== 'confermato' && <dd class="avviso-anteprima">Da confermare</dd>}

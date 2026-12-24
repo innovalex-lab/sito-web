@@ -26,14 +26,13 @@ export const regole = [
   // Federico) l'offerta si chiama di nuovo "Diagnosi di 20 minuti": la regola è tolta.
 ];
 
-// Parole vietate nei testi della home e della 404 (fase 11, decisione di Federico del 02/12/2026). Privacy e cookie
+// Parole vietate nei testi della home e della 404. Privacy e cookie
 // policy non passano da qui: sono testi legali che non cambiano ("decisioni automatizzate" è la formula del GDPR).
-// Dal 04/12/2026 (sito finale): "report" non compare più da nessuna parte, nemmeno nella grafica del pannello
-// (il documento si chiama "Riepilogo attività"); i solleciti sono attivi e si possono citare.
+// Rebranding 2026: "automazione"/"automatizzato" sono sbloccati; "sistema operativo" e "infrastruttura operativa" sono vietati.
 export const regoleHome = [
   { nome: '"report" (si dice "Riepilogo attività")', re: /\breport\b/gi },
-  { nome: '"automazione"', re: /\bautomazion[ei]\b/gi },
-  { nome: '"automatizzato"', re: /\bautomatizzat\w*/gi },
+  { nome: '"sistema operativo" (si dice "un unico software")', re: /\bsistema\s+operativ[oi]\b/gi },
+  { nome: '"infrastruttura operativa" (si dice "un unico software")', re: /\binfrastruttura\s+operativa\b/gi },
   { nome: '"recupera il fatturato"', re: /\brecuper\w* il fatturato\b/gi },
   { nome: '"fatturato invisibile"', re: /\bfatturato invisibile\b/gi },
   { nome: '"ore fatturate"', re: /\bore fatturate\b/gi },
