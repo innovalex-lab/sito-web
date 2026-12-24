@@ -1,14 +1,13 @@
 ---
 import '../styles/global.css';
 import Analytics from '@vercel/analytics/astro';
-import fontTitoli from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url';
 
 interface Props {
   title?: string;
   description?: string;
   /** Pagine interne di lavoro: mai indicizzate, nemmeno in produzione. */
   anteprima?: boolean;
-  /** Le pagine con font propri (la home) non precaricano quello comune. */
+  /** Le pagine con font propri (compatibilità prop). */
   fontPropri?: boolean;
   /** La home: stesse classi delle pagine di anteprima, ma indicizzabile in produzione. */
   sito?: boolean;
@@ -25,9 +24,8 @@ interface Props {
 
 const {
   title = 'INNOVALEX — Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX',
-  description = 'Dalla mail al pagamento, partendo dalla tua casella email. Per avvocati e studi legali. Nato dentro uno studio legale.',
+  description = 'Un unico software per tutto lo studio legale, dalla mail al pagamento, partendo dalla tua casella email. Nato dentro uno studio legale.',
   anteprima = false,
-  fontPropri = false,
   sito = false,
   og = false,
   percorso = Astro.url.pathname,
@@ -40,13 +38,11 @@ const {
 const isProduction = process.env.VERCEL_ENV === 'production';
 const canonical = new URL(percorso, Astro.site);
 const indicizzabile = isProduction && !anteprima && !errore;
-// Dal 16/12/2026 l'immagine ha il titolo nuovo; il ?v cambia con l'immagine, per le anteprime già salvate.
-// Dal 16/12/2026 la pagina /audit ha la sua (public/og-audit.jpg, scripts/immagini-audit.py).
-const immagineOg = new URL(ogImmagine ?? '/og-innovalex.jpg?v=20261216b', Astro.site);
+const immagineOg = new URL(ogImmagine ?? '/og-innovalex.jpg?v=20261224', Astro.site);
 const altOg = ogAlt ?? 'Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX.';
 const classiBody = anteprima || sito
-  ? 'bg-bianco font-sans text-corpo text-inchiostro antialiased'
-  : 'bg-white font-sans text-slate-900 antialiased';
+  ? 'bg-avorio font-sans text-corpo text-inchiostro antialiased'
+  : 'bg-avorio font-sans text-inchiostro antialiased';
 ---
 <!doctype html>
 <html lang="it">
@@ -76,9 +72,16 @@ const classiBody = anteprima || sito
         <meta name="twitter:image:alt" content={altOg} />
       </Fragment>
     )}
-    <link rel="icon" href="/favicon.ico?v=20261130" sizes="16x16 32x32 48x48" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261130" />
-    {anteprima && !fontPropri && <link rel="preload" href={fontTitoli} as="font" type="font/woff2" crossorigin />}
+    <link rel="icon" href="/favicon.ico?v=20261224" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png?v=20261224" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261224" />
+    <meta name="theme-color" content="#610017" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Urbanist:wght@500;600;700&display=swap"
+    />
     <meta name="robots" content={indicizzabile ? 'index, follow' : 'noindex, nofollow'} />
     <slot name="head" />
   </head>

@@ -21,7 +21,6 @@ import { auditPagina as p } from '../../content/storia';
 import { leadMagnet } from '../../content/lead-magnet';
 import ChiHaScritto from '../../components/audit/ChiHaScritto.astro';
 import { verificaPerBuild, produzione } from '../../content/verifica';
-import serifTitolo from '../../fonts/filo/serif-latino.woff2?url';
 // Stessi fogli e stesso ordine della home, più quello della pagina
 import '../../styles/filo.css';
 import '../../styles/sezioni.css';
@@ -34,8 +33,7 @@ import '../../styles/audit.css';
 const avvisi = verificaPerBuild();
 
 ---
-<Base sito fontPropri title={p.title} description={p.descrizione} og ogImmagine={p.og.immagine} ogAlt={p.og.alt} percorso="/audit">
-  <link slot="head" rel="preload" href={serifTitolo} as="font" type="font/woff2" crossorigin />
+<Base sito title={p.title} description={p.descrizione} og ogImmagine={p.og.immagine} ogAlt={p.og.alt} percorso="/audit">
 
   <div class="pagina-filo">
     <Intestazione essenziale />

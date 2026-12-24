@@ -1,11 +1,8 @@
-/* Pagina /video (16/12/2026, quarta spec di Federico). Si carica dopo audit.css, da cui prende titolo e sottotitolo
-   (.ap-titolo, .ap-lead); il resto della pagina sono le sezioni della home (Risultati, Compliance, Diagnosi), invariate.
-   Prima schermata: sotto i 1024 px in colonna (titolo, sottotitolo, video, pulsante, barra di fiducia); da 1024 px il
-   testo e il pulsante a sinistra, il video a destra, tutto nella prima schermata. */
+/* Pagina /video. Palette Porpora, Antracite, Avorio Caldo, Oro Ambra. */
 
 .vp-eroe {
-  background: #141a3d;
-  color: #fff;
+  background: var(--gradient-hero);
+  color: var(--text-on-dark);
 }
 
 .vp-eroe-interno {
@@ -38,9 +35,9 @@
 .vp-video {
   position: relative;
   overflow: hidden;
-  border-radius: 0.5rem;
-  background: var(--profondo);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 1.5rem 3rem -1.25rem rgb(0 0 0 / 0.6);
+  border-radius: var(--radius-md);
+  background: var(--color-antracite);
+  box-shadow: 0 0 0 1px var(--border-on-dark), 0 1.5rem 3rem -1.25rem rgb(0 0 0 / 0.6);
 }
 
 .vp-video video {
@@ -54,21 +51,20 @@
   margin-top: 0.85rem;
   font-size: 0.9375rem;
   line-height: 1.5;
-  color: rgb(255 255 255 / 0.7);
+  color: var(--text-on-dark-muted);
 }
 
 .vp-azione-nota {
   margin-top: 0.75rem;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: rgb(255 255 255 / 0.7);
+  color: var(--text-on-dark-muted);
 }
 
 .vp-ancora.eroe-ancora {
   margin-top: 1.75rem;
 }
 
-/* Il pulsante "Prenota la Diagnosi" porta al form: il titolo del form resta sotto l'intestazione */
 #contatti {
   scroll-margin-top: var(--spacing-barra);
 }

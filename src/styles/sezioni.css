@@ -11,8 +11,8 @@
 
 @media (max-width: 479px) {
   .barra-fissa .logo-barra {
-    width: 112px;
-    height: 34px;
+    width: 146px;
+    height: 24px;
   }
 
   .barra-fissa .btn-compatto {
@@ -281,7 +281,7 @@
   content: '';
   width: 1rem;
   height: 2px;
-  background: #858aa3; /* 3,2:1 sul fondo, soglia 3:1 per i componenti */
+  background: #71717a;
 }
 
 .giro-tacca[aria-current]::before {
@@ -454,8 +454,8 @@
 }
 
 .mp-viva {
-  border-color: rgb(158 122 53 / 0.55);
-  background: #fbf6ec;
+  border-color: rgba(212, 160, 55, 0.65);
+  background: #faf5ea;
 }
 
 /* Avviso al cliente (dal 28/11): la finestra del prodotto che avvisa il cliente del cambio di fase, con la mail
@@ -563,7 +563,7 @@
   width: 1.1em;
   height: 1.1em;
   border-radius: 0.25em;
-  background: var(--inchiostro);
+  background: var(--color-porpora);
 }
 
 .av-casella::after {
@@ -598,8 +598,8 @@
 }
 
 .av-invia {
-  background: var(--inchiostro);
-  color: #fff;
+  background: var(--color-porpora);
+  color: var(--color-avorio);
 }
 
 /* Palco stretto (telefono): destinatario, oggetto, l'inizio della mail e il pulsante */
@@ -694,9 +694,9 @@
 }
 
 .ms-si {
-  border-color: var(--inchiostro);
-  background: var(--inchiostro);
-  color: #fff;
+  border-color: var(--color-porpora);
+  background: var(--color-porpora);
+  color: var(--color-avorio);
 }
 
 /* Team e Contatti (dal 28/11, sessione 6): due pagine vere del prodotto, la pagina Pratiche e il CRM.
@@ -747,8 +747,8 @@
   gap: 0.5em;
   padding: 0.5em 0.85em;
   border-radius: var(--raggio);
-  background: var(--inchiostro);
-  color: #fff;
+  background: var(--color-porpora);
+  color: var(--color-avorio);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -784,7 +784,8 @@
 .tm-tutte {
   white-space: nowrap;
   border-radius: 0.35em;
-  background: #e8eaf2;
+  background: #f2e8eb;
+  color: var(--color-porpora);
   font-weight: 650;
 }
 
@@ -846,7 +847,7 @@
 .tm-nome {
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: #b9bdd0;
+  text-decoration-color: #c8c2b8;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
@@ -885,15 +886,15 @@
 }
 
 .tm-stato {
-  background: #eceef5;
+  background: #f2e8eb;
 }
 
 .tm-in-corso {
-  color: #33408c;
+  color: var(--color-porpora);
 }
 
 .tm-chiusa {
-  background: #f1f2f4;
+  background: #f1f0ee;
   color: var(--ui-2);
 }
 
@@ -1027,13 +1028,13 @@
 
 /* Vinto: il lead è diventato una pratica */
 .cm-vinto .cm-lead {
-  border-color: rgb(158 122 53 / 0.55);
-  background: #fbf6ec;
+  border-color: rgba(212, 160, 55, 0.65);
+  background: #faf5ea;
 }
 
 .cm-aperta {
   margin-top: 0.3em;
-  color: #6f5422;
+  color: var(--color-porpora);
   font-size: 0.88em;
   font-weight: 600;
 }
@@ -1123,7 +1124,7 @@
 }
 
 .mp-viva small {
-  color: #6f5422;
+  color: var(--color-porpora);
 }
 
 /* Valore per socio e collaboratore: sei persone dello studio a novembre, pratiche originate e gestite, ore e valore
@@ -1213,14 +1214,15 @@
   height: 2.2em;
   place-items: center;
   border-radius: 50%;
-  background: #e8eaf2;
+  background: #f2e8eb;
+  color: var(--color-porpora);
   font-size: 0.9em;
   font-weight: 650;
 }
 
 .vs-primo .vs-sigla {
-  background: #f1e6cf;
-  color: #6f5422;
+  background: #f7eed6;
+  color: #6b4e12;
 }
 
 .vs-num {
@@ -1292,8 +1294,8 @@
   grid-area: foto;
   display: block;
   overflow: hidden;
-  border-radius: var(--raggio);
-  background: #ece4d4;
+  border-radius: var(--radius-md);
+  background: #ede6db;
 }
 
 .ritratto img {
@@ -1316,8 +1318,10 @@
 
 .persona-ruolo {
   margin-top: 0.2rem;
-  font-weight: 600;
-  color: var(--inchiostro);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-porpora);
 }
 
 .persona-testo {
@@ -1433,14 +1437,18 @@
 .modulo-area {
   margin-inline: calc(-1 * var(--spacing-margine));
   padding: 2rem var(--spacing-margine);
-  background: var(--crema);
+  background: var(--color-bianco);
+  border-top: 1px solid var(--border-on-light);
+  border-bottom: 1px solid var(--border-on-light);
 }
 
 @media (min-width: 640px) {
   .modulo-area {
     margin-inline: 0;
     padding: clamp(1.75rem, 3.5vw, 2.75rem);
-    border-radius: var(--raggio-riquadro);
+    border: 1px solid var(--border-on-light);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 2px 10px rgba(18, 18, 20, 0.04);
   }
 }
 
@@ -1480,10 +1488,10 @@
   width: 100%;
   min-height: 3rem;
   padding: 0.7rem 0.85rem;
-  border: 1px solid #8a8ea6;
-  border-radius: var(--raggio);
+  border: 1px solid rgba(18, 18, 20, 0.26);
+  border-radius: var(--radius-sm);
   background: #fff;
-  color: var(--inchiostro);
+  color: var(--text-on-light);
   font: inherit;
   font-size: 1rem;
   line-height: 1.4;
@@ -1498,22 +1506,22 @@
 .modulo select {
   appearance: none;
   padding-right: 2.5rem;
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%231e2656' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 0.9rem center / 0.75rem no-repeat;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%23610017' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 0.9rem center / 0.75rem no-repeat;
 }
 
 .modulo ::placeholder {
-  color: #6b7090;
+  color: #71717a;
   opacity: 1;
 }
 
 .modulo :is(input, select, textarea):hover {
-  border-color: var(--inchiostro);
+  border-color: var(--color-porpora);
 }
 
 .modulo :is(input, select, textarea):focus-visible {
-  outline: 3px solid var(--oro);
+  outline: 3px solid var(--color-oro);
   outline-offset: 1px;
-  border-color: var(--inchiostro);
+  border-color: var(--color-porpora);
 }
 
 .modulo [aria-invalid='true']:is(input, select, textarea) {
@@ -1551,11 +1559,11 @@
   width: 1.2rem;
   height: 1.2rem;
   margin: 0;
-  accent-color: var(--inchiostro);
+  accent-color: var(--color-porpora);
 }
 
 .mo-opzione:has(input:checked) {
-  box-shadow: inset 0 0 0 1px var(--inchiostro);
+  box-shadow: inset 0 0 0 1px var(--color-porpora);
 }
 
 .mo-scelte[aria-invalid='true'] .mo-opzione {
@@ -1602,9 +1610,9 @@
 }
 
 .mo-invio .btn:disabled {
-  background: var(--inchiostro);
-  border-color: var(--inchiostro);
-  color: #fff;
+  background: var(--color-porpora);
+  border-color: var(--color-porpora);
+  color: var(--color-avorio);
   opacity: 0.75;
   cursor: progress;
 }
@@ -1754,12 +1762,13 @@
   }
 }
 
-/* ---------- Piè di pagina ---------- */
+/* ---------- Piè di pagina (Nero Antracite pieno) ---------- */
 
 .piede {
-  padding: 3.5rem 0 3rem;
-  background: #fff;
-  color: var(--testo-2);
+  padding: 4rem 0 3.5rem;
+  background: var(--color-antracite);
+  border-top: 1px solid var(--border-on-dark);
+  color: var(--text-on-dark-muted);
   font-size: 0.9375rem;
   line-height: 1.6;
 }
@@ -1771,29 +1780,41 @@
 
 .piede-logo img {
   display: block;
-  width: 164px;
-  height: 50px;
+  width: 194px;
+  height: 32px;
 }
 
 .piede-titolo {
-  margin-bottom: 0.5rem;
-  font-weight: 650;
-  color: var(--inchiostro);
+  margin-bottom: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-oro);
 }
 
 .piede-spazio {
   margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
 }
 
 .piede a {
-  color: var(--inchiostro);
+  color: var(--text-on-dark);
   text-decoration: underline;
-  text-decoration-color: rgb(158 122 53 / 0.6);
-  text-underline-offset: 0.2em;
+  text-decoration-color: rgba(212, 160, 55, 0.55);
+  text-underline-offset: 0.25em;
+  transition: color 140ms ease-out, text-decoration-color 140ms ease-out;
 }
 
 .piede a:hover {
-  text-decoration-color: var(--inchiostro);
+  color: var(--color-oro);
+  text-decoration-color: var(--color-oro);
+}
+
+.piede :focus-visible {
+  outline-color: var(--color-oro);
 }
 
 .piede-logo {

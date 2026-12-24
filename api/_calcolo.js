@@ -60,14 +60,15 @@ const calcolaDettaglio = (body) => {
 
 const dataItaliana = (d = new Date()) => new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Rome' }).format(d);
 
-// ---------- PDF ----------
-const INCHIOSTRO = rgb(0x1e / 255, 0x26 / 255, 0x56 / 255);
-const ORO = rgb(0x9e / 255, 0x7a / 255, 0x35 / 255);
-const ORO_CHIARO = rgb(0xd2 / 255, 0xb0 / 255, 0x72 / 255);
-const TESTO = rgb(0.12, 0.12, 0.14);
-const GRIGIO = rgb(0.42, 0.43, 0.47);
-const CARTA = rgb(0xf6 / 255, 0xf7 / 255, 0xf9 / 255);
-const FILO = rgb(0.86, 0.87, 0.9);
+// ---------- PDF (palette Porpora #610017, Antracite #121214, Oro Ambra #D4A037, Avorio #FAF7F2) ----------
+const INCHIOSTRO = rgb(0x61 / 255, 0x00 / 255, 0x17 / 255);
+const ANTRACITE = rgb(0x12 / 255, 0x12 / 255, 0x14 / 255);
+const ORO = rgb(0xd4 / 255, 0xa0 / 255, 0x37 / 255);
+const ORO_CHIARO = rgb(0xd4 / 255, 0xa0 / 255, 0x37 / 255);
+const TESTO = rgb(0x12 / 255, 0x12 / 255, 0x14 / 255);
+const GRIGIO = rgb(0x52 / 255, 0x52 / 255, 0x5b / 255);
+const CARTA = rgb(0xfa / 255, 0xf7 / 255, 0xf2 / 255);
+const FILO = rgb(0xe5 / 255, 0xdf / 255, 0xd5 / 255);
 
 /** Il PDF personalizzato, come Uint8Array. `nome`: nome e cognome di chi l'ha chiesto; `studio`: il nome dello studio. */
 const pdfCalcolo = async (c, { nome, studio, data = new Date() } = {}) => {
@@ -110,13 +111,13 @@ const pdfCalcolo = async (c, { nome, studio, data = new Date() } = {}) => {
 
   // Intestazione
   let y = H - M;
-  const lw = 150;
-  const lh = lw * (366 / 1200);
-  page.drawImage(logo, { x: M - 4, y: y - lh + 8, width: lw, height: lh });
+  const lw = 164;
+  const lh = lw * (280 / 1700);
+  page.drawImage(logo, { x: M - 2, y: y - lh + 4, width: lw, height: lh });
   aDestra(dataItaliana(data), W - M, y - 14, { size: 9.5, color: GRIGIO });
-  y -= lh + 16;
+  y -= lh + 20;
 
-  scrivi('Il calcolo per il tuo studio', M, y, { font: bold, size: 24, color: INCHIOSTRO });
+  scrivi('Il calcolo per il tuo studio', M, y, { font: bold, size: 24, color: ANTRACITE });
   y -= 22;
   if (studio) { for (const r of aCapo(studio, bold, 14, L)) { page.drawText(r, { x: M, y, font: bold, size: 14, color: ORO }); y -= 18; } }
   if (nome) { scrivi(`Preparato per ${nome}`, M, y, { size: 11, color: GRIGIO }); y -= 16; }
@@ -256,7 +257,7 @@ const mailCalcolo = (c, { nome, studio }) => {
   const p = 'margin:0 0 16px;font-size:16px;line-height:1.55;color:#1a1a1a';
   const cella = 'padding:9px 0;border-bottom:1px solid #e5e5e5;font-size:15px;line-height:1.4;color:#1a1a1a';
   const righe = c.righe.map((r) => `<tr><td style="${cella}"><b>${html(r.nome)}</b> <span style="color:#777777">${Math.round(r.quota * 100)}%</span></td><td style="${cella};text-align:right;white-space:nowrap">${html(ore1(r.oreMese))}/mese</td><td style="${cella};text-align:right;white-space:nowrap;padding-left:14px">${html(euro(r.annuale))}/anno</td></tr>`).join('');
-  const numero = (valore, etichetta) => `<td style="padding:0 10px 0 0;vertical-align:top;width:33%"><div style="font-size:22px;font-weight:700;color:#1e2656;line-height:1.2">${html(valore)}</div><div style="font-size:13px;color:#555555;line-height:1.35;padding-top:4px">${etichetta}</div></td>`;
+  const numero = (valore, etichetta) => `<td style="padding:0 10px 0 0;vertical-align:top;width:33%"><div style="font-size:22px;font-weight:700;color:#610017;line-height:1.2">${html(valore)}</div><div style="font-size:13px;color:#52525b;line-height:1.35;padding-top:4px">${etichetta}</div></td>`;
 
   const corpoHtml = `<!DOCTYPE html>
 <html lang="it">
@@ -269,7 +270,7 @@ const mailCalcolo = (c, { nome, studio }) => {
 <p style="${p}">${html(saluto)}</p>
 <p style="${p}">ecco il calcolo che hai chiesto sul sito di INNOVALEX${studio ? ` per <b>${html(studio)}</b>` : ''}. In allegato trovi il PDF, da tenere o da girare ai colleghi.</p>
 <p style="${p};color:#555555;font-size:14px">I tuoi numeri: ${html(fNum.format(c.ore))} h al giorno sulla posta per avvocato, ${html(euro(c.tariffa))} l’ora, ${c.avvocati} avvocati.</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 22px;background:#f6f7f9;border-radius:6px"><tr><td style="padding:18px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 22px;background:#faf7f2;border:1px solid #e5dfd5;border-radius:6px"><tr><td style="padding:18px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
 ${numero(ore1(c.oreMese), 'ore restituite al tuo studio ogni mese')}
 ${numero(euro(c.annuale), 'valore del tempo recuperabile in un anno')}
@@ -280,7 +281,7 @@ ${numero(`${c.minutiGiorno} min`, 'al giorno, per ogni avvocato')}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px">${righe}</table>
 <p style="${p};font-size:14px;color:#555555">Come lo calcoliamo: ${html(c.formula)} = ${html(euro(c.annuale))}. Non è un incasso garantito: è il valore, alla tua tariffa, del tempo che torna al lavoro legale.</p>
 <p style="${p}">Questo numero lo verifichiamo sui flussi reali del tuo studio nella Diagnosi gratuita di 20 minuti, direttamente con Federico Garau, il fondatore.</p>
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 22px"><tr><td style="background:#000000;border-radius:6px"><a href="${html(DIAGNOSI)}" style="display:inline-block;padding:13px 22px;font-size:16px;font-weight:600;color:#ffffff;text-decoration:none">Prenota la Diagnosi di 20 minuti</a></td></tr></table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 22px"><tr><td style="background:#610017;border-radius:4px"><a href="${html(DIAGNOSI)}" style="display:inline-block;padding:13px 22px;font-size:16px;font-weight:600;color:#faf7f2;text-decoration:none">Prenota la Diagnosi di 20 minuti</a></td></tr></table>
 <p style="${p};margin-bottom:28px">Il team di INNOVALEX<br><span style="color:#555555">Tu fai solo l’avvocato.</span></p>
 <p style="margin:0;padding-top:16px;border-top:1px solid #e5e5e5;font-size:12px;line-height:1.5;color:#777777">Ricevi questa mail perché hai chiesto il calcolo dettagliato sul sito innovalexai.it.<br>INNOVALEX · <a href="${SITO}" style="color:#777777">www.innovalexai.it</a></p>
 </td></tr>

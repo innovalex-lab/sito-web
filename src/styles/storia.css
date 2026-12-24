@@ -4,47 +4,33 @@
    Proporzioni: nei blocchi affiancati la grafica occupa al massimo 5 colonne su 12. */
 
 .pagina-filo {
-  /* Oro leggibile come testo piccolo: 4,75:1 sul fondo più scuro della pagina (#ece4d4), 5,43:1 sulla crema */
-  --oro-testo: #7d5e26;
-  --fondo-ritratti: #ece4d4;
-  --velo: 16 21 50;
+  /* Porpora per etichette ad alto contrasto su sfondi chiari (#FAF7F2 / #FFFFFF: >12:1) */
+  --oro-testo: var(--color-porpora);
+  --fondo-ritratti: #ede6db;
+  --velo: 18 18 20;
 
-  /* Fase 4, sessione 3: token della passata di eleganza. Ogni sezione li usa, nessun valore a mano. */
-  /* Titoli: semi-grassetto dal 29/11 (sessione 9), dal file variabile del serif, mai sintetizzato.
-     Un token per peso: titoli, titoletti e citazioni brevi 600; numeri grandi 500; il testo resta 400. */
+  /* Tipografia architettonica (Urbanist + Inter + IBM Plex Mono) */
   --peso-titoli: 600;
   --peso-cifre: 500;
-  /* Il titolo della prima schermata, il più grande: lettere un po' più strette */
-  --spaziatura-eroe: -0.01em;
-  --interlinea-titoli: 1.18;
-  --spaziatura-titoli: -0.005em;
-  /* Titoli di terzo livello (sistemi, giornata tipo, caso, FAQ): 28 px a 1440, 22 px a 390 */
+  --spaziatura-eroe: -0.02em;
+  --interlinea-titoli: 1.14;
+  --spaziatura-titoli: -0.015em;
   --text-sottotitolo: clamp(1.375rem, 1.2rem + 0.55vw, 1.75rem);
-  /* Titoli delle voci (blocchi dello studio, persone, compliance): 20 px */
   --text-voce: 1.25rem;
-  /* I due numeri del problema (37% e 750 €): 96 px a 1440, 64 px a 390 */
   --text-cifra: clamp(4rem, 3.257rem + 3.05vw, 6rem);
-  /* Numeri in evidenza (750 €, valore annuale del calcolatore): 56 px a 1440, 40 px a 390 */
   --text-numero: clamp(2.5rem, 2.1rem + 1.6vw, 3.5rem);
-  /* Numeri piccoli (prima schermata, risultati reali) */
   --text-numero-piccolo: clamp(1.375rem, 1.2rem + 0.6vw, 2rem);
-  /* Etichette sopra i titoli: maiuscolo spaziato, 12 px */
   --text-etichetta: 0.75rem;
-  --spaziatura-etichetta: 0.13em;
-  /* Misura del testo corrente: 65 caratteri per riga al massimo, misurati sul testo vero */
-  --misura: 28em;
-  /* Spazi tra etichetta, titolo e testo */
-  --spazio-etichetta: 1.25rem;
-  --spazio-titolo: 1.75rem;
-  /* Linee sottili oro al posto dei blocchi pieni */
-  --linea-oro: #cbb183;
-  --linea-oro-scura: #6f5a33;
-  /* Lastre: fondo pieno, bordo di 1 px, ombra corta */
-  --lastra-bordo: rgb(30 38 86 / 0.14);
-  --ombra-corta: 0 1px 2px rgb(20 26 61 / 0.06), 0 4px 12px -6px rgb(20 26 61 / 0.16);
-  /* Angoli: pulsanti e riquadri con un'interfaccia */
-  --raggio: 3px;
-  --raggio-riquadro: 4px;
+  --spaziatura-etichetta: 0.12em;
+  --misura: 62ch;
+  --spazio-etichetta: 1rem;
+  --spazio-titolo: 1.5rem;
+  --linea-oro: rgba(212, 160, 55, 0.45);
+  --linea-oro-scura: rgba(212, 160, 55, 0.35);
+  --lastra-bordo: rgba(18, 18, 20, 0.12);
+  --ombra-corta: 0 1px 2px rgba(18, 18, 20, 0.06), 0 6px 18px -8px rgba(18, 18, 20, 0.14);
+  --raggio: var(--radius-sm);
+  --raggio-riquadro: var(--radius-md);
 }
 
 /* Titoli e numeri in serif: un'unica regola per peso, interlinea e spaziatura */
@@ -146,14 +132,14 @@
 
 /* ---------- Elementi comuni ---------- */
 
-/* Etichette: piccole, maiuscolo spaziato, oro. Dal 28/11 (sessione 7) restano solo sopra i tre sistemi, sul caso
-   SCLN e sul risultato del calcolatore, senza linea. Oro scuro sui fondi chiari (5,4:1 sulla crema), oro chiaro sul blu notte. */
+/* Etichette: IBM Plex Mono, maiuscolo spaziato. Porpora sui fondi chiari, Oro Ambra sui fondi scuri. */
 .etichetta,
 .cr-etichetta,
 .caso-cliente {
-  color: var(--oro-testo);
+  font-family: var(--font-mono);
+  color: var(--color-porpora);
   font-size: var(--text-etichetta);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
   letter-spacing: var(--spaziatura-etichetta);
   text-transform: uppercase;
@@ -161,7 +147,7 @@
 
 .etichetta-scura,
 .cr-etichetta {
-  color: var(--oro-chiaro);
+  color: var(--color-oro);
 }
 
 .etichetta + :is(h2, h3) {
@@ -179,43 +165,39 @@
   margin-top: var(--spazio-titolo);
 }
 
-/* Pulsante sui fondi scuri (dalla sessione 5): pieno oro chiaro con il testo blu notte, 8,4:1.
-   Stessa altezza e stesso raggio del pulsante blu dei fondi chiari. */
+/* Pulsante sui fondi scuri: Oro Ambra (#D4A037) con testo Nero Antracite (#121214), contrasto >7,6:1 */
 .btn-oro {
-  background: var(--oro-chiaro);
-  border-color: var(--oro-chiaro);
-  color: var(--profondo);
+  background: var(--color-oro);
+  border-color: var(--color-oro);
+  color: var(--color-antracite);
 }
 
 .btn-oro:hover {
-  background: #e0c794;
-  border-color: #e0c794;
-  color: var(--profondo);
+  background: var(--color-oro-hover);
+  border-color: var(--color-oro-hover);
+  color: var(--color-antracite);
 }
 
 .btn-oro:active {
-  background: #c5a362;
-  border-color: #c5a362;
-  color: var(--profondo);
+  background: #bf8d28;
+  border-color: #bf8d28;
+  color: var(--color-antracite);
 }
 
-/* Pulsante secondario sui fondi scuri (dal 29/11, prima schermata): a filo sottile, come .btn-secondario sui fondi
-   chiari. Stessa altezza e stesso raggio; testo bianco sul blu notte velato. */
+/* Pulsante secondario sui fondi scuri: a filo sottile in Avorio Caldo */
 .btn-filo-chiaro {
   background: transparent;
-  border-color: rgb(255 255 255 / 0.72);
-  color: #fff;
+  border-color: rgba(250, 247, 242, 0.72);
+  color: var(--color-avorio);
 }
 
 .btn-filo-chiaro:hover {
-  background: rgb(255 255 255 / 0.1);
-  border-color: #fff;
-  color: #fff;
+  background: rgba(250, 247, 242, 0.1);
+  border-color: var(--color-avorio);
+  color: var(--color-avorio);
 }
 
-/* ---------- 1. Prima schermata ----------
-   Dal 04/12/2026 (sito finale) senza foto: fondo blu notte pieno e, accanto al testo, il pannello in Outlook.
-   Le regole nuove sono in fondo al file (Sito finale). */
+/* ---------- 1. Prima schermata ---------- */
 
 .eroe {
   position: relative;
@@ -224,8 +206,8 @@
   min-height: calc(100svh - var(--spacing-barra));
   align-items: center;
   overflow: clip;
-  background: var(--profondo);
-  color: #fff;
+  background: var(--gradient-hero);
+  color: var(--color-avorio);
 }
 
 .eroe-interno {
@@ -527,7 +509,8 @@
 
 .calcolatore {
   padding-block: var(--spacing-sezione);
-  background: #fff;
+  background: var(--color-avorio);
+  border-top: 1px solid var(--border-on-light);
 }
 
 .calc-testa {
@@ -544,8 +527,9 @@
   display: grid;
   gap: 1.75rem;
   padding: clamp(1.25rem, 3vw, 2.25rem);
-  border-radius: var(--raggio-riquadro);
-  background: var(--carta);
+  border: 1px solid var(--border-on-light);
+  border-radius: var(--radius-md);
+  background: var(--color-bianco);
 }
 
 .calc-nota {
@@ -584,11 +568,11 @@
 .calcolatore input[type='number'],
 .ca-riga input {
   min-height: 2.75rem;
-  border: 1.5px solid #c9c4b8;
-  border-radius: 0.4rem;
+  border: 1.5px solid rgba(18, 18, 20, 0.22);
+  border-radius: var(--radius-sm);
   background: #fff;
-  color: var(--inchiostro);
-  font: inherit;
+  color: var(--text-on-light);
+  font-family: var(--font-mono);
   transition: border-color 140ms ease-out;
 }
 
@@ -601,7 +585,7 @@
 
 .calcolatore input[type='number']:hover,
 .ca-riga input:hover {
-  border-color: var(--inchiostro);
+  border-color: var(--color-porpora);
 }
 
 .calcolatore input[type='range'] {
@@ -609,14 +593,15 @@
   width: 100%;
   height: 1.75rem;
   margin-top: 0.6rem;
-  accent-color: var(--inchiostro);
+  accent-color: var(--color-porpora);
   cursor: pointer;
 }
 
 .cc-scala {
   display: flex;
   justify-content: space-between;
-  font-size: 0.8125rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   color: var(--ui-2);
   font-variant-numeric: tabular-nums;
 }
@@ -642,19 +627,20 @@
   grid-template-columns: auto minmax(0, 1fr);
   column-gap: 0.85rem;
   padding: 1rem 1.1rem;
-  border-radius: var(--raggio-riquadro);
-  background: #fff;
-  box-shadow: inset 0 0 0 1px transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-avorio);
+  box-shadow: inset 0 0 0 1px var(--border-on-light);
   cursor: pointer;
   transition: box-shadow 140ms ease-out;
 }
 
 .cs-voce:hover {
-  box-shadow: inset 0 0 0 1px #c9c4b8;
+  box-shadow: inset 0 0 0 1px rgba(97, 0, 23, 0.35);
 }
 
 .cs-voce:has(input:checked) {
-  box-shadow: inset 0 0 0 1px var(--oro);
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--color-porpora);
 }
 
 .cs-voce input {
@@ -662,7 +648,7 @@
   width: 1.15rem;
   height: 1.15rem;
   margin-top: 0.2rem;
-  accent-color: var(--inchiostro);
+  accent-color: var(--color-porpora);
 }
 
 .cs-testa {
@@ -675,14 +661,15 @@
 
 .cs-nome {
   font-weight: 650;
-  color: var(--inchiostro);
+  color: var(--text-on-light);
 }
 
 .cs-quota {
-  text-wrap: balance; /* a 390 px "posta" non resta da sola */
-  color: var(--oro-testo);
-  font-size: 0.875rem;
-  font-weight: 650;
+  text-wrap: balance;
+  font-family: var(--font-mono);
+  color: var(--color-porpora);
+  font-size: 0.8125rem;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
@@ -702,13 +689,14 @@
 
 .calc-risultato {
   padding: clamp(1.5rem, 3vw, 2.25rem);
-  border-radius: var(--raggio-riquadro);
-  background: var(--profondo);
-  color: #fff;
+  border: 1px solid var(--border-oro-subtle);
+  border-radius: var(--radius-md);
+  background: var(--gradient-closing);
+  color: var(--text-on-dark);
 }
 
 .calc-risultato :focus-visible {
-  outline-color: var(--oro-chiaro);
+  outline-color: var(--color-oro);
 }
 
 .cr-etichetta {
@@ -716,32 +704,33 @@
 
 .cr-voce {
   margin-top: 1.25rem;
-  color: rgb(255 255 255 / 0.84);
+  color: rgba(250, 247, 242, 0.84);
 }
 
 .cr-annuale {
   display: block;
-  margin-top: 0.3rem;
-  font-family: var(--font-serif);
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
   font-size: var(--text-numero);
-  font-weight: var(--peso-cifre);
+  font-weight: 500;
   line-height: 1.05;
-  letter-spacing: var(--spaziatura-titoli);
-  color: var(--oro-chiaro);
+  letter-spacing: -0.02em;
+  color: var(--color-oro);
 }
 
 .cr-formula {
   margin-top: 0.85rem;
-  font-size: 0.9375rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
   line-height: 1.45;
-  color: rgb(255 255 255 / 0.88);
+  color: rgba(250, 247, 242, 0.85);
   font-variant-numeric: tabular-nums;
 }
 
 .cr-stima {
   margin-top: 0.3rem;
   font-size: 0.875rem;
-  color: rgb(255 255 255 / 0.72);
+  color: var(--text-on-dark-muted);
 }
 
 .cr-dettagli {
@@ -753,27 +742,28 @@
 
 .cr-dettagli > div {
   padding: 1rem 0 0;
-  border-top: 1px solid rgb(255 255 255 / 0.18);
+  border-top: 1px solid var(--border-on-dark);
 }
 
 .cr-dettagli dt {
   font-size: 0.875rem;
-  color: rgb(255 255 255 / 0.76);
+  color: rgba(250, 247, 242, 0.78);
 }
 
 .cr-cifra {
-  margin-top: 0.3rem;
-  font-family: var(--font-serif);
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
   font-size: 1.5rem;
-  font-weight: var(--peso-cifre);
+  font-weight: 500;
   line-height: 1.1;
+  color: var(--color-oro);
 }
 
 .cr-sotto {
   margin-top: 0.25rem;
   font-size: 0.8125rem;
   line-height: 1.4;
-  color: rgb(255 255 255 / 0.74);
+  color: var(--text-on-dark-muted);
 }
 
 .cr-pulsante {
@@ -781,12 +771,13 @@
   margin-top: 1.75rem;
 }
 
-/* La richiesta dell'analisi compare dopo il primo calcolo: l'animazione della sezione */
+/* La richiesta dell'analisi compare dopo il primo calcolo */
 .calc-analisi {
   margin-top: 1rem;
   padding: clamp(1.25rem, 3vw, 2rem);
-  border-radius: var(--raggio-riquadro);
-  background: var(--crema);
+  border: 1px solid var(--border-on-light);
+  border-radius: var(--radius-md);
+  background: var(--color-bianco);
   opacity: 0;
   transform: translateY(0.75rem);
   transition:
@@ -828,15 +819,15 @@
   min-height: 3rem;
   margin-top: 0.45rem;
   padding: 0.6rem 0.85rem;
-  border: 1px solid #8a8ea6;
-  border-radius: var(--raggio);
+  border: 1px solid rgba(18, 18, 20, 0.26);
+  border-radius: var(--radius-sm);
   background: #fff;
-  color: var(--inchiostro);
+  color: var(--text-on-light);
   font: inherit;
 }
 
 .ca-nomi input:hover {
-  border-color: var(--inchiostro);
+  border-color: var(--color-porpora);
 }
 
 .ca-nomi input[aria-invalid='true'] {
@@ -853,15 +844,15 @@
   min-height: 3rem;
   margin-top: 0.45rem;
   padding: 0.6rem 0.85rem;
-  border: 1px solid #8a8ea6;
-  border-radius: var(--raggio);
+  border: 1px solid rgba(18, 18, 20, 0.26);
+  border-radius: var(--radius-sm);
   background: #fff;
-  color: var(--inchiostro);
+  color: var(--text-on-light);
   font: inherit;
 }
 
 .ca-studio input:hover {
-  border-color: var(--inchiostro);
+  border-color: var(--color-porpora);
 }
 
 .ca-studio input[aria-invalid='true'] {
@@ -886,14 +877,14 @@
   width: 1.125rem;
   height: 1.125rem;
   margin-top: 0.1rem;
-  accent-color: var(--inchiostro);
+  accent-color: var(--color-porpora);
 }
 
 .ca-modulo label {
   display: block;
   font-size: 0.9375rem;
   font-weight: 650;
-  color: var(--inchiostro);
+  color: var(--text-on-light);
 }
 
 .ca-riga {
@@ -907,8 +898,9 @@
   flex: 1 1 14rem;
   min-height: 3rem;
   padding: 0.6rem 0.85rem;
-  border: 1px solid #8a8ea6;
-  border-radius: var(--raggio);
+  border: 1px solid rgba(18, 18, 20, 0.26);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
 }
 
 .ca-riga input[aria-invalid='true'] {
@@ -1130,7 +1122,7 @@
 
 .nc-testo {
   margin: 1em 0 1.1em;
-  color: #2c3358;
+  color: #27272a;
   line-height: 1.5;
 }
 
@@ -1142,7 +1134,7 @@
   gap: 0.6em;
   padding: 0.9em 1em 1em;
   background: #fff;
-  box-shadow: -0.6em 0 1.2em -0.8em rgb(20 26 61 / 0.25); /* taste-skill-ignore: frammento d'interfaccia, come il pannello */
+  box-shadow: -0.6em 0 1.2em -0.8em rgba(18, 18, 20, 0.2);
 }
 
 /* Il segnale del pannello: mittente sconosciuto, possibile nuovo cliente */
@@ -1151,8 +1143,8 @@
   gap: 0.15em;
   padding: 0.6em 0.75em;
   border-radius: 0.4em;
-  background: #f6ecd8;
-  color: #5c4519;
+  background: #f7eed6;
+  color: #6b4e12;
 }
 
 .nc-avviso b {
@@ -1181,7 +1173,8 @@
   margin: 0;
   padding: 0.65em 0.75em;
   border-radius: 0.4em;
-  background: #edf0f7;
+  background: #f2e8eb;
+  color: var(--color-porpora);
   list-style: none;
   font-weight: 580;
 }
@@ -1215,21 +1208,17 @@
   }
 }
 
-/* ---------- 5. Visibilità Economica: la sezione principale della pagina (dal 26/11) ----------
-   Una fascia blu notte a tutta larghezza tra Ordine Operativo e Governance Operativa. Dall'alto: etichetta,
-   titolo su due righe, testo con la scena del valore che sale accanto, quattro leve in una griglia 2 x 2.
-   Linee oro di 1 px sopra le leve, come il resto della pagina; nessuna luce, nessun gradiente.
-   Gerarchia: il titolo è un H3 come gli altri due sistemi, le leve sono H4 più piccoli. Il peso viene dalla fascia. */
+/* ---------- 5. Redditività: Nero Antracite (#121214) con card #1C1C20 e accenti Oro Ambra ---------- */
 
 .sistema-fascia {
   margin-top: clamp(5rem, 11vw, 9.5rem);
   padding-block: var(--spacing-sezione);
-  background: var(--profondo);
-  color: #fff;
+  background: var(--color-antracite);
+  color: var(--text-on-dark);
 }
 
 .sistema-fascia :focus-visible {
-  outline-color: var(--oro-chiaro);
+  outline-color: var(--color-oro);
 }
 
 .sistema-fascia .sistema-principale {
@@ -1238,10 +1227,9 @@
   border-top: 0;
 }
 
-/* Dal 29/11 (sessione 11) è l'H2 della sua sezione: a ogni larghezza ha il corpo dei titoli di sezione */
 .sp-titolo {
   font-size: var(--text-titolo);
-  color: #fff;
+  color: var(--text-on-dark);
 }
 
 .sp-titolo span {
@@ -1250,43 +1238,43 @@
 
 .sp-intro {
   margin-top: 1.25rem;
-  color: rgb(255 255 255 / 0.86);
+  color: var(--text-on-dark-muted);
 }
 
 .sp-leve {
   display: grid;
-  gap: 2.75rem;
+  gap: 1.5rem;
   margin: clamp(1rem, 4vw, 2.5rem) 0 0;
   padding: 0;
   list-style: none;
 }
 
 .sp-leva {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--oro);
+  padding: 1.5rem;
+  border: 1px solid var(--border-on-dark);
+  border-top: 2px solid var(--color-oro);
+  border-radius: var(--radius-md);
+  background: var(--color-antracite-soft);
 }
 
 .sp-leva-titolo {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: var(--text-voce);
-  color: #fff;
+  color: var(--text-on-dark);
 }
 
 .sp-leva-testo {
   max-width: var(--misura);
-  margin-top: 0.9rem;
-  font-size: 1.0625rem;
+  margin-top: 0.75rem;
+  font-size: 1rem;
   line-height: 1.6;
-  color: rgb(255 255 255 / 0.84);
+  color: var(--text-on-dark-muted);
 }
 
-/* Il meccanismo (sessione 12): dall'attività al report, senza timesheet. Titolo (H3) e tre passaggi numerati con
-   una cifra piccola, come il ciclo e la fascia Documenti: è una sequenza vera. Sotto i 1024 px viene dopo il testo
-   e prima della scena; da 1024 sta sotto il testo, sulle colonne 1-6, con la scena accanto (griglia.css). */
 .meccanismo-titolo {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: var(--text-sottotitolo);
-  color: #fff;
+  color: var(--text-on-dark);
 }
 
 .meccanismo-passi {
@@ -1306,26 +1294,27 @@
 
 .meccanismo-numero {
   grid-row: 1;
-  color: var(--oro-chiaro);
+  font-family: var(--font-mono);
+  color: var(--color-oro);
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
 .meccanismo-passo-titolo {
   grid-column: 2;
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: var(--text-voce);
-  color: #fff;
+  color: var(--text-on-dark);
 }
 
 .meccanismo-passo-testo {
   grid-column: 2;
   max-width: var(--misura);
   margin-top: 0.45rem;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.6;
-  color: rgb(255 255 255 / 0.84);
+  color: var(--text-on-dark-muted);
 }
 
 /* Governance Operativa dopo "Ogni email al posto giusto." (sessione 11): nessuna linea tra i due, lo stacco lo fanno
@@ -1387,17 +1376,18 @@
 
 .ciclo-numero {
   grid-row: 1;
-  color: var(--oro-chiaro);
+  font-family: var(--font-mono);
+  color: var(--color-oro);
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
 .ciclo-passo-titolo {
   grid-column: 2;
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: var(--text-voce);
-  color: #fff;
+  color: var(--text-on-dark);
 }
 
 .ciclo-passo-testo {
@@ -1405,7 +1395,7 @@
   max-width: var(--misura);
   margin-top: 0.45rem;
   line-height: 1.6;
-  color: rgb(255 255 255 / 0.84);
+  color: var(--text-on-dark-muted);
 }
 
 /* ---- La lastra: la fattura di Rossi Srl che avanza da Proforma a Pagata (dal 02/12; prima fino a Riconciliata) ----
@@ -1449,11 +1439,12 @@
 .ft-importo {
   display: block;
   margin-top: 0.15em;
-  font-family: var(--font-serif);
-  font-size: 2.4em;
-  font-weight: 560;
+  font-family: var(--font-mono);
+  font-size: 2.2em;
+  font-weight: 500;
   line-height: 1;
   letter-spacing: -0.02em;
+  color: var(--color-porpora);
 }
 
 /* Lo stato attuale: tre pastiglie nello stesso posto, ognuna copre la precedente quando arriva */
@@ -1476,16 +1467,16 @@
   min-width: 9.5em;
   padding: 0.35em 0.75em;
   border-radius: 0.4em;
-  background: #edf0f7;
-  color: var(--inchiostro);
+  background: #f2e8eb;
+  color: var(--color-porpora);
   font-weight: 600;
   text-align: center;
   transition: opacity 0.35s calc(var(--n) * 0.45s) var(--ease), transform 0.35s calc(var(--n) * 0.45s) var(--ease);
 }
 
 .ft-attesa {
-  background: #f6ecd8;
-  color: #5c4519;
+  background: #f7eed6;
+  color: #6b4e12;
 }
 
 .ft-chiusa {
@@ -1610,7 +1601,9 @@
 .df-fascia {
   margin-top: clamp(5rem, 11vw, 9.5rem);
   padding-block: var(--spacing-sezione);
-  background: var(--carta);
+  background: var(--color-bianco);
+  border-top: 1px solid var(--border-on-light);
+  border-bottom: 1px solid var(--border-on-light);
 }
 
 .df {
@@ -1643,9 +1636,10 @@
 
 .df-numero {
   grid-row: 1;
-  color: var(--oro-testo);
+  font-family: var(--font-mono);
+  color: var(--color-porpora);
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1738,7 +1732,7 @@
 .dc-percorso i {
   margin: 0 0.25em;
   font-style: normal;
-  color: #8a8ea6;
+  color: #a1a1aa;
 }
 
 .dc-percorso b {
@@ -2086,49 +2080,58 @@
   }
 }
 
-/* ---------- 7. Compliance ---------- */
+/* ---------- 7. Compliance (Avorio Caldo / Bianco, ad alto contrasto) ---------- */
 
 .compliance {
   padding-bottom: var(--spacing-sezione);
-  background: var(--profondo);
-  color: #fff;
+  background: var(--color-bianco);
+  border-top: 1px solid var(--border-on-light);
+  border-bottom: 1px solid var(--border-on-light);
+  color: var(--text-on-light);
 }
 
 .compliance-interno {
   display: grid;
-  gap: 2rem;
+  gap: 2.25rem;
 }
 
 .compliance-titolo {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: var(--text-titolo);
+  color: var(--text-on-light);
 }
 
 .compliance-voci {
   display: grid;
-  gap: 2rem;
+  gap: 1.5rem;
   padding: 0;
   list-style: none;
 }
 
 .compliance-voci li {
-  padding: 1.5rem 0 0;
-  border-top: 1px solid var(--oro);
+  padding: 1.5rem;
+  border: 1px solid var(--border-on-light);
+  border-top: 2px solid var(--color-porpora);
+  border-radius: var(--radius-md);
+  background: var(--color-avorio);
 }
 
 .cv-nome {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: var(--text-voce);
+  color: var(--text-on-light);
 }
 
 .cv-testo {
   margin-top: 0.6rem;
   line-height: 1.6;
-  color: rgb(255 255 255 / 0.84);
+  color: var(--text-on-light-muted);
 }
 
 .compliance-dpa {
-  color: rgb(255 255 255 / 0.84);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-porpora);
 }
 
 @media (min-width: 768px) {
@@ -2137,11 +2140,12 @@
   }
 }
 
-/* ---------- 8. Risultati reali ---------- */
+/* ---------- 8. Risultati reali (SCLN su Avorio Caldo + fascia numeri in Nero Antracite / Oro) ---------- */
 
 .risultati {
   padding-block: var(--spacing-sezione);
-  background: var(--crema);
+  background: var(--color-avorio);
+  border-top: 1px solid var(--border-on-light);
 }
 
 .risultati-testa {
@@ -2150,7 +2154,7 @@
 
 .risultati-griglia {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.5rem;
   margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 
@@ -2174,8 +2178,22 @@
   color: var(--testo-2);
 }
 
-.risultati .caso-numeri {
-  margin-top: 2rem;
+.risultati .caso-blocco .caso-numeri {
+  margin-top: 1.75rem;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--border-oro-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-antracite);
+}
+
+.risultati .caso-blocco .caso-numeri dd:not(.avviso-anteprima) {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--color-oro);
+}
+
+.risultati .caso-blocco .caso-numeri dt {
+  color: rgba(250, 247, 242, 0.8);
 }
 
 /* La citazione su carta bianca, lo stesso fondo del logo di SCLN: il logo non sembra un riquadro incollato */
@@ -2237,11 +2255,11 @@
   margin-top: 2.5rem;
 }
 
-/* ---------- 9. Diagnosi e 10. FAQ: fondo bianco tra due sezioni crema ---------- */
+/* ---------- 9. Diagnosi: Avorio Caldo con card form bianca ---------- */
 
 .diagnosi {
-  background: #fff;
-  border-top: 0;
+  background: var(--color-avorio);
+  border-top: 1px solid var(--border-on-light);
 }
 
 .diagnosi .chiusura-testo {
@@ -2538,12 +2556,13 @@
    1024 px, in colonna sotto. Le righe separate da una linea sottile, il link in fondo a ogni scheda. */
 .pilastri {
   padding-block: var(--spacing-sezione);
-  background: var(--carta);
+  background: var(--color-avorio);
+  border-top: 1px solid var(--border-on-light);
 }
 
 .pilastri-carte {
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
   margin-top: clamp(2.5rem, 5vw, 3.5rem);
   padding: 0;
   list-style: none;
@@ -2561,9 +2580,11 @@
   min-width: 0;
   flex-direction: column;
   padding: clamp(1.5rem, 2.5vw, 2rem);
-  border-radius: var(--raggio-riquadro);
-  background: #fff;
-  box-shadow: inset 0 0 0 1px var(--linea);
+  border: 1px solid var(--border-on-light);
+  border-top: 2px solid var(--color-porpora);
+  border-radius: var(--radius-md);
+  background: var(--color-bianco);
+  box-shadow: none;
 }
 
 .pilastro-titolo {
@@ -2599,10 +2620,10 @@
   align-self: flex-start;
   margin-top: auto;
   font-weight: 600;
-  color: var(--inchiostro);
+  color: var(--color-porpora);
   text-decoration: underline;
-  text-decoration-color: var(--oro);
-  text-decoration-thickness: 1px;
+  text-decoration-color: var(--color-oro);
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 0.25em;
 }
 
@@ -2649,7 +2670,7 @@
 /* FAQ: una sezione sua, sul bianco, prima della fascia finale */
 .faq-sezione {
   padding-top: var(--spacing-sezione);
-  background: #fff;
+  background: var(--color-avorio);
 }
 
 /* ---------- Sito finale (04/12/2026) ---------- */
@@ -2662,9 +2683,10 @@
 }
 
 .eroe-sopra {
-  color: var(--oro-chiaro);
+  font-family: var(--font-mono);
+  color: var(--color-oro);
   font-size: var(--text-etichetta);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.5;
   letter-spacing: var(--spaziatura-etichetta);
   text-transform: uppercase;
@@ -2689,7 +2711,7 @@
 
 /* Sul blu notte la lastra non ha bisogno dell'ombra chiara: un bordo sottile oro la stacca dal fondo */
 .lastra-eroe .vetro {
-  box-shadow: 0 0 0 1px rgb(210 176 114 / 0.45), 0 1.5em 3em -1.5em rgb(0 0 0 / 0.55);
+  box-shadow: 0 0 0 1px var(--border-oro-subtle), 0 1.5em 3em -1.5em rgb(0 0 0 / 0.55);
 }
 
 .eroe .eroe-fiducia {
@@ -2941,7 +2963,7 @@
 .caso-fascia {
   margin-top: 1.25rem;
   padding-top: 1.75rem;
-  border-top: 1px solid var(--linea);
+  border-top: 1px solid var(--border-on-light);
 }
 
 .risultati .caso-fascia-misurati .caso-numeri {
@@ -2951,7 +2973,10 @@
 }
 
 .caso-fascia-misurati dd:not(.avviso-anteprima) {
-  font-size: clamp(1.875rem, 1.5rem + 1.3vw, 2.75rem);
+  font-family: var(--font-mono);
+  font-size: clamp(1.65rem, 1.4rem + 1.1vw, 2.35rem);
+  font-weight: 500;
+  color: var(--color-porpora);
 }
 
 .caso-fascia-misurati dt {

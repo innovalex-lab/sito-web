@@ -299,7 +299,7 @@ for (const ridotto of [false, true]) {
     const [pp, ps] = eroe.pulsanti;
     ok(
       `${tag} prima schermata: principale "Prenota l’analisi del tuo studio" al form, pieno oro; accanto "Guarda come funziona" (02/12), a filo; title, descrizione e Open Graph della fase 11`,
-      eroe.pulsanti.length === 2 && pp.t === 'Prenota l’analisi del tuo studio' && pp.href === '#contatti' && pp.fondo === 'rgb(210, 176, 114)' &&
+      eroe.pulsanti.length === 2 && pp.t === 'Prenota l’analisi del tuo studio' && pp.href === '#contatti' && pp.fondo === 'rgb(212, 160, 55)' &&
         ps.t === 'Guarda come funziona' && ps.href === '#come-funziona' && ps.cta === 'hero-demo' && ps.fondo === 'rgba(0, 0, 0, 0)' && (ps.y === pp.y ? ps.x > pp.x : ps.y > pp.y) &&
         eroe.title === 'Gestionale per studi legali dentro Outlook | INNOVALEX' &&
         eroe.descrizione === 'Collaboratori, documenti e redditività dello studio legale, partendo dalla mail in Outlook. Da un clic sulla mail al pagamento, senza timesheet.' &&
@@ -585,8 +585,8 @@ for (const ridotto of [false, true]) {
     });
     ok(
       `${tag} fascia finale: dopo le FAQ e prima del piè di pagina, blu notte, titolo e riga del brief, un solo pulsante oro al form (origine riepilogo-diagnosi, come prima)`,
-      fin.dopo && fin.fondo === 'rgb(20, 26, 61)' && fin.titolo === 'Tutto lo studio legale sotto il tuo controllo.' && fin.riga === 'Da un clic sulla mail al pagamento.' &&
-        fin.link.join(' | ') === 'Prenota l’analisi del tuo studio > #contatti > riepilogo-diagnosi' && fin.oro === 'rgb(210, 176, 114) / rgb(20, 26, 61)',
+      fin.dopo && fin.fondo === 'rgb(18, 18, 20)' && fin.titolo === 'Tutto lo studio legale sotto il tuo controllo.' && fin.riga === 'Da un clic sulla mail al pagamento.' &&
+        fin.link.join(' | ') === 'Prenota l’analisi del tuo studio > #contatti > riepilogo-diagnosi' && fin.oro === 'rgb(212, 160, 55) / rgb(18, 18, 20)',
       JSON.stringify(fin),
     );
 
@@ -745,7 +745,7 @@ for (const ridotto of [false, true]) {
     ];
     ok(
       `${tag} redditività: sezione blu notte a tutta larghezza, dopo Documenti e prima del calcolatore (fase 11)`,
-      ve && ve.largo === ve.pagina && ve.fondo === 'rgb(20, 26, 61)' && ve.dopo && ve.scena,
+      ve && ve.largo === ve.pagina && ve.fondo === 'rgb(18, 18, 20)' && ve.dopo && ve.scena,
       JSON.stringify(ve && { largo: ve.largo, pagina: ve.pagina, fondo: ve.fondo, dopo: ve.dopo, scena: ve.scena }),
     );
     ok(
@@ -1412,14 +1412,14 @@ for (const ridotto of [false, true]) {
         et.titoli === 14 && !et.conEtichetta.length &&
           // dal 02/12 i nomi nuovi, nell'ordine della pagina
           et.etichette.join(' | ') === 'Collaboratori e pratiche | Documenti e scadenze | Redditività | Risultato | SCLN Legal Network' &&
-          et.colori.every((c) => c === 'rgb(125, 94, 38)' || c === 'rgb(210, 176, 114)'),
+          et.colori.every((c) => c === 'rgb(97, 0, 23)' || c === 'rgb(212, 160, 55)'),
         JSON.stringify(et),
       );
 
       // Nessuna linea decorativa: nessun ::before o ::after sottile (al massimo 2 px) e largo come un trattino, in oro,
       // in tutta la pagina; nessuna etichetta con un ::before o un ::after visibile
       const linee = await pagina.evaluate(() => {
-        const ori = ['rgb(125, 94, 38)', 'rgb(210, 176, 114)', 'rgb(158, 122, 53)', 'rgb(176, 141, 74)'];
+        const ori = ['rgb(97, 0, 23)', 'rgb(212, 160, 55)', 'rgb(224, 174, 70)'];
         const trovate = [];
         for (const e of document.querySelectorAll('body *')) {
           if (!e.getClientRects().length) continue;
@@ -1465,7 +1465,7 @@ for (const ridotto of [false, true]) {
         `${tag} pulsanti: uno stile per tipo, stessa altezza e stesso raggio (${pu.length} a schermo)`,
         // Dal 29/11 sui fondi scuri c'è anche il secondario a filo (prima schermata): trasparente, testo bianco, bordo chiaro.
         // Il suo contrasto si misura sui pixel della prima schermata, non qui (il fondo è la foto velata).
-        pu.length >= 5 && pu.every((b) => b.alto === 44 && b.raggio === '3px' && (b.filo ? b.scuro && b.fondo === 'rgba(0, 0, 0, 0)' && b.testo === 'rgb(255, 255, 255)' && b.bordo === 'rgba(255, 255, 255, 0.72)' : b.contrasto >= 4.5 && (b.scuro ? b.fondo === 'rgb(210, 176, 114)' && b.testo === 'rgb(20, 26, 61)' : b.fondo === 'rgb(30, 38, 86)' && b.testo === 'rgb(255, 255, 255)'))) && pu.some((b) => b.scuro),
+        pu.length >= 5 && pu.every((b) => b.alto === 44 && b.raggio === '4px' && (b.filo ? b.scuro && b.fondo === 'rgba(0, 0, 0, 0)' && b.testo === 'rgb(250, 247, 242)' && b.bordo === 'rgba(250, 247, 242, 0.72)' : b.contrasto >= 4.5 && (b.scuro ? b.fondo === 'rgb(212, 160, 55)' && b.testo === 'rgb(18, 18, 20)' : b.fondo === 'rgb(97, 0, 23)' && b.testo === 'rgb(250, 247, 242)'))) && pu.some((b) => b.scuro),
         JSON.stringify(pu.map((b) => [b.t, b.scuro ? 'scuro' : 'chiaro', b.alto, b.raggio, b.contrasto])),
       );
 
@@ -1607,7 +1607,7 @@ for (const ridotto of [false, true]) {
       });
       ok(
         `${tag} problema: una sezione sola su fondo blu notte, testo nuovo (02/12), senza numeri né fonte; poi la giornata e la giornata tipo`,
-        pr.fondo === 'rgb(20, 26, 61)' && !pr.altriFondi.length && pr.titolo === 'rgb(255, 255, 255)' && pr.tolti === 0 && !pr.clio &&
+        pr.fondo === 'rgb(18, 18, 20)' && !pr.altriFondi.length && pr.titolo === 'rgb(250, 247, 242)' && pr.tolti === 0 && !pr.clio &&
           pr.testo === 'Il diritto lo fai tu. Ma la settimana se la prendono altre cose: rispiegare una pratica al collaboratore, cercare l’allegato giusto, segnare un termine, capire quanto ti è costato un cliente.' &&
           pr.ordine.every((y, i) => i === 0 || y > pr.ordine[i - 1]),
         JSON.stringify(pr),

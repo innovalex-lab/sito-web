@@ -3,7 +3,6 @@
 import Base from './Base.astro';
 import Intestazione from '../components/Intestazione.astro';
 import PiePagina from '../components/sezioni/PiePagina.astro';
-import serifTitolo from '../fonts/filo/serif-latino.woff2?url';
 // Stessi fogli e stesso ordine della home: la cascata non cambia e il file CSS è uno solo, già in cache
 import '../styles/filo.css';
 import '../styles/sezioni.css';
@@ -19,8 +18,7 @@ interface Props {
 }
 const { title, description, percorso, errore = false } = Astro.props;
 ---
-<Base sito fontPropri {title} {description} {percorso} {errore} og={!errore}>
-  <link slot="head" rel="preload" href={serifTitolo} as="font" type="font/woff2" crossorigin />
+<Base sito {title} {description} {percorso} {errore} og={!errore}>
   <div class="pagina-filo">
     <Intestazione />
     <main id="contenuto" class="contenitore pagina-testo">

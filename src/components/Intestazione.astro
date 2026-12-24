@@ -1,8 +1,5 @@
 ---
-// Voci del menu e pulsante. Dal 16/12/2026 (spec di Federico, conversione): quattro voci e il pulsante "Prenota la
-// Diagnosi", sempre visibile, anche su telefono. Le voci compaiono da 1024 px; sotto, il menu a tendina.
-// Dal 16/12/2026 (pagina /audit) la variante `essenziale`: solo il logo, senza link. Federico: chi è sulla pagina
-// dell'Audit non deve uscirne, nemmeno verso la home.
+// Intestazione sticky: superficie Avorio Caldo (#FAF7F2/95), logo chiaro Porpora/Oro, CTA Porpora (#610017).
 import { menu, menuPulsante } from '../content/storia';
 
 interface Props {
@@ -19,14 +16,20 @@ const voci = menu.map((v) => ({ ...v, href: base + v.href }));
 const pulsante = { ...menuPulsante, href: base + menuPulsante.href };
 ---
 <a class="salta" href="#contenuto">Vai al contenuto</a>
-<header class:list={['z-40 bg-bianco', fissa ? 'barra-fissa sticky top-0' : 'relative']} data-barra>
+<header
+  class:list={[
+    'z-40 border-b border-[var(--border-on-light)] bg-avorio/95 backdrop-blur-md',
+    fissa ? 'barra-fissa sticky top-0' : 'relative',
+  ]}
+  data-barra
+>
   <div class="contenitore flex h-barra items-center justify-between gap-3 lg:gap-6">
     <div class="relative shrink-0">
       {essenziale ? (
-        <img src="/brand/innovalex-logo.svg" width="164" height="50" alt="INNOVALEX" class="logo-barra block h-[50px] w-[164px]" />
+        <img src="/brand/innovalex-logo.svg" width="194" height="32" alt="INNOVALEX" class="logo-barra block h-[32px] w-[194px]" />
       ) : (
         <a href="/" class="block" aria-label="INNOVALEX, torna alla home">
-          <img src="/brand/innovalex-logo.svg" width="164" height="50" alt="" class="logo-barra block h-[50px] w-[164px]" />
+          <img src="/brand/innovalex-logo.svg" width="194" height="32" alt="" class="logo-barra block h-[32px] w-[194px]" />
         </a>
       )}
     </div>
@@ -54,7 +57,7 @@ const pulsante = { ...menuPulsante, href: base + menuPulsante.href };
           <span class="quando-chiuso">Menu</span>
           <span class="quando-aperto">Chiudi</span>
         </summary>
-        <nav aria-label="Menu principale" class="absolute inset-x-0 top-full bg-bianco shadow-[0_12px_24px_rgb(20_26_61/0.16)]">
+        <nav aria-label="Menu principale" class="absolute inset-x-0 top-full border-b border-[var(--border-on-light)] bg-avorio shadow-[0_12px_24px_rgba(18,18,20,0.16)]">
           <ul class="contenitore py-2">
             {voci.map((v) => (
               <li><a class="flex min-h-12 items-center text-corpo font-medium text-inchiostro" href={v.href}>{v.nome}</a></li>

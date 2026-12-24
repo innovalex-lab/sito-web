@@ -65,7 +65,7 @@ export const pagina = {
   title: 'INNOVALEX — Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX',
   descrizione: {
     testo:
-      'Dalla mail al pagamento, partendo dalla tua casella email. Per avvocati e studi legali. Nato dentro uno studio legale.',
+      'Un unico software per tutto lo studio legale, dalla mail al pagamento, partendo dalla tua casella email. Nato dentro uno studio legale.',
     funzioni: ['pannello-outlook', 'imap', 'proforma', 'solleciti', 'pagamento-registrato'] as IdFunzione[],
   },
 };
@@ -94,7 +94,7 @@ export const eroe = {
   titolo: 'Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX.',
   sottotitolo: {
     testo:
-      'La piattaforma completa che gestisce tutto lo studio, dalla mail al pagamento, partendo direttamente dalla tua casella email. Così entri la mattina sereno e alle 18:30 puoi chiudere davvero.',
+      'Un unico software che automatizza il lavoro ripetitivo dello studio legale, dalla mail al pagamento, partendo direttamente dalla tua casella email. Così entri la mattina sereno e alle 18:30 puoi chiudere davvero.',
     funzioni: ['pannello-outlook', 'imap', 'archiviazione', 'scadenze-da-mail', 'cartella-lavoro', 'carichi-team', 'proforma', 'solleciti', 'pagamento-registrato'] as IdFunzione[],
   },
   video: { testo: 'Guarda come funziona (2 min)', href: '#come-funziona' },
@@ -165,6 +165,18 @@ export const problema = {
       testo: 'Pareri per mail, telefonate, ore sui forfait: lavoro fatto che non arriva in parcella.',
     },
   ],
+};
+
+// ---------- 2 bis. Manifesto (rebranding 2026) ----------
+export const manifesto = {
+  eyebrow: 'PERCHÉ ESISTE INNOVALEX',
+  titolo: 'Non hai scelto questo mestiere per rinominare allegati alle 20:30.',
+  paragrafi: [
+    'La burocrazia digitale non ruba solo ore alle tue giornate: a lungo andare spegne la passione e l’orgoglio di fare l’avvocato.',
+    'Ti trasforma in un centralino tra collaboratori, PEC sparse, fogli Excel e parcelle inseguite a fine mese.',
+    'INNOVALEX nasce dentro uno studio legale vero con un solo scopo: toglierti dalle mani tutto il lavoro manuale e ripetitivo, dall’archiviazione al sollecito di pagamento, per restituirti la lucidità in studio di giorno e la tua vita dopo le 18:30.',
+  ],
+  chiusura: 'Tu fai solo l’avvocato. E la sera, solo te stesso.',
 };
 
 // ---------- 3. Calcolatore ----------
@@ -275,7 +287,7 @@ export const comeFunziona = {
   titolo: ['Non cambi il modo in cui lavori.', 'INNOVALEX si integra nel tuo Studio.'],
   testo: [
     'La tua email contiene già tutto quello che ti serve per gestire lo Studio.',
-    'INNOVALEX parte da lì: integra un’Infrastruttura Operativa in quello che usi già ogni giorno, la tua casella email.',
+    'INNOVALEX parte da lì: un unico software per tutto lo studio legale dentro quello che usi già ogni giorno, la tua casella email.',
   ],
   pannello: {
     titolo: 'Il tuo centro di comando, dentro la tua email.',
@@ -570,7 +582,7 @@ export const compliance = {
     {
       // Da far rileggere all'Avv. Cocola prima della pubblicazione (piano, sezione 7).
       nome: 'AI Act e Legge 132/2025',
-      testo: 'L’Infrastruttura Operativa di INNOVALEX è progettata in coerenza con i principi di trasparenza, supervisione umana e responsabilità previsti dal quadro normativo italiano ed europeo.',
+      testo: 'INNOVALEX è progettato in coerenza con i principi di trasparenza, supervisione umana e responsabilità previsti dal quadro normativo italiano ed europeo.',
       funzioni: [],
     },
   ] satisfies Voce[],
@@ -790,7 +802,7 @@ export const auditPagina = {
   // Prima schermata: il mockup di Federico, la guida stampata sulla scrivania (public/audit-mockup.jpeg)
   mockup: 'La guida stampata L’Audit delle 18:30 sulla scrivania in noce di uno studio legale, accanto a penna stilografica e occhiali.',
   // Anteprima del link (public/og-audit.jpg)
-  og: { immagine: '/og-audit.jpg?v=20261216', alt: 'L’Audit delle 18:30, la guida stampata di INNOVALEX sulla scrivania di uno studio legale.' },
+  og: { immagine: '/og-audit.jpg?v=20261224', alt: 'L’Audit delle 18:30, la guida stampata di INNOVALEX sulla scrivania di uno studio legale.' },
   form: {
     // Dal 17/12/2026 il form chiede anche nome e cognome: non più "ti serve solo l’email"
     nota: 'Gratuito, in PDF: nome, cognome ed email dello studio.',
@@ -833,7 +845,7 @@ export const auditPagina = {
     federico: {
       ruolo: 'Fondatore, imprenditore digitale e AI engineer',
       testo:
-        'Progetto sistemi e architetture di intelligenza artificiale applicate ai flussi di lavoro. Ho costruito INNOVALEX per dare agli studi legali un’infrastruttura concreta dove l’AI propone e l’avvocato mantiene sempre il controllo.',
+        'Progetto sistemi e architetture di intelligenza artificiale applicate ai flussi di lavoro. Ho costruito INNOVALEX per dare agli studi legali un unico software concreto dove l’AI propone e l’avvocato mantiene sempre il controllo.',
     },
     ruoloCocola: 'Co-fondatore, quasi trent’anni di professione',
     pulsante: 'Ricevi l’Audit delle 18:30',
@@ -909,6 +921,6 @@ export const chiSiamo = {
 };
 
 export const piede = {
-  testo: ['L’Infrastruttura Operativa per Studi Legali italiani.', 'Costruita sull’email che già usi. Progettata per non cambiare il modo in cui lavori.'],
+  testo: ['Un unico software per tutto lo studio legale.', 'Costruito sull’email che già usi. Progettato per non cambiare il modo in cui lavori.'],
   compliance: 'Server EU, GDPR by design, DPA disponibile in fase contrattuale.',
 };

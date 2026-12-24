@@ -1,9 +1,6 @@
 ---
-// Piè di pagina: testi e dati societari identici al sito attuale (scripts/legacy/index.html, righe 2101-2122),
-// tranne il ruolo di Federico Garau: "Fondatore e amministratore" dal 24/11/2026, solo "Fondatore" dal 26/11/2026.
-// Dal 16/12/2026 la variante `essenziale` (landing /audit, /audit/grazie e /video, richiesta di Federico): logo senza
-// link, niente LinkedIn né Contratti; Privacy e Cookie Policy restano (obbligatorie) e si aprono in una nuova scheda.
-// L'email è quella di Federico, come nella home (quarta spec del 16/12/2026; per qualche ora è stata info@).
+// Piè di pagina: Nero Antracite (#121214) con logo scuro (Avorio + Oro Ambra).
+// Dati societari e legali preservati integralmente.
 import { piede } from '../../content/storia';
 
 interface Props {
@@ -16,10 +13,10 @@ const fuori = essenziale ? { target: '_blank', rel: 'noopener' } : {};
   <div class="contenitore piede-interno griglia-12">
     <div class="piede-marchio col-1-4">
       {essenziale ? (
-        <span class="piede-logo"><img src="/brand/innovalex-logo.svg" width="164" height="50" alt="INNOVALEX" loading="lazy" /></span>
+        <span class="piede-logo"><img src="/brand/innovalex-logo-dark.svg" width="194" height="32" alt="INNOVALEX" loading="lazy" /></span>
       ) : (
         <a href="/" class="piede-logo" aria-label="INNOVALEX, torna all’inizio">
-          <img src="/brand/innovalex-logo.svg" width="164" height="50" alt="" loading="lazy" />
+          <img src="/brand/innovalex-logo-dark.svg" width="194" height="32" alt="" loading="lazy" />
         </a>
       )}
       <p class="piede-motto">{piede.testo[0]}<br />{piede.testo[1]}</p>
