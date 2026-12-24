@@ -90,7 +90,7 @@ const funzioniEroe: IdFunzione[] = ['pannello-outlook', 'archiviazione', 'scaden
 export const eroe = {
   // Testo alternativo della foto delle 18:30 (16/12/2026)
   foto: 'Un avvocato rientra a casa alle 18:30, accolto dalla moglie sulla porta.',
-  etichetta: 'Per avvocati e studi legali (1–20 professionisti)',
+  etichetta: 'PER AVVOCATI E STUDI LEGALI · DA 1 A 20 PROFESSIONISTI',
   titolo: 'Tu fai solo l’avvocato. Al resto ci pensa INNOVALEX.',
   sottotitolo: {
     testo:
@@ -116,27 +116,26 @@ export const eroe = {
 export const pilastri = {
   etichetta: 'I 3 pilastri',
   titolo: 'Tre pesi che smetti di portare da solo.',
-  link: 'Vedi il dettaglio',
   carte: [
     {
       id: 'documenti',
+      numero: '01',
       titolo: 'Documenti e scadenze',
       smetti: 'Smetti di cercare allegati e di inseguire termini nascosti nei testi.',
-      href: '#documenti',
       funzioni: ['archiviazione', 'nomi-progressivi', 'analisi-documenti'] as IdFunzione[],
     },
     {
       id: 'collaboratori',
+      numero: '02',
       titolo: 'Collaboratori e pratiche',
       smetti: 'Smetti di fare il centralino: nessuno ti chiede più a che punto è una pratica.',
-      href: '#collaboratori',
       funzioni: ['pannello-outlook', 'cartella-lavoro', 'pratiche', 'carichi-team'] as IdFunzione[],
     },
     {
       id: 'redditivita',
+      numero: '03',
       titolo: 'Redditività',
       smetti: 'Smetti di ricostruire a fine mese il lavoro fatto e di rincorrere i pagamenti.',
-      href: '#redditivita',
       funzioni: ['report', 'attivita-valore', 'valore-persona', 'costo-interno'] as IdFunzione[],
     },
   ],
@@ -177,6 +176,7 @@ export const manifesto = {
     'INNOVALEX nasce dentro uno studio legale vero con un solo scopo: toglierti dalle mani tutto il lavoro manuale e ripetitivo, dall’archiviazione al sollecito di pagamento, per restituirti la lucidità in studio di giorno e la tua vita dopo le 18:30.',
   ],
   chiusura: 'Tu fai solo l’avvocato. E la sera, solo te stesso.',
+  foto: 'Un avvocato nel suo studio guarda fuori dalla finestra con lucidità, il portatile chiuso sulla scrivania accanto al caffè.',
 };
 
 // ---------- 3. Calcolatore ----------
@@ -662,6 +662,7 @@ export const primaDopo = {
 // Dal 16/12/2026 (spec di Federico, CRO): Diagnosi di 20 minuti, cinque campi più il consenso (il cellulare aggiunto
 // lo stesso giorno). Esce lo studio. Invio a /api/lead con le chiavi di prima più emailSystem e source (src/scripts/diagnosi.ts).
 export const diagnosi = {
+  ponte: 'Riprenditi il mestiere per cui hai scelto di fare l’avvocato. Bastano 20 minuti sui flussi reali del tuo studio.',
   titolo: 'Scopri quante ore non-legali puoi liberare nel tuo studio',
   titoloSotto: '(Diagnosi di 20 minuti)',
   testo: 'Gratuita, riservata e senza impegno. Guardiamo insieme i tuoi flussi reali di email, collaboratori e pratiche per capire se INNOVALEX fa al caso del tuo studio.',
@@ -802,7 +803,7 @@ export const auditPagina = {
   // Prima schermata: il mockup di Federico, la guida stampata sulla scrivania (public/audit-mockup.jpeg)
   mockup: 'La guida stampata L’Audit delle 18:30 sulla scrivania in noce di uno studio legale, accanto a penna stilografica e occhiali.',
   // Anteprima del link (public/og-audit.jpg)
-  og: { immagine: '/og-audit.jpg?v=20261224', alt: 'L’Audit delle 18:30, la guida stampata di INNOVALEX sulla scrivania di uno studio legale.' },
+  og: { immagine: '/og-audit.jpg?v=20261224b', alt: 'L’Audit delle 18:30, la guida stampata di INNOVALEX sulla scrivania di uno studio legale.' },
   form: {
     // Dal 17/12/2026 il form chiede anche nome e cognome: non più "ti serve solo l’email"
     nota: 'Gratuito, in PDF: nome, cognome ed email dello studio.',

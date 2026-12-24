@@ -195,21 +195,27 @@
   color: var(--text-on-light-muted);
 }
 
-/* ---------- 2 bis. Manifesto (Nero Antracite pieno + bagliore radiale Porpora + filetto Oro) ---------- */
+/* ---------- 2 bis. Manifesto: split layout editoriale asimmetrico su Nero Antracite (#121214) ---------- */
 
 .manifesto {
   position: relative;
+  isolation: isolate;
   overflow: clip;
-  padding-block: clamp(5rem, 3rem + 7vw, 8.5rem);
   background:
-    radial-gradient(ellipse 65% 75% at 85% 45%, rgba(97, 0, 23, 0.14) 0%, rgba(97, 0, 23, 0) 70%),
+    radial-gradient(ellipse 65% 75% at 72% 45%, rgba(97, 0, 23, 0.14) 0%, rgba(97, 0, 23, 0) 70%),
     var(--color-antracite);
   color: var(--text-on-dark);
 }
 
+.manifesto-interno {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(4.25rem, 3rem + 6vw, 7.5rem) clamp(2.5rem, 4vw, 3.5rem);
+}
+
 .manifesto-blocco {
-  max-width: 52rem;
-  padding-left: clamp(1.25rem, 3vw, 2.5rem);
+  max-width: 46rem;
+  padding-left: clamp(1.25rem, 3vw, 2.25rem);
   border-left: 2px solid var(--color-oro);
 }
 
@@ -225,7 +231,7 @@
 .manifesto-titolo {
   margin-top: 1rem;
   font-family: var(--font-heading);
-  font-size: clamp(1.875rem, 1.35rem + 1.8vw, 3rem);
+  font-size: clamp(1.875rem, 1.35rem + 1.6vw, 2.75rem);
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.02em;
@@ -234,24 +240,106 @@
 }
 
 .manifesto-corpo {
-  max-width: 65ch;
-  margin-top: 1.75rem;
+  max-width: 58ch;
+  margin-top: 1.65rem;
   display: grid;
-  gap: 1.15rem;
+  gap: 1.1rem;
   font-family: var(--font-body);
-  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
   line-height: 1.68;
   color: rgba(250, 247, 242, 0.84);
 }
 
 .manifesto-chiusura {
-  margin-top: 2rem;
+  margin-top: 1.85rem;
   font-family: var(--font-heading);
-  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem);
+  font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.5625rem);
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: -0.01em;
   color: var(--color-oro);
+}
+
+/* Mobile: fotografia editoriale sotto il testo, fusa morbidamente sopra e sotto nel #121214 */
+.manifesto-foto {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--color-antracite);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.45) 12%, #000 28%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.45) 12%, #000 28%, #000 80%, transparent 100%);
+}
+
+.manifesto-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .manifesto-foto {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Desktop: split editoriale asimmetrico (~55% testo a sinistra, ~45% foto a destra fusa nel #121214) */
+@media (min-width: 1024px) {
+  .manifesto {
+    display: flex;
+    align-items: center;
+    min-height: clamp(36rem, 46vw, 45rem);
+  }
+
+  .manifesto-interno {
+    width: 100%;
+    padding-block: clamp(5rem, 7vw, 7.5rem);
+  }
+
+  .manifesto-blocco {
+    max-width: min(55%, 42rem);
+  }
+
+  .manifesto-foto {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 50%;
+    z-index: 0;
+    width: auto;
+    aspect-ratio: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .manifesto-foto img {
+    object-position: 54% center;
+  }
+
+  .manifesto-foto::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        #121214 0%,
+        rgba(18, 18, 20, 0.94) 14%,
+        rgba(18, 18, 20, 0.58) 32%,
+        rgba(18, 18, 20, 0.14) 52%,
+        rgba(18, 18, 20, 0) 70%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(18, 18, 20, 0.45) 0%,
+        rgba(18, 18, 20, 0) 16%,
+        rgba(18, 18, 20, 0) 84%,
+        rgba(18, 18, 20, 0.5) 100%
+      );
+  }
 }
 
 /* Nomi di file nel testo: IBM Plex Mono */
@@ -312,7 +400,7 @@
   overflow-wrap: anywhere;
 }
 
-/* ---------- 4. Tre pilastri ---------- */
+/* ---------- 4. Tre pilastri (blocchi editoriali statici, senza link né stati cliccabili) ---------- */
 
 .pilastri {
   background: var(--color-avorio);
@@ -322,19 +410,26 @@
   margin-top: var(--spazio-titolo);
 }
 
-.pilastro-nome {
-  font-family: var(--font-mono);
-  color: var(--color-porpora);
-  font-size: var(--text-etichetta);
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: var(--spaziatura-etichetta);
-  text-transform: uppercase;
+.pilastri-carte {
+  align-items: stretch;
 }
 
-.pilastro-smetti {
+.pilastro-num {
+  display: block;
+  margin-bottom: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--color-porpora);
+}
+
+.pilastro-desc {
   margin-top: 0.85rem;
-  font-size: clamp(1.25rem, 1.15rem + 0.35vw, 1.5rem);
+  font-family: var(--font-body);
+  font-size: var(--text-corrente, 1rem);
+  line-height: 1.65;
+  color: var(--text-on-light-muted);
 }
 
 /* ---------- 6. Prima e dopo le 18:30 (Gradiente Porpora Profondo: stacca da Redditività Antracite) ---------- */
@@ -568,7 +663,19 @@
   }
 }
 
-/* ---------- 8. Diagnosi ---------- */
+/* ---------- 8. Diagnosi (ponte emotivo in apertura + form ad alto contrasto) ---------- */
+
+.diagnosi-ponte {
+  max-width: 34ch;
+  margin-bottom: 1.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-oro);
+  font-family: var(--font-heading);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-porpora);
+}
 
 .diagnosi-durata {
   display: block;

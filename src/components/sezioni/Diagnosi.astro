@@ -23,6 +23,7 @@ const campo = (id: string) => ({ id, 'aria-describedby': `err-${id}` });
 <section id="contatti" class="chiusura diagnosi" aria-labelledby="t-chiusura">
   <div class="contenitore chiusura-interno diagnosi-interno griglia-12">
     <div class="diagnosi-testo col-1-5">
+      <p class="diagnosi-ponte">{d.ponte}</p>
       <h2 id="t-chiusura" class="sezione-titolo"><Testo testo={d.titolo} /> <span class="diagnosi-durata">{d.titoloSotto}</span></h2>
       <p class="chiusura-testo">{d.testo}</p>
     </div>

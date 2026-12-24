@@ -1,10 +1,11 @@
 ---
-// Fascia manifesto scura (rebranding 2026): riprendersi la passione per l'avvocatura.
-// Sfondo Nero Antracite (#121214) con bagliore radiale Porpora (#610017) e filetto verticale Oro Ambra (#D4A037).
+// Fascia manifesto scura (rebranding 2026): split layout editoriale asimmetrico su Nero Antracite (#121214).
+// Sinistra (~55% desktop): testo manifesto con filetto verticale Oro Ambra (#D4A037).
+// Destra (~45% desktop): fotografia editoriale manifesto-passione sfumata morbidamente verso #121214.
 import { manifesto as c } from '../../content/storia';
 ---
 <section id="manifesto" class="manifesto" aria-labelledby="t-manifesto">
-  <div class="contenitore">
+  <div class="contenitore manifesto-interno">
     <div class="manifesto-blocco">
       <p class="manifesto-eyebrow">{c.eyebrow}</p>
       <h2 id="t-manifesto" class="manifesto-titolo">{c.titolo}</h2>
@@ -14,4 +15,9 @@ import { manifesto as c } from '../../content/storia';
       <p class="manifesto-chiusura">{c.chiusura}</p>
     </div>
   </div>
+  <picture class="manifesto-foto">
+    <source type="image/avif" srcset="/studio/manifesto-passione-768.avif 768w, /studio/manifesto-passione-1344.avif 1344w" sizes="(min-width: 1024px) 48vw, 100vw" />
+    <source type="image/webp" srcset="/studio/manifesto-passione-768.webp 768w, /studio/manifesto-passione-1344.webp 1344w" sizes="(min-width: 1024px) 48vw, 100vw" />
+    <img src="/studio/manifesto-passione-1344.jpg" srcset="/studio/manifesto-passione-768.jpg 768w, /studio/manifesto-passione-1344.jpg 1344w" sizes="(min-width: 1024px) 48vw, 100vw" width="1344" height="1008" alt={c.foto} loading="lazy" decoding="async" />
+  </picture>
 </section>

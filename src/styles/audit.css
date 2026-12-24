@@ -63,7 +63,7 @@
   position: relative;
   display: block;
   margin-inline: calc(-1 * var(--spacing-margine));
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
 }
 
 .ap-mockup img {
