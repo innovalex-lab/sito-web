@@ -4,7 +4,7 @@
 import Testo from '../Testo.astro';
 import { eroe as c } from '../../content/storia';
 
-const righe = c.titolo.split(/(?<=\.) /);
+const righe = c.titolo.split(/(?<=[.,]) /);
 ---
 <section id="home" class="eroe" aria-labelledby="titolo">
   <div class="contenitore eroe-interno">

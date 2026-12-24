@@ -51,7 +51,7 @@ const b = c.blocchi;
           citazione più corta e numeri in riga, sezione più contenuta) */}
       {risultatiMisuratiInPagina && casoScln.misurati.length > 0 && (
         <section class="caso-fascia caso-fascia-misurati" aria-label={b.misurati.titolo}>
-          {/* Senza titolo né periodo a vista (Federico, 04/12 sera): solo i numeri */}
+          <p class="caso-periodo">{b.misurati.periodo}</p>
           <dl class="caso-numeri">
             {casoScln.misurati.map((n) => (
               <div class:list={[n.evidenza && 'caso-misurato-evidenza']}>

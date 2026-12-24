@@ -9,14 +9,8 @@ export const regole = [
   // l'avvocato..."): lo mostra il browser, non i font del sito, che il trattino lungo non lo hanno.
   // Dal 16/12/2026 anche i title delle pagine /audit, /audit/grazie e /video, con la stessa forma.
   { nome: 'trattino lungo', re: /\u2014/g, eccezioni: ['INNOVALEX — Tu fai solo', 'INNOVALEX — L’Audit delle 18:30', 'INNOVALEX — Grazie, l’Audit', 'INNOVALEX — Come funziona, in 2 minuti'] },
-  // Dal 24/12/2026 la sezione #confronto-piani espone in modo trasparente canoni, confronto abbonamenti e setup:
-  // il vecchio divieto "prezzo" è stato rimosso perché i piani e prezzi trasparenti sono parte del sito.
-  // Eccezione decisa il 24/11/2026: "Posta in arrivo" è il nome della cartella di Outlook nelle lastre
-  // (prima schermata e scena, passo 1), non un annuncio di funzioni future. Si esclude solo la stringa
-  // esatta, maiuscola compresa: "posta in arrivo" o "In arrivo" da soli fanno ancora scattare la regola.
-  // Dal 16/12/2026 anche la conferma dell'Audit inviato davvero via email (terza spec di Federico)
-  // Dal 24/12/2026 anche la riga 8 della tabella comparativa ("notifiche in tempo reale (in arrivo)")
-  { nome: '"In arrivo"', re: /\bin arrivo\b/gi, eccezioni: ['Posta in arrivo', 'è in arrivo tra pochi secondi', 'notifiche in tempo reale (in arrivo)'] },
+  // Dal 24/12/2026 la sezione #confronto-piani espone in modo trasparente canoni, confronto abbonamenti, setup e badge
+  // "In arrivo" sui moduli in sviluppo: i vecchi divieti "prezzo" e "In arrivo" sono stati rimossi.
   { nome: '"agente AI"', re: /\bagent[ei]\s+(AI|IA)\b/gi },
   { nome: '"Germania"', re: /german[iy]a?\b/gi },
   { nome: '"Tavolo Fondatori"', re: /tavolo\s+fondatori/gi },
