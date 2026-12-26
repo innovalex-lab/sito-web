@@ -104,8 +104,8 @@ if (barra) {
     mostra(false);
   };
 
-  // I form della Diagnosi e dell'Audit in vista: la barra non li copre
-  const forms = [...document.querySelectorAll('#contatti, #audit')];
+  // I form della Diagnosi e del Codice in vista: la barra non li copre
+  const forms = [...document.querySelectorAll('#contatti, #codice')];
   const visibili = new Set<Element>();
   let comparsa = false;
   if ('IntersectionObserver' in window) {
@@ -132,10 +132,10 @@ if (barra) {
 
   barra.querySelector('[data-barra-chiudi]')!.addEventListener('click', nascondiPerSempre);
 
-  // Porta al form dell'Audit in fondo alla pagina e mette il fuoco sul primo campo (il nome, dal 17/12/2026)
+  // Porta al form del Codice in fondo alla pagina e mette il fuoco sul primo campo
   vai.addEventListener('click', () => {
     nascondiPerSempre();
-    setTimeout(() => document.querySelector<HTMLInputElement>('#audit [data-audit-nome]')?.focus({ preventScroll: true }), 400);
+    setTimeout(() => document.querySelector<HTMLInputElement>('#codice [data-audit-nome]')?.focus({ preventScroll: true }), 400);
   });
 
   document.addEventListener('innovalex:convertito', nascondiPerSempre);

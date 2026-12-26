@@ -3,5 +3,11 @@
   "framework": "astro",
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/audit", "destination": "/codice", "permanent": true },
+    { "source": "/audit/", "destination": "/codice", "permanent": true },
+    { "source": "/audit/grazie", "destination": "/codice/grazie", "permanent": true },
+    { "source": "/audit/grazie/", "destination": "/codice/grazie", "permanent": true }
+  ]
 }

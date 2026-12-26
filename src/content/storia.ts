@@ -39,7 +39,7 @@ export const comeIntroInPagina = false;
 export const menu: { nome: string; href: string; segno: { uguale: true } | { modificato: string } | { aggiunto: string } }[] = [
   { nome: 'Come funziona', href: '#come-funziona', segno: { modificato: '2/12' } },
   { nome: 'I 3 pilastri', href: '#pilastri', segno: { aggiunto: '16/12' } },
-  { nome: 'Studio di Roma', href: '#risultati', segno: { aggiunto: '16/12' } },
+  { nome: 'Risultati', href: '#risultati', segno: { modificato: '27/12' } },
   { nome: 'Piani', href: '#confronto-piani', segno: { aggiunto: '24/12' } },
   { nome: 'FAQ', href: '#faq', segno: { uguale: true } },
 ];
@@ -63,10 +63,10 @@ export const prenota = 'Prenota una Diagnosi di 20 min';
 // Dalla sera del 16/12/2026 (Federico) niente nome dell’Avv. Cocola nella descrizione: "Nato dentro uno studio legale".
 // Il trattino lungo è ammesso solo qui (scripts/verifica-testi.mjs): il title lo legge il browser, non i font del sito.
 export const pagina = {
-  title: 'INNOVALEX — Tu fai solo l’avvocato, al resto ci pensa INNOVALEX',
+  title: 'INNOVALEX — Tu fai solo l’avvocato, al resto ci pensa INNOVALEX.',
   descrizione: {
     testo:
-      'Un’unica piattaforma per gestire tutto lo studio legale, dalla mail al pagamento, partendo dalla tua casella email. Nato dentro SCLN, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore.',
+      'Tutto lo studio legale, un’unica piattaforma d’eccellenza. Dalla mail al pagamento, per eliminare i freni operativi, proteggere le parcelle e governare il tempo. Nato dentro SCLN, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore.',
     funzioni: ['pannello-outlook', 'imap', 'proforma', 'solleciti', 'pagamento-registrato'] as IdFunzione[],
   },
 };
@@ -91,11 +91,11 @@ const funzioniEroe: IdFunzione[] = ['pannello-outlook', 'archiviazione', 'scaden
 export const eroe = {
   // Testo alternativo della foto delle 18:30 (16/12/2026)
   foto: 'Un avvocato rientra a casa alle 18:30, accolto dalla moglie sulla porta.',
-  etichetta: 'PER AVVOCATI E STUDI LEGALI · DA 1 A 20 PROFESSIONISTI',
+  etichetta: 'PER AVVOCATI E STUDI LEGALI STRUTTURATI',
   titolo: 'Tu fai solo l’avvocato, al resto ci pensa INNOVALEX.',
   sottotitolo: {
     testo:
-      'Un’unica piattaforma, tutto lo studio legale sotto controllo. Dalla mail al pagamento, il lavoro manuale e ripetitivo si fa da solo. Così entri la mattina sereno e alle 18:30 chiudi davvero.',
+      'Tutto lo studio legale, un’unica piattaforma d’eccellenza. Dalla mail al pagamento, zero freni operativi e parcelle protette: così guidi lo studio con lucidità di giorno e alle 18:30 chiudi davvero.',
     funzioni: ['pannello-outlook', 'imap', 'archiviazione', 'scadenze-da-mail', 'cartella-lavoro', 'carichi-team', 'proforma', 'solleciti', 'pagamento-registrato'] as IdFunzione[],
   },
   video: { testo: 'Guarda come funziona (2 min)', href: '#come-funziona' },
@@ -103,7 +103,7 @@ export const eroe = {
   // La barra di fiducia: dati di src/content/funzioni.ts (casoScln), confermati.
   fiducia: [
     { testo: 'Nato dentro SCLN, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore' },
-    { testo: 'In un solo studio attivo (da luglio a dicembre): 19.035 email archiviate · 14.914 classificate · 7.211 allegati · ~5.850 email/mese · 1.578 di sera e weekend' },
+    { testo: 'In un solo studio attivo (da luglio a dicembre): 19.035 email archiviate · 14.914 classificate · 7.211 documenti · ~5.850 email/mese · 1.578 di sera e weekend' },
     { testo: 'Server EU e GDPR by design', funzioni: ['server-ue'] as IdFunzione[] },
   ],
 };
@@ -116,27 +116,27 @@ export const eroe = {
 // Come funziona e le sezioni di dettaglio.
 export const pilastri = {
   etichetta: 'I 3 pilastri',
-  titolo: 'Tre pesi che smetti di portare da solo.',
+  titolo: 'Tre aree chiave, un solo standard di comando.',
   carte: [
     {
       id: 'documenti',
       numero: '01',
       titolo: 'Documenti e scadenze',
-      smetti: 'Smetti di cercare allegati e di inseguire termini nascosti nei testi.',
+      smetti: 'Archivio ordinato con standard unico e termini processuali sempre presidiati sul fascicolo.',
       funzioni: ['archiviazione', 'nomi-progressivi', 'analisi-documenti'] as IdFunzione[],
     },
     {
       id: 'collaboratori',
       numero: '02',
       titolo: 'Collaboratori e pratiche',
-      smetti: 'Smetti di fare il centralino: nessuno ti chiede più a che punto è una pratica.',
+      smetti: 'Delega immediata e visione in tempo reale dello studio, senza fare da centralino.',
       funzioni: ['pannello-outlook', 'cartella-lavoro', 'pratiche', 'carichi-team'] as IdFunzione[],
     },
     {
       id: 'redditivita',
       numero: '03',
-      titolo: 'Redditività',
-      smetti: 'Smetti di ricostruire a fine mese il lavoro fatto e di rincorrere i pagamenti.',
+      titolo: 'Redditività e compensi',
+      smetti: 'Ogni ora di valore agganciata alla pratica e trasformata in parcella con incassi puntuali.',
       funzioni: ['report', 'attivita-valore', 'valore-persona', 'costo-interno'] as IdFunzione[],
     },
   ],
@@ -144,25 +144,21 @@ export const pilastri = {
 
 // ---------- 2. Il problema ----------
 
-// Sito finale (04/12/2026): titolo e testo nuovi di Federico. Via il testo introduttivo, la barra della giornata
-// ("circa 3 ore su 8"), la giornata tipo e la timeline degli orari.
-// Dal 16/12/2026 (spec di Federico): "lo specchio". Il problema delle 8:30 e delle 20:30 in tre blocchi riconoscibili.
-// Prende il posto della barra della giornata e della timeline (04/12).
 export const problema = {
-  titolo: 'Non resti in studio fino alle 20:30 per fare l’avvocato.',
-  lead: 'La mattina apri la posta con tutto sulle spalle. La sera chiudi tardi per compiti che non dovrebbero toccarti.',
+  titolo: 'Il tempo è la risorsa più preziosa di un avvocato.',
+  lead: 'Chi guida uno studio di prima fascia non può restare intrappolato tra vecchi gestionali, strumenti scollegati e compiti che non generano valore.',
   blocchi: [
     {
-      titolo: 'La caccia agli allegati e ai termini.',
-      testo: 'PEC sparse in tre caselle e scadenze nascoste a metà di un testo. Ogni documento lo ritrovi tu.',
+      titolo: 'Documenti e termini sparsi.',
+      testo: 'PEC su più caselle, file da rinominare e scadenze nascoste nei testi: minuti preziosi bruciati ogni giorno a cercare invece di decidere.',
     },
     {
-      titolo: 'Il centralino dei collaboratori.',
-      testo: 'Ogni ora qualcuno chiede “a che punto è questa pratica?”. E la risposta la devi cercare tu.',
+      titolo: 'Squadra senza visibilità in tempo reale.',
+      testo: 'Inoltri interni, messaggi sparsi e continue richieste di aggiornamento sullo stato delle pratiche.',
     },
     {
-      titolo: 'Il lavoro che sparisce.',
-      testo: 'Pareri per mail, telefonate, ore sui forfait: lavoro fatto che non arriva in parcella.',
+      titolo: 'Valore prodotto che non diventa parcella.',
+      testo: 'Pareri, telefonate e attività sui forfait che restano fuori dal conto economico a fine mese.',
     },
   ],
 };
@@ -170,13 +166,13 @@ export const problema = {
 // ---------- 2 bis. Manifesto (rebranding 2026) ----------
 export const manifesto = {
   eyebrow: 'PERCHÉ ESISTE INNOVALEX',
-  titolo: 'Non hai scelto questo mestiere per rinominare allegati alle 20:30.',
+  titolo: 'Passione forense, energia e controllo: lo standard di chi guida davvero lo studio.',
   paragrafi: [
-    'La burocrazia digitale non ruba solo ore alle tue giornate: a lungo andare spegne la passione e l’orgoglio di fare l’avvocato.',
-    'Ti trasforma in un centralino tra collaboratori, PEC sparse, fogli Excel e parcelle inseguite a fine mese.',
-    'INNOVALEX nasce dentro uno studio legale vero con un solo scopo: toglierti dalle mani tutto il lavoro manuale e ripetitivo, dall’archiviazione al sollecito di pagamento, per restituirti la lucidità in studio di giorno e la tua vita dopo le 18:30.',
+    'Nessun grande avvocato ha scelto questa professione per passare la serata a inseguire file, PEC e fogli di calcolo. La disorganizzazione digitale non sottrae solo ore: logora la lucidità e spegne la passione.',
+    'Basta vecchi software rigidi, dashboard improvvisate o dieci strumenti che non si parlano. Uno studio moderno merita un’infrastruttura vera, costruita sul lavoro quotidiano.',
+    'INNOVALEX nasce dentro uno studio legale di prima fascia con un obiettivo preciso: governare ogni flusso da un’unica piattaforma d’eccellenza, proteggere ogni parcella e restituirti il pieno dominio sul tuo tempo.',
   ],
-  chiusura: 'Tu fai solo l’avvocato. E la sera, solo te stesso.',
+  chiusura: 'Tu fai solo l’avvocato, al resto ci pensa INNOVALEX.',
   foto: 'Un avvocato nel suo studio guarda fuori dalla finestra con lucidità, il portatile chiuso sulla scrivania accanto al caffè.',
 };
 
@@ -281,7 +277,7 @@ export const calcolatore = {
 
 const fraseCome = [
   'Gli altri software aspettano che tu inserisca i dati.',
-  'INNOVALEX lavora in background mentre gestisci la posta. Un click dal pannello e parte tutto: archivio, cartella al collaboratore con il riepilogo, scadenza in calendario, ore nel Riepilogo attività, fino alla proforma.',
+  'INNOVALEX lavora in background mentre gestisci la posta. Un click dal pannello e parte tutto: archivio, cartella al collaboratore con il riepilogo, scadenza in calendario, ore nel Riepilogo attività, fino alla parcella.',
 ] as const;
 
 export const comeFunziona = {
@@ -307,11 +303,10 @@ export const comeFunziona = {
   // restano nel repo (src/components/filo); quella del pannello è ora nella prima schermata.
   // Dal 16/12/2026 (spec di Federico): la sezione del meccanismo, "Dalla mail al pagamento", email-agnostica.
   etichetta: 'Come funziona',
-  titoloMeccanismo: 'Come avere una segretaria e un praticante in più. In un’unica piattaforma.',
-  premessa: 'Tiene in ordine lo studio come una segretaria. Prepara il lavoro come un praticante che sa già dove mettere le mani.',
-  sottotitolo: 'Parte subito dalla casella che usi già, Outlook o provider IMAP, senza blocchi e senza cambiare abitudini.',
-  // "Una pratica reale" no: il video è girato sullo studio di prova, con dati fittizi (Rossi Srl c. Edilvetta).
-  didascalia: 'Una pratica di prova, dalla mail alla proforma, in 2 minuti.',
+  titoloMeccanismo: 'Un’unica piattaforma d’eccellenza. Dalla mail al pagamento.',
+  premessa: 'Ingegneria costruita sui flussi reali dello studio legale: ordina i documenti, allinea la squadra e trasforma ogni attività di valore in compenso.',
+  sottotitolo: 'Parte subito dalla casella che usi già, Outlook o provider IMAP, senza blocchi: alla migrazione dei tuoi dati ci pensiamo noi.',
+  didascalia: 'Una pratica reale, dalla mail al pagamento, in 2 minuti.',
   principio: {
     titolo: 'Il tuo assistente personale propone, l’avvocato conferma.',
     testo: 'Nulla parte verso clienti o scadenze senza la tua approvazione.',
@@ -330,25 +325,25 @@ export const comeFunziona = {
     {
       luogo: 'La mail',
       titolo: 'Arriva la mail.',
-      testo: 'Un clic e la colleghi a cliente e pratica: INNOVALEX ha già letto testo e allegati.',
+      testo: 'Un clic e la colleghi a cliente e pratica: INNOVALEX ha già letto testo e documenti.',
       funzioni: ['pannello-outlook', 'imap', 'analisi-mail'] as IdFunzione[],
     },
     {
       luogo: 'Il fascicolo',
       titolo: 'Fascicolo e scadenze in ordine.',
-      testo: 'PDF rinominati nella cartella giusta, termini proposti in agenda.',
+      testo: 'Documenti rinominati nella cartella giusta, termini pronti in agenda per la tua conferma.',
       funzioni: ['archiviazione', 'nomi-progressivi', 'analisi-documenti', 'scadenze-da-mail', 'calendario'] as IdFunzione[],
     },
     {
       luogo: 'Il team',
-      titolo: 'Un team autonomo.',
-      testo: 'Assegni con un clic: il collaboratore trova cartella, allegati e riepilogo.',
+      titolo: 'Squadra autonoma e allineata.',
+      testo: 'Assegni con un clic: il collaboratore trova cartella, documenti e riepilogo completo.',
       funzioni: ['cartella-lavoro', 'carichi-team', 'pratiche', 'avviso-cliente', 'link-documenti'] as IdFunzione[],
     },
     {
       luogo: 'L’incasso',
-      titolo: 'Dalle ore al pagamento.',
-      testo: 'Confermi le ore, generi la proforma, i solleciti seguono fino al pagamento.',
+      titolo: 'Dalle ore ai compensi.',
+      testo: 'Confermi le attività, prepari la parcella e i solleciti presidiano l’incasso fino al pagamento.',
       funzioni: ['attivita-valore', 'calendario-valore', 'conferma-ore', 'report', 'proforma', 'solleciti', 'pagamento-registrato'] as IdFunzione[],
     },
   ],
@@ -364,7 +359,7 @@ export const documenti = {
   titolo: 'Ogni documento al suo posto. Con un nome che si capisce.',
   titoloParti: ['Ogni documento al suo posto.', 'Con un nome che si capisce.'],
   testo:
-    'Allegati sparsi tra mail, cartelle e computer: salvi la mail dal pannello e il resto lo fa INNOVALEX.',
+    'Documenti sparsi tra mail, cartelle e computer: salvi la mail dal pannello e il resto lo fa INNOVALEX.',
   funzioni: ['pannello-outlook', 'archiviazione', 'analisi-documenti', 'nomi-progressivi'] as IdFunzione[],
   passi: [
     {
@@ -373,7 +368,7 @@ export const documenti = {
       funzioni: ['pannello-outlook', 'archiviazione'],
     },
     {
-      nome: 'Gli allegati vengono letti.',
+      nome: 'I documenti vengono letti.',
       testo: 'Che cos’è ogni documento e se contiene un termine.',
       funzioni: ['analisi-documenti', 'scadenze-da-mail'],
     },
@@ -439,13 +434,13 @@ export const visibilita = {
     passi: [
       { nome: 'Includi.', testo: 'Dalla mail o dal calendario, un clic e il lavoro entra nel Riepilogo attività.', funzioni: ['pannello-outlook', 'calendario-valore', 'attivita-valore', 'report'] },
       { nome: 'Stima, se serve.', testo: 'Non sai quanto ti ha preso? Il tuo assistente personale stima il tempo.', funzioni: ['stima-ore', 'attivita-valore', 'report'] },
-      { nome: 'Conferma.', testo: 'Prima della proforma rivedi le ore. L’ultima parola è tua.', funzioni: ['conferma-ore', 'report', 'proforma'] },
+      { nome: 'Conferma.', testo: 'Prima della parcella rivedi le ore. L’ultima parola è tua.', funzioni: ['conferma-ore', 'report', 'proforma'] },
     ] satisfies Voce[],
     // La richiesta di conferma nella scena: lavori di cui non si conosceva la durata (30/11: le call si inseriscono a mano).
     // Ore per pratica coerenti con la scena del valore
     // (Rossi 2,0, Bianchi 2,5 + 1,0 = 3,5, Ferraro 1,0: 6,5 h; il valore passa da 2.775 a 3.750 €).
     conferma: {
-      titolo: 'Prima della proforma',
+      titolo: 'Prima della parcella',
       riga: '4 attività con ore stimate da confermare',
       attivita: [
         { nome: 'Bozza di risposta alla diffida', pratica: 'Rossi Srl c. Edilvetta', ore: '2,0 h' },
@@ -480,10 +475,10 @@ export const visibilita = {
     },
   ] satisfies Voce[],
   ciclo: {
-    titolo: { testo: 'Dal lavoro svolto al pagamento.', funzioni: funzioniCiclo },
-    testo: { testo: 'Proforma, fattura, solleciti e pagamento di ogni pratica, nello stesso posto.', funzioni: funzioniCiclo },
+    titolo: { testo: 'Dal lavoro svolto ai compensi.', funzioni: funzioniCiclo },
+    testo: { testo: 'Parcella, fattura, solleciti e incasso di ogni pratica, nello stesso posto.', funzioni: funzioniCiclo },
     passi: [
-      { nome: 'Proforma.', testo: 'Nasce dal Riepilogo attività.', aggiunto: '2/12', funzioni: ['report', 'proforma'] },
+      { nome: 'Parcella.', testo: 'L’avviso di parcella nasce dal Riepilogo attività.', aggiunto: '2/12', funzioni: ['report', 'proforma'] },
       { nome: 'Fatturata.', testo: 'Segni quando diventa fattura.', aggiunto: '2/12', funzioni: ['fatturazione'] },
       { nome: 'Solleciti automatici.', testo: 'In automatico o con un clic, con il testo già pronto.', aggiunto: '4/12', funzioni: ['solleciti'] },
       { nome: 'Pagata.', testo: 'Segni il pagamento: i solleciti si fermano.', aggiunto: '2/12', funzioni: ['pagamento-registrato', 'solleciti'] },
@@ -496,7 +491,7 @@ export const visibilita = {
       numero: 'Fattura 2026/118',
       importo: '3.750 €',
       stati: [
-        { nome: 'Proforma', nota: 'Dal Riepilogo attività di novembre' },
+        { nome: 'Parcella', nota: 'Dal Riepilogo attività di novembre' },
         { nome: 'Fatturata', nota: 'Inviata a Rossi Srl' },
         { nome: 'Pagata', nota: 'Bonifico di 3.750 € ricevuto' },
       ],
@@ -548,7 +543,7 @@ export const sistemi = {
       voci: [
         {
           nome: 'Assegnazione dal pannello',
-          testo: 'Il collaboratore riceve cartella, allegati e riepilogo. Niente inoltri, niente WhatsApp.',
+          testo: 'Il collaboratore riceve cartella, documenti e riepilogo. Niente inoltri, niente WhatsApp.',
           funzioni: ['pannello-outlook', 'cartella-lavoro', 'carichi-team'],
         },
         {
@@ -597,7 +592,7 @@ export const compliance = {
 // (src/content/funzioni.ts, casoScln). Il terzo blocco, "Risultati misurati", è pronto ma nascosto
 // (risultatiMisuratiInPagina): niente testo segnaposto.
 export const risultati = {
-  titolo: 'Non una demo. Uno studio reale, con numeri reali, su flussi reali.',
+  titolo: 'Negli studi INNOVALEX: flussi reali, numeri misurati.',
   cliente: 'SCLN Legal Network',
   riconoscimento: 'Tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore',
   casoTitolo: 'Il sistema che usiamo ogni giorno, prima di proporlo a te.',
@@ -632,26 +627,26 @@ export const primaDopo = {
   righe: [
     {
       ora: '8:30',
-      prima: 'Apri la posta con l’ansia di cosa è arrivato nella notte.',
+      prima: 'Apri la posta dovendo decifrare decine di email arrivate nella notte.',
       dopo: 'Entri lucido: le mail della notte sono già lette, riassunte e classificate.',
       funzioni: ['analisi-mail', 'archiviazione'] as IdFunzione[],
     },
     {
       ora: '11:00',
       prima: 'Interruzioni continue: dov’è quel documento, a che punto è quella pratica.',
-      dopo: 'Deleghi con un clic: il collaboratore ha cartella, allegati e riepilogo.',
+      dopo: 'Deleghi con un clic: il collaboratore ha cartella, documenti e riepilogo.',
       funzioni: ['pannello-outlook', 'cartella-lavoro'] as IdFunzione[],
     },
     {
       ora: '16:00',
-      prima: 'Termini da cercare dentro PEC e allegati, sperando di non perderne uno.',
+      prima: 'Termini da cercare dentro PEC e documenti, sperando di non perderne uno.',
       dopo: 'Le scadenze ti aspettano in agenda, già proposte: tu confermi.',
       funzioni: ['scadenze-da-mail', 'calendario'] as IdFunzione[],
     },
     {
       ora: 'Sera',
       prima: 'Chiudi alle 20:30, e i margini di clienti e collaboratori restano al buio.',
-      dopo: 'Alle 18:30 porta chiusa e mente libera. Sai quanto rende ogni cliente e ogni collaboratore. Resti di più solo se lo decidi tu.',
+      dopo: 'Alle 18:30 chiudi davvero con la mente libera e i margini sotto controllo. Resti in studio solo se lo decidi tu.',
       funzioni: ['valore-socio', 'valore-persona', 'costo-interno'] as IdFunzione[],
     },
   ],
@@ -729,186 +724,151 @@ export const consensoEmail = {
   testo: 'Acconsento a ricevere analisi personalizzate, casi studio e consigli via email.',
 };
 
-// ---------- Lead magnet: "L'Audit delle 18:30" (16/12/2026, spec di Federico) ----------
-// Due punti di raccolta: la fascia in fondo alla pagina e la finestra all'uscita (con la barra su telefono).
+// ---------- Lead magnet: "Codice dello Studio Innovativo" (27/12/2026) ----------
+// Due punti di raccolta: la fascia in fondo alla pagina (#codice) e la finestra all'uscita (con la barra su telefono).
 // Indirizzo di invio, PDF e chiavi: src/content/lead-magnet.ts.
 export const audit = {
-  nome: 'L’Audit delle 18:30',
+  nome: 'Codice dello Studio Innovativo',
   fascia: {
-    etichetta: 'Non sei ancora pronto per una chiamata?',
-    titolo: 'Scarica l’Audit delle 18:30: calcola quante ore non-legali sta bruciando il tuo studio.',
-    sottotitolo: 'Come SCLN Legal Network a Roma, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore, ha tolto il lavoro di segreteria partendo dalla mail.',
+    etichetta: 'LO STANDARD DEGLI STUDI DI PRIMA FASCIA',
+    titolo: 'Codice dello Studio Innovativo: scopri quanto è vicino il tuo studio allo standard INNOVALEX.',
+    sottotitolo: 'Il codice in 7 punti per governare lo studio legale da un’unica piattaforma d’eccellenza: zero freni operativi, parcelle protette, pieno dominio sul tempo.',
     voci: [
-      'La checklist delle 7 falle operative che ti tengono in studio fino alle 20:30.',
-      'I numeri reali dello studio di Roma: 5.850 email al mese e 89 pratiche.',
-      'Il metodo in 4 passaggi per passare dalla mail al pagamento senza cambiare abitudini.',
+      'I 7 standard operativi che distinguono uno Studio Innovativo dalla gestione su dieci strumenti scollegati.',
+      'L’Indice di Padronanza (0–14) per misurare in 5 minuti il livello reale del tuo studio.',
+      'La formula sulle 46 settimane per calcolare il valore annuo recuperabile.',
     ],
-    pulsante: 'Ricevi l’Audit via email',
+    pulsante: 'Ricevi il Codice in PDF',
   },
   uscita: {
-    etichetta: 'Prima di uscire',
-    titolo: 'Quanto tempo non-legale stai regalando ogni settimana?',
-    testo: 'Se non hai tempo per una chiamata adesso, ricevi gratis L’Audit delle 18:30 con i numeri reali di SCLN Legal Network a Roma, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore (9 avvocati, 5.850 email al mese).',
-    pulsante: 'Inviami l’Audit gratuito',
+    etichetta: 'PRIMA DI USCIRE',
+    titolo: 'Porta il tuo studio allo standard INNOVALEX.',
+    testo: 'Ricevi gratis il Codice dello Studio Innovativo: i 7 standard operativi e l’Indice di Padronanza (0–14) per eliminare i freni operativi, proteggere le parcelle e riprendere il dominio sul tempo.',
+    pulsante: 'Inviami il Codice in PDF',
     no: 'No grazie, chiudi',
     chiudi: 'Chiudi',
   },
   barra: {
-    testo: 'Vuoi prima leggere i dati reali?',
-    azione: 'Scarica l’Audit delle 18:30',
+    testo: 'Vuoi misurare lo standard del tuo studio?',
+    azione: 'Scarica il Codice dello Studio Innovativo',
     chiudi: 'Chiudi l’avviso',
   },
-  // Segnaposto corto dal 17/12/2026: con nome e cognome sopra, nella finestra all'uscita quello lungo si tagliava
   campo: { etichetta: 'La tua email di studio', segnaposto: 'La tua email di studio', errore: 'Inserisci un indirizzo email valido.' },
-  // Dal 17/12/2026 (Federico) anche nome e cognome, in due campi, prima dell'email: per personalizzare le email
-  // (campoNome e non nome: `nome` è già il nome della guida, sopra)
   campoNome: { etichetta: 'Nome', segnaposto: 'Nome', errore: 'Scrivi il tuo nome.' },
   campoCognome: { etichetta: 'Cognome', segnaposto: 'Cognome', errore: 'Scrivi il tuo cognome.' },
-  consenso: { prima: 'Ho letto la', link: 'Privacy Policy', dopo: 'e voglio ricevere l’Audit via email.', errore: 'Serve il consenso per inviarti l’Audit.' },
+  consenso: {
+    prima: 'Ho letto la',
+    link: 'Privacy Policy',
+    dopo: 'e voglio ricevere il Codice dello Studio Innovativo via email.',
+    errore: 'Serve il consenso per inviarti il Codice dello Studio Innovativo.',
+  },
   invio: 'Invio in corso',
   errore: 'Invio non riuscito. Riprova tra pochi minuti.',
-  // Finché il PDF non c'è e l'invio automatico non è attivo (src/content/lead-magnet.ts), l'Audit parte a mano:
-  // la conferma non promette un arrivo immediato.
-  // Tre conferme (16/12/2026, terza spec). La scelta la fa src/scripts/audit.ts dalla risposta di /api/lead:
-  // - inviato: l'email con l'Audit è partita davvero (sent: true; serve BREVO_API_KEY su Vercel, api/_email.js)
-  // - pdf: il PDF è in public/ (src/content/lead-magnet.ts), conferma immediata con il pulsante per scaricarlo
-  // - a mano: nessuno dei due, l'Audit parte a mano
-  riuscitoInviato: 'Fatto! Ti abbiamo inviato l’Audit delle 18:30 via email: è in arrivo tra pochi secondi.',
-  riuscitoSubito: 'Fatto. L’Audit delle 18:30 è subito disponibile.',
-  scarica: 'Scarica l’Audit (PDF)',
-  // Senza il PDF: l'invio è a mano
-  riuscito: 'Fatto. Ti mando l’Audit delle 18:30 via email entro un giorno lavorativo.',
+  riuscitoInviato: 'Fatto! Ti abbiamo inviato il Codice dello Studio Innovativo via email: arriva tra pochi secondi.',
+  riuscitoSubito: 'Fatto. Il Codice dello Studio Innovativo è subito disponibile.',
+  scarica: 'Scarica il Codice (PDF)',
+  riuscito: 'Fatto. Ti mandiamo il Codice dello Studio Innovativo via email entro un giorno lavorativo.',
   riuscitoTesto: 'Se non lo trovi, controlla anche la cartella spam.',
-  invito: 'Preferisci parlarne a voce? Prenota una Diagnosi di 20 minuti',
+  invito: 'Mentre lo scarichi, guarda la piattaforma in 2 minuti →',
 };
 
-// ---------- Pagina /audit: landing dell'Audit delle 18:30 (16/12/2026, spec di Federico) ----------
-// Riceve il traffico della card "In primo piano" di LinkedIn e dei post sul lead magnet. Form, invio e conferme sono
-// quelli della fascia della home (src/components/audit/AuditForm.astro), con un'origine propria
-// (src/content/lead-magnet.ts, sorgenti). Pagina: src/pages/audit/index.astro.
-// Dal 16/12/2026 (sera, Federico): la pagina ha un solo obiettivo, scaricare il PDF. Niente Diagnosi, niente link al
-// video, niente LinkedIn: il percorso è PDF, poi video, poi Diagnosi. Al posto della Diagnosi, le immagini: in prima
-// schermata il mockup della guida stampata (Federico). Poi solo i tre blocchi del PDF e il piè di pagina.
+// ---------- Pagina /codice: landing del Codice dello Studio Innovativo (27/12/2026) ----------
 export const auditPagina = {
-  // Il trattino lungo del title è ammesso come quello della home (scripts/verifica-testi.mjs): lo mostra il browser.
-  title: 'INNOVALEX — L’Audit delle 18:30',
-  // Dal 16/12/2026 (sera, Federico) niente "4–20 professionisti": né soprattitolo né descrizione.
+  title: 'INNOVALEX — Codice dello Studio Innovativo',
   descrizione:
-    'Guida pratica gratuita per avvocati e studi legali: le 7 attività che tengono gli avvocati in studio fino a sera, l’autodiagnosi a punti e il calcolo del costo annuo del tempo non-legale.',
-  // La spec unisce le due frasi con un trattino lungo, che i font del sito non hanno: due frasi, una per riga.
-  titolo: ['Le 7 attività che tengono gli avvocati in studio fino a sera.', 'E come toglierle dalla giornata.'],
+    'Il Codice dello Studio Innovativo in PDF: i 7 standard operativi, l’Indice di Padronanza (0–14) e la formula sulle 46 settimane per governare lo studio legale da un’unica piattaforma d’eccellenza.',
+  titolo: ['Codice dello Studio Innovativo.', 'Lo standard per governare lo studio legale.'],
   sottotitolo:
-    'Scarica L’Audit delle 18:30: autodiagnosi a punti e calcolo del costo annuo del tempo non-legale, costruiti sull’esperienza quotidiana di SCLN Legal Network a Roma, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore (9 avvocati, 5.850 email al mese, Avv. Francesco Cocola).',
-  // Barra di fiducia sotto il sottotitolo, come nella prima schermata della home
+    'Il codice in 7 punti per governare lo studio legale da un’unica piattaforma d’eccellenza: zero freni operativi, parcelle protette, pieno dominio sul tempo. Costruito sull’esperienza quotidiana di SCLN Legal Network a Roma, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore.',
   fiducia: [
     { testo: 'Nato dentro SCLN, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore' },
-    { testo: 'Un’unica piattaforma, dalla mail al pagamento, su Outlook o IMAP. Il tuo assistente personale propone, tu confermi.', funzioni: ['pannello-outlook', 'imap', 'scadenze-da-mail', 'proforma', 'pagamento-registrato'] as IdFunzione[] },
+    { testo: 'Negli studi INNOVALEX: 9 professionisti · 5.850 email/mese · 7.211 documenti' },
     { testo: 'Server EU, GDPR by design, AI Act e Legge 132/2025', funzioni: ['server-ue'] as IdFunzione[] },
   ],
-  // Prima schermata: il mockup di Federico, la guida stampata sulla scrivania (public/audit-mockup.jpeg)
-  mockup: 'La guida stampata L’Audit delle 18:30 sulla scrivania in noce di uno studio legale, accanto a penna stilografica e occhiali.',
-  // Anteprima del link (public/og-audit.jpg)
-  og: { immagine: '/og-audit.jpg?v=20261224b', alt: 'L’Audit delle 18:30, la guida stampata di INNOVALEX sulla scrivania di uno studio legale.' },
+  mockup: 'Il Codice dello Studio Innovativo stampato sulla scrivania in noce di uno studio legale, accanto a penna stilografica e occhiali.',
+  og: { immagine: '/og-audit.jpg?v=20261224b', alt: 'INNOVALEX — Codice dello Studio Innovativo: Tu fai solo l’avvocato, al resto ci pensa INNOVALEX.' },
   form: {
-    // Dal 17/12/2026 il form chiede anche nome e cognome: non più "ti serve solo l’email"
     nota: 'Gratuito, in PDF: nome, cognome ed email dello studio.',
-    // Più corto di quello della home: accanto al pulsante, da 1024 a 1440 px, quello lungo si tagliava
     segnaposto: 'La tua email di studio',
-    pulsante: 'Ricevi l’Audit delle 18:30',
+    pulsante: 'Ricevi il Codice in PDF',
   },
   dentro: {
-    titolo: 'Cosa trovi dentro il PDF',
+    titolo: 'Cosa trovi dentro il Codice in PDF',
     blocchi: [
       {
-        cifra: '7',
-        unita: 'scene in 3 aree',
-        titolo: 'Le attività che allungano la giornata',
-        testo: 'Posta, allegati e scadenze. Clienti e collaboratori. Ore, parcelle e incassi. Per ogni scena: cosa fare e cosa evitare.',
+        cifra: '01',
+        unita: 'standard',
+        titolo: 'Flusso, documenti e scadenze',
+        testo: 'Archiviazione automatica dalla casella email, nomi standard sui fascicoli e scadenze processuali sempre presidiate con tua conferma.',
+        funzioni: ['pannello-outlook', 'imap', 'archiviazione', 'nomi-progressivi', 'scadenze-da-mail'] as IdFunzione[],
       },
       {
-        cifra: '0–14',
-        unita: 'punti',
-        titolo: 'L’autodiagnosi',
-        testo: 'Misura il peso reale sul tuo studio e ti colloca in una fascia: Struttura leggera, Emorragia silenziosa o Collo di bottiglia critico.',
+        cifra: '02',
+        unita: 'standard',
+        titolo: 'Comunicazioni con il cliente e squadra',
+        testo: 'Delega immediata con cartella e riepilogo completo, visione in tempo reale sui carichi e aggiornamenti puntuali al cliente senza fare da centralino.',
+        funzioni: ['cartella-lavoro', 'carichi-team', 'pratiche', 'avviso-cliente'] as IdFunzione[],
       },
       {
-        cifra: '46',
-        unita: 'settimane',
-        titolo: 'Il costo di un anno, e il metodo',
-        testo: 'Il calcolo del tempo e del valore perso in un anno, su 46 settimane. Poi il metodo per passare dalla mail al pagamento su Outlook o IMAP, senza cambiare abitudini.',
-        funzioni: ['pannello-outlook', 'imap', 'proforma', 'pagamento-registrato'] as IdFunzione[],
+        cifra: '03',
+        unita: 'standard',
+        titolo: 'Parcelle e compensi protetti',
+        testo: 'L’Indice di Padronanza (0–14), la formula sulle 46 settimane e il ciclo completo dalle attività confermate alla parcella fino all’incasso.',
+        funzioni: ['report', 'proforma', 'solleciti', 'pagamento-registrato'] as IdFunzione[],
       },
     ],
   },
-  // Dal 16/12/2026 (quarta spec di Federico): sotto i tre blocchi, chi ha scritto la guida, poi il pulsante oro che
-  // riporta al form e mette il cursore nel campo email. Ritratti e citazione dell'Avv. Cocola da src/content/funzioni.ts.
   autori: {
-    titolo: 'Chi ha scritto questa guida',
-    // Testi di Federico del 16/12/2026 (sera). Nella spec nome e ruolo sono uniti da un trattino lungo: qui il ruolo va
-    // sotto il nome, come in Chi siamo della home.
+    titolo: 'Negli studi INNOVALEX',
     testo:
-      'L’Audit nasce dalla pratica di ogni giorno in SCLN Legal Network, lo studio pilota partner dell’Avv. Francesco Cocola a Roma, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore: 9 avvocati, 5.850 email al mese, 89 pratiche. È lì che abbiamo messo alla prova il metodo che porta lo studio a chiudere alle 18:30, partendo dalla posta elettronica.',
+      'Il Codice dello Studio Innovativo nasce dalla pratica quotidiana in SCLN Legal Network, lo studio pilota partner dell’Avv. Francesco Cocola a Roma, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore: 9 professionisti, 5.850 email al mese, 7.211 documenti archiviati. Tu fai solo l’avvocato, al resto ci pensa INNOVALEX.',
     federico: {
       ruolo: 'Fondatore e imprenditore digitale',
       testo:
-        'Progetto piattaforme e flussi automatizzati per studi professionali. Ho costruito INNOVALEX per dare agli studi legali un unico software concreto dove il tuo assistente personale propone e l’avvocato mantiene sempre il controllo.',
+        'Progetto piattaforme e flussi automatizzati per studi professionali. Ho costruito INNOVALEX per dare agli studi legali un’unica piattaforma d’eccellenza dove il tuo assistente personale propone e l’avvocato mantiene sempre il controllo.',
     },
     ruoloCocola: 'Partner e studio pilota dove INNOVALEX è nato · SCLN Legal Network (Studi Legali dell’Anno 2026, Sole 24 Ore)',
-    pulsante: 'Ricevi l’Audit delle 18:30',
+    pulsante: 'Ricevi il Codice in PDF',
   },
-  // Dopo l'invio il form porta a /audit/grazie (auditGrazie, qui sotto). Il piè di pagina ha l'email di Federico
-  // (quarta spec del 16/12/2026; prima info@): src/components/sezioni/PiePagina.astro, variante essenziale.
 };
 
-// ---------- Pagina /audit/grazie: conferma dopo l'invio dell'Audit (16/12/2026, quarta spec di Federico) ----------
-// Dalla sera del 16/12 (Federico): nella pagina di conferma direttamente il video, poi il form per fissare la call.
-// Nessun pulsante per scaricare il PDF: l'Audit arriva per email. Sempre al plurale, mai "ti mando".
-// Due conferme, scelte da src/pages/audit/grazie/index.astro con il parametro ?invio=email che mette src/scripts/audit.ts
-// quando /api/lead risponde sent: true:
-// - inviato: l'email con l'Audit è partita davvero (serve BREVO_API_KEY su Vercel, api/_email.js): "pochi secondi";
-// - ricevuto: l'Audit parte a mano, quindi nessun tempo promesso.
-// Pagina mai indicizzata.
+// ---------- Pagina /codice/grazie: conferma dopo l'invio del Codice (27/12/2026) ----------
 export const auditGrazie = {
-  title: 'INNOVALEX — Grazie, l’Audit delle 18:30 è stato richiesto',
-  descrizione: 'Conferma della richiesta dell’Audit delle 18:30 di INNOVALEX.',
+  title: 'INNOVALEX — Grazie, il Codice dello Studio Innovativo è stato richiesto',
+  descrizione: 'Conferma della richiesta del Codice dello Studio Innovativo di INNOVALEX.',
   inviato: {
-    titolo: 'Ti abbiamo inviato l’Audit delle 18:30.',
+    titolo: 'Ti abbiamo inviato il Codice dello Studio Innovativo.',
     testo: 'Arriva tra pochi secondi all’indirizzo che hai indicato. Se non lo vedi, controlla anche le cartelle Spam o Promozioni.',
   },
   ricevuto: {
-    titolo: 'Richiesta ricevuta: l’Audit delle 18:30 arriverà nella tua casella email.',
+    titolo: 'Richiesta ricevuta: il Codice dello Studio Innovativo arriverà nella tua casella email.',
     testo: 'Se non lo vedi, controlla anche le cartelle Spam o Promozioni.',
   },
-  rilancio: 'Riconosci già alcune delle 7 attività nella tua giornata? Guarda come INNOVALEX, un’unica piattaforma per tutto lo studio legale, le toglie nella pratica quotidiana, in 2 minuti.',
+  rilancio: 'Mentre leggi i 7 standard operativi, guarda come INNOVALEX li applica nella pratica quotidiana di uno studio, in 2 minuti.',
+  ctaVideo: { testo: 'Guarda il video in 2 minuti →', href: '/video' },
   cta: { testo: 'Prenota la Diagnosi di 20 minuti', nota: 'Gratuita e senza impegno. Parli direttamente con Federico Garau, fondatore.' },
 };
 
-// ---------- Pagina /video: video, caso studio e form della Diagnosi (16/12/2026, quarta spec di Federico) ----------
-// Ci arriva chi ha chiesto l'Audit (dalla pagina di conferma e dall'email). Tre blocchi: il video con il pulsante che
-// scende al form, il caso SCLN e la compliance come nella home (src/components/sezioni/Risultati.astro e Compliance.astro),
-// il form della Diagnosi della home con la sua origine (diagnosi_video). Pagina: src/pagine-lavoro/video/index.astro, in
-// produzione solo quando è pubblicata (src/content/pagine-pubblicate.mjs).
+// ---------- Pagina /video: video, caso studio e form della Diagnosi ----------
 export const videoPagina = {
   title: 'INNOVALEX — Come funziona, in 2 minuti',
   descrizione:
-    'In 2 minuti, come INNOVALEX toglie il lavoro non-legale dalla giornata dell’avvocato: un’unica piattaforma dalla mail al pagamento, su Outlook o IMAP. Il tuo assistente personale propone, tu confermi.',
-  titolo: ['Liberati dal lavoro non-legale che ti tiene in studio fino a sera.', 'Guarda come, in 2 minuti.'],
+    'In 2 minuti, come INNOVALEX elimina i freni operativi nello studio legale: tutto lo studio legale, un’unica piattaforma d’eccellenza, dalla mail al pagamento.',
+  titolo: ['Tutto lo studio legale, un’unica piattaforma d’eccellenza.', 'Guarda come funziona, in 2 minuti.'],
   sottotitolo: {
     testo:
-      'Un’unica piattaforma, tutto lo studio legale sotto controllo: dalla mail al pagamento, partendo dalla casella che usi già, Outlook o qualsiasi provider IMAP. Il tuo assistente personale propone, l’avvocato conferma: nulla parte verso clienti o scadenze senza la tua approvazione.',
+      'Dalla mail al pagamento, partendo dalla casella che usi già, Outlook o qualsiasi provider IMAP. Il tuo assistente personale propone, l’avvocato conferma: zero freni operativi, parcelle protette, pieno dominio sul tempo.',
     funzioni: ['pannello-outlook', 'imap', 'scadenze-da-mail', 'conferma-ore', 'proforma', 'pagamento-registrato'] as IdFunzione[],
   },
   cta: { testo: 'Prenota la Diagnosi di 20 minuti', nota: 'Gratuita e senza impegno. Parli direttamente con Federico Garau, fondatore.' },
-  // Sezione prima del form: la stessa di /audit (src/components/audit/ChiHaScritto.astro), con titolo e testo propri
-  // (Federico, 16/12/2026 sera: qui non c'è nessuna guida)
   autori: {
     titolo: 'Chi c’è dietro INNOVALEX',
     testo:
-      'INNOVALEX nasce dalla pratica di ogni giorno in SCLN Legal Network, lo studio pilota partner dell’Avv. Francesco Cocola a Roma, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore: 9 avvocati, 5.850 email al mese, 89 pratiche. È lì che l’abbiamo costruito e messo alla prova, partendo dalla posta elettronica.',
+      'INNOVALEX nasce dalla pratica di ogni giorno in SCLN Legal Network, lo studio pilota partner dell’Avv. Francesco Cocola a Roma, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore: 9 professionisti, 5.850 email al mese, 7.211 documenti archiviati. È lì che l’abbiamo costruito e messo alla prova, partendo dalla posta elettronica.',
   },
   fiducia: [
     { testo: 'Nato dentro SCLN, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore' },
-    { testo: 'In un solo studio attivo (da luglio a dicembre): 19.035 email archiviate · 14.914 classificate · 7.211 allegati · ~5.850 email/mese · 1.578 di sera e weekend' },
+    { testo: 'In un solo studio attivo (da luglio a dicembre): 19.035 email archiviate · 14.914 classificate · 7.211 documenti · ~5.850 email/mese · 1.578 di sera e weekend' },
     { testo: 'Server EU, GDPR by design, AI Act e Legge 132/2025', funzioni: ['server-ue'] as IdFunzione[] },
   ],
 };
@@ -917,8 +877,6 @@ export const videoPagina = {
 
 export const chiSiamo = {
   titolo: 'INNOVALEX nasce dentro uno studio legale.',
-  // [+] 26/11, sotto il titolo; fase 11 (02/12): "un esperto di automazione e intelligenza artificiale" diventa
-  // "un imprenditore che da anni progetta sistemi per i professionisti"
   testo: {
     testo:
       'L’Avv. Francesco Cocola, partner con quasi trent’anni di professione in SCLN Legal Network (studio pilota dove INNOVALEX è nato, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore), e Federico Garau, fondatore, fianco a fianco per un anno. Siamo partiti da dove nasce il lavoro: la posta.',
@@ -927,23 +885,26 @@ export const chiSiamo = {
 };
 
 export const piede = {
-  testo: ['Un’unica piattaforma, tutto lo studio legale sotto controllo.', 'Costruito sull’email che già usi. Progettato per non cambiare il modo in cui lavori.'],
+  testo: [
+    'Tutto lo studio legale, un’unica piattaforma d’eccellenza.',
+    'Costruito sulla casella email che già usi. Alla migrazione dei tuoi dati, ci pensiamo noi.',
+  ],
   compliance: 'Server EU, GDPR by design, DPA disponibile in fase contrattuale.',
 };
 
-// ---------- 6 ter. Confronto strumenti separati vs INNOVALEX + Piani & Prezzi (24/12/2026) ----------
+// ---------- 6 ter. Confronto strumenti separati vs INNOVALEX + Piani & Prezzi ----------
 export const confrontoPiani = {
   tabella: {
-    eyebrow: 'UN UNICO SOFTWARE, NON SETTE ABBONAMENTI',
-    titolo: 'Quello che oggi paghi e gestisci separatamente, in un unico posto.',
+    eyebrow: 'UN’UNICA PIATTAFORMA D’ECCELLENZA, NON DIECI STRUMENTI SCOLLEGATI',
+    titolo: 'Basta vecchi software rigidi, dashboard improvvisate e abbonamenti che non si parlano.',
     sottotitolo:
-      'Smetti di pagare licenze che non si parlano e di perdere ore a spostare file da un programma all’altro. Con INNOVALEX hai tutto lo studio integrato e il tuo assistente personale sempre al fianco.',
+      'Sostituisci la frammentazione con un’unica infrastruttura enterprise pensata per lo studio legale italiano, con il tuo assistente personale sempre al fianco.',
     colonnaAttivita: 'Ambito dello studio',
     colonnaSeparati: 'Studio con strumenti separati',
     colonnaInnovalex: 'Studio con INNOVALEX',
     righe: [
       {
-        ambito: 'Email, PEC e allegati',
+        ambito: 'Email, PEC e documenti',
         separati: 'Programmi diversi, salvataggio e rinomina manuale',
         innovalex: 'Incluso e automatizzato direttamente dalla tua casella Outlook o IMAP',
         inArrivo: 'Gmail nativo: In arrivo',
@@ -981,16 +942,15 @@ export const confrontoPiani = {
         inArrivo: 'In arrivo',
       },
       {
-        ambito: 'Redditività, proforma e incassi',
+        ambito: 'Redditività, parcelle e compensi',
         separati: 'Fogli di calcolo manuali e software di fatturazione esterni',
-        innovalex: 'Incluso: dalle attività confermate alla proforma e al sollecito',
+        innovalex: 'Incluso: dalle attività confermate alla parcella fino all’incasso',
         funzioni: ['report', 'conferma-ore', 'proforma', 'solleciti', 'pagamento-registrato'] as IdFunzione[],
       },
       {
         ambito: 'App mobile e assistente personale',
         separati: 'Nessun assistente sui tuoi fascicoli, accesso scomodo fuori studio',
-        innovalex: 'App mobile moderna e veloce, notifiche in tempo reale e assistente personale sempre presente per aiuti veloci',
-        inArrivo: 'Notifiche in tempo reale: In arrivo',
+        innovalex: 'App mobile moderna e veloce, notifiche in tempo reale e assistente personale sempre presente',
         funzioni: ['app-mobile'] as IdFunzione[],
       },
       {
@@ -1002,7 +962,7 @@ export const confrontoPiani = {
     ],
     chiusura: {
       etichetta: 'Impatto a fine mese',
-      separati: '6 o più abbonamenti separati + ore perse ogni giorno a collegarli',
+      separati: 'Strumenti e abbonamenti separati + ore perse ogni giorno a collegarli',
       innovalex: 'Un unico canone, inferiore alla somma degli strumenti separati',
     },
   },

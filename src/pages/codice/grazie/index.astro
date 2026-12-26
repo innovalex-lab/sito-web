@@ -1,13 +1,7 @@
 ---
-// Pagina /audit/grazie: conferma dopo l'invio del form della pagina /audit (16/12/2026).
-// Dalla sera del 16/12 (Federico): la conferma, direttamente il video di 2 minuti, poi il form della Diagnosi per
-// fissare la call. Nessun pulsante per scaricare il PDF: l'Audit arriva per email. Testi sempre al plurale.
-// - Prima schermata blu notte: a sinistra la conferma (due versioni, src/content/storia.ts, auditGrazie), il rilancio e
-//   il pulsante che scende al form; a destra il video (sotto su telefono), che si comporta come nella home
-//   (src/scripts/video.ts). Stessa impaginazione della pagina /video (src/styles/video.css).
-// - Il form della Diagnosi della home (cellulare obbligatorio, Cal.com da src/content/calendario.ts), con source
-//   "diagnosi_audit_grazie".
-// Mai indicizzata, fuori dalla sitemap.
+// Pagina /codice/grazie: conferma dopo l'invio del form su /codice (27/12/2026).
+// Mostra la conferma, il video demo di 2 minuti, la CTA primaria verso /video ("Guarda il video in 2 minuti →")
+// e il form della Diagnosi di 20 minuti sotto. Mai indicizzata.
 import Base from '../../../layouts/Base.astro';
 import Intestazione from '../../../components/Intestazione.astro';
 import Diagnosi from '../../../components/sezioni/Diagnosi.astro';
@@ -24,7 +18,7 @@ import '../../../styles/video.css';
 
 const v = comeFunziona.video;
 ---
-<Base sito anteprima title={g.title} description={g.descrizione} percorso="/audit/grazie">
+<Base sito anteprima title={g.title} description={g.descrizione} percorso="/codice/grazie">
 
   <div class="pagina-filo">
     <Intestazione essenziale />
@@ -33,7 +27,6 @@ const v = comeFunziona.video;
       <section class="vp-eroe" aria-labelledby="titolo">
         <div class="contenitore vp-eroe-interno">
           <div class="vp-testo">
-            {/* Un solo titolo: il testo dell'invio riuscito è nei data-inviato, lo mette lo script qui sotto */}
             <h1 id="titolo" class="ap-grazie-titolo" data-inviato={g.inviato.titolo}>{g.ricevuto.titolo}</h1>
             <p class="ap-lead" data-inviato={g.inviato.testo}>{g.ricevuto.testo}</p>
             <p class="ap-rilancio-testo ap-grazie-rilancio">{g.rilancio}</p>
@@ -65,11 +58,12 @@ const v = comeFunziona.video;
           </figure>
 
           <div class="vp-azione">
-            <a class="btn btn-oro" href="#contatti" data-cta="audit-grazie-diagnosi">
-              <span>{g.cta.testo}</span>
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            <a class="btn btn-oro" href={g.ctaVideo.href} data-cta="codice-grazie-video">
+              <span>{g.ctaVideo.testo}</span>
             </a>
-            <p class="vp-azione-nota">{g.cta.nota}</p>
+            <p class="vp-azione-nota">
+              <a class="audit-link" href="#contatti" data-cta="codice-grazie-diagnosi">{g.cta.testo}</a> · {g.cta.nota}
+            </p>
           </div>
         </div>
       </section>
@@ -83,7 +77,6 @@ const v = comeFunziona.video;
     import '../../../scripts/video';
     import '../../../scripts/statistiche';
 
-    // L'Audit è partito davvero per email: la conferma lo dice
     if (new URLSearchParams(location.search).get('invio') === 'email') {
       document.querySelectorAll<HTMLElement>('[data-inviato]').forEach((e) => (e.textContent = e.dataset.inviato!));
     }

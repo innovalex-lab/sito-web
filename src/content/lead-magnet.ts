@@ -1,5 +1,5 @@
-// Lead magnet "L'Audit delle 18:30" (16/12/2026, spec di Federico): configurazione dei due form (fascia in fondo alla
-// pagina e finestra all'uscita) e del comportamento della finestra. I testi sono in src/content/storia.ts (audit).
+// Lead magnet "Codice dello Studio Innovativo" (27/12/2026): configurazione dei form (fascia #codice, finestra
+// all'uscita e pagina /codice). I testi sono in src/content/storia.ts (audit, auditPagina, auditGrazie).
 //
 // DOVE METTERE IL PDF DEFINITIVO
 // 1. Il file: in public/audit/ (per esempio public/audit/innovalex-audit-18-30.pdf). Sarà online a
@@ -22,7 +22,7 @@ export const leadMagnet = {
   // riceve un POST JSON { email, consenso, source, page, timestamp } e deve rispondere { ok: true }.
   endpoint: '/api/lead',
   // Percorso pubblico del PDF, da mettere in public/ con questo nome (src/components/audit/AuditForm.astro).
-  pdf: '/audit/innovalex-audit-18-30.pdf',
+  pdf: '/codice/INNOVALEX_Codice_dello_Studio_Innovativo.pdf',
   // Origine di ogni form, inviata come `source`: così si vede da dove converte di più. Dal 16/12/2026 anche il form
   // della pagina /audit. Una sorgente nuova va aggiunta anche in api/lead.js (ORIGINI_AUDIT).
   sorgenti: {
@@ -36,9 +36,8 @@ export const leadMagnet = {
     // Il form della Diagnosi nella pagina di conferma dell'Audit (/audit/grazie)
     diagnosiGrazie: 'diagnosi_audit_grazie',
   },
-  // Pagina di conferma dopo il form della pagina /audit (src/pages/audit/grazie/index.astro); ?invio=email se l'Audit è
-  // partito davvero per email (sent: true da /api/lead)
-  grazie: '/audit/grazie',
+  // Pagina di conferma dopo il form della pagina /codice (src/pages/codice/grazie/index.astro)
+  grazie: '/codice/grazie',
   // Chiavi in localStorage. `mostrataIl`: quando è comparsa l'ultima volta la finestra o la barra (al massimo una volta
   // ogni `frequenzaGiorni`). `convertitoIl`: Diagnosi o Audit già inviati, da questo browser: niente più finestra.
   chiavi: { mostrataIl: 'innovalex_exit_shown_at', convertitoIl: 'innovalex_converted_at' },

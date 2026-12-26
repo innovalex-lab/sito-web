@@ -17,7 +17,7 @@ export const funzioni = {
   'pannello-outlook': { nome: 'Pannello in Outlook: cliente, pratica, assegnazione, ore', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   'analisi-mail': { nome: 'Analisi dell’assistente personale su ogni mail: tipo, urgenza, cliente', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   'scadenze-da-mail': { nome: 'Scadenze trovate nelle mail, proposte e confermate dal pannello', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
-  archiviazione: { nome: 'Archiviazione di mail e allegati in PDF per cliente e pratica', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
+  archiviazione: { nome: 'Archiviazione di mail e documenti in PDF per cliente e pratica', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   'nomi-progressivi': { nome: 'Nomi dei file con numerazione progressiva per pratica', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   'cartella-lavoro': { nome: 'Cartella di lavoro con riepilogo dell’assistente personale e avviso al collaboratore', stato: 'attiva', fonte: 'Federico, 24/11/2026' },
   report: { nome: 'Riepilogo attività per cliente e pratica', stato: 'attiva', fonte: 'Federico, 29/11/2026' },
@@ -177,7 +177,7 @@ export const casoScln = {
   ] as { valore: string; etichetta: string; stato: StatoDato; fonte: string }[],
   // Risultati misurati: in evidenza 7.211 allegati archiviati e 1.578 email della sera e del weekend; eliminata 88 assegnazioni.
   misurati: [
-    { valore: '7.211', etichetta: 'allegati archiviati', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN', evidenza: true },
+    { valore: '7.211', etichetta: 'documenti archiviati', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN', evidenza: true },
     { valore: '1.578', etichetta: 'email della sera e del weekend, già in ordine al mattino', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN', evidenza: true },
     { valore: '19.035', etichetta: 'email archiviate in PDF', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
     { valore: '14.914', etichetta: 'email lette, riassunte e classificate', stato: 'confermato', fonte: 'Federico, 04/12/2026, dati SCLN' },
@@ -244,17 +244,17 @@ export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: str
   {
     d: 'Abbiamo già una segretaria che gestisce email e PEC. Serve comunque?',
     // Sito finale (04/12/2026): risposta nuova di Federico
-    r: 'Sì. Smette di rinominare allegati e archiviare mail, e si dedica a clienti, agenda e cancelleria.',
+    r: 'Sì. Smette di rinominare documenti e archiviare email, e si dedica a clienti, agenda e cancelleria.',
     funzioni: ['archiviazione', 'nomi-progressivi'],
     modificato: '4/12',
   },
   {
-    // 16/12/2026: senza la parola "gestionale"; 24/12/2026: allineata al posizionamento piattaforma unica vs strumenti separati
-    d: 'Dobbiamo abbandonare subito i programmi che usiamo?',
-    r: 'No, non sei obbligato a spegnere tutto il primo giorno. Parti subito dalla tua casella email e, mano a mano che porti i flussi dentro INNOVALEX, elimini gli abbonamenti doppi e risparmi rispetto agli strumenti separati.',
+    // 27/12/2026: allineata al posizionamento di unica piattaforma d'eccellenza
+    d: 'Dobbiamo abbandonare i programmi che usiamo?',
+    r: 'Parti subito dalla tua casella email senza bloccare lo studio. Poi puoi dismettere uno dopo l’altro i vecchi software e gli strumenti scollegati, perché INNOVALEX li riunisce in un’unica piattaforma.',
     funzioni: ['report', 'pratiche', 'crm', 'scadenze-da-mail'],
     aggiunto: '29/11',
-    domandaModificata: '24/12',
+    domandaModificata: '27/12',
   },
   {
     d: 'Funziona anche se non lavoriamo a ore?',
@@ -266,12 +266,12 @@ export const faq: { d: string; r: string; funzioni: IdFunzione[]; aggiunto?: str
     nuova: true,
   },
   {
-    // Sito finale (04/12/2026): domanda e risposta nuove di Federico
-    d: 'Si può generare la proforma dal Riepilogo attività?',
-    r: 'Sì. Confermi le ore, INNOVALEX prepara Riepilogo attività e proforma e li invii con un clic. Se il pagamento tarda partono i solleciti, automatici o con un clic.',
+    // 27/12/2026: lessico parcella / avviso di parcella
+    d: 'Si può preparare la parcella direttamente dal Riepilogo attività?',
+    r: 'Sì. Confermi le attività, INNOVALEX prepara il Riepilogo attività e l’avviso di parcella e li invii con un clic. Se il pagamento tarda partono i solleciti, automatici o su tua conferma.',
     funzioni: ['conferma-ore', 'report', 'proforma', 'invio-proforma', 'solleciti'],
     aggiunto: '4/12',
-    domandaModificata: '4/12',
+    domandaModificata: '27/12',
   },
   {
     d: 'I collaboratori si sentiranno controllati?',

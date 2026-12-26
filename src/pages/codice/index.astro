@@ -1,17 +1,9 @@
 ---
-// Pagina /audit: landing dell'Audit delle 18:30 (16/12/2026, spec di Federico). Riceve il traffico della card
-// "In primo piano" di LinkedIn e dei post sul lead magnet. Un solo obiettivo: scaricare il PDF (Federico, sera del
-// 16/12: il percorso è PDF, poi video, poi Diagnosi; qui niente Diagnosi e nessun link che porti fuori dalla pagina).
-// 1. prima schermata blu notte, a tutta larghezza come la home: H1, sottotitolo, form dell'Audit e barra di fiducia a
-//    sinistra; a destra il mockup di Federico (la guida stampata sulla scrivania) che emerge dal blu notte, senza cornice;
-// 2. cosa c'è dentro il PDF: tre blocchi affiancati, da sinistra a destra;
-// 3. chi ha scritto la guida (Federico e l'Avv. Cocola, SCLN, INNOVALEX nato sulla casella email) e il pulsante oro che
-//    riporta al form e mette il cursore nel campo email (quarta spec del 16/12/2026); poi il piè di pagina.
-// Dalla sera del 16/12 (Federico): pagina semplicissima, niente foto delle 18:30 e niente secondo form.
-// Dopo l'invio si va a /audit/grazie, che rilancia verso /video (src/pages/audit/grazie/index.astro).
-// Intestazione e piè di pagina nella variante essenziale: logo senza link, Privacy e Cookie in una nuova scheda.
-// Testi in src/content/storia.ts (auditPagina), origini dei form in src/content/lead-magnet.ts.
-// Niente finestra all'uscita e niente barra su telefono: qui l'Audit è già il contenuto della pagina.
+// Pagina /codice: landing del Codice dello Studio Innovativo (27/12/2026).
+// 1. Prima schermata scura (Antracite -> Porpora): H1, sottotitolo, form del Codice, barra di fiducia e mockup stampato.
+// 2. Cosa trovi dentro il Codice in PDF: i 3 blocchi (Flusso, documenti e scadenze; Comunicazioni e squadra; Parcelle e compensi).
+// 3. Prova concreta "Negli studi INNOVALEX" (Federico e Avv. Cocola, 9 professionisti, 5.850 email/mese, 7.211 documenti)
+//    + CTA oro che riporta al form.
 import Base from '../../layouts/Base.astro';
 import Intestazione from '../../components/Intestazione.astro';
 import AuditForm from '../../components/audit/AuditForm.astro';
@@ -21,7 +13,6 @@ import { auditPagina as p } from '../../content/storia';
 import { leadMagnet } from '../../content/lead-magnet';
 import ChiHaScritto from '../../components/audit/ChiHaScritto.astro';
 import { verificaPerBuild, produzione } from '../../content/verifica';
-// Stessi fogli e stesso ordine della home, più quello della pagina
 import '../../styles/filo.css';
 import '../../styles/sezioni.css';
 import '../../styles/storia.css';
@@ -29,11 +20,9 @@ import '../../styles/griglia.css';
 import '../../styles/conversione.css';
 import '../../styles/audit.css';
 
-// Le frasi con funzioni (auditPagina compresa) passano dalla stessa verifica della home: in produzione ferma la build.
 const avvisi = verificaPerBuild();
-
 ---
-<Base sito title={p.title} description={p.descrizione} og ogImmagine={p.og.immagine} ogAlt={p.og.alt} percorso="/audit">
+<Base sito title={p.title} description={p.descrizione} og ogImmagine={p.og.immagine} ogAlt={p.og.alt} percorso="/codice">
 
   <div class="pagina-filo">
     <Intestazione essenziale />
@@ -53,8 +42,6 @@ const avvisi = verificaPerBuild();
             </div>
           </div>
 
-          {/* Il mockup. Da 1024 px copre la parte destra della sezione e sfuma nel blu notte, senza cornice; sotto i
-              1024 px viene subito dopo il form, a tutta larghezza, sfumato sopra e sotto (src/styles/audit.css) */}
           <picture class="ap-mockup">
             <source type="image/avif" srcset="/hero/audit-mockup-768.avif 768w, /hero/audit-mockup-1152.avif 1152w" sizes="(min-width: 1024px) 54vw, 100vw" />
             <source type="image/webp" srcset="/hero/audit-mockup-768.webp 768w, /hero/audit-mockup-1152.webp 1152w" sizes="(min-width: 1024px) 54vw, 100vw" />
@@ -83,10 +70,8 @@ const avvisi = verificaPerBuild();
       </section>
 
       <ChiHaScritto>
-        {/* Riporta al form in prima schermata e mette il cursore nel campo email (script qui sotto); senza JavaScript è
-            un'ancora al form */}
         <div class="contenitore ap-autori-azione">
-          <a class="btn btn-oro" href="#richiedi" data-vai-al-form data-cta="audit-autori-form">
+          <a class="btn btn-oro" href="#richiedi" data-vai-al-form data-cta="codice-autori-form">
             <span>{p.autori.pulsante}</span>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" /></svg>
           </a>
@@ -111,16 +96,14 @@ const avvisi = verificaPerBuild();
     import '../../scripts/audit';
     import '../../scripts/statistiche';
 
-    // Il pulsante sotto "Chi ha scritto questa guida": torna al form e mette il cursore nel primo campo (dal 17/12/2026
-    // il nome; prima l'email)
-    const email = document.querySelector<HTMLInputElement>('[data-audit] [data-audit-nome]');
+    const nome = document.querySelector<HTMLInputElement>('[data-audit] [data-audit-nome]');
     document.querySelectorAll<HTMLAnchorElement>('[data-vai-al-form]').forEach((a) =>
       a.addEventListener('click', (ev) => {
-        if (!email || email.offsetParent === null) return;
+        if (!nome || nome.offsetParent === null) return;
         ev.preventDefault();
         const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        email.scrollIntoView({ block: 'center', behavior: ridotto ? 'auto' : 'smooth' });
-        email.focus({ preventScroll: true });
+        nome.scrollIntoView({ block: 'center', behavior: ridotto ? 'auto' : 'smooth' });
+        nome.focus({ preventScroll: true });
       }),
     );
   </script>

@@ -17,8 +17,8 @@ const verificaContenuti = {
   name: 'verifica-contenuti',
   hooks: {
     'astro:build:done': ({ dir, logger }) => {
-      // Dal 16/12/2026 anche le landing /audit, /audit/grazie e /video, con le regole della home
-      const landing = ['audit/index.html', 'audit/grazie/index.html', ...(conVideo ? ['video/index.html'] : [])];
+      // Dal 27/12/2026 landing /codice e /codice/grazie (al posto di /audit, rediretto 301) e /video
+      const landing = ['codice/index.html', 'codice/grazie/index.html', ...(conVideo ? ['video/index.html'] : [])];
       const conRegoleHome = ['index.html', '404.html', ...landing];
       const trovati = ['index.html', 'privacy-policy.html', 'cookie-policy.html', '404.html', ...landing].flatMap((nome) => {
         const file = fileURLToPath(new URL(nome, dir));
@@ -52,9 +52,9 @@ const paginaDiLavoro = {
   },
 };
 
-// Sitemap: home, pagine /audit e /video (dal 16/12/2026; /audit/grazie no), privacy e cookie, con i loro indirizzi pubblici. Le pagine di lavoro e
+// Sitemap: home, pagine /codice e /video (dal 27/12/2026; /codice/grazie no), privacy e cookie, con i loro indirizzi pubblici. Le pagine di lavoro e
 // la 404 restano fuori.
-const inSitemap = { '/': '/', '/audit': '/audit', '/video': '/video', '/privacy-policy': '/privacy-policy.html', '/cookie-policy': '/cookie-policy.html' };
+const inSitemap = { '/': '/', '/codice': '/codice', '/video': '/video', '/privacy-policy': '/privacy-policy.html', '/cookie-policy': '/cookie-policy.html' };
 const percorso = (url) => new URL(url).pathname.replace(/(\.html|\/)$/, '') || '/';
 
 export default defineConfig({

@@ -8,7 +8,7 @@ export const regole = [
   // Dal 16/12/2026 l'unica eccezione è il title della home, scelto da Federico con il trattino ("INNOVALEX — Tu fai solo
   // l'avvocato..."): lo mostra il browser, non i font del sito, che il trattino lungo non lo hanno.
   // Dal 16/12/2026 anche i title delle pagine /audit, /audit/grazie e /video, con la stessa forma.
-  { nome: 'trattino lungo', re: /\u2014/g, eccezioni: ['INNOVALEX — Tu fai solo', 'INNOVALEX — L’Audit delle 18:30', 'INNOVALEX — Grazie, l’Audit', 'INNOVALEX — Come funziona, in 2 minuti'] },
+  { nome: 'trattino lungo', re: /\u2014/g, eccezioni: ['INNOVALEX — Tu fai solo', 'INNOVALEX — Codice dello Studio Innovativo', 'INNOVALEX — Grazie, il Codice', 'INNOVALEX — Come funziona, in 2 minuti'] },
   // Dal 24/12/2026 la sezione #confronto-piani espone in modo trasparente canoni, confronto abbonamenti, setup e badge
   // "In arrivo" sui moduli in sviluppo: i vecchi divieti "prezzo" e "In arrivo" sono stati rimossi.
   { nome: '"agente AI"', re: /\bagent[ei]\s+(AI|IA)\b/gi },
@@ -29,8 +29,8 @@ export const regoleHome = [
   { nome: '"fatturato invisibile"', re: /\bfatturato invisibile\b/gi },
   { nome: '"ore fatturate"', re: /\bore fatturate\b/gi },
   { nome: '"più fatturato"', re: /\bpiù fatturato\b/gi },
-  // Dal 16/12/2026 (spec di Federico, nuovo posizionamento): parole da eliminare ovunque nella home
-  { nome: '"gestionale"', re: /\bgestional[ei]\b/gi },
+  // Dal 16/12/2026 (spec di Federico, nuovo posizionamento): parole da eliminare ovunque nella home (eccezione: "vecchi gestionali" in contrasto)
+  { nome: '"gestionale"', re: /\bgestional[ei]\b/gi, eccezioni: ['vecchi gestionali'] },
   // Seconda spec del 16/12/2026: si dice Diagnosi
   { nome: '"discovery"', re: /\bdiscovery\b/gi },
   // La Diagnosi dura 20 minuti ovunque

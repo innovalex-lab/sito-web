@@ -8,12 +8,13 @@ import { audit as a } from '../../content/storia';
 
 const f = a.fascia;
 ---
-<section id="audit" class="audit-sezione" aria-labelledby="t-audit">
+<section id="codice" class="audit-sezione" aria-labelledby="t-codice">
+  <span id="audit" class="ancora-vecchia" aria-hidden="true"></span>
   <div class="contenitore">
     <div class="audit-riquadro">
       <div class="audit-testo">
         <p class="etichetta etichetta-scura">{f.etichetta}</p>
-        <h2 id="t-audit" class="audit-titolo"><Testo testo={f.titolo} /></h2>
+        <h2 id="t-codice" class="audit-titolo"><Testo testo={f.titolo} /></h2>
         <p class="audit-sottotitolo">{f.sottotitolo}</p>
         <ul class="audit-voci">
           {f.voci.map((v) => <li>{v}</li>)}
