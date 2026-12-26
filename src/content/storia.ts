@@ -622,7 +622,7 @@ export const primaDopo = {
   titolo: 'La stessa giornata. Due finali diversi.',
   // Dal 16/12/2026 (spec di Federico): riga d'apertura e foto delle 8:30 nella testata della sezione
   intro: 'Entri alle 8:30 con la giornata già in ordine. Chiudi alle 18:30 con la testa libera.',
-  foto: 'Un avvocato alle 8:30 nel suo studio legge un documento, il caffè sulla scrivania.',
+  foto: 'Un’avvocata alle 8:30 nel suo studio legge un documento con lucidità, il caffè sulla scrivania.',
   colonne: ['La giornata di uno studio gestito a mano', 'La giornata con INNOVALEX'],
   righe: [
     {
