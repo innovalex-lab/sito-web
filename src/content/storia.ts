@@ -314,9 +314,9 @@ export const comeFunziona = {
   },
   video: {
     titolo: 'Video: come funziona INNOVALEX, da una mail al pagamento',
-    hd: '/video/innovalex-come-funziona.mp4?v=20261227',
-    leggero: '/video/innovalex-come-funziona-720.mp4?v=20261227',
-    copertina: '/video/innovalex-come-funziona-poster.jpg?v=20261227',
+    hd: '/video/innovalex-come-funziona.mp4?v=20261227b',
+    leggero: '/video/innovalex-come-funziona-720.mp4?v=20261227b',
+    copertina: '/video/innovalex-come-funziona-poster.jpg?v=20261227b',
     // Il video ha l'audio. Parte da solo senza audio: questo pulsante lo attiva.
     audio: 'Attiva l’audio',
     funzioni: ['pannello-outlook', 'scadenze-da-mail', 'cartella-lavoro', 'archiviazione', 'carichi-team', 'pratiche', 'avviso-cliente', 'link-documenti', 'report', 'proforma', 'invio-proforma', 'solleciti', 'pagamento-registrato'] as IdFunzione[],
