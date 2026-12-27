@@ -885,10 +885,7 @@ export const chiSiamo = {
 };
 
 export const piede = {
-  testo: [
-    'Tutto lo studio legale, un’unica piattaforma d’eccellenza.',
-    'Costruito sulla casella email che già usi. Alla migrazione dei tuoi dati, ci pensiamo noi.',
-  ],
+  testo: ['Tu fai solo l’avvocato, al resto ci pensa INNOVALEX.'],
   compliance: 'Server EU, GDPR by design, DPA disponibile in fase contrattuale.',
 };
 
