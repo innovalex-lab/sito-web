@@ -61,65 +61,48 @@
 
 .ap-mockup {
   position: relative;
-  display: block;
-  margin-inline: calc(-1 * var(--spacing-margine));
-  aspect-ratio: 16 / 9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-inline: auto;
+  width: min(17.5rem, 72vw);
 }
 
 .ap-mockup img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 50%;
-}
-
-.ap-mockup {
-  -webkit-mask-image:
-    linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%),
-    radial-gradient(ellipse 80% 75% at 50% 50%, #000 62%, rgb(0 0 0 / 0.55) 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%),
-    radial-gradient(ellipse 80% 75% at 50% 50%, #000 62%, rgb(0 0 0 / 0.55) 100%);
-  mask-composite: intersect;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.58));
 }
 
 @media (min-width: 1024px) {
   .ap-eroe-interno {
+    grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
+    grid-template-rows: auto auto;
+    column-gap: clamp(2.5rem, 5vw, 4.5rem);
     align-content: center;
+    align-items: center;
     min-height: calc(100svh - var(--spacing-barra));
   }
 
-  .ap-eroe-testo,
+  .ap-eroe-testo {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: 38rem;
+  }
+
   .ap-ancora.eroe-ancora {
-    max-width: min(38rem, calc(var(--ap-inizio) - var(--spacing-margine) - 1.5rem));
+    grid-column: 1;
+    grid-row: 2;
+    max-width: 38rem;
   }
 
   .ap-mockup {
-    position: absolute;
-    top: 50%;
-    right: 0;
-    z-index: -1;
-    width: calc(100% - var(--ap-inizio));
-    max-height: 100%;
-    margin: 0;
-    transform: translateY(-50%);
-  }
-
-  .ap-mockup {
-    -webkit-mask-image:
-      linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.12) 9%, rgb(0 0 0 / 0.75) 22%, #000 32%, #000 92%, rgb(0 0 0 / 0.7) 100%),
-      linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
-    mask-image:
-      linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.12) 9%, rgb(0 0 0 / 0.75) 22%, #000 32%, #000 92%, rgb(0 0 0 / 0.7) 100%),
-      linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
-  }
-}
-
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .ap-eroe {
-    --ap-inizio: 50vw;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: min(25rem, 100%);
+    margin: 0 auto;
   }
 }
 

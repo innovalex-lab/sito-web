@@ -781,11 +781,32 @@
   background: rgb(255 255 255 / 0.04);
 }
 
+.audit-colonna-testa {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-bottom: 1.25rem;
+}
+
+.audit-libro {
+  flex: none;
+  display: block;
+  width: 5.5rem;
+}
+
+.audit-libro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.55));
+}
+
 .audit-nome {
-  margin-bottom: 1rem;
+  margin-bottom: 0;
   font-family: var(--font-serif);
   font-size: 1.375rem;
   font-weight: var(--peso-titoli);
+  line-height: 1.2;
   font-synthesis: none;
 }
 

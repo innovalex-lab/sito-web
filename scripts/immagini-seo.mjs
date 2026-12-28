@@ -9,7 +9,7 @@ const radice = new URL('..', import.meta.url);
 const dati = (file, tipo) => `data:${tipo};base64,${readFileSync(new URL(file, radice)).toString('base64')}`;
 
 const fotoHero = dati('public/hero-1830.jpeg', 'image/jpeg');
-const fotoAudit = dati('public/audit-mockup.jpeg', 'image/jpeg');
+const fotoAudit = dati('public/hero/codice-libro-560.png', 'image/png');
 const logoChiaro = dati('public/brand/innovalex-logo.svg', 'image/svg+xml');
 const logoScuro = dati('public/brand/innovalex-logo-dark.svg', 'image/svg+xml');
 const markChiaro = dati('public/brand/innovalex-mark.svg', 'image/svg+xml');
@@ -59,24 +59,22 @@ const ogHome = await scatta(
 );
 salva('public/og-innovalex.jpg', ogHome);
 
-// 2. Open Graph /audit (1200 x 630) — palette Antracite -> Porpora + mockup guida stampata
+// 2. Open Graph /codice (1200 x 630) — palette Antracite -> Porpora + libro Codice dello Studio Innovativo
 const ogAudit = await scatta(
   `<style>
     @font-face { font-family: 'Inter Variable'; font-weight: 100 900; src: url('${interFont}') format('woff2-variations'); }
-    body { position: relative; background: #121214; font-family: 'Inter Variable', system-ui, sans-serif; }
-    .foto { position: absolute; top: 0; right: 0; width: 64%; height: 100%; object-fit: cover; object-position: center; }
-    .velo { position: absolute; inset: 0; background: linear-gradient(105deg, #121214 0%, #260009 38%, rgba(97, 0, 23, 0.90) 52%, rgba(97, 0, 23, 0.25) 72%, rgba(97, 0, 23, 0) 90%); }
+    body { position: relative; background: linear-gradient(115deg, #121214 0%, #260009 48%, #610017 100%); font-family: 'Inter Variable', system-ui, sans-serif; }
+    .libro { position: absolute; right: 78px; top: 50%; transform: translateY(-50%); height: 520px; width: auto; filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.65)); }
     .logo { position: absolute; left: 72px; top: 64px; }
     .logo img { display: block; width: 290px; height: auto; }
-    .eyebrow { position: absolute; left: 72px; bottom: 268px; font: 500 16px/1.4 ui-monospace, Menlo, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #D4A037; }
-    h1 { position: absolute; left: 72px; bottom: 72px; width: 600px; font: 600 48px/1.14 'Inter Variable', system-ui, sans-serif; letter-spacing: -0.025em; color: #FAF7F2; }
-    h1 .oro { color: #D4A037; }
+    .eyebrow { position: absolute; left: 72px; bottom: 320px; font: 500 16px/1.4 ui-monospace, Menlo, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #E2B44B; }
+    h1 { position: absolute; left: 72px; bottom: 72px; width: 640px; font: 600 46px/1.15 'Inter Variable', system-ui, sans-serif; letter-spacing: -0.025em; color: #FAF7F2; }
+    h1 .oro { color: #E2B44B; }
   </style>
-  <img class="foto" src="${fotoAudit}">
-  <div class="velo"></div>
+  <img class="libro" src="${fotoAudit}">
   <div class="logo"><img src="${logoScuro}"></div>
-  <p class="eyebrow">GUIDA PRATICA GRATUITA · PDF</p>
-  <h1>L’Audit delle 18:30:<br><span class="oro">le 7 attività che ti tengono in studio fino a sera.</span></h1>`,
+  <p class="eyebrow">LO STANDARD DEGLI STUDI DI PRIMA FASCIA · PDF</p>
+  <h1>Codice dello Studio Innovativo:<br><span class="oro">i 7 standard operativi e l’Indice di Padronanza.</span></h1>`,
   1200,
   630,
   { type: 'jpeg', quality: 86 },

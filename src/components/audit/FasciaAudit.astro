@@ -4,7 +4,7 @@
 import AuditForm from './AuditForm.astro';
 import Testo from '../Testo.astro';
 // Seconda spec del 16/12/2026: nessun pulsante per la Diagnosi prima dell'invio; il form resta solo sull'email.
-import { audit as a } from '../../content/storia';
+import { audit as a, auditPagina as ap } from '../../content/storia';
 
 const f = a.fascia;
 ---
@@ -21,7 +21,14 @@ const f = a.fascia;
         </ul>
       </div>
       <div class="audit-colonna">
-        <p class="audit-nome">{a.nome}</p>
+        <div class="audit-colonna-testa">
+          <picture class="audit-libro">
+            <source type="image/avif" srcset="/hero/codice-libro-560.avif?v=20261228 560w, /hero/codice-libro-960.avif?v=20261228 960w" sizes="112px" />
+            <source type="image/webp" srcset="/hero/codice-libro-560.webp?v=20261228 560w, /hero/codice-libro-960.webp?v=20261228 960w" sizes="112px" />
+            <img src="/hero/codice-libro-560.png?v=20261228" width="560" height="839" alt={ap.mockup} loading="lazy" decoding="async" />
+          </picture>
+          <p class="audit-nome">{a.nome}</p>
+        </div>
         <AuditForm origine="fascia" pulsante={f.pulsante} />
       </div>
     </div>

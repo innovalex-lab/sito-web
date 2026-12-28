@@ -785,8 +785,8 @@ export const auditPagina = {
     { testo: 'Negli studi INNOVALEX: 9 professionisti · 5.850 email/mese · 7.211 documenti' },
     { testo: 'Server EU, GDPR by design, AI Act e Legge 132/2025', funzioni: ['server-ue'] as IdFunzione[] },
   ],
-  mockup: 'Il Codice dello Studio Innovativo stampato sulla scrivania in noce di uno studio legale, accanto a penna stilografica e occhiali.',
-  og: { immagine: '/og-audit.jpg?v=20261224b', alt: 'INNOVALEX — Codice dello Studio Innovativo: Tu fai solo l’avvocato, al resto ci pensa INNOVALEX.' },
+  mockup: 'Il volume rilegato del Codice dello Studio Innovativo INNOVALEX, con dorso porpora, copertina antracite e titolo in oro.',
+  og: { immagine: '/og-audit.jpg?v=20261228', alt: 'INNOVALEX — Codice dello Studio Innovativo: Tu fai solo l’avvocato, al resto ci pensa INNOVALEX.' },
   form: {
     nota: 'Gratuito, in PDF: nome, cognome ed email dello studio.',
     segnaposto: 'La tua email di studio',
