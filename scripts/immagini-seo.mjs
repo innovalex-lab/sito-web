@@ -51,7 +51,7 @@ const ogHome = await scatta(
   <img class="foto" src="${fotoHero}">
   <div class="velo"></div>
   <div class="logo"><img src="${logoScuro}"></div>
-  <p class="eyebrow">UN UNICO SOFTWARE PER LO STUDIO LEGALE</p>
+  <p class="eyebrow">TUTTO LO STUDIO LEGALE · PIATTAFORMA D’ECCELLENZA</p>
   <h1>Tu fai solo l’avvocato,<br>al resto ci pensa<br>INNOVA<span class="lex">LEX</span>.</h1>`,
   1200,
   630,

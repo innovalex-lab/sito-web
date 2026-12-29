@@ -38,7 +38,7 @@ const {
 const isProduction = process.env.VERCEL_ENV === 'production';
 const canonical = new URL(percorso, Astro.site);
 const indicizzabile = isProduction && !anteprima && !errore;
-const immagineOg = new URL(ogImmagine ?? '/og-innovalex.jpg?v=20261224c', Astro.site);
+const immagineOg = new URL(ogImmagine ?? '/og-innovalex.jpg?v=20261229', Astro.site);
 const altOg = ogAlt ?? 'INNOVALEX — Tu fai solo l’avvocato, al resto ci pensa INNOVALEX.';
 const classiBody = anteprima || sito
   ? 'bg-avorio font-sans text-corpo text-inchiostro antialiased'
@@ -72,9 +72,9 @@ const classiBody = anteprima || sito
         <meta name="twitter:image:alt" content={altOg} />
       </Fragment>
     )}
-    <link rel="icon" href="/favicon.ico?v=20261224" sizes="16x16 32x32 48x48" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png?v=20261224" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261224" />
+    <link rel="icon" href="/favicon.ico?v=20261229" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png?v=20261229" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261229" />
     <meta name="theme-color" content="#610017" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
