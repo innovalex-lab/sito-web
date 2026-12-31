@@ -1,5 +1,5 @@
 ---
-// Privacy policy, /privacy-policy.html. Testo da far rileggere all'Avv. Cocola prima della pubblicazione.
+// Privacy policy, /privacy-policy.html. 31/12/2026: Federico pubblica senza rilettura di un legale. La sezione 8 (dati Google) descrive il servizio, non il sito: se cambiano permessi, fornitori o tempi, cambia qui.
 // I campi sono quelli inviati da src/scripts/diagnosi.ts, src/scripts/audit.ts e src/scripts/calcolatore.ts: se cambiano lì,
 // cambiano qui. 16/12/2026: form della Diagnosi a quattro campi, richiesta dell'Audit delle 18:30. Resend non è tra i
 // fornitori finché non è attivo (nota del 30/11: Federico non ha un account); se si attiva, va aggiunto qui.
@@ -12,12 +12,12 @@ const email = 'federico.garau@innovalexai.it';
 ---
 <Pagina
   title="Privacy Policy | INNOVALEX"
-  description="Come INNOVALEX tratta i dati inviati con i form del sito: quali dati, perché, per quanto tempo e con quali fornitori."
+  description="Come INNOVALEX tratta i dati inviati con i form del sito e i dati Google degli studi che collegano Gmail: quali, perché, per quanto tempo e con quali fornitori."
   percorso="/privacy-policy.html"
 >
   <h1 class="pag-titolo">Informativa sul trattamento dei dati personali</h1>
-  <p class="pag-lead">Questa informativa spiega come trattiamo i dati personali raccolti con il sito www.innovalexai.it, ai sensi dell’art. 13 del Regolamento (UE) 2016/679 (GDPR).</p>
-  <p class="pag-data">Ultimo aggiornamento: <time datetime="2026-12-17">17 dicembre 2026</time>.</p>
+  <p class="pag-lead">Questa informativa spiega come trattiamo i dati personali raccolti con il sito www.innovalexai.it e, nella sezione 8, i dati degli account Google collegati al servizio INNOVALEX, ai sensi dell’art. 13 del Regolamento (UE) 2016/679 (GDPR).</p>
+  <p class="pag-data">Ultimo aggiornamento: <time datetime="2026-12-31">31 dicembre 2026</time>.</p>
 
   <section class="pag-sezione">
     <h2>1. Titolare del trattamento</h2>
@@ -94,7 +94,28 @@ const email = 'federico.garau@innovalexai.it';
   </section>
 
   <section class="pag-sezione">
-    <h2>8. Altri servizi e aggiornamenti</h2>
+    <h2 id="google">8. Dati provenienti dagli account Google</h2>
+    <p>Questa sezione riguarda gli studi che collegano una casella Gmail o Google Workspace al servizio INNOVALEX. Per questi dati prevale sul resto dell’informativa.</p>
+    <p><b>Ruoli.</b> Lo studio è titolare dei dati contenuti nella sua posta. INNOVALEX li tratta per conto dello studio, come responsabile del trattamento (art. 28 GDPR).</p>
+    <p><b>Quali dati riceviamo e perché.</b></p>
+    <ul>
+      <li><b>Indirizzo email dell’account:</b> per riconoscere la casella e collegarla all’utente giusto.</li>
+      <li><b>Messaggi della casella, in sola lettura</b> (mittente, destinatari, data, oggetto, testo, allegati e identificativi): per archiviare la posta dello studio, collegarla a clienti e pratiche, stimare il tempo dedicato, trovare le scadenze e preparare riepiloghi e report. INNOVALEX non può modificare, cancellare o inviare messaggi dalla casella Gmail.</li>
+      <li><b>File di Google Drive creati da INNOVALEX:</b> per salvare l’archivio di email e allegati nel Drive dello studio. Non vediamo gli altri file del Drive.</li>
+      <li><b>Identificativo del messaggio aperto,</b> quando usi il pannello INNOVALEX in Gmail: per mostrare cliente, pratica, ore e scadenze di quella email.</li>
+    </ul>
+    <p><b>Come li usiamo.</b> Solo per fornire e migliorare le funzioni descritte qui sopra. Non li vendiamo. Non li usiamo e non li trasferiamo per pubblicità, profilazione, valutazione del credito o prestiti, e non li cediamo a intermediari di dati.</p>
+    <p><b>Intelligenza artificiale.</b> Per proporre collegamenti, tempi, scadenze e riepiloghi, il testo delle email viene elaborato da modelli di intelligenza artificiale su Amazon Bedrock, un servizio di Amazon Web Services, nell’Unione europea. I dati Google non sono usati per sviluppare, migliorare o addestrare modelli di intelligenza artificiale generali, né nostri né di terzi. L’avvocato può correggere ogni proposta.</p>
+    <p><b>Dove sono i dati.</b> Su server in Europa, presso Hetzner, e nel Google Drive dello studio. Le connessioni sono cifrate e le chiavi di accesso alla casella sono conservate cifrate. Ogni studio vede solo i propri dati.</p>
+    <p><b>Chi li riceve.</b> Solo i fornitori necessari al servizio: Hetzner (server), Amazon Web Services (intelligenza artificiale) e Backblaze (copie di sicurezza cifrate, nell’Unione europea). In più, le autorità quando lo impone la legge e chi serve per indagare un abuso o un problema di sicurezza. In caso di cessione dell’azienda, solo con il consenso esplicito e preventivo degli utenti.</p>
+    <p><b>Chi può leggerli.</b> Nessuna persona di INNOVALEX legge le email o i file dello studio, salvo richiesta esplicita dello studio per messaggi specifici, necessità di sicurezza o obbligo di legge.</p>
+    <p><b>Per quanto tempo.</b> Finché lo studio usa il servizio. Quando il contratto finisce, o prima se lo studio lo chiede, li cancelliamo entro 30 giorni, salvo obblighi di legge che ti indicheremo. Il termine comprende le copie di sicurezza, che si cancellano da sole dopo 14 giorni.</p>
+    <p><b>Come togliere l’accesso e cancellare i dati.</b> Puoi revocare l’accesso in ogni momento dalla <a href="https://myaccount.google.com/permissions" rel="noopener">pagina delle autorizzazioni del tuo account Google</a>: da quel momento non leggiamo più la casella. Per cancellare i dati già ricevuti scrivi a <a href={`mailto:${email}`}>{email}</a>. L’archivio nel Google Drive resta dello studio.</p>
+    <p><b>Uso limitato.</b> L’uso e il trasferimento ad altre applicazioni delle informazioni ricevute dalle API di Google rispettano la <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, compresi i requisiti di uso limitato (Limited Use), e la <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy" rel="noopener">Google Workspace User Data and Developer Policy</a>.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>9. Altri servizi e aggiornamenti</h2>
     <p>La sezione Contratti del dominio ha una <a href="/contratti/privacy">informativa propria</a>. Se cambiano i dati, le finalità o i fornitori, aggiorniamo questa pagina e la data in alto.</p>
   </section>
 </Pagina>

@@ -20,7 +20,7 @@ const verificaContenuti = {
       // Dal 27/12/2026 landing /codice e /codice/grazie (al posto di /audit, rediretto 301) e /video
       const landing = ['codice/index.html', 'codice/grazie/index.html', ...(conVideo ? ['video/index.html'] : [])];
       const conRegoleHome = ['index.html', '404.html', ...landing];
-      const trovati = ['index.html', 'privacy-policy.html', 'cookie-policy.html', '404.html', ...landing].flatMap((nome) => {
+      const trovati = ['index.html', 'privacy-policy.html', 'cookie-policy.html', 'termini-di-servizio.html', '404.html', ...landing].flatMap((nome) => {
         const file = fileURLToPath(new URL(nome, dir));
         if (!fs.existsSync(file)) throw new Error(`Verifica contenuti: manca ${nome}`);
         // Home, 404 e /audit anche con le parole vietate dalla fase 11 (scripts/verifica-testi.mjs, regoleHome)
@@ -52,9 +52,9 @@ const paginaDiLavoro = {
   },
 };
 
-// Sitemap: home, pagine /codice e /video (dal 27/12/2026; /codice/grazie no), privacy e cookie, con i loro indirizzi pubblici. Le pagine di lavoro e
+// Sitemap: home, pagine /codice e /video (dal 27/12/2026; /codice/grazie no), privacy, cookie e termini, con i loro indirizzi pubblici. Le pagine di lavoro e
 // la 404 restano fuori.
-const inSitemap = { '/': '/', '/codice': '/codice', '/video': '/video', '/privacy-policy': '/privacy-policy.html', '/cookie-policy': '/cookie-policy.html' };
+const inSitemap = { '/': '/', '/codice': '/codice', '/video': '/video', '/privacy-policy': '/privacy-policy.html', '/cookie-policy': '/cookie-policy.html', '/termini-di-servizio': '/termini-di-servizio.html' };
 const percorso = (url) => new URL(url).pathname.replace(/(\.html|\/)$/, '') || '/';
 
 export default defineConfig({

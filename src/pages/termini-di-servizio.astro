@@ -1,0 +1,86 @@
+---
+// Termini di servizio, /termini-di-servizio.html. Volutamente brevi: prezzi, durata e livelli di servizio stanno nel contratto con lo studio, che prevale.
+// L'indirizzo è quello indicato nella schermata di consenso Google: non cambiarlo.
+import Pagina from '../layouts/Pagina.astro';
+const email = 'federico.garau@innovalexai.it';
+---
+<Pagina
+  title="Termini di servizio | INNOVALEX"
+  description="Le condizioni d’uso di INNOVALEX per gli studi legali: cosa fa il servizio, accesso, dati, proposte dell’intelligenza artificiale e responsabilità."
+  percorso="/termini-di-servizio.html"
+>
+  <h1 class="pag-titolo">Termini di servizio</h1>
+  <p class="pag-lead">Le condizioni d’uso di INNOVALEX, il servizio per gli studi legali.</p>
+  <p class="pag-data">Ultimo aggiornamento: <time datetime="2026-12-31">31 dicembre 2026</time>.</p>
+
+  <section class="pag-sezione">
+    <h2>1. Chi siamo</h2>
+    <p>INNOVALEX è un servizio gestito da Federico Garau, P. IVA 01283740957, sede fiscale in Via San Giovanni 6, Ales, OR. Email: <a href={`mailto:${email}`}>{email}</a>.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>2. Il servizio</h2>
+    <p>INNOVALEX aiuta gli studi legali a organizzare la posta e il lavoro: archivia email e allegati, li collega a clienti e pratiche, propone tempi, scadenze, riepiloghi e report. Si usa dalla dashboard e dai pannelli per Outlook e Gmail.</p>
+    <p>È riservato a professionisti e studi, non ai consumatori.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>3. Contratto con lo studio</h2>
+    <p>L’uso del servizio richiede un contratto con INNOVALEX. Se il contratto e questi termini dicono cose diverse, vale il contratto.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>4. Accesso</h2>
+    <p>Si entra con l’account Microsoft o Google dello studio. Ogni utente custodisce il proprio account e ci avvisa subito se sospetta un accesso non autorizzato. Lo studio decide chi può entrare.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>5. Collegamento della casella e dei file</h2>
+    <p>Collegando un account Microsoft o Google, l’utente autorizza INNOVALEX a usare i dati indicati nella schermata di consenso, solo per fornire il servizio.</p>
+    <p>L’autorizzazione si può revocare in ogni momento dall’account Microsoft o Google: le funzioni che ne dipendono smettono di funzionare.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>6. Proposte dell’intelligenza artificiale</h2>
+    <p>Tempi, scadenze, collegamenti, riepiloghi e importi sono proposte e possono contenere errori. L’avvocato le verifica prima di usarle.</p>
+    <p>INNOVALEX non fornisce consulenza legale e non sostituisce l’agenda dello studio per i termini processuali.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>7. Uso corretto</h2>
+    <p>Non è permesso usare il servizio per attività illecite, accedere a dati di altri studi, aggirare le misure di sicurezza o rivendere il servizio senza un accordo scritto.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>8. Dati e proprietà</h2>
+    <p>Email, documenti e dati dello studio restano dello studio. Il software, il marchio e i contenuti di INNOVALEX restano di INNOVALEX.</p>
+    <p>Il trattamento dei dati personali è descritto nella <a href='/privacy-policy.html'>Privacy Policy</a> e nell’accordo con lo studio.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>9. Disponibilità</h2>
+    <p>Lavoriamo perché il servizio sia sempre disponibile, ma possono esserci interruzioni per manutenzione o per problemi di fornitori come Microsoft, Google e i servizi di hosting.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>10. Responsabilità</h2>
+    <p>Lo studio resta responsabile dell’attività professionale e delle decisioni prese usando il servizio. I limiti di responsabilità tra le parti sono quelli del contratto.</p>
+    <p>Niente in questi termini esclude o limita la responsabilità per dolo o colpa grave, o quella che la legge non permette di escludere.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>11. Sospensione e chiusura</h2>
+    <p>Possiamo sospendere un accesso in caso di uso illecito o di rischio per la sicurezza, avvisando lo studio.</p>
+    <p>Alla fine del contratto lo studio può chiedere una copia dei propri dati. Li cancelliamo entro 30 giorni, salvo obblighi di legge.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>12. Modifiche</h2>
+    <p>Se cambiamo questi termini in modo importante, avvisiamo gli studi almeno 30 giorni prima.</p>
+  </section>
+
+  <section class="pag-sezione">
+    <h2>13. Legge applicabile</h2>
+    <p>Si applica la legge italiana. Il foro competente è quello indicato nel contratto o, se manca, quello previsto dalla legge.</p>
+  </section>
+</Pagina>
