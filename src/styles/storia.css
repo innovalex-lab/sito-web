@@ -2819,7 +2819,7 @@
    (meno un margine), centrato nella pagina. "Attiva l'audio" sta sopra il video, in alto a destra, finché è muto. */
 .come-video {
   position: relative;
-  width: min(100%, 60rem, max(20rem, (100svh - var(--spacing-barra) - 17rem) * 16 / 9));
+  width: min(100%, 68rem, max(20rem, (100svh - var(--spacing-barra) - 12rem) * 16 / 9));
   margin-inline: auto;
 }
 

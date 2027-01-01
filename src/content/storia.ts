@@ -91,7 +91,7 @@ const funzioniEroe: IdFunzione[] = ['pannello-outlook', 'archiviazione', 'scaden
 export const eroe = {
   // Testo alternativo della foto delle 18:30 (16/12/2026)
   foto: 'Un avvocato rientra a casa alle 18:30, accolto dalla moglie sulla porta.',
-  etichetta: 'PER AVVOCATI SINGOLI E STUDI LEGALI FINO A 20 AVVOCATI',
+  etichetta: 'PER AVVOCATI, BOUTIQUE E STUDI LEGALI',
   titolo: 'Tu fai solo l’avvocato, al resto ci pensa INNOVALEX.',
   sottotitolo: {
     testo:
