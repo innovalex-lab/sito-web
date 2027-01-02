@@ -886,6 +886,14 @@
   cursor: progress;
 }
 
+.audit-micro-nota {
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--text-on-dark-muted);
+}
+
 .audit-consenso {
   display: flex;
   gap: 0.6rem;

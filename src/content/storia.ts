@@ -730,27 +730,31 @@ export const consensoEmail = {
 export const audit = {
   nome: 'Codice dello Studio Innovativo',
   fascia: {
-    etichetta: 'LO STANDARD DEGLI STUDI DI PRIMA FASCIA',
-    titolo: 'Codice dello Studio Innovativo: scopri quanto è vicino il tuo studio allo standard INNOVALEX.',
-    sottotitolo: 'Il codice in 7 punti per governare lo studio legale da un’unica piattaforma d’eccellenza: zero freni operativi, parcelle protette, pieno dominio sul tempo.',
+    etichetta: 'CODICE DELLO STUDIO INNOVATIVO',
+    titolo: 'Torna a fare solo l’avvocato. Chiudi davvero alle 18:30.',
+    sottotitolo:
+      'Il dossier operativo nato sul campo dentro veri studi italiani: in 5 minuti vedi dove lo studio sta disperdendo energie, tempo e compensi, prima ancora di cambiare un solo strumento.',
     voci: [
-      'I 7 standard operativi che distinguono uno Studio Innovativo dalla gestione su dieci strumenti scollegati.',
-      'L’Indice di Padronanza (0–14) per misurare in 5 minuti il livello reale del tuo studio.',
-      'La formula sulle 46 settimane per calcolare il valore annuo recuperabile.',
+      'I 7 standard operativi che distinguono uno studio che rincorre urgenze da uno studio governato con lucidità e prestigio.',
+      'L’Indice di Padronanza (da 0 a 14): in 5 minuti metti nero su bianco cosa ti trattiene alla scrivania la sera e da dove intervenire subito.',
+      'Il calcolo sulle 46 settimane: il valore reale delle ore che puoi restituire ai clienti migliori, alla tua energia e alla tua famiglia.',
     ],
-    pulsante: 'Ricevi il Codice in PDF',
+    pulsante: 'Ricevi la tua copia del Codice',
+    nota: 'PDF gratuito · lettura 5 minuti',
   },
   uscita: {
     etichetta: 'PRIMA DI USCIRE',
-    titolo: 'Porta il tuo studio allo standard INNOVALEX.',
-    testo: 'Ricevi gratis il Codice dello Studio Innovativo: i 7 standard operativi e l’Indice di Padronanza (0–14) per eliminare i freni operativi, proteggere le parcelle e riprendere il dominio sul tempo.',
-    pulsante: 'Inviami il Codice in PDF',
+    titolo: 'Immagina di chiudere alle 18:30 con la testa davvero libera.',
+    testo:
+      'Ricevi il Codice dello Studio Innovativo: in 5 minuti individui i 7 punti in cui uno studio strutturato perde margine, lucidità e respiro, e vedi come riprendere il pieno comando.',
+    pulsante: 'Ricevi il Codice',
+    nota: 'PDF gratuito · nessun vincolo',
     no: 'No grazie, chiudi',
     chiudi: 'Chiudi',
   },
   barra: {
-    testo: 'Vuoi misurare lo standard del tuo studio?',
-    azione: 'Scarica il Codice dello Studio Innovativo',
+    testo: 'Uscire alle 18:30 con la testa libera?',
+    azione: 'Scarica il Codice',
     chiudi: 'Chiudi l’avviso',
   },
   campo: { etichetta: 'La tua email di studio', segnaposto: 'La tua email di studio', errore: 'Inserisci un indirizzo email valido.' },
@@ -775,11 +779,12 @@ export const audit = {
 // ---------- Pagina /codice: landing del Codice dello Studio Innovativo (27/12/2026) ----------
 export const auditPagina = {
   title: 'INNOVALEX — Codice dello Studio Innovativo',
+  eyebrow: 'CODICE DELLO STUDIO INNOVATIVO',
   descrizione:
-    'Il Codice dello Studio Innovativo in PDF: i 7 standard operativi, l’Indice di Padronanza (0–14) e la formula sulle 46 settimane per governare lo studio legale da un’unica piattaforma d’eccellenza.',
-  titolo: ['Codice dello Studio Innovativo.', 'Lo standard per governare lo studio legale.'],
+    'Il manuale operativo nato sul campo per i titolari di studio legale: in 5 minuti misuri il tuo Indice di Padronanza, vedi dove lo studio perde energie, tempo e parcelle, e attivi le 7 scelte per chiudere alle 18:30.',
+  titolo: ['Torna a guidare lo studio con lucidità.', 'Chiudi davvero alle 18:30.'],
   sottotitolo:
-    'Il codice in 7 punti per governare lo studio legale da un’unica piattaforma d’eccellenza: zero freni operativi, parcelle protette, pieno dominio sul tempo. Costruito sull’esperienza quotidiana di SCLN Legal Network a Roma, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore.',
+    'Il manuale operativo nato sul campo per i titolari di studio legale. In 5 minuti misuri il tuo Indice di Padronanza, vedi dove lo studio ti sta togliendo energie, tempo e parcelle, e attivi le 7 scelte per tornare a fare solo l’avvocato.',
   fiducia: [
     { testo: 'Nato dentro SCLN, tra gli Studi Legali dell’Anno 2026 del Sole 24 Ore' },
     { testo: 'Negli studi INNOVALEX: 9 professionisti · 5.850 email/mese · 7.211 documenti' },

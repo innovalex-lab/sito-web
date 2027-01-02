@@ -15,6 +15,10 @@
   padding-block: clamp(2.5rem, 6vw, 4rem) clamp(3rem, 7vw, 5rem);
 }
 
+.ap-eyebrow {
+  margin-bottom: 0.85rem;
+}
+
 .ap-titolo {
   font-family: var(--font-heading);
   font-size: clamp(2rem, 1.4rem + 1.9vw, 2.875rem);

@@ -17,8 +17,10 @@ interface Props {
   segnaposto?: string;
   /** Pagina di conferma: dopo l'invio si va lì */
   grazie?: string;
+  /** Micro-testo discreto subito sotto il pulsante (es. "PDF gratuito · lettura 5 minuti") */
+  nota?: string;
 }
-const { origine, pulsante, invito = true, segnaposto, grazie } = Astro.props;
+const { origine, pulsante, invito = true, segnaposto, grazie, nota } = Astro.props;
 const id = `audit-${origine}`;
 // Il PDF c'è? Allora la conferma è immediata, con il pulsante per scaricarlo (src/content/lead-magnet.ts)
 const pdfPronto = fs.existsSync(path.join(process.cwd(), 'public', leadMagnet.pdf));
@@ -57,6 +59,7 @@ if (!pdfPronto && origine === 'fascia') console.warn(`[audit] PDF non trovato in
       </button>
     </div>
     <p class="audit-errore" id={`${id}-err-email`} hidden>{a.campo.errore}</p>
+    {nota && <p class="audit-micro-nota">{nota}</p>}
     <label class="audit-consenso">
       <input type="checkbox" name="consenso" required aria-describedby={`${id}-err-consenso`} data-audit-consenso />
       <span>{a.consenso.prima} <a href="/privacy-policy.html" target="_blank" rel="noopener">{a.consenso.link}</a> {a.consenso.dopo}</span>
